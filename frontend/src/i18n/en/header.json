@@ -1,0 +1,10 @@
+{
+  "themeToggle": {
+    "light": "Switch to light theme",
+    "dark": "Switch to dark theme"
+  },
+  "language": {
+    "switchToPl": "Przełącz na polski",
+    "switchToEn": "Switch to English"
+  }
+}

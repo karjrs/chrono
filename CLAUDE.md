@@ -1,0 +1,90 @@
+# Chrono — project conventions
+
+Mobile-first PWA for tracking where your time goes. Proof of concept: features are added one at a time, so keep each change small and working.
+
+Stack: pnpm, `frontend/` (Next.js 16 App Router, React, Tailwind 4, shadcn/ui primitives, next-intl, next-themes, TanStack Query, react-hook-form + zod) and `backend/` (Express 5, TypeScript, zod, Drizzle + Postgres). Tooling: Biome, Vitest, Playwright, Husky + lint-staged. Conventions carried over from Aurela.
+
+Next.js here is newer than most training data: before using a Next API, read its guide in `frontend/node_modules/next/dist/docs/`.
+
+## Quality gate
+
+- `pnpm check` = lint + typecheck + unit tests for both packages. Run it before saying work is done; it also runs on `pre-push`. UI changes also run `pnpm test:e2e` (CI runs it after `check`).
+- `pre-commit` runs `biome check --write` on staged files (lint-staged).
+- Biome is installed once, at the root; `frontend/biome.json` and `backend/biome.json` only `"extends": "//"`. Don't hand-format or hand-sort imports.
+- Lint preset is Biome `recommended`. Turn a rule off only with a comment saying why.
+- Conventional Commits (`feat(frontend): …`, `fix(backend): …`, `test: …`, `refactor: …`); `pnpm release` bumps the version and writes the changelog in `README.md` from them.
+- Bypassing hooks (`pnpm push-force:soft`) is a last resort.
+
+## Code style
+
+- Smallest complete change: reuse an existing component, hook or helper before writing a new one; no abstractions, options or "for later" code nobody asked for.
+- Comments only for the *why* the code can't show. A known shortcut gets `// shortcut: <limit>, <when to upgrade>`.
+- Named exports with arrow functions: `export const Name = ({ … }: NameProps) => …`. Default exports only where Next requires them (`page.tsx`, `layout.tsx`, `manifest.ts`, configs).
+- Props types are named `<ComponentName>Props` and live in `types.ts`. Always `type`, never `interface`; `import type` for type-only imports.
+- `"use client"` only where needed.
+- Build UI from `components/common` primitives (`Button`, `Input`, `Field`/`FieldLabel`/`FieldError`, `Label`, `Separator`) before native elements; add new ones with the shadcn CLI (`components.json`), into the same `common/{ui,inputs,forms}/<name>/` layout. They use the shadcn style `export { Name }` and theme tokens (`bg-primary`, `text-muted-foreground`, `bg-card`, `text-destructive`, …) from `globals.css`, never raw palette colours.
+- Class names are merged with `cn()` (`@utils/helpers/cn`); components that take `className` pass it last.
+- Icons: `lucide-react`.
+- Mobile first: design for a ~390 px phone, `max-w-md` column, touch targets ≥ 44 px, respect `env(safe-area-inset-*)`. Larger screens come later.
+- Accessibility: buttons have `type`, inputs have a visible `<label>`, icon-only buttons have `aria-label`, decorative glyphs `aria-hidden`, errors `role="alert"`.
+- No hardcoded UI text: every string comes from next-intl (`useTranslations("<namespace>.<section>")`), in both `en` and `pl`. Dates and times format with `useLocale()`.
+- Theme: light and dark via next-themes (`.dark` on `<html>`); every colour is a token with a value in both `:root` and `.dark` in `globals.css`.
+
+## File layout
+
+One folder per unit, its name in camelCase:
+
+```
+<name>/
+  index.ts(x)  # the component / hook / helper / router
+  types.ts     # its types (props etc.)
+  consts.ts    # its constants
+  index.test.ts(x)  # colocated test
+```
+
+Sub-parts of a component are nested folders (`today/timer/`), named `<Parent><Child>` (`TodayTimer`) and composed in the parent's `index.tsx`.
+
+### Frontend `src/`
+
+| Folder | Holds |
+| --- | --- |
+| `app/` | `[locale]/` holds the routes: `layout.tsx` (html, fonts, metadata, `generateStaticParams`), `providers.tsx` (ThemeProvider, NextIntlClientProvider, QueryClient), one folder per route. `manifest.ts`, `apple-icon.png`, `globals.css` (theme tokens) sit in `app/`. Never name a folder `pages`. |
+| `components/common/{ui,inputs,forms}/<name>/` | Generic, resource-agnostic primitives (shadcn). `common/page/types.ts`: `PageProps` (`params: Promise<{ locale }>`). |
+| `components/header/` | `theme/` and `language/` toggles. |
+| `components/<screen>/` | Screen UI, e.g. `today/` (`timer/`, `startForm/`, `entryList/`). |
+| `forms/<resource>/` | Form logic split from the component: `schema.ts` (zod, error keys as messages), `consts.ts` (defaults), `types.ts`, `index.ts` (`useXForm`, react-hook-form + `zodResolver`). The zod schema mirrors the backend one by hand. |
+| `hooks/<domain>/<useName>/` | One hook per folder: `time/useNow`, `theme/useDarkTheme`, `errors/useErrorMessage`. |
+| `i18n/` | `routing.ts` (`en`/`pl`, `localePrefix: "never"`: the locale comes from the `NEXT_LOCALE` cookie or `Accept-Language`, never the URL), `navigation.ts`, `request.ts`, `consts.ts` (`NAMESPACES`), `<locale>/<namespace>.json`: `common`, `errors`, `header`, one per screen (`today`). `src/proxy.ts` is the next-intl middleware. |
+| `services/<resource>/` | One TanStack Query hook per file: `index.ts` (list), `create.ts`, `update.ts`, `delete.ts`, plus `types.ts`, `consts.ts` (query key). Mutations invalidate the resource key. |
+| `utils/helpers/<name>/` | Small helpers (`api`, `cn`, `getFieldErrors`, `generateStaticParams`, `dayRange`, `entryDuration`, `formatDuration`). |
+| `utils/types/` | Cross-cutting types (`Children`). |
+
+- The browser calls the backend only through `api()` (`@utils/helpers/api`), which hits `/api/*`; `next.config.ts` rewrites that to `BACKEND_URL` (default `http://localhost:4000`). Same origin, so no CORS.
+- Anything that depends on the current time or the user's timezone renders client-only (`next/dynamic` with `ssr: false`, see `app/page.tsx`): the server's clock and zone are not the phone's.
+- Error flow: `api()` throws `ApiError` with the backend body; a form passes it to `getFieldErrors()` and `setError(field, { message: key })`, then renders `useErrorMessage()(key)`, the text from the `errors` namespace (unknown key → `unexpected`). Anything else shows `unexpected`.
+- Import `Link`, `useRouter`, `usePathname` from `@i18n/navigation`, never `next/link` or `next/navigation`, or locale handling breaks.
+- Imports across top-level folders use aliases (`@app/*`, `@components/*`, `@forms/*`, `@hooks/*`, `@i18n/*`, `@services/*`, `@utils/*`; `@root/*` fallback); within a folder, relative imports.
+
+### Backend `src/`
+
+| Folder | Holds |
+| --- | --- |
+| `app.ts` | Express app: `helmet`, `express.json()`, routers under `/api/<resource>`, `errorHandler` last. |
+| `index.ts` | Env check, migrations on start, listen, graceful shutdown. |
+| `db/` | `schema.ts` (Drizzle tables), `index.ts` (`db`), `fixtures.ts` + `seed.ts` (`pnpm --dir backend db:seed`). |
+| `routes/<resource>/` | `index.ts` (Router), `schemas.ts` (zod), `index.test.ts`. |
+| `utils/middleware/<name>/` | Express middleware, e.g. `errorHandler`. |
+| `utils/consts/errors/` | Stable error keys. |
+
+- Validate every input (body, query, params) with zod `.parse()` at the top of the handler. Express 5 forwards the thrown `ZodError` to `errorHandler`, which answers `400 { errors: { field: [keys] } }`. Other errors: `{ error: key }` (404 `entryNotFound`, 500 `unexpected`).
+- Error messages are stable camelCase keys from `utils/consts/errors` (`activityRequired`), never prose. Adding a key means adding it to `frontend/src/i18n/{en,pl}/errors.json` too.
+- Timestamps are `timestamptz`, sent as ISO strings, parsed with `z.coerce.date()`.
+- Schema change: edit `db/schema.ts`, then `pnpm --dir backend db:generate` (commit the SQL in `drizzle/`). Migrations run on server start and in tests.
+- Imports use aliases (`@db/*`, `@routes/*`, `@utils/*`, `@root/*`) with `.js` extensions (NodeNext).
+
+## Tests
+
+- Vitest, colocated. Backend tests hit the real Express app with supertest against an in-memory Postgres (PGlite, `vitest.setup.ts`), wiped before each test.
+- Frontend component tests use Testing Library + `userEvent`, wrap in `NextIntlClientProvider` (messages imported from `@i18n/en/*.json`) and a fresh `QueryClientProvider`, and stub `fetch` with `vi.stubGlobal` (see `today/startForm/index.test.tsx`).
+- E2E: Playwright in `frontend/e2e/`, one spec per user flow, on a phone viewport (Pixel 7). The backend is mocked with `page.route`, and selectors read their text from the `en` catalogs.
+- Test non-trivial logic (branches, time math, validation, routes, form error flows). No tests for plain markup.

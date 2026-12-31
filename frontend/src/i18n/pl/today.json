@@ -1,0 +1,19 @@
+{
+  "heading": "Dzisiaj",
+  "total": "Razem dzisiaj",
+  "loading": "Ładowanie…",
+  "loadError": "Nie udało się pobrać dzisiejszych wpisów. Czy backend działa?",
+  "empty": "Dziś jeszcze nic nie zapisano.",
+  "now": "teraz",
+  "delete": "Usuń {activity}",
+  "startForm": {
+    "activityLabel": "Co robisz?",
+    "activityPlaceholder": "np. Czytanie",
+    "categoryLabel": "Kategoria",
+    "categoryPlaceholder": "np. odpoczynek",
+    "start": "Start"
+  },
+  "timer": {
+    "stop": "Stop"
+  }
+}

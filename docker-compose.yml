@@ -1,0 +1,21 @@
+name: chrono-dev
+
+# Dev database only; run frontend and backend with `pnpm dev`.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: chrono
+      POSTGRES_PASSWORD: chrono
+      POSTGRES_DB: chrono
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U chrono" ]
+      interval: 2s
+      retries: 10
+
+volumes:
+  postgres_data:

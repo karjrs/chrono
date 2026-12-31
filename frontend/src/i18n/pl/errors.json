@@ -1,0 +1,11 @@
+{
+  "activityRequired": "Napisz, co robisz.",
+  "categoryRequired": "Wybierz kategorię.",
+  "invalidDate": "Nieprawidłowa data.",
+  "endBeforeStart": "Koniec musi być po początku.",
+  "rangeInvalid": "Nieprawidłowy zakres czasu.",
+  "invalidId": "Nieprawidłowy identyfikator.",
+  "atLeastOneFieldRequired": "Nie ma nic do zmiany.",
+  "entryNotFound": "Ten wpis już nie istnieje.",
+  "unexpected": "Coś poszło nie tak. Spróbuj ponownie."
+}

@@ -1,0 +1,19 @@
+{
+  "heading": "Today",
+  "total": "Total today",
+  "loading": "Loading…",
+  "loadError": "Could not load today's entries. Is the backend running?",
+  "empty": "Nothing tracked yet today.",
+  "now": "now",
+  "delete": "Delete {activity}",
+  "startForm": {
+    "activityLabel": "What are you doing?",
+    "activityPlaceholder": "e.g. Reading",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "e.g. rest",
+    "start": "Start"
+  },
+  "timer": {
+    "stop": "Stop"
+  }
+}

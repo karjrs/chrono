@@ -1,0 +1,11 @@
+{
+  "activityRequired": "Say what you're doing.",
+  "categoryRequired": "Pick a category.",
+  "invalidDate": "Invalid date.",
+  "endBeforeStart": "The end must be after the start.",
+  "rangeInvalid": "Invalid time range.",
+  "invalidId": "Invalid id.",
+  "atLeastOneFieldRequired": "Nothing to change.",
+  "entryNotFound": "This entry no longer exists.",
+  "unexpected": "Something went wrong. Try again."
+}
