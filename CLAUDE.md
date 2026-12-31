@@ -65,7 +65,7 @@ Sub-parts of a component are nested folders (`today/entryForm/`), named `<Parent
 | `hooks/<domain>/<useName>/` | One hook per folder: `theme/useDarkTheme`, `errors/useErrorMessage`. |
 | `i18n/` | `routing.ts` (`en`/`pl`, `localePrefix: "never"`: the locale comes from the `NEXT_LOCALE` cookie or `Accept-Language`, never the URL), `navigation.ts`, `request.ts`, `consts.ts` (`NAMESPACES`), `<locale>/<namespace>.json`: `common`, `errors`, `header`, one per screen (`today`). `src/proxy.ts` is the next-intl middleware. |
 | `services/<resource>/` | One TanStack Query hook per file: `index.ts` (list), `create.ts`, `update.ts`, `delete.ts`, plus `types.ts`, `consts.ts` (query key). Mutations invalidate the resource key. |
-| `utils/helpers/<name>/` | Small helpers (`api`, `cn`, `getFieldErrors`, `generateStaticParams`, `localDate`, `formatMinutes`). |
+| `utils/helpers/<name>/` | Small helpers (`api`, `cn`, `getFieldErrors`, `generateStaticParams`, `localDate`, `formatMinutes`, `period`, `periodPlan`, `wholeHours`, `arc`, `sunTimes`). |
 | `utils/types/` | Cross-cutting types (`Children`). |
 
 - The browser calls the backend only through `api()` (`@utils/helpers/api`), which hits `/api/*`; `next.config.ts` rewrites that to `BACKEND_URL` (default `http://localhost:4000`). Same origin, so no CORS.
