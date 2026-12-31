@@ -13,5 +13,6 @@
     "repeat": "Powtórz dzisiaj",
     "delete": "Usuń",
     "close": "Zamknij"
-  }
+  },
+  "overDay": "Razem wychodzi {total}. Sprawdź, czy coś nie jest wpisane dwa razy."
 }

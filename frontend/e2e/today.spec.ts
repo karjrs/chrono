@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 
 test("adds an entry from the sheet", async ({ page }) => {
   await expect(
-    page.getByRole("heading", { name: today.heading }),
+    page.getByRole("heading", { name: today.range.now.day }),
   ).toBeVisible();
   await expect(page.getByText(common.emptyDay.text)).toBeVisible();
 

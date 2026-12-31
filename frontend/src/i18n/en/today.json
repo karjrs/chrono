@@ -1,14 +1,51 @@
 {
-  "heading": "Today",
   "clock": {
     "of": "of {cap}",
     "labelDay": "Tracked {total} of {cap}, daytime now",
-    "labelNight": "Tracked {total} of {cap}, night now"
+    "labelNight": "Tracked {total} of {cap}, night now",
+    "label": "Tracked {total} of {cap}"
   },
   "loading": "Loading…",
-  "loadError": "Could not load today's entries. Is the backend running?",
+  "loadError": "Could not load the entries. Is the backend running?",
   "card": {
     "priority": "priority {rank}",
     "label": "{name}, {minutes} of {goal}, priority {rank}. Add activity"
-  }
+  },
+  "range": {
+    "scopes": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "label": "Time range",
+    "now": {
+      "day": "Today",
+      "week": "This week",
+      "month": "This month",
+      "year": "This year"
+    },
+    "prev": {
+      "day": "Yesterday",
+      "week": "Last week",
+      "month": "Last month",
+      "year": "Last year"
+    },
+    "wholeYear": "whole year",
+    "change": "{heading}, {sub}. Change the time range",
+    "previous": {
+      "day": "Previous day",
+      "week": "Previous week",
+      "month": "Previous month",
+      "year": "Previous year"
+    },
+    "next": {
+      "day": "Next day",
+      "week": "Next week",
+      "month": "Next month",
+      "year": "Next year"
+    }
+  },
+  "overDay": "That adds up to {total}. Check whether something is entered twice.",
+  "showEntries": "See entries"
 }

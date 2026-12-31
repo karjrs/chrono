@@ -1,14 +1,51 @@
 {
-  "heading": "Dziś",
   "clock": {
     "of": "z {cap}",
     "labelDay": "Wpisane {total} z {cap}, teraz dzień",
-    "labelNight": "Wpisane {total} z {cap}, teraz noc"
+    "labelNight": "Wpisane {total} z {cap}, teraz noc",
+    "label": "Wpisane {total} z {cap}"
   },
   "loading": "Ładowanie…",
-  "loadError": "Nie udało się pobrać dzisiejszych wpisów. Czy backend działa?",
+  "loadError": "Nie udało się pobrać wpisów. Czy backend działa?",
   "card": {
     "priority": "priorytet {rank}",
     "label": "{name}, {minutes} z {goal}, priorytet {rank}. Dodaj aktywność"
-  }
+  },
+  "range": {
+    "scopes": {
+      "day": "Dzień",
+      "week": "Tydzień",
+      "month": "Miesiąc",
+      "year": "Rok"
+    },
+    "label": "Zakres czasu",
+    "now": {
+      "day": "Dziś",
+      "week": "Ten tydzień",
+      "month": "Ten miesiąc",
+      "year": "Ten rok"
+    },
+    "prev": {
+      "day": "Wczoraj",
+      "week": "Zeszły tydzień",
+      "month": "Zeszły miesiąc",
+      "year": "Zeszły rok"
+    },
+    "wholeYear": "cały rok",
+    "change": "{heading}, {sub}. Zmień zakres czasu",
+    "previous": {
+      "day": "Poprzedni dzień",
+      "week": "Poprzedni tydzień",
+      "month": "Poprzedni miesiąc",
+      "year": "Poprzedni rok"
+    },
+    "next": {
+      "day": "Następny dzień",
+      "week": "Następny tydzień",
+      "month": "Następny miesiąc",
+      "year": "Następny rok"
+    }
+  },
+  "overDay": "Razem wychodzi {total}. Sprawdź, czy coś nie jest wpisane dwa razy.",
+  "showEntries": "Zobacz wpisy"
 }

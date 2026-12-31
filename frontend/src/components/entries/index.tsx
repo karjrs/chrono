@@ -1,6 +1,7 @@
 "use client";
 
 import { BottomNav } from "@components/bottomNav";
+import { Alert } from "@components/common/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,6 +12,7 @@ import {
   AlertDialogTitle,
 } from "@components/common/ui/alertDialog";
 import { Button } from "@components/common/ui/button";
+import { Skeleton } from "@components/common/ui/skeleton";
 import { EmptyDay } from "@components/emptyDay";
 import { EntrySheet } from "@components/entrySheet";
 import { CLOSED_SHEET } from "@components/entrySheet/consts";
@@ -21,8 +23,11 @@ import { useEntries } from "@services/entries";
 import { useCreateEntry } from "@services/entries/create";
 import { useDeleteEntry } from "@services/entries/delete";
 import type { Entry } from "@services/entries/types";
-import { shiftDay, toLocalDate } from "@utils/helpers/localDate";
+import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
+import { periodOffset } from "@utils/helpers/period";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -36,8 +41,14 @@ export const Entries = () => {
   const tErrors = useTranslations("errors");
   const today = toLocalDate(useNow());
   const dayLabel = useDayLabel(today);
-  // Days back from today: 0 = today, -1 = yesterday.
-  const [offset, setOffset] = useState(0);
+  // Days back from today: 0 = today, -1 = yesterday. Today's warning opens a past day.
+  const askedDay = useSearchParams().get("day");
+  const [offset, setOffset] = useState(() =>
+    askedDay
+      ? Math.min(0, periodOffset("day", new Date(), fromLocalDate(askedDay))) ||
+        0
+      : 0,
+  );
   const date = shiftDay(today, offset);
   const entries = useEntries({ from: date, to: date });
   const createEntry = useCreateEntry();
@@ -46,6 +57,7 @@ export const Entries = () => {
   const [menuFor, setMenuFor] = useState<Entry>();
   const [askFor, setAskFor] = useState<Entry>();
 
+  const total = (entries.data ?? []).reduce((sum, e) => sum + e.minutes, 0);
   const failed = () => toast.error(tErrors("unexpected"));
   const repeat = ({ category, name, minutes, note }: Entry) => {
     setMenuFor(undefined);
@@ -99,7 +111,30 @@ export const Entries = () => {
         </div>
 
         {entries.isPending && (
-          <p className="text-center text-muted-foreground">{t("loading")}</p>
+          <div
+            role="status"
+            aria-label={t("loading")}
+            className="flex flex-col gap-2.5"
+          >
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="flex h-[68px] items-center gap-3.5 rounded-row bg-card pr-[18px] pl-3 shadow-lift"
+              >
+                <Skeleton className="size-11 rounded-2xl" />
+                <div className="flex flex-1 flex-col gap-[9px]">
+                  <Skeleton className="h-[13px] w-[120px]" />
+                  <Skeleton className="h-[11px] w-[70px]" />
+                </div>
+                <Skeleton className="h-[13px] w-14" />
+              </div>
+            ))}
+          </div>
+        )}
+        {total > 1440 && (
+          <Alert kind="problem" role="alert">
+            {t("overDay", { total: formatMinutes(total) })}
+          </Alert>
         )}
         {entries.isError && (
           <p role="alert" className="text-center text-destructive">

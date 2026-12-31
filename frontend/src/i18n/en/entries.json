@@ -13,5 +13,6 @@
     "repeat": "Repeat today",
     "delete": "Delete",
     "close": "Close"
-  }
+  },
+  "overDay": "That adds up to {total}. Check whether something is entered twice."
 }
