@@ -23,3 +23,10 @@ vi.mock("@i18n/navigation", () => ({
   }),
   getPathname: () => "/",
 }));
+
+// jsdom has no ResizeObserver; Radix primitives measure with it.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};

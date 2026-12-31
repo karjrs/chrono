@@ -1,5 +1,6 @@
 "use client";
 
+import { CategoryPicker } from "@components/category/picker";
 import {
   Field,
   FieldError,
@@ -8,14 +9,15 @@ import {
   FieldSet,
 } from "@components/common/forms/field";
 import { Input } from "@components/common/inputs/input";
+import { Textarea } from "@components/common/inputs/textarea";
 import { Button } from "@components/common/ui/button";
 import { useEntryForm } from "@forms/entries";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
-import { CATEGORIES } from "@services/entries/consts";
 import { useCreateEntry } from "@services/entries/create";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { Controller } from "react-hook-form";
 import type { TodayEntryFormProps } from "./types";
 
 const FIELDS = ["category", "name", "minutes"] as const;
@@ -25,10 +27,10 @@ const asNumber = { setValueAs: (value: string) => Number(value || 0) };
 
 export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
   const t = useTranslations("today.entryForm");
-  const tCategory = useTranslations("common.categories");
   const errorMessage = useErrorMessage();
   const createEntry = useCreateEntry();
-  const { register, handleSubmit, setError, reset, errors } = useEntryForm();
+  const { register, handleSubmit, setError, reset, control, errors } =
+    useEntryForm();
   const [formError, setFormError] = useState<string | null>(null);
 
   const submit = handleSubmit(async ({ hours, minutes, ...values }) => {
@@ -57,25 +59,23 @@ export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
       onSubmit={submit}
       className="flex flex-col gap-4 rounded-card bg-card p-6 shadow-lift"
     >
-      <Field data-invalid={!!errors.category}>
-        <FieldLabel htmlFor="category">{t("categoryLabel")}</FieldLabel>
-        {/* shortcut: native select, swap for the design's category picker (WyborKategorii) when components are ported. */}
-        <select
-          id="category"
-          aria-invalid={!!errors.category}
-          className="h-12 w-full rounded-field border border-input bg-transparent px-3.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          {...register("category")}
-        >
-          {CATEGORIES.map((category) => (
-            <option key={category} value={category}>
-              {tCategory(category)}
-            </option>
-          ))}
-        </select>
+      <FieldSet>
+        <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
+        <Controller
+          control={control}
+          name="category"
+          render={({ field }) => (
+            <CategoryPicker
+              aria-labelledby="category-label"
+              value={field.value}
+              onValueChange={field.onChange}
+            />
+          )}
+        />
         {errors.category?.message && (
           <FieldError>{errorMessage(errors.category.message)}</FieldError>
         )}
-      </Field>
+      </FieldSet>
       <Field data-invalid={!!errors.name}>
         <FieldLabel htmlFor="name">{t("nameLabel")}</FieldLabel>
         <Input
@@ -122,7 +122,7 @@ export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
       </FieldSet>
       <Field>
         <FieldLabel htmlFor="note">{t("noteLabel")}</FieldLabel>
-        <Input id="note" {...register("note")} />
+        <Textarea id="note" {...register("note")} />
       </Field>
       <Button type="submit" disabled={createEntry.isPending} className="mt-2">
         {t("add")}

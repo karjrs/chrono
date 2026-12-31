@@ -55,9 +55,8 @@ describe("TodayEntryForm", () => {
     vi.stubGlobal("fetch", fetchMock);
     renderForm();
 
-    await userEvent.selectOptions(
-      screen.getByLabelText(entryForm.categoryLabel),
-      common.categories.growth,
+    await userEvent.click(
+      screen.getByRole("radio", { name: common.categories.growth }),
     );
     await userEvent.type(screen.getByLabelText(entryForm.nameLabel), "Reading");
     await userEvent.type(screen.getByLabelText(entryForm.hours), "1");
