@@ -1,31 +1,34 @@
 import { CATEGORIES } from "@services/entries/consts";
+import { toLocalDate } from "@utils/helpers/localDate";
 import { z } from "zod";
 
-const total = ({ hours, minutes }: { hours: number; minutes: number }) =>
-  hours * 60 + minutes;
+// Hours and minutes are typed as text (design/PoleCzasu: two digits each);
+// empty means 0.
+const digits = z.string().trim().regex(/^\d*$/, "durationInvalid");
 
 // Mirrors backend/src/routes/entries/schemas.ts, kept in sync by hand. The
 // form splits `minutes` into hours + minutes; errors on the total sit on
-// `minutes`, where the backend's `minutes` errors land too.
+// `minutes`, where the backend's `minutes` errors land too. An empty name is
+// allowed: the form sends the category's name instead.
 export const schema = z
   .object({
     category: z.enum(CATEGORIES, "categoryRequired"),
-    name: z.string().trim().min(1, "nameRequired"),
-    hours: z
-      .int("durationInvalid")
-      .min(0, "durationInvalid")
-      .max(24, "durationTooLong"),
-    minutes: z
-      .int("durationInvalid")
-      .min(0, "durationInvalid")
-      .max(59, "durationInvalid"),
+    name: z.string().trim(),
+    hours: digits,
+    minutes: digits,
+    date: z.iso.date("invalidDate"),
     note: z.string().trim(),
   })
-  .refine((values) => total(values) > 0, {
-    message: "durationRequired",
-    path: ["minutes"],
-  })
-  .refine((values) => total(values) <= 24 * 60, {
-    message: "durationTooLong",
-    path: ["minutes"],
+  .superRefine((values, context) => {
+    const hours = Number(values.hours || 0);
+    const minutes = Number(values.minutes || 0);
+    const total = hours * 60 + minutes;
+    const fail = (path: "hours" | "minutes" | "date", message: string) =>
+      context.addIssue({ code: "custom", path: [path], message });
+
+    if (hours > 24 || total > 24 * 60) fail("minutes", "durationTooLong");
+    else if (minutes > 59) fail("minutes", "durationInvalid");
+    else if (total === 0) fail("minutes", "durationRequired");
+    // ISO dates compare correctly as strings.
+    if (values.date > toLocalDate()) fail("date", "dateInFuture");
   });

@@ -37,10 +37,11 @@ export const Today = () => {
   const entries = useEntries({ from: date, to: date });
   const settings = useSettings();
   // The add button reopens the sheet on the last category used.
-  const [sheet, setSheet] = useState<{ open: boolean; category: Category }>({
-    open: false,
-    category: CATEGORIES[0],
-  });
+  const [sheet, setSheet] = useState<{
+    open: boolean;
+    category: Category;
+    entry?: Entry;
+  }>({ open: false, category: CATEGORIES[0] });
 
   const list = entries.data ?? [];
   const minutes = minutesByCategory(list);
@@ -56,11 +57,35 @@ export const Today = () => {
 
   const openSheet = (category = sheet.category) =>
     setSheet({ open: true, category });
-  const saved = (entry: Entry) => {
+  const edit = (entry: Entry) =>
+    setSheet({ open: true, category: entry.category, entry });
+  // "yesterday" or "Tuesday, 29 December", for a toast about another day.
+  const dayLabel = (day: string) => {
+    const [y, m, d] = day.split("-").map(Number);
+    const yesterday = new Date(now);
+    yesterday.setDate(yesterday.getDate() - 1);
+    return day === toLocalDate(yesterday)
+      ? t("yesterday")
+      : new Date(y, m - 1, d).toLocaleDateString(locale, {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+        });
+  };
+  const saved = (entry: Entry, change: "added" | "saved") => {
     setSheet({ open: false, category: entry.category });
+    const values = {
+      name: entry.name,
+      duration: formatMinutes(entry.minutes),
+      day: dayLabel(entry.date),
+    };
     toast.success(
-      t("added", { name: entry.name, duration: formatMinutes(entry.minutes) }),
+      entry.date === date ? t(change, values) : t(`${change}On`, values),
     );
+  };
+  const deleted = (entry: Entry) => {
+    setSheet((current) => ({ ...current, open: false }));
+    toast.success(t("deleted", { name: entry.name }));
   };
 
   return (
@@ -118,7 +143,7 @@ export const Today = () => {
                 ))}
               </div>
               {/* shortcut: the day's entries stay here until the Entries screen exists (step 5.3). */}
-              <TodayEntryList entries={list} />
+              <TodayEntryList entries={list} onEdit={edit} />
             </>
           ))}
       </main>
@@ -131,7 +156,9 @@ export const Today = () => {
       >
         <SheetContent>
           <div className="flex items-center justify-between">
-            <SheetTitle>{t("sheet.title")}</SheetTitle>
+            <SheetTitle>
+              {t(sheet.entry ? "sheet.editTitle" : "sheet.title")}
+            </SheetTitle>
             <SheetClose asChild>
               <Button
                 type="button"
@@ -146,7 +173,9 @@ export const Today = () => {
           <TodayEntryForm
             date={date}
             category={sheet.category}
+            entry={sheet.entry}
             onSaved={saved}
+            onDeleted={deleted}
           />
         </SheetContent>
       </Sheet>

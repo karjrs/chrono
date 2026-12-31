@@ -8,7 +8,7 @@ import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { TodayEntryListProps } from "./types";
 
-export const TodayEntryList = ({ entries }: TodayEntryListProps) => {
+export const TodayEntryList = ({ entries, onEdit }: TodayEntryListProps) => {
   const t = useTranslations("today");
   const tCategory = useTranslations("common.categories");
   const errorMessage = useErrorMessage();
@@ -25,12 +25,17 @@ export const TodayEntryList = ({ entries }: TodayEntryListProps) => {
       <ul className="flex flex-col divide-y divide-border">
         {entries.toReversed().map((entry) => (
           <li key={entry.id} className="flex items-center gap-3 py-3">
-            <div className="min-w-0 flex-1">
+            <button
+              type="button"
+              aria-label={t("edit", { name: entry.name })}
+              onClick={() => onEdit(entry)}
+              className="min-h-11 min-w-0 flex-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
               <p className="truncate font-medium">{entry.name}</p>
               <p className="text-sm text-muted-foreground">
                 {tCategory(entry.category)}
               </p>
-            </div>
+            </button>
             <span className="tabular-nums">{formatMinutes(entry.minutes)}</span>
             <Button
               type="button"

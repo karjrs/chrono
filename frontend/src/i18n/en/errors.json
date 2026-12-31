@@ -13,5 +13,6 @@
   "planInvalid": "Plan: 15 min to 24 h, in steps of 15 min.",
   "daysPerWeekInvalid": "Days a week: 1 to 7.",
   "weekStartInvalid": "The week starts on Monday or Sunday.",
+  "dateInFuture": "That day hasn't come yet.",
   "unexpected": "Something went wrong. Try again."
 }

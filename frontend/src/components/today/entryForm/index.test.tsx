@@ -1,99 +1,179 @@
 import common from "@i18n/en/common.json";
 import errors from "@i18n/en/errors.json";
 import today from "@i18n/en/today.json";
+import type { Entry } from "@services/entries/types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TodayEntryForm } from ".";
 
 const { entryForm } = today;
+const onSaved = vi.fn();
+const onDeleted = vi.fn();
 
-const renderForm = () =>
+const renderForm = (entry?: Entry) =>
   render(
     <NextIntlClientProvider locale="en" messages={{ common, errors, today }}>
       <QueryClientProvider client={new QueryClient()}>
-        <TodayEntryForm date="2026-01-01" category="sleep" onSaved={onSaved} />
+        <TodayEntryForm
+          date="2026-01-01"
+          category="sleep"
+          entry={entry}
+          onSaved={onSaved}
+          onDeleted={onDeleted}
+        />
       </QueryClientProvider>
     </NextIntlClientProvider>,
   );
 
-const onSaved = vi.fn();
+const stubFetch = (body: object = { id: "1" }, status = 200) => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValue(new Response(JSON.stringify(body), { status }));
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+};
+const sent = (fetchMock: ReturnType<typeof vi.fn>) =>
+  JSON.parse(fetchMock.mock.calls[0][1].body);
 
-const add = () =>
-  userEvent.click(screen.getByRole("button", { name: entryForm.add }));
+const name = () => screen.getByLabelText(entryForm.nameLabel);
+const type = (label: string, text: string) =>
+  userEvent.type(screen.getByLabelText(label, { exact: true }), text);
+const click = (name: string) =>
+  userEvent.click(screen.getByRole("button", { name }));
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.clearAllMocks();
 });
 
 describe("TodayEntryForm", () => {
-  it("validates before calling the API", async () => {
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
+  it("validates the duration and day before calling the API", async () => {
+    const fetchMock = stubFetch();
     renderForm();
 
-    await add();
+    await click(entryForm.add);
+    expect(await screen.findByText(errors.durationRequired)).toBeVisible();
 
-    expect(await screen.findByText(errors.nameRequired)).toBeVisible();
-    expect(screen.getByText(errors.durationRequired)).toBeVisible();
-
-    await userEvent.type(screen.getByLabelText(entryForm.nameLabel), "Nap");
-    await userEvent.type(screen.getByLabelText(entryForm.hours), "24");
-    await userEvent.type(screen.getByLabelText(entryForm.minutes), "1");
-    await add();
+    await type(entryForm.hours, "24");
+    await type(entryForm.minutes, "1");
+    await userEvent.clear(screen.getByLabelText(entryForm.dateLabel));
+    await type(entryForm.dateLabel, "2099-01-01");
+    await click(entryForm.add);
 
     expect(await screen.findByText(errors.durationTooLong)).toBeVisible();
+    expect(screen.getByText(errors.dateInFuture)).toBeVisible();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("sends the total minutes for the given day", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify({ id: "1" }), { status: 201 }),
-      );
-    vi.stubGlobal("fetch", fetchMock);
+  it("suggests names and swaps them with the category until one is typed", async () => {
+    renderForm();
+    expect(name()).toHaveValue("Night sleep");
+
+    await userEvent.click(
+      screen.getByRole("radio", { name: common.categories.sport }),
+    );
+    expect(name()).toHaveValue("Running");
+    await click("Gym");
+    expect(name()).toHaveValue("Gym");
+
+    await userEvent.click(
+      screen.getByRole("radio", { name: common.categories.work }),
+    );
+    expect(name()).toHaveValue("Gym");
+  });
+
+  it("adds an entry on another day, named after the category when empty", async () => {
+    const fetchMock = stubFetch({ id: "1" }, 201);
     renderForm();
 
     await userEvent.click(
       screen.getByRole("radio", { name: common.categories.growth }),
     );
-    await userEvent.type(screen.getByLabelText(entryForm.nameLabel), "Reading");
-    await userEvent.type(screen.getByLabelText(entryForm.hours), "1");
-    await userEvent.type(screen.getByLabelText(entryForm.minutes), "10");
-    await add();
+    await userEvent.clear(name());
+    await type(entryForm.hours, "1");
+    await type(entryForm.minutes, "10");
+    await userEvent.clear(screen.getByLabelText(entryForm.dateLabel));
+    await type(entryForm.dateLabel, "2025-12-30");
+    await click(entryForm.addNote);
+    await userEvent.keyboard("Evening");
+    await click(entryForm.add);
 
-    const [path, init] = fetchMock.mock.calls[0];
-    expect(path).toBe("/api/entries");
-    expect(JSON.parse(init.body)).toEqual({
-      date: "2026-01-01",
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/entries");
+    expect(sent(fetchMock)).toEqual({
+      date: "2025-12-30",
       category: "growth",
-      name: "Reading",
+      name: "Growth",
       minutes: 70,
-      note: "",
+      note: "Evening",
     });
-    expect(onSaved).toHaveBeenCalledWith({ id: "1" });
+    expect(onSaved).toHaveBeenCalledWith({ id: "1" }, "added");
+  });
+
+  const entry: Entry = {
+    id: "e1",
+    date: "2026-01-01",
+    category: "work",
+    name: "Meetings",
+    minutes: 90,
+    note: "Weekly",
+    createdAt: "",
+    updatedAt: "",
+  };
+
+  it("edits an entry", async () => {
+    const fetchMock = stubFetch({ ...entry, minutes: 45 });
+    renderForm(entry);
+
+    expect(name()).toHaveValue("Meetings");
+    expect(screen.getByLabelText(entryForm.noteLabel)).toHaveValue("Weekly");
+    await userEvent.clear(
+      screen.getByLabelText(entryForm.hours, { exact: true }),
+    );
+    await userEvent.clear(
+      screen.getByLabelText(entryForm.minutes, { exact: true }),
+    );
+    await type(entryForm.minutes, "45");
+    await click(entryForm.save);
+
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/entries/e1");
+    expect(fetchMock.mock.calls[0][1].method).toBe("PATCH");
+    expect(sent(fetchMock)).toMatchObject({ minutes: 45, name: "Meetings" });
+    expect(onSaved).toHaveBeenCalledWith({ ...entry, minutes: 45 }, "saved");
+  });
+
+  it("deletes an entry only after confirming", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
+    renderForm(entry);
+
+    await click(entryForm.delete);
+    expect(screen.getByText(entryForm.deleteTitle)).toBeVisible();
+    await click(entryForm.cancel);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await click(entryForm.delete);
+    await userEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", {
+        name: entryForm.delete,
+      }),
+    );
+
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/entries/e1");
+    expect(fetchMock.mock.calls[0][1].method).toBe("DELETE");
+    expect(onDeleted).toHaveBeenCalledWith(entry);
   });
 
   it("shows field errors returned by the API", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          new Response(
-            JSON.stringify({ errors: { minutes: ["durationTooLong"] } }),
-            { status: 400 },
-          ),
-        ),
-    );
+    stubFetch({ errors: { minutes: ["durationTooLong"] } }, 400);
     renderForm();
 
-    await userEvent.type(screen.getByLabelText(entryForm.nameLabel), "Nap");
-    await userEvent.type(screen.getByLabelText(entryForm.minutes), "20");
-    await add();
+    await type(entryForm.minutes, "20");
+    await click(entryForm.add);
 
     expect(await screen.findByText(errors.durationTooLong)).toBeVisible();
   });

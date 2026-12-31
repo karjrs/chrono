@@ -94,7 +94,7 @@ test("adds an entry from the sheet and deletes it", async ({ page }) => {
   await sheet.getByLabel(form.nameLabel).fill("Reading");
   await sheet.getByLabel(form.hours, { exact: true }).fill("1");
   await sheet.getByLabel(form.minutes, { exact: true }).fill("10");
-  await sheet.getByRole("button", { name: form.add }).click();
+  await sheet.getByRole("button", { name: form.add, exact: true }).click();
 
   await expect(sheet).toBeHidden();
   await expect(page.getByText("Added: Reading, 1 h 10 min")).toBeVisible();
@@ -104,6 +104,16 @@ test("adds an entry from the sheet and deletes it", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: /^Growth, 1 h 10 min of 1 h 30 min/ }),
   ).toBeVisible();
+
+  await page
+    .getByRole("button", { name: today.edit.replace("{name}", "Reading") })
+    .click();
+  const edit = page.getByRole("dialog", { name: today.sheet.editTitle });
+  await edit.getByLabel(form.hours, { exact: true }).fill("");
+  await edit.getByLabel(form.minutes, { exact: true }).fill("45");
+  await edit.getByRole("button", { name: form.save }).click();
+  await expect(edit).toBeHidden();
+  await expect(page.getByText("Saved: Reading, 45 min")).toBeVisible();
 
   await page
     .getByRole("button", { name: today.delete.replace("{name}", "Reading") })
@@ -117,7 +127,9 @@ test("a category card opens the sheet on that category", async ({ page }) => {
   await sheet.getByLabel(today.entryForm.nameLabel).fill("Run");
   await sheet.getByLabel(today.entryForm.minutes, { exact: true }).fill("30");
   await sheet.getByRole("radio", { name: common.categories.sport }).click();
-  await sheet.getByRole("button", { name: today.entryForm.add }).click();
+  await sheet
+    .getByRole("button", { name: today.entryForm.add, exact: true })
+    .click();
 
   await page.getByRole("button", { name: /^Work, / }).click();
   await expect(
@@ -129,9 +141,10 @@ test("a category card opens the sheet on that category", async ({ page }) => {
 
 test("shows validation errors without calling the API", async ({ page }) => {
   await openSheet(page);
-  await page.getByRole("button", { name: today.entryForm.add }).click();
+  await page
+    .getByRole("button", { name: today.entryForm.add, exact: true })
+    .click();
 
-  await expect(page.getByText(errors.nameRequired)).toBeVisible();
   await expect(page.getByText(errors.durationRequired)).toBeVisible();
 });
 
