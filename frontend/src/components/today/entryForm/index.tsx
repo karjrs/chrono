@@ -12,6 +12,7 @@ import { Input } from "@components/common/inputs/input";
 import { Textarea } from "@components/common/inputs/textarea";
 import { Button } from "@components/common/ui/button";
 import { useEntryForm } from "@forms/entries";
+import { defaultValues } from "@forms/entries/consts";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
 import { useCreateEntry } from "@services/entries/create";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
@@ -25,23 +26,29 @@ const FIELDS = ["category", "name", "minutes"] as const;
 // An empty number field means 0.
 const asNumber = { setValueAs: (value: string) => Number(value || 0) };
 
-export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
+export const TodayEntryForm = ({
+  date,
+  category,
+  onSaved,
+}: TodayEntryFormProps) => {
   const t = useTranslations("today.entryForm");
   const errorMessage = useErrorMessage();
   const createEntry = useCreateEntry();
-  const { register, handleSubmit, setError, reset, control, errors } =
-    useEntryForm();
+  const { register, handleSubmit, setError, control, errors } = useEntryForm({
+    ...defaultValues,
+    category,
+  });
   const [formError, setFormError] = useState<string | null>(null);
 
   const submit = handleSubmit(async ({ hours, minutes, ...values }) => {
     setFormError(null);
     try {
-      await createEntry.mutateAsync({
+      const entry = await createEntry.mutateAsync({
         ...values,
         date,
         minutes: hours * 60 + minutes,
       });
-      reset();
+      onSaved(entry);
     } catch (error) {
       const fieldErrors = getFieldErrors(error);
       const known = FIELDS.filter((field) => fieldErrors?.[field]?.[0]);
@@ -55,10 +62,7 @@ export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
   const durationError = errors.hours?.message ?? errors.minutes?.message;
 
   return (
-    <form
-      onSubmit={submit}
-      className="flex flex-col gap-4 rounded-card bg-card p-6 shadow-lift"
-    >
+    <form onSubmit={submit} className="flex flex-col gap-3.5">
       <FieldSet>
         <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
         <Controller

@@ -60,7 +60,7 @@ Sub-parts of a component are nested folders (`today/entryForm/`), named `<Parent
 | `app/` | `[locale]/` holds the routes: `layout.tsx` (html, fonts, metadata, `generateStaticParams`), `providers.tsx` (ThemeProvider, NextIntlClientProvider, QueryClient), one folder per route. `manifest.ts`, `apple-icon.png`, `globals.css` (theme tokens) sit in `app/`. Never name a folder `pages`. |
 | `components/common/{ui,inputs,forms}/<name>/` | Generic, resource-agnostic primitives (shadcn). `common/page/types.ts`: `PageProps` (`params: Promise<{ locale }>`). |
 | `components/header/` | `theme/` and `language/` toggles. |
-| `components/<screen>/` | Screen UI, e.g. `today/` (`entryForm/`, `entryList/`). |
+| `components/<screen>/` | Screen UI, e.g. `today/` (`categoryCard/`, `entryForm/`, `entryList/`). Shared across screens: `bottomNav/` (one item per existing screen), `emptyDay/`, `category/`, `clock/`. |
 | `forms/<resource>/` | Form logic split from the component: `schema.ts` (zod, error keys as messages), `consts.ts` (defaults), `types.ts`, `index.ts` (`useXForm`, react-hook-form + `zodResolver`). The zod schema mirrors the backend one by hand. |
 | `hooks/<domain>/<useName>/` | One hook per folder: `time/useNow` (ticks every minute), `theme/useDarkTheme`, `errors/useErrorMessage`. |
 | `i18n/` | `routing.ts` (`en`/`pl`, `localePrefix: "never"`: the locale comes from the `NEXT_LOCALE` cookie or `Accept-Language`, never the URL), `navigation.ts`, `request.ts`, `consts.ts` (`NAMESPACES`), `<locale>/<namespace>.json`: `common`, `errors`, `header`, one per screen (`today`). `src/proxy.ts` is the next-intl middleware. |

@@ -8,5 +8,14 @@
     "sport": "Sport",
     "recovery": "Recovery",
     "chores": "Chores"
+  },
+  "nav": {
+    "label": "Main menu",
+    "today": "Today",
+    "add": "Add activity"
+  },
+  "emptyDay": {
+    "text": "This day is still empty. Add something when you have a moment.",
+    "add": "Add activity"
   }
 }

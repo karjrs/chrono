@@ -8,5 +8,14 @@
     "sport": "Sport",
     "recovery": "Regeneracja",
     "chores": "Obowiązki"
+  },
+  "nav": {
+    "label": "Menu główne",
+    "today": "Dziś",
+    "add": "Dodaj aktywność"
+  },
+  "emptyDay": {
+    "text": "Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.",
+    "add": "Dodaj aktywność"
   }
 }

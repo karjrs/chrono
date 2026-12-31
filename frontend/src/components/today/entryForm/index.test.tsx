@@ -14,10 +14,12 @@ const renderForm = () =>
   render(
     <NextIntlClientProvider locale="en" messages={{ common, errors, today }}>
       <QueryClientProvider client={new QueryClient()}>
-        <TodayEntryForm date="2026-01-01" />
+        <TodayEntryForm date="2026-01-01" category="sleep" onSaved={onSaved} />
       </QueryClientProvider>
     </NextIntlClientProvider>,
   );
+
+const onSaved = vi.fn();
 
 const add = () =>
   userEvent.click(screen.getByRole("button", { name: entryForm.add }));
@@ -72,6 +74,7 @@ describe("TodayEntryForm", () => {
       minutes: 70,
       note: "",
     });
+    expect(onSaved).toHaveBeenCalledWith({ id: "1" });
   });
 
   it("shows field errors returned by the API", async () => {

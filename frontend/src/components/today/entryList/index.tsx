@@ -13,11 +13,7 @@ export const TodayEntryList = ({ entries }: TodayEntryListProps) => {
   const tCategory = useTranslations("common.categories");
   const errorMessage = useErrorMessage();
   const deleteEntry = useDeleteEntry();
-  if (entries.length === 0) {
-    return (
-      <p className="py-8 text-center text-muted-foreground">{t("empty")}</p>
-    );
-  }
+  if (entries.length === 0) return null;
 
   return (
     <>

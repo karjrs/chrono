@@ -7,7 +7,6 @@
   },
   "loading": "Loading…",
   "loadError": "Could not load today's entries. Is the backend running?",
-  "empty": "Nothing added yet today.",
   "delete": "Delete {name}",
   "entryForm": {
     "categoryLabel": "Category",
@@ -18,5 +17,14 @@
     "minutes": "min",
     "noteLabel": "Note",
     "add": "Add"
-  }
+  },
+  "card": {
+    "priority": "priority {rank}",
+    "label": "{name}, {minutes} of {goal}, priority {rank}. Add activity"
+  },
+  "sheet": {
+    "title": "New activity",
+    "close": "Close"
+  },
+  "added": "Added: {name}, {duration}"
 }

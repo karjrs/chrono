@@ -11,7 +11,6 @@ export const useEntryForm = (
     register,
     handleSubmit,
     setError,
-    reset,
     control,
     formState: { errors },
   } = useForm<EntryFormValues>({
@@ -19,5 +18,5 @@ export const useEntryForm = (
     defaultValues: initialValues,
   });
 
-  return { register, handleSubmit, setError, reset, control, errors };
+  return { register, handleSubmit, setError, control, errors };
 };

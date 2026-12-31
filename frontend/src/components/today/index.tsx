@@ -1,14 +1,30 @@
 "use client";
 
+import { BottomNav } from "@components/bottomNav";
 import { ClockBig } from "@components/clock/big";
+import { Button } from "@components/common/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+} from "@components/common/ui/sheet";
+import { EmptyDay } from "@components/emptyDay";
 import { Header } from "@components/header";
 import { useNow } from "@hooks/time/useNow";
 import { useEntries } from "@services/entries";
+import { CATEGORIES } from "@services/entries/consts";
+import type { Category, Entry } from "@services/entries/types";
+import { useSettings } from "@services/settings";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { minutesByCategory } from "@utils/helpers/minutesByCategory";
 import { getSunTimes } from "@utils/helpers/sunTimes";
+import { X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { toast } from "sonner";
+import { TodayCategoryCard } from "./categoryCard";
 import { TodayEntryForm } from "./entryForm";
 import { TodayEntryList } from "./entryList";
 
@@ -18,58 +34,122 @@ export const Today = () => {
   // Ticks every minute, so after midnight the screen moves to the new day.
   const now = useNow();
   const date = toLocalDate(now);
-  const {
-    data: entries = [],
-    isPending,
-    isError,
-  } = useEntries({ from: date, to: date });
-  const minutes = minutesByCategory(entries);
+  const entries = useEntries({ from: date, to: date });
+  const settings = useSettings();
+  // The add button reopens the sheet on the last category used.
+  const [sheet, setSheet] = useState<{ open: boolean; category: Category }>({
+    open: false,
+    category: CATEGORIES[0],
+  });
+
+  const list = entries.data ?? [];
+  const minutes = minutesByCategory(list);
   const total = minutes.reduce((sum, value) => sum + value, 0);
   const sun = getSunTimes(now);
   const minuteOfDay = now.getHours() * 60 + now.getMinutes();
   const night = minuteOfDay < sun[0] || minuteOfDay >= sun[1];
+  const weekday = now.toLocaleDateString(locale, {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+
+  const openSheet = (category = sheet.category) =>
+    setSheet({ open: true, category });
+  const saved = (entry: Entry) => {
+    setSheet({ open: false, category: entry.category });
+    toast.success(
+      t("added", { name: entry.name, duration: formatMinutes(entry.minutes) }),
+    );
+  };
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <header className="flex items-end justify-between">
-        <div>
-          <p className="text-sm text-muted-foreground">
-            {now.toLocaleDateString(locale, {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-            })}
-          </p>
-          <h1 className="text-2xl font-semibold">{t("heading")}</h1>
-        </div>
+    <>
+      <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-3 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(108px+env(safe-area-inset-bottom))]">
         <Header />
-      </header>
 
-      <ClockBig
-        minutes={minutes}
-        cap={1440}
-        total={total}
-        sub={t("clock.of", { cap: formatMinutes(1440) })}
-        label={t(night ? "clock.labelNight" : "clock.labelDay", {
-          total: formatMinutes(total),
-          cap: formatMinutes(1440),
-        })}
-        icon={night ? "moon" : "sun"}
-        sun={sun}
-        now={minuteOfDay}
-      />
+        <div className="text-center">
+          <h1 className="font-display text-2xl leading-7 font-semibold">
+            {t("heading")}
+          </h1>
+          <p className="text-sm leading-5 font-semibold text-muted-foreground">
+            {weekday.charAt(0).toUpperCase() + weekday.slice(1)}
+          </p>
+        </div>
 
-      <TodayEntryForm date={date} />
+        <ClockBig
+          minutes={minutes}
+          cap={1440}
+          total={total}
+          sub={t("clock.of", { cap: formatMinutes(1440) })}
+          label={t(night ? "clock.labelNight" : "clock.labelDay", {
+            total: formatMinutes(total),
+            cap: formatMinutes(1440),
+          })}
+          icon={night ? "moon" : "sun"}
+          sun={sun}
+          now={minuteOfDay}
+        />
 
-      {isPending && (
-        <p className="text-center text-muted-foreground">{t("loading")}</p>
-      )}
-      {isError && (
-        <p role="alert" className="text-center text-destructive">
-          {t("loadError")}
-        </p>
-      )}
-      {!isPending && !isError && <TodayEntryList entries={entries} />}
-    </main>
+        {(entries.isPending || settings.isPending) && (
+          <p className="text-center text-muted-foreground">{t("loading")}</p>
+        )}
+        {(entries.isError || settings.isError) && (
+          <p role="alert" className="text-center text-destructive">
+            {t("loadError")}
+          </p>
+        )}
+        {entries.isSuccess &&
+          settings.isSuccess &&
+          (list.length === 0 ? (
+            <EmptyDay onAdd={() => openSheet()} />
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-2.5">
+                {settings.data.order.map((category, i) => (
+                  <TodayCategoryCard
+                    key={category}
+                    category={category}
+                    minutes={minutes[CATEGORIES.indexOf(category)]}
+                    goal={settings.data.planMinutes[category]}
+                    rank={i + 1}
+                    onPress={() => openSheet(category)}
+                  />
+                ))}
+              </div>
+              {/* shortcut: the day's entries stay here until the Entries screen exists (step 5.3). */}
+              <TodayEntryList entries={list} />
+            </>
+          ))}
+      </main>
+
+      <BottomNav onAdd={() => openSheet()} />
+
+      <Sheet
+        open={sheet.open}
+        onOpenChange={(open) => setSheet((current) => ({ ...current, open }))}
+      >
+        <SheetContent>
+          <div className="flex items-center justify-between">
+            <SheetTitle>{t("sheet.title")}</SheetTitle>
+            <SheetClose asChild>
+              <Button
+                type="button"
+                variant="soft"
+                size="icon"
+                aria-label={t("sheet.close")}
+              >
+                <X aria-hidden />
+              </Button>
+            </SheetClose>
+          </div>
+          <TodayEntryForm
+            date={date}
+            category={sheet.category}
+            onSaved={saved}
+          />
+        </SheetContent>
+      </Sheet>
+    </>
   );
 };

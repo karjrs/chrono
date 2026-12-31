@@ -1,5 +1,5 @@
 {
-  "heading": "Dzisiaj",
+  "heading": "Dziś",
   "clock": {
     "of": "z {cap}",
     "labelDay": "Wpisane {total} z {cap}, teraz dzień",
@@ -7,7 +7,6 @@
   },
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać dzisiejszych wpisów. Czy backend działa?",
-  "empty": "Dziś jeszcze nic nie zapisano.",
   "delete": "Usuń {name}",
   "entryForm": {
     "categoryLabel": "Kategoria",
@@ -18,5 +17,14 @@
     "minutes": "min",
     "noteLabel": "Notatka",
     "add": "Dodaj"
-  }
+  },
+  "card": {
+    "priority": "priorytet {rank}",
+    "label": "{name}, {minutes} z {goal}, priorytet {rank}. Dodaj aktywność"
+  },
+  "sheet": {
+    "title": "Nowa aktywność",
+    "close": "Zamknij"
+  },
+  "added": "Dodano: {name}, {duration}"
 }
