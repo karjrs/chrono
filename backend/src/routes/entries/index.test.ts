@@ -43,6 +43,25 @@ describe("/api/entries", () => {
     expect(day.body).toHaveLength(1);
   });
 
+  it("keeps the createdAt of an undone delete, so the order stays", async () => {
+    const first = await create(work).expect(201);
+    await create({ ...work, name: "Later" }).expect(201);
+    await request(app).delete(`/api/entries/${first.body.id}`).expect(204);
+    await create({
+      ...work,
+      id: first.body.id,
+      createdAt: first.body.createdAt,
+    }).expect(201);
+
+    const day = await request(app)
+      .get("/api/entries?from=2026-01-01&to=2026-01-01")
+      .expect(200);
+    expect(day.body.map((e: { name: string }) => e.name)).toEqual([
+      "Coding",
+      "Later",
+    ]);
+  });
+
   it("rejects invalid input with field errors", async () => {
     const res = await create({
       ...work,

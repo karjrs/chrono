@@ -1,8 +1,6 @@
 import { fromLocalDate, shiftDay } from "@utils/helpers/localDate";
 import { useLocale, useTranslations } from "next-intl";
 
-// "Today, December 31" / "Yesterday, December 30" / "Tuesday, December 29"
-// for a 'YYYY-MM-DD' day, relative to `today`.
 export const useDayLabel = (today: string) => {
   const t = useTranslations("common.days");
   const locale = useLocale();

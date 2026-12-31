@@ -7,7 +7,6 @@ export const toLocalDate = (date = new Date()) =>
     String(date.getDate()).padStart(2, "0"),
   ].join("-");
 
-// 'YYYY-MM-DD' → local midnight of that day.
 export const fromLocalDate = (day: string) => {
   const [year, month, date] = day.split("-").map(Number);
   return new Date(year, month - 1, date);

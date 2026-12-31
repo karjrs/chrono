@@ -3,7 +3,6 @@ import { cn } from "@utils/helpers/cn";
 import { Minus, Plus } from "lucide-react";
 import type { StepperProps } from "./types";
 
-// design/LicznikGodzin.dc.html: − value +, the value read out when it changes.
 const Stepper = ({
   value,
   onLess,
@@ -27,7 +26,7 @@ const Stepper = ({
     </Button>
     <output
       aria-live="polite"
-      className="w-[82px] text-center text-sm font-bold whitespace-nowrap"
+      className="w-20.5 text-center text-sm font-bold whitespace-nowrap"
     >
       {value}
     </output>

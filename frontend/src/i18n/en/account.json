@@ -1,6 +1,16 @@
 {
   "back": "Back",
-  "heading": "Account",
+  "heading": "Settings",
+  "app": "App",
+  "dataHelp": "Data and help",
+  "rows": {
+    "categories": "Categories",
+    "look": "Look and calendar",
+    "data": "Your data",
+    "help": "Help",
+    "install": "Install on your phone",
+    "saved": "Regular entries"
+  },
   "theme": {
     "title": "Theme",
     "system": "System",
@@ -8,15 +18,49 @@
     "dark": "Dark"
   },
   "language": "Language",
-  "plan": "Plan",
-  "daysLink": "Days a week per category",
   "weekStart": {
     "label": "First day of the week",
     "1": "Monday",
     "0": "Sunday"
   },
-  "data": "Data",
-  "export": "Export data",
+  "sun": {
+    "title": "Sunrise and sunset",
+    "today": "Today the sun rises at {rise} and sets at {set}.",
+    "device": "Use my location",
+    "deviceSub": "It stays on the phone.",
+    "refused": "The phone didn't share its location. Pick a city from the list or allow it in the phone's settings.",
+    "city": "City"
+  },
+  "categories": {
+    "sub": "The number of days sets the week, month and year plans. A hidden category leaves the form; its old entries stay.",
+    "days": "Days a week",
+    "value": "{count, plural, one {# day} other {# days}}",
+    "less": "{name}: 1 day less",
+    "more": "{name}: 1 day more",
+    "hide": "Hide",
+    "show": "Show",
+    "hideLabel": "Hide: {name}",
+    "showLabel": "Show: {name}"
+  },
+  "data": {
+    "take": "Take it with you",
+    "export": "Export to CSV",
+    "backup": "Save a backup",
+    "restore": "Load a backup",
+    "bad": "This is not a Chrono backup or the file is damaged. Your data is unchanged.",
+    "pickOther": "Choose another file",
+    "note": "Open the CSV in Excel or Sheets. A backup brings back everything: entries, plan and settings.",
+    "wipe": "Delete all entries",
+    "restoreTitle": "Replace your current data?",
+    "restoreText": "The backup from {date} has {count, plural, one {# entry} other {# entries}}. Your current entries, plan and settings will be gone.",
+    "wipeTitle": "Delete all entries?",
+    "wipeText": "This can't be undone. Save a backup first if you want to get them back.",
+    "cancel": "Cancel",
+    "replace": "Replace",
+    "delete": "Delete",
+    "restored": "Backup loaded: {count, plural, one {# entry} other {# entries}}",
+    "wiped": "All entries deleted"
+  },
   "csv": {
     "date": "Date",
     "category": "Category",
@@ -24,11 +68,58 @@
     "minutes": "Minutes",
     "note": "Note"
   },
-  "days": {
-    "heading": "Days a week",
-    "sub": "The week, month and year plans are based on this.",
-    "value": "{count, plural, one {# day} other {# days}}",
-    "less": "{name}: 1 day less",
-    "more": "{name}: 1 day more"
+  "help": {
+    "faq": "Common questions",
+    "questions": [
+      {
+        "ask": "How do I add an entry for yesterday?",
+        "answer": "Swipe the screen right and tap plus. You can also change the day in the form itself."
+      },
+      {
+        "ask": "What is the thin band in the clock?",
+        "answer": "The whole day: the dark part is night, the light part is day, and the dot shows the time now."
+      },
+      {
+        "ask": "How do I reorder the categories?",
+        "answer": "In the Plan, with the arrows by each category. The most important ones are at the top of the Overview."
+      },
+      {
+        "ask": "What if it adds up to more than 24 hours?",
+        "answer": "Nothing gets blocked. Chrono suggests checking whether something is entered twice."
+      },
+      {
+        "ask": "Does it work offline?",
+        "answer": "Yes. Entries are saved when the connection is back."
+      }
+    ],
+    "version": "Chrono {version}"
+  },
+  "install": {
+    "sub": "Chrono then opens like a regular app, full screen.",
+    "iphone": "iPhone",
+    "android": "Android",
+    "iphoneSteps": [
+      "Open Chrono in Safari.",
+      "Tap the Share button.",
+      "Choose Add to Home Screen.",
+      "Tap Add."
+    ],
+    "androidSteps": [
+      "Open Chrono in Chrome.",
+      "Open the three-dot menu.",
+      "Choose Install app or Add to Home screen."
+    ]
+  },
+  "saved": {
+    "sub": "Things that repeat. Plus adds one to today, and an empty day takes them all at once.",
+    "how": "Save a new regular entry in the Log, from the three-dot menu.",
+    "add": "Add to today: {name}",
+    "added": "Added to today: {name}",
+    "drop": "Delete regular entry: {name}",
+    "dropped": "Deleted regular entry: {name}"
+  },
+  "update": {
+    "text": "A new version of Chrono is ready. It turns on by itself the next time you open the app.",
+    "refresh": "Refresh now"
   }
 }

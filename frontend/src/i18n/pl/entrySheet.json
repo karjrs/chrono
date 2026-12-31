@@ -14,9 +14,6 @@
     "add": "Dodaj",
     "save": "Zapisz",
     "delete": "Usuń",
-    "deleteTitle": "Usunąć ten wpis?",
-    "deleteText": "Tej zmiany nie da się cofnąć.",
-    "cancel": "Anuluj",
     "ideas": {
       "sleep": ["Sen nocny", "Drzemka"],
       "work": ["Skupienie", "Spotkania", "Maile"],
@@ -24,12 +21,19 @@
       "sport": ["Bieganie", "Siłownia", "Rower"],
       "recovery": ["Spacer", "Medytacja", "Kąpiel"],
       "chores": ["Zakupy", "Sprzątanie", "Dojazd"]
-    }
+    },
+    "saveFailed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj jeszcze raz."
   },
   "added": "Dodano: {name}, {duration}",
   "addedOn": "Dodano: {name}, {duration} ({day})",
   "saved": "Zapisano: {name}, {duration}",
   "savedOn": "Zapisano: {name}, {duration} ({day})",
   "deleted": "Usunięto: {name}",
-  "repeated": "Dodano do dzisiaj: {name}"
+  "repeated": "Dodano do dzisiaj: {name}",
+  "undo": "Cofnij",
+  "restored": "Przywrócono: {name}",
+  "quick": {
+    "label": "Dodaj od razu stały wpis",
+    "add": "Dodaj stały wpis: {name}, {time}"
+  }
 }

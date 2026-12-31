@@ -5,14 +5,13 @@ import { Ellipsis } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { EntriesRowProps } from "./types";
 
-// design/WierszWpisu.dc.html: tap to edit, three dots for the menu.
 export const EntriesRow = ({ entry, onEdit, onMore }: EntriesRowProps) => {
   const t = useTranslations("entries.row");
   const tCategory = useTranslations("common.categories");
   const time = formatMinutes(entry.minutes);
 
   return (
-    <li className="flex h-[68px] items-center rounded-row bg-card pr-1 text-foreground shadow-lift">
+    <li className="flex h-17 items-center rounded-row bg-card pr-1 text-foreground shadow-lift">
       <button
         type="button"
         aria-label={t("edit", { name: entry.name, time })}
@@ -21,25 +20,29 @@ export const EntriesRow = ({ entry, onEdit, onMore }: EntriesRowProps) => {
       >
         <CategoryMark category={entry.category} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] leading-5 font-bold">
+          <span className="block truncate text-body leading-5 font-bold">
             {entry.name}
           </span>
-          <span className="block truncate text-[13px] leading-[18px] font-medium text-muted-foreground">
+          <span className="block truncate text-note leading-4.5 font-medium text-muted-foreground">
             {tCategory(entry.category)}
             {entry.note && `, ${entry.note}`}
           </span>
         </span>
-        <span className="text-[15px] font-bold whitespace-nowrap">{time}</span>
+        <span className="text-body font-bold whitespace-nowrap">{time}</span>
       </button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        aria-label={t("more", { name: entry.name })}
-        onClick={onMore}
-      >
-        <Ellipsis aria-hidden className="rotate-90" />
-      </Button>
+      {onMore ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label={t("more", { name: entry.name })}
+          onClick={onMore}
+        >
+          <Ellipsis aria-hidden className="rotate-90" />
+        </Button>
+      ) : (
+        <span className="w-3" />
+      )}
     </li>
   );
 };

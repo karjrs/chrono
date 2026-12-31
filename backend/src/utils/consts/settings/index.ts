@@ -3,17 +3,14 @@ import type { CATEGORIES } from "../categories/index.js";
 type Category = (typeof CATEGORIES)[number];
 
 export type Settings = {
-  // Category ids by priority, each exactly once.
   order: Category[];
-  // Daily plan per category, 15–1440 minutes in steps of 15.
   planMinutes: Record<Category, number>;
-  // How many days a week each category is planned for, 1–7.
   daysPerWeek: Record<Category, number>;
-  // 0 = Sunday, 1 = Monday.
   weekStart: 0 | 1;
+  hidden: Category[];
+  startDone: boolean;
 };
 
-// From design/CHRONO.md.
 export const DEFAULT_SETTINGS: Settings = {
   order: ["sleep", "work", "growth", "sport", "recovery", "chores"],
   planMinutes: {
@@ -33,4 +30,6 @@ export const DEFAULT_SETTINGS: Settings = {
     chores: 7,
   },
   weekStart: 1,
+  hidden: [],
+  startDone: false,
 };

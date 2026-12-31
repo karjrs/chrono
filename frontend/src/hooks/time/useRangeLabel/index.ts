@@ -5,8 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 const capitalize = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
 
-// Heading and line under it for the period `offset` periods before the current
-// one: "Today" / "Thursday, December 31", "Last week" / "December 21 – 27"…
 export const useRangeLabel = () => {
   const t = useTranslations("today.range");
   const locale = useLocale();

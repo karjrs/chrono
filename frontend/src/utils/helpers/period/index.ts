@@ -20,7 +20,6 @@ const bounds = (scope: Scope, date: Date, weekStart: number) => {
   }
 };
 
-// The day, week, month or year containing `date`; weekStart 0 = Sunday, 1 = Monday.
 export const getPeriod = (scope: Scope, date: Date, weekStart = 1): Period => {
   const [start, end] = bounds(scope, date, weekStart);
   const last = new Date(end);
@@ -33,7 +32,6 @@ export const getPeriod = (scope: Scope, date: Date, weekStart = 1): Period => {
   };
 };
 
-// A date inside the period `offset` periods away from the one containing `date`.
 export const shiftPeriod = (scope: Scope, date: Date, offset: number) => {
   const y = date.getFullYear();
   const m = date.getMonth();
@@ -50,7 +48,6 @@ export const shiftPeriod = (scope: Scope, date: Date, offset: number) => {
   }
 };
 
-// How many periods after the one containing `today` the one containing `date` is.
 export const periodOffset = (
   scope: Scope,
   today: Date,

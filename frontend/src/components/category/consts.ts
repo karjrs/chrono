@@ -9,7 +9,6 @@ import {
   Moon,
 } from "lucide-react";
 
-// lucide matches of design/Ikona.dc.html; a category always shows its icon, never colour alone.
 export const CATEGORY_ICONS: Record<Category, LucideIcon> = {
   sleep: Moon,
   work: BriefcaseBusiness,

@@ -39,19 +39,48 @@ test("adds an entry from the sheet", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("a category card opens the sheet on that category", async ({ page }) => {
+test("a category card opens its preview", async ({ page }) => {
   await openSheet(page);
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
-  await sheet.getByLabel(form.minutes, { exact: true }).fill("30");
   await sheet.getByRole("radio", { name: common.categories.sport }).click();
+  await sheet.getByLabel(form.nameLabel).fill("Run");
+  await sheet.getByLabel(form.minutes, { exact: true }).fill("30");
   await sheet.getByRole("button", { name: form.add, exact: true }).click();
+  await expect(sheet).toBeHidden();
 
-  await page.getByRole("button", { name: /^Work, / }).click();
+  await page.getByRole("button", { name: /^Sport, 30 min of 1 h/ }).click();
   await expect(
-    sheet.getByRole("radio", { name: common.categories.work }),
+    page.getByRole("heading", { name: common.categories.sport }),
+  ).toBeVisible();
+  await expect(page.getByText("30 min left to the plan")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Edit: Run/ })).toBeVisible();
+  await page.getByRole("button", { name: "Options: Run" }).click();
+  await expect(page.getByRole("dialog", { name: "Run" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("heading", { name: common.categories.sport }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("group", { name: common.categories.sport }),
+  ).toBeVisible();
+
+  // The plus adds in the open category.
+  await openSheet(page);
+  await expect(
+    sheet.getByRole("radio", { name: common.categories.sport }),
   ).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
+
+  // The arrows by the clock step to the next category in the Plan's order.
+  await page.getByRole("button", { name: /^Next category: Recovery/ }).click();
+  await expect(
+    page.getByRole("heading", { name: common.categories.recovery }),
+  ).toBeVisible();
+  await expect(page.getByText(today.preview.none)).toBeVisible();
+
+  await page.getByRole("button", { name: today.preview.back.day }).click();
+  await expect(page.getByRole("button", { name: /^Work, / })).toBeVisible();
 });
 
 test("shows validation errors without calling the API", async ({ page }) => {

@@ -12,7 +12,6 @@ export class ApiError extends Error {
   }
 }
 
-// Calls the backend through the Next rewrite of /api (see next.config.ts).
 export const api = async <T>(path: string, init?: RequestInit): Promise<T> => {
   const res = await fetch(`/api${path}`, {
     ...init,

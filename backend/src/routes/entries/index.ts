@@ -12,7 +12,6 @@ import {
 
 export const entriesRouter = Router();
 
-// Entries of the days from `from` to `to`, both included.
 entriesRouter.get("/", async (req, res) => {
   const { from, to } = rangeSchema.parse(req.query);
   const entries = await db
@@ -54,6 +53,11 @@ entriesRouter.patch("/:id", async (req, res) => {
     return;
   }
   res.json(entry);
+});
+
+entriesRouter.delete("/", async (_req, res) => {
+  await db.delete(entriesTable);
+  res.status(204).end();
 });
 
 entriesRouter.delete("/:id", async (req, res) => {

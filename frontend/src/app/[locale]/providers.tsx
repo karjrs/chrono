@@ -1,8 +1,10 @@
 "use client";
 
 import { Toaster } from "@components/common/ui/toaster";
+import { QueuedErrors } from "@components/queuedErrors";
 import { ServiceWorker } from "@components/serviceWorker";
 import { setEntryMutationDefaults } from "@services/entries/defaults";
+import { setSavedMutationDefaults } from "@services/saved/defaults";
 import { setSettingsMutationDefaults } from "@services/settings/defaults";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
 import { QueryClient } from "@tanstack/react-query";
@@ -19,14 +21,13 @@ const makeQueryClient = () => {
     defaultOptions: { queries: { gcTime: OFFLINE_MAX_AGE } },
   });
   setEntryMutationDefaults(queryClient);
+  setSavedMutationDefaults(queryClient);
   setSettingsMutationDefaults(queryClient);
   return queryClient;
 };
 
 export const Providers = ({ children, locale, messages }: ProvidersProps) => {
   const [queryClient] = useState(makeQueryClient);
-  // Queries and changes made offline are saved on the phone, so the app opens
-  // with data and sends the queued changes when it is back online.
   const [persister] = useState(() =>
     createAsyncStoragePersister({
       storage: typeof window === "undefined" ? undefined : window.localStorage,
@@ -47,6 +48,7 @@ export const Providers = ({ children, locale, messages }: ProvidersProps) => {
         >
           {children}
           <Toaster />
+          <QueuedErrors />
           <ServiceWorker />
         </PersistQueryClientProvider>
       </NextIntlClientProvider>

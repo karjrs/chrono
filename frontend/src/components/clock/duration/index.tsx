@@ -1,7 +1,6 @@
 import { cn } from "@utils/helpers/cn";
 import type { ClockDurationProps } from "./types";
 
-// "7 h 30 min" with smaller units; same rules as formatMinutes.
 export const ClockDuration = ({
   minutes,
   unitClassName,

@@ -1,6 +1,16 @@
 {
   "back": "Wróć",
-  "heading": "Konto",
+  "heading": "Ustawienia",
+  "app": "Aplikacja",
+  "dataHelp": "Dane i pomoc",
+  "rows": {
+    "categories": "Kategorie",
+    "look": "Wygląd i kalendarz",
+    "data": "Twoje dane",
+    "help": "Pomoc",
+    "install": "Zainstaluj na telefonie",
+    "saved": "Stałe wpisy"
+  },
   "theme": {
     "title": "Motyw",
     "system": "Systemowy",
@@ -8,15 +18,49 @@
     "dark": "Ciemny"
   },
   "language": "Język",
-  "plan": "Plan",
-  "daysLink": "Dni w tygodniu dla kategorii",
   "weekStart": {
     "label": "Pierwszy dzień tygodnia",
     "1": "Poniedziałek",
     "0": "Niedziela"
   },
-  "data": "Dane",
-  "export": "Eksport danych",
+  "sun": {
+    "title": "Wschód i zachód słońca",
+    "today": "Dzisiaj wschód o {rise}, zachód o {set}.",
+    "device": "Używaj mojej lokalizacji",
+    "deviceSub": "Zostaje na telefonie.",
+    "refused": "Telefon nie udostępnił lokalizacji. Wybierz miasto z listy albo włącz zgodę w ustawieniach telefonu.",
+    "city": "Miasto"
+  },
+  "categories": {
+    "sub": "Z liczby dni liczy się plan tygodnia, miesiąca i roku. Ukryta kategoria znika z formularza, a jej stare wpisy zostają.",
+    "days": "Dni w tygodniu",
+    "value": "{count, plural, one {# dzień} other {# dni}}",
+    "less": "{name}: 1 dzień mniej",
+    "more": "{name}: 1 dzień więcej",
+    "hide": "Ukryj",
+    "show": "Pokaż",
+    "hideLabel": "Ukryj: {name}",
+    "showLabel": "Pokaż: {name}"
+  },
+  "data": {
+    "take": "Zabierz ze sobą",
+    "export": "Eksport do CSV",
+    "backup": "Zapisz kopię zapasową",
+    "restore": "Wczytaj kopię",
+    "bad": "To nie jest kopia Chrono albo plik jest uszkodzony. Twoje dane są bez zmian.",
+    "pickOther": "Wybierz inny plik",
+    "note": "CSV otworzysz w Excelu lub Arkuszach. Kopia zapasowa przywraca wszystko: wpisy, plan i ustawienia.",
+    "wipe": "Usuń wszystkie wpisy",
+    "restoreTitle": "Zastąpić obecne dane?",
+    "restoreText": "Kopia z {date} ma {count, plural, one {# wpis} few {# wpisy} other {# wpisów}}. Obecne wpisy, plan i ustawienia znikną.",
+    "wipeTitle": "Usunąć wszystkie wpisy?",
+    "wipeText": "Tej zmiany nie da się cofnąć. Najpierw zapisz kopię, jeśli chcesz do nich wrócić.",
+    "cancel": "Anuluj",
+    "replace": "Zastąp",
+    "delete": "Usuń",
+    "restored": "Wczytano kopię: {count, plural, one {# wpis} few {# wpisy} other {# wpisów}}",
+    "wiped": "Usunięto wszystkie wpisy"
+  },
   "csv": {
     "date": "Data",
     "category": "Kategoria",
@@ -24,11 +68,58 @@
     "minutes": "Minuty",
     "note": "Notatka"
   },
-  "days": {
-    "heading": "Dni w tygodniu",
-    "sub": "Na tej podstawie liczy się plan tygodnia, miesiąca i roku.",
-    "value": "{count, plural, one {# dzień} other {# dni}}",
-    "less": "{name}: 1 dzień mniej",
-    "more": "{name}: 1 dzień więcej"
+  "help": {
+    "faq": "Najczęstsze pytania",
+    "questions": [
+      {
+        "ask": "Jak dodać wpis za wczoraj?",
+        "answer": "Przesuń ekran w prawo i dotknij plusa. Możesz też zmienić dzień w samym formularzu."
+      },
+      {
+        "ask": "Co oznacza cienki pasek w zegarze?",
+        "answer": "To cała doba: ciemna część to noc, jasna to dzień, a kropka pokazuje obecną godzinę."
+      },
+      {
+        "ask": "Jak zmienić kolejność kategorii?",
+        "answer": "W Planie, strzałkami przy kategorii. Najważniejsze są na ekranie Przegląd na górze."
+      },
+      {
+        "ask": "Co, jeśli wyjdzie więcej niż 24 godziny?",
+        "answer": "Nic się nie zablokuje. Chrono podpowie, żeby sprawdzić, czy coś nie jest wpisane dwa razy."
+      },
+      {
+        "ask": "Czy działa bez internetu?",
+        "answer": "Tak. Wpisy zapiszą się, gdy wróci połączenie."
+      }
+    ],
+    "version": "Chrono {version}"
+  },
+  "install": {
+    "sub": "Chrono otworzy się wtedy jak zwykła aplikacja, na całym ekranie.",
+    "iphone": "iPhone",
+    "android": "Android",
+    "iphoneSteps": [
+      "Otwórz Chrono w Safari.",
+      "Dotknij przycisku Udostępnij.",
+      "Wybierz Do ekranu początkowego.",
+      "Dotknij Dodaj."
+    ],
+    "androidSteps": [
+      "Otwórz Chrono w Chrome.",
+      "Otwórz menu pod trzema kropkami.",
+      "Wybierz Zainstaluj aplikację lub Dodaj do ekranu głównego."
+    ]
+  },
+  "saved": {
+    "sub": "Rzeczy, które się powtarzają. Plus dodaje wpis do dzisiaj, a w pustym dniu wstawisz wszystkie naraz.",
+    "how": "Nowy stały wpis zapiszesz w Dzienniku, z menu pod trzema kropkami.",
+    "add": "Dodaj do dzisiaj: {name}",
+    "added": "Dodano do dzisiaj: {name}",
+    "drop": "Usuń stały wpis: {name}",
+    "dropped": "Usunięto stały wpis: {name}"
+  },
+  "update": {
+    "text": "Nowa wersja Chrono jest gotowa. Włączy się sama przy następnym otwarciu.",
+    "refresh": "Odśwież teraz"
   }
 }

@@ -3,8 +3,17 @@ import { api } from "@utils/helpers/api";
 import { SETTINGS_KEY } from "./consts";
 import type { Settings } from "./types";
 
+// Settings saved on the phone by an older version lack the newer fields until
+// the refetch. Such a phone was set up already, so it skips the start screen.
+const withNewFields = (settings: Settings): Settings => ({
+  ...settings,
+  hidden: settings.hidden ?? [],
+  startDone: settings.startDone ?? true,
+});
+
 export const useSettings = () =>
   useQuery({
     queryKey: [SETTINGS_KEY],
     queryFn: () => api<Settings>("/settings"),
+    select: withNewFields,
   });

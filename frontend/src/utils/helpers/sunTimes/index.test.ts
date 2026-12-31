@@ -14,4 +14,17 @@ describe("getSunTimes", () => {
     expect(Math.abs(sunrise - rise)).toBeLessThan(8);
     expect(Math.abs(sunset - set)).toBeLessThan(8);
   });
+
+  it("covers polar night and polar day", () => {
+    const svalbard = { lat: 78.2, lon: 15.6 };
+    const [rise, set] = getSunTimes(new Date(2026, 11, 21), svalbard);
+    expect(set - rise).toBe(0);
+    expect(getSunTimes(new Date(2026, 5, 21), svalbard)).toEqual([0, 1440]);
+  });
+
+  it("moves with the place: Gdańsk sets later than Warsaw in summer", () => {
+    const june = new Date(2026, 5, 21);
+    const gdansk = { lat: 54.35, lon: 18.65 };
+    expect(getSunTimes(june, gdansk)[1]).toBeGreaterThan(getSunTimes(june)[1]);
+  });
 });

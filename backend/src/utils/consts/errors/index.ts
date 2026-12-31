@@ -13,3 +13,7 @@ export const ORDER_INVALID = "orderInvalid";
 export const PLAN_INVALID = "planInvalid";
 export const DAYS_PER_WEEK_INVALID = "daysPerWeekInvalid";
 export const WEEK_START_INVALID = "weekStartInvalid";
+export const HIDDEN_INVALID = "hiddenInvalid";
+export const START_DONE_INVALID = "startDoneInvalid";
+export const SAVED_NOT_FOUND = "savedNotFound";
+export const BACKUP_INVALID = "backupInvalid";

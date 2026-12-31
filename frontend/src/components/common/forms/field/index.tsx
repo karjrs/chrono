@@ -181,7 +181,7 @@ const FieldError = ({
       role="alert"
       data-slot="field-error"
       className={cn(
-        "flex items-start gap-[7px] text-[13px] leading-[18px] font-semibold text-destructive",
+        "flex items-start gap-1.75 text-note leading-4.5 font-semibold text-destructive",
         className,
       )}
       {...props}

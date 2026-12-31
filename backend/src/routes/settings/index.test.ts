@@ -32,6 +32,21 @@ describe("/api/settings", () => {
     expect(res.body.order).toEqual(order);
   });
 
+  it("hides categories, never all of them", async () => {
+    const res = await patch({ hidden: ["sport"] }).expect(200);
+    expect(res.body.hidden).toEqual(["sport"]);
+
+    const all = await patch({ hidden: DEFAULT_SETTINGS.order }).expect(400);
+    expect(all.body.errors.hidden).toEqual(["hiddenInvalid"]);
+    await patch({ hidden: ["sport", "sport"] }).expect(400);
+  });
+
+  it("remembers that the start screen was shown", async () => {
+    const res = await patch({ startDone: true }).expect(200);
+    expect(res.body.startDone).toBe(true);
+    await patch({ startDone: "yes" }).expect(400);
+  });
+
   it("rejects invalid values with field errors", async () => {
     const res = await patch({
       order: ["sleep", "sleep", "work", "growth", "sport", "recovery"],

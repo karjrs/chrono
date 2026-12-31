@@ -6,8 +6,7 @@ import { updateSettingsSchema } from "./schemas.js";
 
 export const settingsRouter = Router();
 
-// Stored settings, or the defaults until something is saved.
-const load = async () => {
+export const loadSettings = async () => {
   const [row] = await db.select().from(settingsTable);
   if (!row) return DEFAULT_SETTINGS;
   const { id: _, ...settings } = row;
@@ -15,12 +14,12 @@ const load = async () => {
 };
 
 settingsRouter.get("/", async (_req, res) => {
-  res.json(await load());
+  res.json(await loadSettings());
 });
 
 settingsRouter.patch("/", async (req, res) => {
   const changes = updateSettingsSchema.parse(req.body);
-  const current = await load();
+  const current = await loadSettings();
   const settings = {
     ...current,
     ...changes,

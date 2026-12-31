@@ -16,7 +16,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { PlanRow } from "./row";
 
-// design/Main.dc.html, Plan section: daily plan and priority per category.
 export const Plan = () => {
   const t = useTranslations("plan");
   const tErrors = useTranslations("errors");
@@ -29,28 +28,30 @@ export const Plan = () => {
     updateSettings.mutate(changes, {
       onError: () => toast.error(tErrors("unexpected")),
     });
-  const move = (order: Category[], from: number, to: number) => {
+  const visible =
+    settings.data?.order.filter(
+      (category) => !settings.data.hidden.includes(category),
+    ) ?? [];
+  const move = (order: Category[], a: Category, b: Category) => {
     const next = [...order];
+    const [from, to] = [next.indexOf(a), next.indexOf(b)];
     [next[from], next[to]] = [next[to], next[from]];
     save({ order: next });
   };
   const planned = settings.data
-    ? Object.values(settings.data.planMinutes).reduce((a, b) => a + b, 0)
+    ? visible.reduce((sum, c) => sum + settings.data.planMinutes[c], 0)
     : 0;
 
   return (
     <>
-      <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-2.5 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(108px+env(safe-area-inset-bottom))]">
-        <Header />
-
-        <div className="text-center">
-          <h1 className="font-display text-2xl leading-7 font-semibold">
-            {t("heading")}
-          </h1>
-          <p className="text-sm leading-5 font-semibold text-muted-foreground">
-            {t("sub")}
-          </p>
-        </div>
+      <main className="mx-auto flex w-full max-w-120 flex-1 flex-col gap-2.5 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(--spacing(27)+env(safe-area-inset-bottom))]">
+        <Header title={t("heading")} />
+        <p
+          aria-live="polite"
+          className="text-center text-body leading-5.5 font-semibold text-muted-foreground"
+        >
+          {t("sub")}
+        </p>
 
         {settings.isPending && (
           <p className="text-center text-muted-foreground">{t("loading")}</p>
@@ -68,7 +69,7 @@ export const Plan = () => {
               </Alert>
             )}
             <ol className="flex flex-col gap-2.5">
-              {settings.data.order.map((category, i, order) => (
+              {visible.map((category, i) => (
                 <PlanRow
                   key={category}
                   category={category}
@@ -76,9 +77,13 @@ export const Plan = () => {
                   plan={settings.data.planMinutes[category]}
                   daysPerWeek={settings.data.daysPerWeek[category]}
                   first={i === 0}
-                  last={i === order.length - 1}
-                  onUp={() => move(order, i, i - 1)}
-                  onDown={() => move(order, i, i + 1)}
+                  last={i === visible.length - 1}
+                  onUp={() =>
+                    move(settings.data.order, category, visible[i - 1])
+                  }
+                  onDown={() =>
+                    move(settings.data.order, category, visible[i + 1])
+                  }
                   onPlan={(minutes) =>
                     save({ planMinutes: { [category]: minutes } })
                   }

@@ -3,6 +3,7 @@ import { api } from "@utils/helpers/api";
 import { applyChange } from "./applyChange";
 import {
   CREATE_ENTRY_KEY,
+  DELETE_ALL_ENTRIES_KEY,
   DELETE_ENTRY_KEY,
   ENTRIES_KEY,
   UPDATE_ENTRY_KEY,
@@ -11,8 +12,6 @@ import type { Entry, EntryChange, EntryCreate, EntryUpdate } from "./types";
 
 type Snapshot = [readonly unknown[], Entry[] | undefined][];
 
-// Every entry mutation changes the cached lists at once (offline too), runs
-// one at a time in the order made, and rolls the lists back if it fails.
 export const setEntryMutationDefaults = (queryClient: QueryClient) => {
   const optimistic = async (change: EntryChange) => {
     await queryClient.cancelQueries({ queryKey: [ENTRIES_KEY] });
@@ -51,7 +50,11 @@ export const setEntryMutationDefaults = (queryClient: QueryClient) => {
     ...shared,
     mutationFn: (entry: EntryCreate) =>
       api<Entry>("/entries", { method: "POST", body: JSON.stringify(entry) }),
-    onMutate: (entry: EntryCreate) => optimistic({ type: "create", entry }),
+    onMutate: (entry: EntryCreate) => {
+      // Asks the browser not to clear the saved data under storage pressure.
+      navigator.storage?.persist?.().catch(() => {});
+      return optimistic({ type: "create", entry });
+    },
   });
   queryClient.setMutationDefaults(UPDATE_ENTRY_KEY, {
     ...shared,
@@ -67,5 +70,10 @@ export const setEntryMutationDefaults = (queryClient: QueryClient) => {
     mutationFn: (id: string) =>
       api<void>(`/entries/${id}`, { method: "DELETE" }),
     onMutate: (id: string) => optimistic({ type: "delete", id }),
+  });
+  queryClient.setMutationDefaults(DELETE_ALL_ENTRIES_KEY, {
+    ...shared,
+    mutationFn: () => api<void>("/entries", { method: "DELETE" }),
+    onMutate: () => optimistic({ type: "deleteAll" }),
   });
 };

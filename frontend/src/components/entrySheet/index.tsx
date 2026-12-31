@@ -7,8 +7,11 @@ import {
   SheetContent,
   SheetTitle,
 } from "@components/common/ui/sheet";
+import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
 import { useDayLabel } from "@hooks/time/useDayLabel";
 import type { Entry } from "@services/entries/types";
+import { useSaved } from "@services/saved";
+import { useSettings } from "@services/settings";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { X } from "lucide-react";
@@ -17,10 +20,12 @@ import { toast } from "sonner";
 import { EntrySheetForm } from "./form";
 import type { EntrySheetProps } from "./types";
 
-// The "New activity" / "Edit entry" sheet, shared by every screen.
 export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
   const t = useTranslations("entrySheet");
   const dayLabel = useDayLabel(toLocalDate());
+  const removeEntry = useRemoveEntry();
+  const hidden = useSettings().data?.hidden;
+  const savedEntries = useSaved().data;
 
   const saved = (entry: Entry, change: "added" | "saved") => {
     onStateChange({ open: false, category: entry.category });
@@ -33,9 +38,9 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
       entry.date === date ? t(change, values) : t(`${change}On`, values),
     );
   };
-  const deleted = (entry: Entry) => {
+  const remove = (entry: Entry) => {
     onStateChange({ ...state, open: false });
-    toast.success(t("deleted", { name: entry.name }));
+    removeEntry(entry);
   };
 
   return (
@@ -60,9 +65,11 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
         <EntrySheetForm
           date={date}
           category={state.category}
+          hidden={hidden}
+          saved={savedEntries}
           entry={state.entry}
           onSaved={saved}
-          onDeleted={deleted}
+          onDelete={remove}
         />
       </SheetContent>
     </Sheet>

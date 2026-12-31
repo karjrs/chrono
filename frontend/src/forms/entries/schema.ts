@@ -2,8 +2,7 @@ import { CATEGORIES } from "@services/entries/consts";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { z } from "zod";
 
-// Hours and minutes are typed as text (design/PoleCzasu: two digits each);
-// empty means 0.
+// Hours and minutes are typed as text; empty means 0.
 const digits = z.string().trim().regex(/^\d*$/, "durationInvalid");
 
 // Mirrors backend/src/routes/entries/schemas.ts, kept in sync by hand. The
@@ -29,6 +28,5 @@ export const schema = z
     if (hours > 24 || total > 24 * 60) fail("minutes", "durationTooLong");
     else if (minutes > 59) fail("minutes", "durationInvalid");
     else if (total === 0) fail("minutes", "durationRequired");
-    // ISO dates compare correctly as strings.
     if (values.date > toLocalDate()) fail("date", "dateInFuture");
   });

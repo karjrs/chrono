@@ -3,13 +3,19 @@
     "of": "of {cap}",
     "labelDay": "Tracked {total} of {cap}, daytime now",
     "labelNight": "Tracked {total} of {cap}, night now",
-    "label": "Tracked {total} of {cap}"
+    "label": "Tracked {total} of {cap}",
+    "whole": {
+      "day": "whole day",
+      "week": "whole week",
+      "month": "whole month",
+      "year": "whole year"
+    }
   },
   "loading": "Loading…",
   "loadError": "Could not load the entries. Is the backend running?",
   "card": {
     "priority": "priority {rank}",
-    "label": "{name}, {minutes} of {goal}, priority {rank}. Add activity"
+    "label": "{name}, {minutes} of {goal}, priority {rank}. Show details"
   },
   "range": {
     "scopes": {
@@ -46,6 +52,42 @@
       "year": "Next year"
     }
   },
-  "overDay": "That adds up to {total}. Check whether something is entered twice.",
-  "showEntries": "See entries"
+  "preview": {
+    "back": {
+      "day": "Whole day",
+      "other": "Everything"
+    },
+    "previousCategory": "Previous category: {name}",
+    "nextCategory": "Next category: {name}",
+    "about": {
+      "sleep": "Nights and naps",
+      "work": "Focus, meetings and email",
+      "growth": "Courses, books and languages",
+      "sport": "Movement and training",
+      "recovery": "Rest and time for yourself",
+      "chores": "Home, shopping and commuting"
+    },
+    "left": "{time} left to the plan",
+    "missed": "{time} short of the plan",
+    "exact": "Exactly as planned",
+    "over": "{time} over the plan",
+    "entries": "Entries",
+    "top": "Where the time went",
+    "none": "Nothing here yet.",
+    "chart": {
+      "day": "Last 7 days",
+      "week": "Day by day",
+      "month": "Week by week",
+      "year": "Month by month"
+    },
+    "planLine": "plan {time}",
+    "mean": "Average, 30 days",
+    "more": "{time} more than before",
+    "less": "{time} less than before",
+    "same": "same as before",
+    "week": "This week",
+    "plan": "Plan",
+    "planValue": "{time}, {days, plural, =7 {every day} one {# day a week} other {# days a week}}",
+    "clock": "{name}, {total} of {cap}"
+  }
 }

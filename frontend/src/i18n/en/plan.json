@@ -1,6 +1,6 @@
 {
   "heading": "Daily plan",
-  "sub": "Arrows change the priority, plus and minus the hours",
+  "sub": "Order and hours",
   "loading": "Loading…",
   "loadError": "Could not load the plan. Is the backend running?",
   "tooMuch": "The plan adds up to {total}, and a day has 24 h. Reduce one of the categories.",

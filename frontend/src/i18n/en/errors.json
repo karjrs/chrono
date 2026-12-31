@@ -14,5 +14,9 @@
   "daysPerWeekInvalid": "Days a week: 1 to 7.",
   "weekStartInvalid": "The week starts on Monday or Sunday.",
   "dateInFuture": "That day hasn't come yet.",
-  "unexpected": "Something went wrong. Try again."
+  "unexpected": "Something went wrong. Try again.",
+  "hiddenInvalid": "At least one category has to stay visible.",
+  "startDoneInvalid": "Invalid value.",
+  "backupInvalid": "This is not a Chrono backup or the file is damaged.",
+  "queuedFailed": "A change made offline could not be saved. Check your entries."
 }

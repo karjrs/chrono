@@ -4,8 +4,6 @@ import { mergeSettings } from "@utils/helpers/mergeSettings";
 import { SETTINGS_KEY, UPDATE_SETTINGS_KEY } from "./consts";
 import type { Settings, SettingsChanges } from "./types";
 
-// Optimistic: the screen changes at once, so quick taps on + build on each
-// other, offline too; changes reach the server one at a time, in order.
 export const setSettingsMutationDefaults = (queryClient: QueryClient) =>
   queryClient.setMutationDefaults(UPDATE_SETTINGS_KEY, {
     scope: { id: SETTINGS_KEY },

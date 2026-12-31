@@ -1,6 +1,6 @@
 {
   "heading": "Plan dnia",
-  "sub": "Strzałki zmieniają priorytet, plus i minus godziny",
+  "sub": "Kolejność i liczba godzin",
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać planu. Czy backend działa?",
   "tooMuch": "Plan ma razem {total}, a doba 24 h. Zmniejsz którąś kategorię.",

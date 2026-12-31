@@ -1,6 +1,7 @@
 import type { Settings } from "@utils/consts/settings/index.js";
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   check,
   date,
   index,
@@ -12,7 +13,6 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-// Time spent on one thing on one local day, typed in by hand (no stopwatch).
 export const entriesTable = pgTable(
   "entries",
   {
@@ -34,6 +34,16 @@ export const entriesTable = pgTable(
   (table) => [index("entries_date_idx").on(table.date)],
 );
 
+export const savedEntriesTable = pgTable("saved_entries", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  category: text("category").notNull(),
+  name: text("name").notNull(),
+  minutes: integer("minutes").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 // shortcut: one row for everyone (id 1), no accounts yet; key it by user in stage 2.
 export const settingsTable = pgTable(
   "settings",
@@ -47,6 +57,11 @@ export const settingsTable = pgTable(
       .$type<Settings["daysPerWeek"]>()
       .notNull(),
     weekStart: integer("week_start").$type<Settings["weekStart"]>().notNull(),
+    hidden: jsonb("hidden")
+      .$type<Settings["hidden"]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    startDone: boolean("start_done").notNull().default(false),
   },
   (table) => [check("settings_single_row", sql`${table.id} = 1`)],
 );

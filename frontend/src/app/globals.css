@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* next-themes puts `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Chrono design tokens. Shared ones use shadcn/ui names so primitives in
@@ -28,6 +27,9 @@
   --line: #8f889f;
   --sleep: #5b5487;
   --sleep-foreground: #ffffff;
+  /* = --sleep, under the name the other five use, for styles built from a
+     category id. */
+  --cat-sleep: #5b5487;
   --sel: #2e2a4a;
   --sel-foreground: #fbf7f2;
   --toast: #2e2a4a;
@@ -35,13 +37,24 @@
   --toast-ok: #8ed1c8;
   --toast-info: #bdb6d2;
   --toast-error: #f5a08a;
-  --bar: #ffffff;
+  --bar: #ede4d8;
+  --tab: #ffffff;
+  --thumb: #ffffff;
+  --wash: 0.42;
+  --wash-sleep: 0.29;
+  --muted-on: color-mix(in srgb, var(--foreground) 78%, var(--background));
   --fade: rgba(251, 247, 242, 0);
   --night: #7d769c;
   --day: #f0dfc4;
   --shadow: 0 10px 30px rgba(46, 42, 74, 0.16);
   --lift: 0 2px 10px rgba(46, 42, 74, 0.05);
   --scrim: rgba(33, 30, 54, 0.5);
+  --done: #2e2a4a;
+  --done-foreground: #fbf7f2;
+  --goal: 34%;
+  --goal-sleep: 44%;
+  --goal-on: 62%;
+  --goal-on-sleep: 56%;
 
   --cat-work: #e8a24c;
   --cat-growth: #9086ae;
@@ -71,6 +84,7 @@
   --line: #8f889f;
   --sleep: #e6dff2;
   --sleep-foreground: #211e36;
+  --cat-sleep: #e6dff2;
   --sel: #e6dff2;
   --sel-foreground: #211e36;
   --toast: #423c63;
@@ -79,12 +93,23 @@
   --toast-info: #bdb6d2;
   --toast-error: #f5a08a;
   --bar: #342f50;
+  --tab: #4d4772;
+  --thumb: #ffffff;
+  --wash: 0.42;
+  --wash-sleep: 0.29;
+  --muted-on: color-mix(in srgb, var(--foreground) 78%, var(--background));
   --fade: rgba(27, 24, 45, 0);
   --night: #5f578a;
   --day: #d9be92;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   --lift: none;
   --scrim: rgba(33, 30, 54, 0.5);
+  --done: #e6dff2;
+  --done-foreground: #211e36;
+  --goal: 42%;
+  --goal-sleep: 36%;
+  --goal-on: 50%;
+  --goal-on-sleep: 38%;
 }
 
 @theme inline {
@@ -115,10 +140,14 @@
   --color-toast-info: var(--toast-info);
   --color-toast-error: var(--toast-error);
   --color-bar: var(--bar);
+  --color-tab: var(--tab);
+  --color-thumb: var(--thumb);
   --color-fade: var(--fade);
   --color-night: var(--night);
   --color-day: var(--day);
   --color-scrim: var(--scrim);
+  --color-done: var(--done);
+  --color-done-foreground: var(--done-foreground);
   --color-cat-sleep: var(--sleep);
   --color-cat-work: var(--cat-work);
   --color-cat-growth: var(--cat-growth);
@@ -131,11 +160,35 @@
   --radius-field: 18px;
   --radius-row: 22px;
   --radius-card: 28px;
+  --radius-tile: 20px;
+  --shadow-thumb: 0 1px 3px rgb(33 30 54 / 0.3);
+  --text-2xs: 0.6875rem;
+  --text-note: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-unit: 1.1875rem;
+  --text-title: 1.75rem;
+  --text-clock: 2.5rem;
   --shadow-card: var(--shadow);
   --shadow-lift: var(--lift);
   --font-sans: var(--font-manrope);
   --font-display: var(--font-outfit);
   --font-mono: var(--font-geist-mono);
+  --animate-late: late 260ms ease 160ms both;
+  @keyframes late {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.morph) {
+    animation-duration: 0s;
+  }
 }
 
 body {

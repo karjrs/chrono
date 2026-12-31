@@ -6,9 +6,10 @@ export type Settings = {
   planMinutes: Record<Category, number>;
   daysPerWeek: Record<Category, number>;
   weekStart: 0 | 1;
+  hidden: Category[];
+  startDone: boolean;
 };
 
-// Any subset; planMinutes and daysPerWeek may name only some categories.
 export type SettingsChanges = Partial<
   Omit<Settings, "planMinutes" | "daysPerWeek">
 > & {

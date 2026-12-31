@@ -39,4 +39,13 @@ describe("arc", () => {
     expect(ends(day)?.[2]).toBe(arcPoint(SKY, 0.75 - 0.013));
     expect(ends(nightAfter)?.[2]).toBe(arcPoint(SKY, 1));
   });
+
+  it("draws polar night as all night and polar day as all day", () => {
+    expect(skyArcs([720, 720])).toEqual({
+      nightBefore: arcPath(SKY, 1),
+      day: NONE,
+      nightAfter: NONE,
+    });
+    expect(skyArcs([0, 1440]).day).toBe(arcPath(SKY, 1));
+  });
 });

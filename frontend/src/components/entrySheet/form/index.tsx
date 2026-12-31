@@ -11,23 +11,15 @@ import {
 import { Input } from "@components/common/inputs/input";
 import { Suggestions } from "@components/common/inputs/suggestions";
 import { Textarea } from "@components/common/inputs/textarea";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@components/common/ui/alertDialog";
+import { Alert } from "@components/common/ui/alert";
 import { Button } from "@components/common/ui/button";
 import { toMinutes, useEntryForm } from "@forms/entries";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
+import { CATEGORIES } from "@services/entries/consts";
 import { useCreateEntry } from "@services/entries/create";
-import { useDeleteEntry } from "@services/entries/delete";
 import type { Category } from "@services/entries/types";
 import { useUpdateEntry } from "@services/entries/update";
+import type { Saved } from "@services/saved/types";
 import { onlineManager } from "@tanstack/react-query";
 import { cn } from "@utils/helpers/cn";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
@@ -36,25 +28,31 @@ import { CalendarDays, SquarePen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
+import { toast } from "sonner";
+import { EntrySheetFormQuick } from "./quick";
 import type { EntrySheetFormProps } from "./types";
 
 const FIELDS = ["category", "name", "minutes", "date"] as const;
 
-// design/Dodawanie.dc.html and the sheet in Main.dc.html.
 export const EntrySheetForm = ({
   date,
-  category,
+  category: asked,
+  hidden = [],
+  saved = [],
   entry,
   onSaved,
-  onDeleted,
+  onDelete,
 }: EntrySheetFormProps) => {
   const t = useTranslations("entrySheet.form");
   const tCategory = useTranslations("common.categories");
   const errorMessage = useErrorMessage();
   const createEntry = useCreateEntry();
   const updateEntry = useUpdateEntry();
-  const deleteEntry = useDeleteEntry();
   const ideas = (of: Category): string[] => t.raw(`ideas.${of}`);
+  const shown = CATEGORIES.filter(
+    (other) => !hidden.includes(other) || other === entry?.category,
+  );
+  const category = shown.includes(asked) ? asked : (shown[0] ?? asked);
   const {
     register,
     handleSubmit,
@@ -84,6 +82,7 @@ export const EntrySheetForm = ({
         },
   );
   const picked = useWatch({ control, name: "category" });
+  const day = useWatch({ control, name: "date" });
   const [formError, setFormError] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(Boolean(entry?.note));
   const noteOpenedByTap = useRef(false);
@@ -133,28 +132,29 @@ export const EntrySheetForm = ({
     }
   });
 
-  const remove = async () => {
-    if (!entry) return;
-    setFormError(null);
-    if (!onlineManager.isOnline()) {
-      deleteEntry.mutate(entry.id);
-      onDeleted(entry);
-      return;
-    }
-    try {
-      await deleteEntry.mutateAsync(entry.id);
-      onDeleted(entry);
-    } catch (error) {
-      showErrors(error);
-    }
+  const addSaved = ({ category, name, minutes }: Saved) => {
+    const created = {
+      id: crypto.randomUUID(),
+      date: day,
+      category,
+      name,
+      minutes,
+      note: "",
+    };
+    createEntry.mutate(created, {
+      onError: () => toast.error(errorMessage("unexpected")),
+    });
+    onSaved({ ...created, createdAt: "", updatedAt: "" }, "added");
   };
 
   const durationError = errors.hours?.message ?? errors.minutes?.message;
-  const busy =
-    createEntry.isPending || updateEntry.isPending || deleteEntry.isPending;
+  const busy = createEntry.isPending || updateEntry.isPending;
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3.5">
+      {!entry && saved.length > 0 && (
+        <EntrySheetFormQuick items={saved} onPick={addSaved} />
+      )}
       <FieldSet>
         <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
         <Controller
@@ -163,6 +163,7 @@ export const EntrySheetForm = ({
           render={({ field }) => (
             <CategoryPicker
               aria-labelledby="category-label"
+              categories={shown}
               value={field.value}
               onValueChange={(next) => {
                 field.onChange(next);
@@ -198,12 +199,11 @@ export const EntrySheetForm = ({
         <FieldLegend>{t("durationLabel")}</FieldLegend>
         <div className="grid grid-cols-2 gap-2">
           {(["hours", "minutes"] as const).map((part) => (
-            // design/PoleCzasu: big digits with the unit inside the box, so a
-            // bare input in a styled label instead of Input.
+            // The unit sits inside the box, so a bare input in a styled label.
             <label
               key={part}
               className={cn(
-                "flex h-[60px] items-center gap-2 rounded-field border border-line bg-card px-4 text-[15px] font-semibold text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
+                "flex h-15 items-center gap-2 rounded-field border border-line bg-card px-4 text-body font-semibold text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
                 durationError && "border-2 border-destructive",
               )}
             >
@@ -213,7 +213,7 @@ export const EntrySheetForm = ({
                 maxLength={2}
                 placeholder="0"
                 aria-invalid={!!durationError}
-                className="w-full min-w-0 bg-transparent font-display text-[28px] font-semibold text-foreground outline-none placeholder:text-muted-foreground"
+                className="w-full min-w-0 bg-transparent font-display text-title font-semibold text-foreground outline-none placeholder:text-muted-foreground"
                 {...register(part)}
               />
               {t(part)}
@@ -267,35 +267,24 @@ export const EntrySheetForm = ({
 
       <div className="grid auto-cols-fr grid-flow-col gap-2.5">
         {entry && (
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button type="button" variant="destructive" disabled={busy}>
-                {t("delete")}
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogTitle>{t("deleteTitle")}</AlertDialogTitle>
-              <AlertDialogDescription>{t("deleteText")}</AlertDialogDescription>
-              <AlertDialogFooter>
-                <AlertDialogCancel asChild>
-                  <Button type="button" variant="secondary">
-                    {t("cancel")}
-                  </Button>
-                </AlertDialogCancel>
-                <AlertDialogAction asChild>
-                  <Button type="button" variant="destructive" onClick={remove}>
-                    {t("delete")}
-                  </Button>
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          <Button
+            type="button"
+            variant="destructive"
+            disabled={busy}
+            onClick={() => onDelete(entry)}
+          >
+            {t("delete")}
+          </Button>
         )}
         <Button type="submit" disabled={busy}>
           {t(entry ? "save" : "add")}
         </Button>
       </div>
-      {formError && <FieldError>{errorMessage(formError)}</FieldError>}
+      {formError && (
+        <Alert kind="problem" role="alert">
+          {t("saveFailed")}
+        </Alert>
+      )}
     </form>
   );
 };

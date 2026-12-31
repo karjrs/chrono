@@ -1,7 +1,6 @@
 import { wholeHours } from "../wholeHours";
 import type { PeriodPlanInput } from "./types";
 
-// Planned minutes of one category for a whole period.
 export const getPeriodPlan = ({
   scope,
   plan,

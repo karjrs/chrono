@@ -3,13 +3,19 @@
     "of": "z {cap}",
     "labelDay": "Wpisane {total} z {cap}, teraz dzień",
     "labelNight": "Wpisane {total} z {cap}, teraz noc",
-    "label": "Wpisane {total} z {cap}"
+    "label": "Wpisane {total} z {cap}",
+    "whole": {
+      "day": "cała doba",
+      "week": "cały tydzień",
+      "month": "cały miesiąc",
+      "year": "cały rok"
+    }
   },
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać wpisów. Czy backend działa?",
   "card": {
     "priority": "priorytet {rank}",
-    "label": "{name}, {minutes} z {goal}, priorytet {rank}. Dodaj aktywność"
+    "label": "{name}, {minutes} z {goal}, priorytet {rank}. Pokaż szczegóły"
   },
   "range": {
     "scopes": {
@@ -46,6 +52,42 @@
       "year": "Następny rok"
     }
   },
-  "overDay": "Razem wychodzi {total}. Sprawdź, czy coś nie jest wpisane dwa razy.",
-  "showEntries": "Zobacz wpisy"
+  "preview": {
+    "back": {
+      "day": "Cały dzień",
+      "other": "Wszystko"
+    },
+    "previousCategory": "Poprzednia kategoria: {name}",
+    "nextCategory": "Następna kategoria: {name}",
+    "about": {
+      "sleep": "Noc i drzemki",
+      "work": "Skupienie, spotkania i maile",
+      "growth": "Kursy, książki i języki",
+      "sport": "Ruch i treningi",
+      "recovery": "Odpoczynek i czas dla siebie",
+      "chores": "Dom, zakupy i dojazdy"
+    },
+    "left": "Do planu zostało {time}",
+    "missed": "Do planu brakło {time}",
+    "exact": "Dokładnie tyle, ile w planie",
+    "over": "{time} ponad plan",
+    "entries": "Wpisy",
+    "top": "Na co poszło najwięcej",
+    "none": "Nic tu jeszcze nie ma.",
+    "chart": {
+      "day": "Ostatnie 7 dni",
+      "week": "Dzień po dniu",
+      "month": "Tydzień po tygodniu",
+      "year": "Miesiąc po miesiącu"
+    },
+    "planLine": "plan {time}",
+    "mean": "Średnio, 30 dni",
+    "more": "{time} więcej niż wcześniej",
+    "less": "{time} mniej niż wcześniej",
+    "same": "tyle samo co wcześniej",
+    "week": "Ten tydzień",
+    "plan": "Plan",
+    "planValue": "{time}, {days, plural, =7 {codziennie} one {# dzień w tyg.} other {# dni w tyg.}}",
+    "clock": "{name}, {total} z {cap}"
+  }
 }

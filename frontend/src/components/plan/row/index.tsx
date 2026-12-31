@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 import { PLAN_MAX, PLAN_MIN, PLAN_STEP } from "../consts";
 import type { PlanRowProps } from "./types";
 
-// design/WierszPlanu.dc.html: arrows move the priority, − + the daily plan.
 export const PlanRow = ({
   category,
   rank,
@@ -23,7 +22,7 @@ export const PlanRow = ({
   const name = useTranslations("common.categories")(category);
 
   return (
-    <li className="flex h-[92px] items-center rounded-row bg-card pr-2.5 pl-0.5 text-foreground shadow-lift">
+    <li className="flex h-23 items-center rounded-row bg-card pr-2.5 pl-0.5 text-foreground shadow-lift">
       <div className="flex w-11 shrink-0 flex-col">
         <Button
           type="button"
@@ -49,8 +48,8 @@ export const PlanRow = ({
         </Button>
       </div>
       <div className="min-w-0 flex-1 pl-1">
-        <p className="text-[15px] leading-5 font-bold">{name}</p>
-        <p className="mb-[3px] text-xs leading-[17px] font-semibold whitespace-nowrap text-muted-foreground">
+        <p className="text-body leading-5 font-bold">{name}</p>
+        <p className="mb-0.75 text-xs leading-4.25 font-semibold whitespace-nowrap text-muted-foreground">
           {t("days", { count: daysPerWeek })}
         </p>
         <Badge>{t("priority", { rank })}</Badge>

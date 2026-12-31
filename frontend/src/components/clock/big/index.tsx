@@ -3,31 +3,40 @@ import { CATEGORIES } from "@services/entries/consts";
 import { arcPath, arcPoint, skyArcs, stackArcs } from "@utils/helpers/arc";
 import { BIG, SKY } from "@utils/helpers/arc/consts";
 import { cn } from "@utils/helpers/cn";
-import { CalendarDays, Moon, Sun } from "lucide-react";
 import { ClockDuration } from "../duration";
 import type { ClockBigProps } from "./types";
 
-const ICONS = { sun: Sun, moon: Moon, calendar: CalendarDays };
-
-// design/DuzyZegar.dc.html, drawn on a 350 × 246 canvas that scales with the width.
 export const ClockBig = ({
   minutes,
   cap,
   total,
   sub,
   label,
-  icon,
+  icon: Icon,
   sun,
   now,
+  full,
+  tone,
 }: ClockBigProps) => {
   const arcs = stackArcs(BIG, minutes, cap);
   const sky = sun && skyArcs(sun);
   const dot =
     now === undefined ? undefined : arcPoint(SKY, now / 1440).split(" ");
-  const Icon = ICONS[icon];
 
   return (
-    <div className="relative mx-auto aspect-[350/246] w-full max-w-[350px] text-foreground">
+    <div className="relative mx-auto aspect-[350/246] w-full max-w-87.5 text-foreground">
+      <div
+        aria-hidden
+        style={{
+          background: tone
+            ? `color-mix(in srgb, var(--cat-${tone}) var(${tone === "sleep" ? "--goal-on-sleep" : "--goal-on"}), var(--card))`
+            : "var(--done)",
+        }}
+        className={cn(
+          "absolute top-[14.6%] left-[26%] h-[68.3%] w-[48%] rounded-full opacity-0 transition-opacity duration-420 motion-reduce:transition-none",
+          full && "opacity-100",
+        )}
+      />
       <svg
         role="img"
         aria-label={label}
@@ -69,14 +78,22 @@ export const ClockBig = ({
       </svg>
       <div
         aria-hidden
-        className="absolute top-[33.3%] left-[21.4%] w-[57.2%] text-center"
+        className={cn(
+          "absolute top-[33.3%] left-[21.4%] w-[57.2%] text-center",
+          full && !tone && "text-done-foreground",
+        )}
       >
         <ClockDuration
           minutes={total}
-          unitClassName="text-[19px]"
-          className="font-display text-[40px] leading-[50px] font-semibold"
+          unitClassName="text-unit"
+          className="font-display text-clock leading-12.5 font-semibold"
         />
-        <p className="text-[15px] leading-[22px] font-semibold text-muted-foreground">
+        <p
+          className={cn(
+            "text-body leading-5.5 font-semibold",
+            !full && "text-muted-foreground",
+          )}
+        >
           {sub}
         </p>
       </div>

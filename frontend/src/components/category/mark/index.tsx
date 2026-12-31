@@ -2,7 +2,6 @@ import { cn } from "@utils/helpers/cn";
 import { CATEGORY_COLORS, CATEGORY_ICONS } from "../consts";
 import type { CategoryMarkProps } from "./types";
 
-// design/ZnakKategorii.dc.html. Decorative: the category name stands next to it.
 export const CategoryMark = ({
   category,
   size = 44,

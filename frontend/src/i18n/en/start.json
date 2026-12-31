@@ -1,0 +1,11 @@
+{
+  "label": "Your starting plan",
+  "title": "What should your day look like?",
+  "sub": "Roughly is fine. You can change it in the Plan any time.",
+  "total": "{total} in total",
+  "left": "{left} left for the rest of the day.",
+  "full": "The whole day is planned.",
+  "over": "A day has 24 h. Make one of the categories smaller.",
+  "done": "Done",
+  "skip": "Skip"
+}

@@ -1,6 +1,5 @@
 import type { ArcGeometry } from "./types";
 
-// From design/DuzyZegar.dc.html and MalyZegar.dc.html.
 export const BIG: ArcGeometry = {
   cx: 175,
   cy: 120,
@@ -23,5 +22,4 @@ export const SMALL: ArcGeometry = {
   sweep: 312,
 };
 
-// A path that draws nothing, off the canvas.
 export const NONE = "M-99 -99";

@@ -21,6 +21,8 @@ const settings: Settings = {
     chores: 7,
   },
   weekStart: 1,
+  hidden: [],
+  startDone: true,
 };
 
 describe("mergeSettings", () => {

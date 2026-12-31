@@ -8,4 +8,5 @@ export type CategoryPickerProps = Omit<
 > & {
   value: Category;
   onValueChange: (category: Category) => void;
+  categories?: readonly Category[];
 };

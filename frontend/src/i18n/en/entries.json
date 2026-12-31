@@ -1,7 +1,6 @@
 {
-  "heading": "Entries",
-  "previous": "Previous day",
-  "next": "Next day",
+  "previous": "Previous week",
+  "next": "Next week",
   "loading": "Loading…",
   "loadError": "Could not load the entries. Is the backend running?",
   "row": {
@@ -12,7 +11,24 @@
     "edit": "Edit",
     "repeat": "Repeat today",
     "delete": "Delete",
-    "close": "Close"
+    "close": "Close",
+    "keep": "Save as regular"
   },
-  "overDay": "That adds up to {total}. Check whether something is entered twice."
+  "kept": "Saved as regular: {name}",
+  "sum": {
+    "of": "{total} of 24 h",
+    "over": "{total} in total"
+  },
+  "days": {
+    "label": "Days of the week",
+    "short": {
+      "0": "Su",
+      "1": "Mo",
+      "2": "Tu",
+      "3": "We",
+      "4": "Th",
+      "5": "Fr",
+      "6": "Sa"
+    }
+  }
 }

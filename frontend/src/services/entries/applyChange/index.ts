@@ -3,8 +3,6 @@ import type { Entry, EntryChange, EntryRange } from "../types";
 const byDay = (a: Entry, b: Entry) =>
   a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt);
 
-// The list of `range` after `change`, as the server will have it. `known` is
-// the edited entry as any list holds it, since an edit may move it to this range.
 export const applyChange = (
   list: Entry[],
   range: EntryRange,
@@ -17,7 +15,11 @@ export const applyChange = (
   switch (change.type) {
     case "create": {
       const now = new Date().toISOString();
-      const entry = { ...change.entry, createdAt: now, updatedAt: now };
+      const entry = {
+        createdAt: now,
+        ...change.entry,
+        updatedAt: now,
+      };
       return inRange(entry) ? [...list, entry].sort(byDay) : list;
     }
     case "update": {
@@ -28,5 +30,7 @@ export const applyChange = (
     }
     case "delete":
       return list.filter((entry) => entry.id !== change.id);
+    case "deleteAll":
+      return [];
   }
 };

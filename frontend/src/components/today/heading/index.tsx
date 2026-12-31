@@ -1,16 +1,17 @@
+import { Button } from "@components/common/ui/button";
 import { cn } from "@utils/helpers/cn";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { SCOPES } from "./consts";
 import type { TodayHeadingProps } from "./types";
 
-// design/NaglowekEkranu.dc.html; pressed, it turns into design/ZakresCzasu.dc.html.
 export const TodayHeading = ({
   heading,
   sub,
   scope,
   onScope,
+  steps,
 }: TodayHeadingProps) => {
   const t = useTranslations("today.range");
   const [picking, setPicking] = useState(false);
@@ -38,7 +39,7 @@ export const TodayHeading = ({
               onScope(value);
             }}
             className={cn(
-              "h-11 rounded-[22px] text-sm font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "h-11 rounded-row text-sm font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               value === scope && "bg-sel text-sel-foreground",
             )}
           >
@@ -49,13 +50,13 @@ export const TodayHeading = ({
     );
   }
 
-  return (
+  const title = (
     <h1 className="h-12 text-center">
       <button
         type="button"
         aria-label={t("change", { heading, sub })}
         onClick={() => setPicking(true)}
-        className="rounded-field px-[34px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="rounded-field px-8.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <span className="relative inline-block font-display text-2xl leading-7 font-semibold">
           {heading}
@@ -63,7 +64,7 @@ export const TodayHeading = ({
             aria-hidden
             size={16}
             strokeWidth={3}
-            className="absolute top-[7px] left-full ml-[5px]"
+            className="absolute top-1.75 left-full ml-1.25"
           />
         </span>
         <span className="block text-sm leading-5 font-semibold text-muted-foreground">
@@ -71,5 +72,31 @@ export const TodayHeading = ({
         </span>
       </button>
     </h1>
+  );
+  if (!steps) return title;
+
+  return (
+    <div className="grid grid-cols-[--spacing(11)_minmax(0,1fr)_--spacing(11)] items-center">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label={t(`previous.${scope}`)}
+        onClick={steps.onPrevious}
+      >
+        <ChevronLeft aria-hidden size={18} strokeWidth={2.4} />
+      </Button>
+      {title}
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label={t(`next.${scope}`)}
+        disabled={steps.atEnd}
+        onClick={steps.onNext}
+      >
+        <ChevronRight aria-hidden size={18} strokeWidth={2.4} />
+      </Button>
+    </div>
   );
 };

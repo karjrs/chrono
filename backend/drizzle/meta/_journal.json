@@ -29,6 +29,27 @@
       "when": 1798739109099,
       "tag": "0003_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798744858595,
+      "tag": "0004_settings_hidden",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798745240900,
+      "tag": "0005_saved_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798745693404,
+      "tag": "0006_settings_start_done",
+      "breakpoints": true
     }
   ]
 }

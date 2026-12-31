@@ -8,10 +8,10 @@ import { RadioGroup } from "radix-ui";
 import { CATEGORY_COLORS, CATEGORY_ICONS } from "../consts";
 import type { CategoryPickerProps } from "./types";
 
-// design/WyborKategorii.dc.html: one choice of six tiles, so a radio group.
 export const CategoryPicker = ({
   value,
   onValueChange,
+  categories = CATEGORIES,
   className,
   ...props
 }: CategoryPickerProps) => {
@@ -24,13 +24,13 @@ export const CategoryPicker = ({
       className={cn("grid grid-cols-3 gap-2", className)}
       {...props}
     >
-      {CATEGORIES.map((category) => {
+      {categories.map((category) => {
         const Icon = CATEGORY_ICONS[category];
         return (
           <RadioGroup.Item
             key={category}
             value={category}
-            className="group/tile flex h-[72px] flex-col items-center justify-center gap-[5px] rounded-[20px] bg-card text-[13px] leading-[18px] font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=checked]:bg-sel data-[state=checked]:text-sel-foreground"
+            className="group/tile flex h-18 flex-col items-center justify-center gap-1.25 rounded-tile bg-card text-note leading-4.5 font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=checked]:bg-sel data-[state=checked]:text-sel-foreground"
           >
             <Icon
               aria-hidden

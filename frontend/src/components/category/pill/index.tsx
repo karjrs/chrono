@@ -3,14 +3,13 @@ import { useTranslations } from "next-intl";
 import { CategoryMark } from "../mark";
 import type { CategoryPillProps } from "./types";
 
-// design/PastylkaKategorii.dc.html
 export const CategoryPill = ({ category, className }: CategoryPillProps) => {
   const t = useTranslations("common.categories");
 
   return (
     <span
       className={cn(
-        "flex h-[34px] w-fit items-center gap-[7px] rounded-full bg-muted pr-[13px] pl-1.5 text-[13px] leading-[18px] font-bold whitespace-nowrap text-foreground",
+        "flex h-8.5 w-fit items-center gap-1.75 rounded-full bg-muted pr-3.25 pl-1.5 text-note leading-4.5 font-bold whitespace-nowrap text-foreground",
         className,
       )}
     >

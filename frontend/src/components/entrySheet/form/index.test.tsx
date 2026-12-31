@@ -3,18 +3,24 @@ import entrySheet from "@i18n/en/entrySheet.json";
 import errors from "@i18n/en/errors.json";
 import { setEntryMutationDefaults } from "@services/entries/defaults";
 import type { Entry } from "@services/entries/types";
+import type { Saved } from "@services/saved/types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
+import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EntrySheetForm } from ".";
 
 const entryForm = entrySheet.form;
 const onSaved = vi.fn();
-const onDeleted = vi.fn();
+const onDelete = vi.fn();
 
-const renderForm = (entry?: Entry) =>
+const renderForm = (
+  entry?: Entry,
+  hidden?: Entry["category"][],
+  saved?: Saved[],
+) =>
   render(
     <NextIntlClientProvider
       locale="en"
@@ -24,9 +30,11 @@ const renderForm = (entry?: Entry) =>
         <EntrySheetForm
           date="2026-01-01"
           category="sleep"
+          hidden={hidden}
+          saved={saved}
           entry={entry}
           onSaved={onSaved}
-          onDeleted={onDeleted}
+          onDelete={onDelete}
         />
       </QueryClientProvider>
     </NextIntlClientProvider>,
@@ -155,28 +163,32 @@ describe("EntrySheetForm", () => {
     expect(onSaved).toHaveBeenCalledWith({ ...entry, minutes: 45 }, "saved");
   });
 
-  it("deletes an entry only after confirming", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(new Response(null, { status: 204 }));
+  it("leaves hidden categories out, unless the edited entry has one", async () => {
+    const { unmount } = renderForm(undefined, ["sleep", "sport"]);
+    expect(
+      screen.queryByRole("radio", { name: common.categories.sport }),
+    ).toBeNull();
+    // The sheet asked for sleep, which is hidden: the first visible one is picked.
+    expect(
+      screen.getByRole("radio", { name: common.categories.work }),
+    ).toBeChecked();
+    unmount();
+
+    renderForm({ ...entry, category: "sport" }, ["sport"]);
+    expect(
+      screen.getByRole("radio", { name: common.categories.sport }),
+    ).toBeChecked();
+  });
+
+  it("hands the entry over on delete, without asking", async () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     renderForm(entry);
 
     await click(entryForm.delete);
-    expect(screen.getByText(entryForm.deleteTitle)).toBeVisible();
-    await click(entryForm.cancel);
+
+    expect(onDelete).toHaveBeenCalledWith(entry);
     expect(fetchMock).not.toHaveBeenCalled();
-
-    await click(entryForm.delete);
-    await userEvent.click(
-      within(screen.getByRole("alertdialog")).getByRole("button", {
-        name: entryForm.delete,
-      }),
-    );
-
-    expect(fetchMock.mock.calls[0][0]).toBe("/api/entries/e1");
-    expect(fetchMock.mock.calls[0][1].method).toBe("DELETE");
-    expect(onDeleted).toHaveBeenCalledWith(entry);
   });
 
   it("shows field errors returned by the API", async () => {
@@ -187,5 +199,36 @@ describe("EntrySheetForm", () => {
     await click(entryForm.add);
 
     expect(await screen.findByText(errors.durationTooLong)).toBeVisible();
+  });
+
+  it("stays open with what was typed when saving fails", async () => {
+    stubFetch({ error: "unexpected" }, 500);
+    renderForm();
+
+    await userEvent.clear(name());
+    await userEvent.type(name(), "Nap");
+    await type(entryForm.minutes, "20");
+    await click(entryForm.add);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      entryForm.saveFailed,
+    );
+    expect(name()).toHaveValue("Nap");
+    expect(onSaved).not.toHaveBeenCalled();
+  });
+
+  it("tells when a quick add of a regular entry fails", async () => {
+    stubFetch({ error: "unexpected" }, 500);
+    const failed = vi.spyOn(toast, "error");
+    renderForm(undefined, undefined, [
+      { id: "s1", category: "sport", name: "Run", minutes: 30, createdAt: "" },
+    ]);
+
+    await click("Add regular entry: Run, 30 min");
+
+    expect(onSaved).toHaveBeenCalled();
+    await vi.waitFor(() =>
+      expect(failed).toHaveBeenCalledWith(errors.unexpected),
+    );
   });
 });

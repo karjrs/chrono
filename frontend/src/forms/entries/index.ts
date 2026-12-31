@@ -4,7 +4,6 @@ import { defaultValues } from "./consts";
 import { schema } from "./schema";
 import type { EntryFormValues } from "./types";
 
-// Total minutes of the form's hours + minutes fields.
 export const toMinutes = ({
   hours,
   minutes,

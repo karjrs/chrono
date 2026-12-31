@@ -1,0 +1,11 @@
+{
+  "label": "Plan na start",
+  "title": "Jak ma wyglądać Twój dzień?",
+  "sub": "Ustaw mniej więcej. W każdej chwili zmienisz to w Planie.",
+  "total": "Razem {total}",
+  "left": "Zostaje {left} na resztę dnia.",
+  "full": "Cała doba rozplanowana.",
+  "over": "Doba ma 24 h. Zmniejsz którąś kategorię.",
+  "done": "Gotowe",
+  "skip": "Pomiń"
+}

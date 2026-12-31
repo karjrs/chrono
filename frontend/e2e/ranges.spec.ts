@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import entries from "../src/i18n/en/entries.json";
+import common from "../src/i18n/en/common.json";
 import today from "../src/i18n/en/today.json";
 import { localDay, mockApi } from "./mockApi";
 
@@ -54,15 +54,13 @@ test("picks the week range and keeps it in the URL", async ({ page }) => {
   await expect(page.getByText("of 168 h")).toBeVisible();
   await expect(page).toHaveURL(/range=week/);
 
-  await page.getByRole("link", { name: "Today" }).click();
+  await page.getByRole("link", { name: common.nav.today }).click();
   await expect(
     page.getByRole("heading", { name: range.now.day }),
   ).toBeVisible();
 });
 
-test("warns about more than 24 h and opens that day's entries", async ({
-  page,
-}) => {
+test("fills the clock past 24 h without a warning", async ({ page }) => {
   await mockApi(page, [
     {
       date: localDay(-2),
@@ -80,13 +78,6 @@ test("warns about more than 24 h and opens that day's entries", async ({
     },
   ]);
   await page.goto("/?range=day&offset=-2");
-  const warning = page.getByRole("main").getByRole("alert");
-  await expect(warning).toContainText("25 h");
-
-  await warning.getByRole("button", { name: today.showEntries }).click();
-  await expect(
-    page.getByRole("heading", { name: entries.heading }),
-  ).toBeVisible();
-  await expect(page.getByText("Mail")).toBeVisible();
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("25 h");
+  await expect(page.getByText(today.clock.whole.day)).toBeVisible();
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
 });

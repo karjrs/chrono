@@ -11,14 +11,17 @@
   },
   "nav": {
     "label": "Menu główne",
-    "today": "Dziś",
+    "today": "Przegląd",
     "add": "Dodaj aktywność",
-    "entries": "Wpisy",
-    "plan": "Plan"
+    "entries": "Dziennik",
+    "plan": "Plan",
+    "people": "Znajomi"
   },
   "emptyDay": {
     "text": "Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.",
-    "add": "Dodaj aktywność"
+    "add": "Dodaj aktywność",
+    "fill": "Wstaw stałe wpisy",
+    "filled": "Wstawiono stałe wpisy"
   },
   "days": {
     "today": "Dziś",

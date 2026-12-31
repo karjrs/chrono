@@ -14,9 +14,6 @@
     "add": "Add",
     "save": "Save",
     "delete": "Delete",
-    "deleteTitle": "Delete this entry?",
-    "deleteText": "This can't be undone.",
-    "cancel": "Cancel",
     "ideas": {
       "sleep": ["Night sleep", "Nap"],
       "work": ["Focus", "Meetings", "Email"],
@@ -24,12 +21,19 @@
       "sport": ["Running", "Gym", "Cycling"],
       "recovery": ["Walk", "Meditation", "Bath"],
       "chores": ["Shopping", "Cleaning", "Commute"]
-    }
+    },
+    "saveFailed": "Could not save. Check the connection and try again."
   },
   "added": "Added: {name}, {duration}",
   "addedOn": "Added: {name}, {duration} ({day})",
   "saved": "Saved: {name}, {duration}",
   "savedOn": "Saved: {name}, {duration} ({day})",
   "deleted": "Deleted: {name}",
-  "repeated": "Added to today: {name}"
+  "repeated": "Added to today: {name}",
+  "undo": "Undo",
+  "restored": "Restored: {name}",
+  "quick": {
+    "label": "Add a regular entry right away",
+    "add": "Add regular entry: {name}, {time}"
+  }
 }

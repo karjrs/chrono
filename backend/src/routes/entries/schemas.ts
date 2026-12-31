@@ -11,10 +11,9 @@ import {
 } from "@utils/consts/errors/index.js";
 import { z } from "zod";
 
-// A local calendar day, 'YYYY-MM-DD'.
 const day = z.iso.date(INVALID_DATE);
 
-const entryFields = z.object({
+export const entryFields = z.object({
   date: day,
   category: z.enum(CATEGORIES, CATEGORY_REQUIRED),
   name: z.string(NAME_REQUIRED).trim().min(1, NAME_REQUIRED),
@@ -26,8 +25,13 @@ const entryFields = z.object({
 });
 
 // The phone may pick the id, so an entry made offline keeps it once synced.
+// An undone delete sends its old createdAt, so the entry returns to its place.
 export const createEntrySchema = entryFields.extend({
   id: z.uuid(INVALID_ID).optional(),
+  createdAt: z.iso
+    .datetime({ offset: true, error: INVALID_DATE })
+    .transform((value) => new Date(value))
+    .optional(),
 });
 
 export const updateEntrySchema = entryFields

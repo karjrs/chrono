@@ -9,17 +9,16 @@ import {
 } from "@components/common/ui/sheet";
 import { cn } from "@utils/helpers/cn";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
-import { Copy, SquarePen, Trash2, X } from "lucide-react";
+import { Copy, SquarePen, Star, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { EntriesMenuProps } from "./types";
 
-// design/MenuWpisu.dc.html + AkcjeWpisu.dc.html: a small sheet with the
-// entry's actions.
 export const EntriesMenu = ({
   entry,
   onClose,
   onEdit,
   onRepeat,
+  onKeep,
   onRemove,
 }: EntriesMenuProps) => {
   const t = useTranslations("entries.menu");
@@ -27,6 +26,7 @@ export const EntriesMenu = ({
   const actions = [
     { key: "edit", Icon: SquarePen, run: onEdit },
     { key: "repeat", Icon: Copy, run: onRepeat },
+    { key: "keep", Icon: Star, run: onKeep },
     { key: "delete", Icon: Trash2, run: onRemove },
   ] as const;
 
@@ -60,7 +60,7 @@ export const EntriesMenu = ({
                   type="button"
                   onClick={() => run(entry)}
                   className={cn(
-                    "flex min-h-12 items-center gap-3 rounded-2xl px-3 text-left text-[15px] font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-12 items-center gap-3 rounded-2xl px-3 text-left text-body font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     key === "delete" ? "text-destructive" : "text-foreground",
                   )}
                 >

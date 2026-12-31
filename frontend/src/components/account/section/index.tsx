@@ -1,7 +1,6 @@
 import { useId } from "react";
 import type { AccountSectionProps } from "./types";
 
-// design/Main.dc.html, Konto panel: a muted heading over a card.
 export const AccountSection = ({ title, children }: AccountSectionProps) => {
   const id = useId();
 

@@ -2,8 +2,6 @@ import { cn } from "@utils/helpers/cn";
 import { ALERT_KINDS } from "./consts";
 import type { AlertActionProps, AlertProps } from "./types";
 
-// design/Komunikat.dc.html: stays on screen while the matter is current
-// (a toast goes away by itself).
 const Alert = ({
   kind = "problem",
   className,
@@ -39,7 +37,7 @@ const AlertAction = ({ className, ...props }: AlertActionProps) => (
   <button
     type="button"
     className={cn(
-      "-mb-2 block h-11 font-bold underline underline-offset-[3px]",
+      "-mb-2 block h-11 font-bold underline underline-offset-3",
       className,
     )}
     {...props}

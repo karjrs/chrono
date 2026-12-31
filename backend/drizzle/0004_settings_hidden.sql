@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "hidden" jsonb DEFAULT '[]'::jsonb NOT NULL;
