@@ -1,0 +1,17 @@
+{
+  "heading": "Entries",
+  "previous": "Previous day",
+  "next": "Next day",
+  "loading": "Loading…",
+  "loadError": "Could not load the entries. Is the backend running?",
+  "row": {
+    "edit": "Edit: {name}, {time}",
+    "more": "Options: {name}"
+  },
+  "menu": {
+    "edit": "Edit",
+    "repeat": "Repeat today",
+    "delete": "Delete",
+    "close": "Close"
+  }
+}

@@ -12,10 +12,15 @@
   "nav": {
     "label": "Main menu",
     "today": "Today",
-    "add": "Add activity"
+    "add": "Add activity",
+    "entries": "Entries"
   },
   "emptyDay": {
     "text": "This day is still empty. Add something when you have a moment.",
     "add": "Add activity"
+  },
+  "days": {
+    "today": "Today",
+    "yesterday": "Yesterday"
   }
 }

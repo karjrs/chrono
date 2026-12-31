@@ -1,6 +1,6 @@
 import type { Category, Entry } from "@services/entries/types";
 
-export type TodayEntryFormProps = {
+export type EntrySheetFormProps = {
   // Day of a new entry.
   date: string;
   // Picked when a new entry's form opens.

@@ -1,0 +1,17 @@
+{
+  "heading": "Wpisy",
+  "previous": "Poprzedni dzień",
+  "next": "Następny dzień",
+  "loading": "Ładowanie…",
+  "loadError": "Nie udało się pobrać wpisów. Czy backend działa?",
+  "row": {
+    "edit": "Edytuj: {name}, {time}",
+    "more": "Opcje: {name}"
+  },
+  "menu": {
+    "edit": "Edytuj",
+    "repeat": "Powtórz dzisiaj",
+    "delete": "Usuń",
+    "close": "Zamknij"
+  }
+}

@@ -1,1 +1,8 @@
-export const NAMESPACES = ["common", "errors", "header", "today"] as const;
+export const NAMESPACES = [
+  "common",
+  "entries",
+  "entrySheet",
+  "errors",
+  "header",
+  "today",
+] as const;

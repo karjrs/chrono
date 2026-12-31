@@ -1,0 +1,35 @@
+{
+  "title": "Nowa aktywność",
+  "editTitle": "Edycja wpisu",
+  "close": "Zamknij",
+  "form": {
+    "categoryLabel": "Kategoria",
+    "nameLabel": "Co robisz?",
+    "durationLabel": "Ile czasu?",
+    "hours": "godz.",
+    "minutes": "min",
+    "dateLabel": "Dzień",
+    "noteLabel": "Notatka",
+    "addNote": "Dodaj notatkę",
+    "add": "Dodaj",
+    "save": "Zapisz",
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć ten wpis?",
+    "deleteText": "Tej zmiany nie da się cofnąć.",
+    "cancel": "Anuluj",
+    "ideas": {
+      "sleep": ["Sen nocny", "Drzemka"],
+      "work": ["Skupienie", "Spotkania", "Maile"],
+      "growth": ["Kurs", "Czytanie", "Język obcy"],
+      "sport": ["Bieganie", "Siłownia", "Rower"],
+      "recovery": ["Spacer", "Medytacja", "Kąpiel"],
+      "chores": ["Zakupy", "Sprzątanie", "Dojazd"]
+    }
+  },
+  "added": "Dodano: {name}, {duration}",
+  "addedOn": "Dodano: {name}, {duration} ({day})",
+  "saved": "Zapisano: {name}, {duration}",
+  "savedOn": "Zapisano: {name}, {duration} ({day})",
+  "deleted": "Usunięto: {name}",
+  "repeated": "Dodano do dzisiaj: {name}"
+}

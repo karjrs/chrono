@@ -7,45 +7,8 @@
   },
   "loading": "Loading…",
   "loadError": "Could not load today's entries. Is the backend running?",
-  "delete": "Delete {name}",
-  "entryForm": {
-    "categoryLabel": "Category",
-    "nameLabel": "What are you doing?",
-    "durationLabel": "How long?",
-    "hours": "h",
-    "minutes": "min",
-    "dateLabel": "Day",
-    "noteLabel": "Note",
-    "addNote": "Add a note",
-    "add": "Add",
-    "save": "Save",
-    "delete": "Delete",
-    "deleteTitle": "Delete this entry?",
-    "deleteText": "This can't be undone.",
-    "cancel": "Cancel",
-    "ideas": {
-      "sleep": ["Night sleep", "Nap"],
-      "work": ["Focus", "Meetings", "Email"],
-      "growth": ["Course", "Reading", "Language"],
-      "sport": ["Running", "Gym", "Cycling"],
-      "recovery": ["Walk", "Meditation", "Bath"],
-      "chores": ["Shopping", "Cleaning", "Commute"]
-    }
-  },
   "card": {
     "priority": "priority {rank}",
     "label": "{name}, {minutes} of {goal}, priority {rank}. Add activity"
-  },
-  "sheet": {
-    "title": "New activity",
-    "close": "Close",
-    "editTitle": "Edit entry"
-  },
-  "added": "Added: {name}, {duration}",
-  "addedOn": "Added: {name}, {duration} ({day})",
-  "saved": "Saved: {name}, {duration}",
-  "savedOn": "Saved: {name}, {duration} ({day})",
-  "deleted": "Deleted: {name}",
-  "yesterday": "yesterday",
-  "edit": "Edit {name}"
+  }
 }

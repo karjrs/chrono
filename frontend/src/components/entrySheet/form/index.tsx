@@ -35,19 +35,19 @@ import { CalendarDays, SquarePen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
-import type { TodayEntryFormProps } from "./types";
+import type { EntrySheetFormProps } from "./types";
 
 const FIELDS = ["category", "name", "minutes", "date"] as const;
 
 // design/Dodawanie.dc.html and the sheet in Main.dc.html.
-export const TodayEntryForm = ({
+export const EntrySheetForm = ({
   date,
   category,
   entry,
   onSaved,
   onDeleted,
-}: TodayEntryFormProps) => {
-  const t = useTranslations("today.entryForm");
+}: EntrySheetFormProps) => {
+  const t = useTranslations("entrySheet.form");
   const tCategory = useTranslations("common.categories");
   const errorMessage = useErrorMessage();
   const createEntry = useCreateEntry();

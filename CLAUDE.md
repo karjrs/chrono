@@ -31,7 +31,7 @@ Next.js here is newer than most training data: before using a Next API, read its
 - Named exports with arrow functions: `export const Name = ({ … }: NameProps) => …`. Default exports only where Next requires them (`page.tsx`, `layout.tsx`, `manifest.ts`, configs).
 - Props types are named `<ComponentName>Props` and live in `types.ts`. Always `type`, never `interface`; `import type` for type-only imports.
 - `"use client"` only where needed.
-- Build UI from `components/common` primitives before native elements: `ui/` `Button` (`default`, `secondary`, `ghost`, `destructive`, `card`, `soft`; sizes `default`, `icon`, `icon-lg`), `Badge`, `Alert`, `Skeleton`, `Sheet`, `AlertDialog`, `DropdownMenu`, `Toaster` (call `toast.success()` from `sonner`), `Separator`; `inputs/` `Input`, `Textarea`, `NativeSelect`, `RadioGroup`, `Suggestions`; `forms/` `Field`/`FieldSet`/`FieldLegend`/`FieldLabel`/`FieldError`, `Label`. Category UI (`CategoryMark`, `CategoryPill`, `CategoryPicker`, icons and colours) is in `components/category/`, the clocks (`ClockBig` with the day band, `ClockSmall`) in `components/clock/`, the − value + control is `inputs/` `Stepper`; add new ones with the shadcn CLI (`components.json`), into the same `common/{ui,inputs,forms}/<name>/` layout. They use the shadcn style `export { Name }` and theme tokens (`bg-primary`, `text-muted-foreground`, `bg-card`, `text-destructive`, …) from `globals.css`, never raw palette colours.
+- Build UI from `components/common` primitives before native elements: `ui/` `Button` (`default`, `secondary`, `ghost`, `destructive`, `card`, `soft`; sizes `default`, `icon`, `icon-lg`), `Badge`, `Alert`, `Skeleton`, `Sheet`, `AlertDialog`, `Toaster` (call `toast.success()` from `sonner`), `Separator`; `inputs/` `Input`, `Textarea`, `NativeSelect`, `RadioGroup`, `Suggestions`; `forms/` `Field`/`FieldSet`/`FieldLegend`/`FieldLabel`/`FieldError`, `Label`. Category UI (`CategoryMark`, `CategoryPill`, `CategoryPicker`, icons and colours) is in `components/category/`, the clocks (`ClockBig` with the day band, `ClockSmall`) in `components/clock/`, the − value + control is `inputs/` `Stepper`; add new ones with the shadcn CLI (`components.json`), into the same `common/{ui,inputs,forms}/<name>/` layout. They use the shadcn style `export { Name }` and theme tokens (`bg-primary`, `text-muted-foreground`, `bg-card`, `text-destructive`, …) from `globals.css`, never raw palette colours.
 - Class names are merged with `cn()` (`@utils/helpers/cn`); components that take `className` pass it last.
 - Icons: `lucide-react`.
 - Mobile first: design for a ~390 px phone, `max-w-md` column, touch targets ≥ 44 px, respect `env(safe-area-inset-*)`. Larger screens come later.
@@ -51,7 +51,7 @@ One folder per unit, its name in camelCase:
   index.test.ts(x)  # colocated test
 ```
 
-Sub-parts of a component are nested folders (`today/entryForm/`), named `<Parent><Child>` (`TodayEntryForm`) and composed in the parent's `index.tsx`.
+Sub-parts of a component are nested folders (`entrySheet/form/`), named `<Parent><Child>` (`EntrySheetForm`) and composed in the parent's `index.tsx`.
 
 ### Frontend `src/`
 
@@ -60,10 +60,10 @@ Sub-parts of a component are nested folders (`today/entryForm/`), named `<Parent
 | `app/` | `[locale]/` holds the routes: `layout.tsx` (html, fonts, metadata, `generateStaticParams`), `providers.tsx` (ThemeProvider, NextIntlClientProvider, QueryClient), one folder per route. `manifest.ts`, `apple-icon.png`, `globals.css` (theme tokens) sit in `app/`. Never name a folder `pages`. |
 | `components/common/{ui,inputs,forms}/<name>/` | Generic, resource-agnostic primitives (shadcn). `common/page/types.ts`: `PageProps` (`params: Promise<{ locale }>`). |
 | `components/header/` | `theme/` and `language/` toggles. |
-| `components/<screen>/` | Screen UI, e.g. `today/` (`categoryCard/`, `entryForm/`, `entryList/`). Shared across screens: `bottomNav/` (one item per existing screen), `emptyDay/`, `category/`, `clock/`. |
+| `components/<screen>/` | Screen UI, e.g. `today/` (`categoryCard/`), `entries/` (`row/`, `menu/`). Shared across screens: `entrySheet/` (the add / edit sheet with its form and toasts; a screen holds its `EntrySheetState`), `bottomNav/` (one item per existing screen), `emptyDay/`, `category/`, `clock/`. |
 | `forms/<resource>/` | Form logic split from the component: `schema.ts` (zod, error keys as messages), `consts.ts` (defaults), `types.ts`, `index.ts` (`useXForm`, react-hook-form + `zodResolver`). The zod schema mirrors the backend one by hand. |
-| `hooks/<domain>/<useName>/` | One hook per folder: `time/useNow` (ticks every minute), `theme/useDarkTheme`, `errors/useErrorMessage`. |
-| `i18n/` | `routing.ts` (`en`/`pl`, `localePrefix: "never"`: the locale comes from the `NEXT_LOCALE` cookie or `Accept-Language`, never the URL), `navigation.ts`, `request.ts`, `consts.ts` (`NAMESPACES`), `<locale>/<namespace>.json`: `common`, `errors`, `header`, one per screen (`today`). `src/proxy.ts` is the next-intl middleware. |
+| `hooks/<domain>/<useName>/` | One hook per folder: `time/useNow` (ticks every minute), `time/useDayLabel` ("Today, December 31"), `theme/useDarkTheme`, `errors/useErrorMessage`. |
+| `i18n/` | `routing.ts` (`en`/`pl`, `localePrefix: "never"`: the locale comes from the `NEXT_LOCALE` cookie or `Accept-Language`, never the URL), `navigation.ts`, `request.ts`, `consts.ts` (`NAMESPACES`), `<locale>/<namespace>.json`: `common`, `errors`, `header`, `entrySheet`, one per screen (`today`, `entries`). `src/proxy.ts` is the next-intl middleware. |
 | `services/<resource>/` | One TanStack Query hook per file: `index.ts` (list), `create.ts`, `update.ts`, `delete.ts`, plus `types.ts`, `consts.ts` (query key). Mutations invalidate the resource key. |
 | `utils/helpers/<name>/` | Small helpers (`api`, `cn`, `getFieldErrors`, `generateStaticParams`, `localDate`, `formatMinutes`, `period`, `periodPlan`, `wholeHours`, `arc`, `sunTimes`, `minutesByCategory`). |
 | `utils/types/` | Cross-cutting types (`Children`). |
@@ -96,6 +96,6 @@ Sub-parts of a component are nested folders (`today/entryForm/`), named `<Parent
 ## Tests
 
 - Vitest, colocated. Backend tests hit the real Express app with supertest against an in-memory Postgres (PGlite, `vitest.setup.ts`), wiped before each test.
-- Frontend component tests use Testing Library + `userEvent`, wrap in `NextIntlClientProvider` (messages imported from `@i18n/en/*.json`) and a fresh `QueryClientProvider`, and stub `fetch` with `vi.stubGlobal` (see `today/entryForm/index.test.tsx`).
-- E2E: Playwright in `frontend/e2e/`, one spec per user flow, on a phone viewport (Pixel 7). The backend is mocked with `page.route`, and selectors read their text from the `en` catalogs.
+- Frontend component tests use Testing Library + `userEvent`, wrap in `NextIntlClientProvider` (messages imported from `@i18n/en/*.json`) and a fresh `QueryClientProvider`, and stub `fetch` with `vi.stubGlobal` (see `entrySheet/form/index.test.tsx`).
+- E2E: Playwright in `frontend/e2e/`, one spec per user flow, on a phone viewport (Pixel 7). The backend is mocked with `page.route` (`e2e/mockApi.ts`, filters entries by day), and selectors read their text from the `en` catalogs.
 - Test non-trivial logic (branches, time math, validation, routes, form error flows). No tests for plain markup.

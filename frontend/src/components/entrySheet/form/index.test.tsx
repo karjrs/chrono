@@ -1,23 +1,26 @@
 import common from "@i18n/en/common.json";
+import entrySheet from "@i18n/en/entrySheet.json";
 import errors from "@i18n/en/errors.json";
-import today from "@i18n/en/today.json";
 import type { Entry } from "@services/entries/types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { TodayEntryForm } from ".";
+import { EntrySheetForm } from ".";
 
-const { entryForm } = today;
+const entryForm = entrySheet.form;
 const onSaved = vi.fn();
 const onDeleted = vi.fn();
 
 const renderForm = (entry?: Entry) =>
   render(
-    <NextIntlClientProvider locale="en" messages={{ common, errors, today }}>
+    <NextIntlClientProvider
+      locale="en"
+      messages={{ common, errors, entrySheet }}
+    >
       <QueryClientProvider client={new QueryClient()}>
-        <TodayEntryForm
+        <EntrySheetForm
           date="2026-01-01"
           category="sleep"
           entry={entry}
@@ -49,7 +52,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("TodayEntryForm", () => {
+describe("EntrySheetForm", () => {
   it("validates the duration and day before calling the API", async () => {
     const fetchMock = stubFetch();
     renderForm();
