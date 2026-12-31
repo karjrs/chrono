@@ -20,11 +20,34 @@ export const CATEGORY_ICONS: Record<Category, LucideIcon> = {
 };
 
 // Whole class names, so Tailwind finds them.
-export const CATEGORY_COLORS: Record<Category, { bg: string; text: string }> = {
-  sleep: { bg: "bg-cat-sleep", text: "text-cat-sleep" },
-  work: { bg: "bg-cat-work", text: "text-cat-work" },
-  growth: { bg: "bg-cat-growth", text: "text-cat-growth" },
-  sport: { bg: "bg-cat-sport", text: "text-cat-sport" },
-  recovery: { bg: "bg-cat-recovery", text: "text-cat-recovery" },
-  chores: { bg: "bg-cat-chores", text: "text-cat-chores" },
+export const CATEGORY_COLORS: Record<
+  Category,
+  { bg: string; text: string; stroke: string }
+> = {
+  sleep: {
+    bg: "bg-cat-sleep",
+    text: "text-cat-sleep",
+    stroke: "stroke-cat-sleep",
+  },
+  work: { bg: "bg-cat-work", text: "text-cat-work", stroke: "stroke-cat-work" },
+  growth: {
+    bg: "bg-cat-growth",
+    text: "text-cat-growth",
+    stroke: "stroke-cat-growth",
+  },
+  sport: {
+    bg: "bg-cat-sport",
+    text: "text-cat-sport",
+    stroke: "stroke-cat-sport",
+  },
+  recovery: {
+    bg: "bg-cat-recovery",
+    text: "text-cat-recovery",
+    stroke: "stroke-cat-recovery",
+  },
+  chores: {
+    bg: "bg-cat-chores",
+    text: "text-cat-chores",
+    stroke: "stroke-cat-chores",
+  },
 };

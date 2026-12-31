@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arcPath, arcPoint, stackArcs } from ".";
-import { NONE } from "./consts";
+import { arcPath, arcPoint, skyArcs, stackArcs } from ".";
+import { NONE, SKY } from "./consts";
 import type { ArcGeometry } from "./types";
 
 // A half circle from 9 o'clock over the top to 3 o'clock.
@@ -28,5 +28,15 @@ describe("arc", () => {
     expect(first).toBe(arcPath(half, 0.25, 0));
     expect(empty).toBe(NONE);
     expect(last).toBe(arcPath(half, 0.5, 0.25));
+  });
+
+  it("splits the day band at sunrise and sunset, with gaps", () => {
+    const { nightBefore, day, nightAfter } = skyArcs([360, 1080]);
+    const ends = (path: string) => path.match(/^M(\S+ \S+) .* (\S+ \S+)$/);
+    expect(ends(nightBefore)?.[1]).toBe(arcPoint(SKY, 0));
+    expect(ends(nightBefore)?.[2]).toBe(arcPoint(SKY, 0.25 - 0.004));
+    expect(ends(day)?.[1]).toBe(arcPoint(SKY, 0.25 + 0.013));
+    expect(ends(day)?.[2]).toBe(arcPoint(SKY, 0.75 - 0.013));
+    expect(ends(nightAfter)?.[2]).toBe(arcPoint(SKY, 1));
   });
 });

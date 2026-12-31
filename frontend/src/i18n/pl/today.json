@@ -1,6 +1,10 @@
 {
   "heading": "Dzisiaj",
-  "total": "Razem dzisiaj",
+  "clock": {
+    "of": "z {cap}",
+    "labelDay": "Wpisane {total} z {cap}, teraz dzień",
+    "labelNight": "Wpisane {total} z {cap}, teraz noc"
+  },
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać dzisiejszych wpisów. Czy backend działa?",
   "empty": "Dziś jeszcze nic nie zapisano.",

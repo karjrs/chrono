@@ -1,6 +1,10 @@
 {
   "heading": "Today",
-  "total": "Total today",
+  "clock": {
+    "of": "of {cap}",
+    "labelDay": "Tracked {total} of {cap}, daytime now",
+    "labelNight": "Tracked {total} of {cap}, night now"
+  },
   "loading": "Loading…",
   "loadError": "Could not load today's entries. Is the backend running?",
   "empty": "Nothing added yet today.",

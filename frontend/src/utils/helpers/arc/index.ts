@@ -1,4 +1,4 @@
-import { NONE } from "./consts";
+import { NONE, SKY } from "./consts";
 import type { ArcGeometry } from "./types";
 
 // "x y" of the point at `fraction` (0–1) along the arc.
@@ -26,3 +26,11 @@ export const stackArcs = (g: ArcGeometry, values: number[], cap: number) => {
     return value ? arcPath(g, sum / cap, from) : NONE;
   });
 };
+
+// The thin day band around the big clock: night, daylight, night, with small
+// gaps at sunrise and sunset. `sun` = [sunrise, sunset] in minutes of the day.
+export const skyArcs = ([rise, set]: readonly [number, number]) => ({
+  nightBefore: arcPath(SKY, rise / 1440 - 0.004),
+  day: arcPath(SKY, set / 1440 - 0.013, rise / 1440 + 0.013),
+  nightAfter: arcPath(SKY, 1, set / 1440 + 0.004),
+});
