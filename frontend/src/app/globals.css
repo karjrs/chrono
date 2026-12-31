@@ -3,41 +3,78 @@
 /* next-themes puts `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Token names follow shadcn/ui, so primitives in components/common work
-   unchanged. */
+/* Chrono design tokens. Shared ones use shadcn/ui names so primitives in
+   components/common work unchanged: the design's --muted (secondary text) is
+   --muted-foreground here, its --soft is --muted. */
 :root {
-  --radius: 0.75rem;
-  --background: #fafafa;
-  --foreground: #18181b;
+  --radius: 18px;
+  --background: #fbf7f2;
+  --foreground: #211e36;
   --card: #ffffff;
-  --card-foreground: #18181b;
-  --primary: #059669;
-  --primary-foreground: #ffffff;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --destructive: #dc2626;
+  --card-foreground: #211e36;
+  --primary: #ef7f63;
+  --primary-foreground: #211e36;
+  --secondary-foreground: #211e36;
+  --muted: #f3ede5;
+  --muted-foreground: #6b6580;
+  --destructive: #a8482f;
   --destructive-foreground: #ffffff;
-  --border: #e4e4e7;
-  --input: #d4d4d8;
-  --ring: #10b981;
+  --border: #eee7de;
+  --input: #cfc5b8;
+  --ring: #ef7f63;
+
+  --track: #eee7de;
+  --tick: #cfc5b8;
+  --line: #8f889f;
+  --sleep: #5b5487;
+  --sleep-foreground: #ffffff;
+  --sel: #2e2a4a;
+  --sel-foreground: #fbf7f2;
+  --toast: #2e2a4a;
+  --bar: #ffffff;
+  --fade: rgba(251, 247, 242, 0);
+  --night: #7d769c;
+  --day: #f0dfc4;
+  --shadow: 0 10px 30px rgba(46, 42, 74, 0.16);
+  --lift: 0 2px 10px rgba(46, 42, 74, 0.05);
+
+  --cat-work: #e8a24c;
+  --cat-growth: #9086ae;
+  --cat-sport: #ef7f63;
+  --cat-recovery: #5ba39b;
+  --cat-chores: #c9b48c;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --card: #18181b;
-  --card-foreground: #ededed;
-  --primary: #34d399;
-  --primary-foreground: #04140d;
-  --secondary-foreground: #ededed;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #27272a;
-  --input: #3f3f46;
-  --ring: #34d399;
+  --background: #1b182d;
+  --foreground: #fbf7f2;
+  --card: #28243f;
+  --card-foreground: #fbf7f2;
+  --primary: #ef7f63;
+  --primary-foreground: #211e36;
+  --secondary-foreground: #fbf7f2;
+  --muted: #38334f;
+  --muted-foreground: #bdb6d2;
+  --destructive: #f5a08a;
+  --destructive-foreground: #211e36;
+  --border: #3d3858;
+  --input: #5a547a;
+  --ring: #ef7f63;
+
+  --track: #3d3858;
+  --tick: #5a547a;
+  --line: #8f889f;
+  --sleep: #e6dff2;
+  --sleep-foreground: #211e36;
+  --sel: #e6dff2;
+  --sel-foreground: #211e36;
+  --toast: #423c63;
+  --bar: #342f50;
+  --fade: rgba(27, 24, 45, 0);
+  --night: #5f578a;
+  --day: #d9be92;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --lift: none;
 }
 
 @theme inline {
@@ -55,10 +92,34 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-track: var(--track);
+  --color-tick: var(--tick);
+  --color-line: var(--line);
+  --color-sleep: var(--sleep);
+  --color-sleep-foreground: var(--sleep-foreground);
+  --color-sel: var(--sel);
+  --color-sel-foreground: var(--sel-foreground);
+  --color-toast: var(--toast);
+  --color-bar: var(--bar);
+  --color-fade: var(--fade);
+  --color-night: var(--night);
+  --color-day: var(--day);
+  --color-cat-sleep: var(--sleep);
+  --color-cat-work: var(--cat-work);
+  --color-cat-growth: var(--cat-growth);
+  --color-cat-sport: var(--cat-sport);
+  --color-cat-recovery: var(--cat-recovery);
+  --color-cat-chores: var(--cat-chores);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-geist-sans);
+  --radius-field: 18px;
+  --radius-row: 22px;
+  --radius-card: 28px;
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--lift);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-outfit);
   --font-mono: var(--font-geist-mono);
 }
 
