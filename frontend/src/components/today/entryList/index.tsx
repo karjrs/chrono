@@ -43,7 +43,7 @@ export const TodayEntryList = ({ entries }: TodayEntryListProps) => {
               aria-label={t("delete", { name: entry.name })}
               disabled={deleteEntry.isPending}
               onClick={() => deleteEntry.mutate(entry.id)}
-              className="size-11 rounded-full text-muted-foreground"
+              className="text-muted-foreground"
             >
               <X aria-hidden />
             </Button>

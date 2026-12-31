@@ -3,6 +3,7 @@
 import { Label } from "@components/common/forms/label";
 import { Separator } from "@components/common/ui/separator";
 import { cn } from "@utils/helpers/cn";
+import { CircleAlert } from "lucide-react";
 import { type ComponentProps, useMemo } from "react";
 import { fieldVariants } from "./consts";
 import type {
@@ -32,7 +33,7 @@ const FieldLegend = ({
     data-slot="field-legend"
     data-variant={variant}
     className={cn(
-      "mb-1.5 font-medium data-[variant=label]:text-sm data-[variant=legend]:text-base",
+      "mb-2 text-sm leading-5 font-semibold text-muted-foreground",
       className,
     )}
     {...props}
@@ -179,9 +180,13 @@ const FieldError = ({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-sm font-normal text-destructive", className)}
+      className={cn(
+        "flex items-start gap-[7px] text-[13px] leading-[18px] font-semibold text-destructive",
+        className,
+      )}
       {...props}
     >
+      <CircleAlert aria-hidden className="mt-px size-4 shrink-0" />
       {content}
     </div>
   );

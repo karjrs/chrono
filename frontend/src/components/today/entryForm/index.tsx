@@ -82,7 +82,6 @@ export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
           id="name"
           placeholder={t("namePlaceholder")}
           aria-invalid={!!errors.name}
-          className="h-12"
           {...register("name")}
         />
         {errors.name?.message && (
@@ -101,7 +100,6 @@ export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
               min={0}
               max={24}
               aria-invalid={!!durationError}
-              className="h-12"
               {...register("hours", asNumber)}
             />
           </Field>
@@ -114,7 +112,6 @@ export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
               min={0}
               max={59}
               aria-invalid={!!durationError}
-              className="h-12"
               {...register("minutes", asNumber)}
             />
           </Field>
@@ -125,13 +122,9 @@ export const TodayEntryForm = ({ date }: TodayEntryFormProps) => {
       </FieldSet>
       <Field>
         <FieldLabel htmlFor="note">{t("noteLabel")}</FieldLabel>
-        <Input id="note" className="h-12" {...register("note")} />
+        <Input id="note" {...register("note")} />
       </Field>
-      <Button
-        type="submit"
-        disabled={createEntry.isPending}
-        className="mt-2 h-14 rounded-field text-lg font-semibold"
-      >
+      <Button type="submit" disabled={createEntry.isPending} className="mt-2">
         {t("add")}
       </Button>
       {formError && <FieldError>{errorMessage(formError)}</FieldError>}
