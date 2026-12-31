@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Dokumentacja Chrono, 03 Jak działa aplikacja</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="czas-light" style="width: 1226px; min-height: 1164px; box-sizing: border-box; padding: 56px 56px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 44px; max-width: 820px">
+<h1 style="margin: 0 0 12px; font: 600 40px/50px Outfit, sans-serif">Jak działa aplikacja</h1>
+<p style="margin: 0; font: 500 19px/30px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Cztery zakładki, a pośrodku plus. Każda zakładka odpowiada na jedno pytanie.</p>
+</header>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Zakładki</h2><div style="padding: 4px 20px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><div style="padding: 14px 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Przegląd</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Na co idzie mój czas? Duży zegar i zegary kategorii, dla dnia, tygodnia, miesiąca i roku. Dotknięta kategoria otwiera swój podgląd.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Dziennik</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Co dokładnie robiłem? Pasek siedmiu dni i lista wpisów. Tu się je poprawia, powtarza i usuwa.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Plus</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Nowy wpis. W podglądzie kategorii od razu ją wybiera.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Plan</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Ile chcę na co przeznaczać? Godziny, kolejność, dni w tygodniu, sposób wpisywania i ukrywanie.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Znajomi</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Na razie „Wkrótce". Ekrany są zaprojektowane, ale wymagają kont.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Ikona po prawej</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Ustawienia: stałe wpisy, wygląd i motyw, dane, pomoc. Później także konto.</div></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Poruszanie się</h2><ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px"><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Przesunięcie palcem albo duże strzałki zmieniają dzień, a w podglądzie kategorię.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Dotknięcie daty nad zegarem zmienia zakres na tydzień, miesiąc albo rok.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Lewa strona headera służy tylko do cofania.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Nie da się wejść w przyszłość.</li></ul></section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Dwa sposoby wpisywania</h2><div style="padding: 4px 20px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><div style="padding: 14px 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Długość</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Wpisujesz, ile coś trwało. Domyślny dla wszystkich kategorii poza Snem.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Od–do</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Wpisujesz dwie godziny. Domyślny dla Snu. Gdy „od" jest późniejsze niż „do", wpis dzieli się o północy i widać go w obu dniach.</div></div></div><p style="margin: 0; font: 500 16px/26px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Sposób zmienia się w Planie, osobno dla każdej kategorii.</p></section>
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Co znaczą kolory zegarów</h2><figure style="margin: 0; padding: 20px 0 16px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); display: flex; flex-direction: column; align-items: center; gap: 12px"><div style="display: flex; justify-content: center; gap: 28px"><div style="text-align: center"><dc-import name="MalyZegar" cat="praca" min="{{v1}}" goal="{{v2}}" sub="z 8 h" hint-size="104px,109px"></dc-import><div style="margin-top: 6px; font: 700 14px/20px Manrope, sans-serif">W trakcie</div></div><div style="text-align: center"><dc-import name="MalyZegar" cat="praca" min="{{v3}}" goal="{{v4}}" sub="z 8 h" hint-size="104px,109px"></dc-import><div style="margin-top: 6px; font: 700 14px/20px Manrope, sans-serif">Cel osiągnięty</div></div><div style="text-align: center"><dc-import name="MalyZegar" cat="sport" min="{{v5}}" goal="{{v6}}" sub="z 1 h" hint-size="104px,109px"></dc-import><div style="margin-top: 6px; font: 700 14px/20px Manrope, sans-serif">Ponad plan</div></div></div><figcaption style="padding: 0 20px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted); text-align: center">Tarcza kategorii dostaje jej jasny odcień, gdy czas dojdzie do planu</figcaption></figure><figure style="margin: 0; padding: 20px 0 16px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); display: flex; flex-direction: column; align-items: center; gap: 12px"><dc-import name="DuzyZegar" data="{{v7}}" hint-size="350px,246px"></dc-import><figcaption style="padding: 0 20px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted); text-align: center">Od 24 h główny zegar ma ciemną tarczę, a w ciemnym motywie jasną</figcaption></figure></section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1164}}'>
+class Component extends DCLogic {
+  renderVals() { return {"v1": 340, "v2": 480, "v3": 480, "v4": 480, "v5": 80, "v6": 60, "v7": {"mins": [450, 340, 230, 45, 195, 180], "cap": 1440, "total": 1440, "sub": "cała doba", "icon": "sen", "sun": [466, 933], "now": 1270, "full": true}}; }
+}
+</script>
+</body>
+</html>

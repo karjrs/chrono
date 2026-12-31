@@ -14,20 +14,14 @@
 body{margin:0}
 </style>
 </helmet>
-<header style="height: 44px; color: var(--ink); display: flex; align-items: center; justify-content: space-between">
-<div style="display: flex; align-items: center; gap: 9px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M9.2 22.3A10 10 0 1 1 18.8 22.3" style="stroke: var(--ink)" stroke-width="4" stroke-linecap="round"></path><circle cx="14" cy="23.6" r="3" style="fill: var(--action)"></circle></svg>
-<div style="font: 600 22px/28px Outfit, sans-serif">Chrono</div>
-</div>
-<button type="button" aria-label="{{label}}" onClick="{{press}}" style="width: 44px; height: 44px; margin-right: -4px; padding: 0; border: 0; border-radius: 22px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><dc-import name="Avatar" letter="{{letter}}" size="{{ 36 }}" hint-size="36px,36px"></dc-import></button>
-</header>
+<header style="height: 48px; color: var(--ink); display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><span><sc-if value="{{backIcon}}" hint-placeholder-val="{{ false }}"><div data-flip="back" data-size="44" style="width: 44px; height: 44px"><dc-import name="PrzyciskOkragly" kind="clear" icon="{{backIcon}}" glyph="{{ 24 }}" label="{{backLabel}}" on-press="{{goBack}}" hint-size="44px,44px"></dc-import></div></sc-if></span><div><sc-if value="{{brand}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; justify-content: center; gap: 8px"><dc-import name="ZnakChrono" size="{{ 26 }}" hint-size="26px,26px"></dc-import><span style="font: 600 20px/26px Outfit, sans-serif">Chrono</span></div></sc-if><sc-if value="{{title}}" hint-placeholder-val="{{ false }}"><h1 style="margin: 0; text-align: center; font: 600 24px/30px Outfit, sans-serif">{{title}}</h1></sc-if></div><button type="button" aria-label="{{who}}" onClick="{{press}}" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer"><sc-if value="{{plain}}" hint-placeholder-val="{{ false }}"><dc-import name="Ikona" icon="settings" size="{{ 24 }}" hint-size="24px,24px"></dc-import></sc-if><sc-if value="{{person}}" hint-placeholder-val="{{ true }}"><dc-import name="Avatar" letter="{{letter}}" photo="{{photo}}" size="{{ 38 }}" hint-size="38px,38px"></dc-import></sc-if></button></header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":44}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":48}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const letter = p.letter ?? '';
-    return { letter, label: letter ? 'Twoje konto i ustawienia' : 'Zaloguj się i ustawienia', press: p.onPress ?? none };
+    const letter = p.letter ?? '', photo = p.photo ?? '', title = p.heading ?? '';
+    return { letter, photo, title, brand: !title, backIcon: p.back ?? '', backLabel: 'Wróć: ' + (p.backText ?? 'Cały dzień').toLowerCase(), goBack: p.onBack ?? none, plain: !!p.plain, person: !p.plain, who: p.plain ? 'Ustawienia' : letter || photo ? 'Twoje konto i ustawienia' : 'Zaloguj się i ustawienia', press: p.onPress ?? none };
   }
 }
 </script>

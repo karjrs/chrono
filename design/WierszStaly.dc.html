@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Stały wpis</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="height: 68px; box-sizing: border-box; padding: 0 8px 0 12px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center; gap: 4px">
+<dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" hint-size="44px,44px"></dc-import><div style="flex: 1; min-width: 0; padding-left: 10px"><div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; line-height: 20px">{{title}}</div><div style="font-size: 13px; font-weight: 500; line-height: 18px; color: var(--muted)">{{time}}</div></div>
+<dc-import name="PrzyciskOkragly" kind="clear" icon="trash" label="{{dropLabel}}" on-press="{{drop}}" hint-size="44px,44px"></dc-import><dc-import name="PrzyciskOkragly" kind="soft" icon="plus" label="{{addLabel}}" on-press="{{add}}" hint-size="44px,44px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":68}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const t = p.data ?? { cat: 'sen', name: 'Sen nocny', time: '8 h' };
+    return { cat: t.cat, icon: t.icon ?? t.cat, title: t.name, time: t.time, add: t.add ?? none, drop: t.drop ?? none, addLabel: 'Dodaj do dzisiaj: ' + t.name, dropLabel: 'Usuń stały wpis: ' + t.name };
+  }
+}
+</script>
+</body>
+</html>

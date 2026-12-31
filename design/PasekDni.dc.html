@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pasek dni</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="group" aria-label="Dni tygodnia" style="font-family: Manrope, sans-serif; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><sc-for list="{{items}}" as="d" hint-placeholder-count="7"><button type="button" aria-label="{{d.say}}" aria-pressed="{{d.on}}" disabled="{{d.off}}" onClick="{{d.go}}" style="height: 66px; padding: 0; border: 0; background: transparent; color: {{d.ink}}; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer"><span style="font: 600 12px/18px Manrope, sans-serif; color: {{d.sub}}">{{d.day}}</span><span style="position: relative; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42" style="position: absolute; inset: 0"><circle cx="21" cy="21" r="15" style="fill: {{d.fill}}"></circle><circle cx="21" cy="21" r="19" fill="none" stroke-width="3" style="stroke: {{d.track}}"></circle><circle cx="21" cy="21" r="19" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="{{d.dash}}" transform="rotate(-90 21 21)" style="stroke: {{d.arc}}"></circle></svg><span style="position: relative; font: 600 15px/20px Outfit, sans-serif; color: {{d.num}}">{{d.date}}</span></span></button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":66}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const list = p.items ?? ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'].map((day, i) => ({ day, date: [28, 29, 30, 31, 1, 2, 3][i], part: [1, .9, .75, .7, 0, 0, 0][i], on: i === 3, off: i > 3 }));
+    return { items: list.map((d) => ({ day: d.day, date: d.date, on: !!d.on, off: !!d.off, say: d.say ?? d.day + ' ' + d.date, go: d.go ?? none, ink: 'var(--ink)', sub: d.on ? 'var(--ink)' : 'var(--muted)', num: d.on ? 'var(--selink)' : d.off ? 'var(--muted)' : 'var(--ink)', fill: d.on ? 'var(--sel)' : 'transparent', track: d.off ? 'transparent' : 'var(--track)', arc: d.part > 0 ? 'var(--cat-regen)' : 'transparent', dash: Math.max(.01, Math.min(1, d.part)) * 119.4 + ' 200' })) };
+  }
+}
+</script>
+</body>
+</html>

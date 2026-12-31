@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wiersz godzin</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 60px; box-sizing: border-box; padding: 8px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px"><dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" hint-size="44px,44px"></dc-import><span style="flex: 1 1 90px; font-size: 15px; line-height: 22px; font-weight: 700">{{title}}</span><div style="margin-left: auto"><dc-import name="LicznikGodzin" label="{{title}}" value="{{plan}}" on-less="{{less}}" on-more="{{more}}" hint-size="170px,44px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const c = p.data ?? { id: 'sen', name: 'Sen', plan: '8 h' };
+    return { cat: c.id, icon: c.icon ?? c.id, title: c.name, plan: c.plan, less: c.less ?? none, more: c.more ?? none };
+  }
+}
+</script>
+</body>
+</html>

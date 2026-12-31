@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Ukryta kategoria</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; height: 60px; padding: 0 8px 0 12px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center; gap: 12px"><dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" hint-size="44px,44px"></dc-import><span style="flex: 1; font-size: 15px; font-weight: 700">{{title}}</span><button type="button" aria-label="{{say}}" onClick="{{show}}" style="height: 44px; padding: 0 10px; border: 0; border-radius: 22px; background: transparent; color: inherit; font: 700 14px Manrope, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer"><dc-import name="Ikona" icon="eye" size="{{ 18 }}" hint-size="18px,18px"></dc-import>Pokaż</button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const c = p.data ?? { id: 'obow', name: 'Obowiązki' };
+    return { cat: c.id, icon: c.icon ?? c.id, title: c.name, say: 'Pokaż: ' + c.name, show: c.flip ?? none };
+  }
+}
+</script>
+</body>
+</html>

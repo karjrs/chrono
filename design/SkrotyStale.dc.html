@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Stałe wpisy w formularzu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: Manrope, sans-serif"><div style="margin-bottom: 8px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">Dodaj od razu stały wpis</div><div class="chrono-row" style="margin: 0 -20px; padding: 0 20px; overflow-x: auto; display: flex; gap: 8px"><sc-for list="{{items}}" as="i" hint-placeholder-count="3"><button type="button" aria-label="{{i.say}}" onClick="{{i.pick}}" style="flex: none; height: 50px; padding: 0 16px 0 8px; border: 0; border-radius: 25px; background: var(--card); box-shadow: var(--lift); color: var(--ink); text-align: left; display: flex; align-items: center; gap: 10px; cursor: pointer"><dc-import name="ZnakKategorii" cat="{{i.cat}}" icon="{{i.icon}}" size="{{ 34 }}" solid="{{ true }}" hint-size="34px,34px"></dc-import><span><span style="display: block; font: 700 14px/18px Manrope, sans-serif; white-space: nowrap">{{i.text}}</span><span style="display: block; font: 600 12px/16px Manrope, sans-serif; color: var(--muted); white-space: nowrap">{{i.time}}</span></span></button></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":78}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    return { items: (p.items ?? [{ cat: 'sen', name: 'Sen nocny', time: '8 h' }, { cat: 'praca', name: 'Skupienie', time: '4 h' }, { cat: 'regen', name: 'Spacer', time: '45 min' }]).map((i) => ({ cat: i.cat, icon: i.icon ?? i.cat, text: i.name, time: i.time, say: 'Dodaj stały wpis: ' + i.name + ', ' + i.time, pick: i.add ?? none })) };
+  }
+}
+</script>
+</body>
+</html>

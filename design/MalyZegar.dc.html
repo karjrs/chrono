@@ -15,10 +15,10 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 104px; height: 109px; color: var(--ink); font-family: Manrope, sans-serif">
-<svg aria-hidden="true" width="104" height="109" viewBox="0 0 104 109" fill="none" style="display: block"><path d="{{track}}" style="stroke: var(--track)" stroke-width="8" stroke-linecap="round"></path><path d="{{fill}}" style="stroke: {{color}}" stroke-width="8" stroke-linecap="round"></path></svg>
-<div style="position: absolute; left: 39px; top: 83px"><dc-import name="ZnakKategorii" cat="{{cat}}" size="{{ 26 }}" solid="{{ true }}" hint-size="26px,26px"></dc-import></div>
+<svg aria-hidden="true" width="104" height="109" viewBox="0 0 104 109" fill="none" style="display: block"><circle cx="52" cy="50" r="37" style="fill: {{dial}}; opacity: {{full}}; transition: opacity var(--move) ease"></circle><path d="{{track}}" style="stroke: var(--track)" stroke-width="8" stroke-linecap="round"></path><path d="{{fill}}" style="stroke: {{color}}" stroke-width="8" stroke-linecap="round"></path></svg>
+<div style="position: absolute; left: 39px; top: 83px"><dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" size="{{ 26 }}" solid="{{ true }}" hint-size="26px,26px"></dc-import></div>
 <div style="position: absolute; left: 0; top: 31px; width: 104px; display: flex; justify-content: center; align-items: baseline; gap: 3px; white-space: nowrap; font-size: 16px; font-weight: 700; line-height: 22px"><sc-if value="{{hasH}}" hint-placeholder-val="{{ true }}"><span>{{h}}<span style="font-size: 11px"> h</span></span></sc-if><sc-if value="{{hasM}}" hint-placeholder-val="{{ true }}"><span>{{m}}<span style="font-size: 11px"> min</span></span></sc-if></div>
-<div style="position: absolute; left: 0; top: 52px; width: 104px; text-align: center; white-space: nowrap; font-size: 11px; font-weight: 600; line-height: 15px; color: var(--muted)">{{sub}}</div>
+<div style="position: absolute; left: 0; top: 52px; width: 104px; text-align: center; white-space: nowrap; font-size: 11px; font-weight: 600; line-height: 15px; color: {{subInk}}">{{sub}}</div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":104,"height":109}}'>
@@ -37,7 +37,8 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
     const cat = p.cat ?? 'praca', min = p.min ?? 340, ratio = min / (p.goal ?? 480);
-    return { ...split(min), cat, sub: p.sub ?? 'z 8 h', color: 'var(--cat-' + cat + ')', ink: cat === 'sen' ? 'var(--senink)' : 'var(--action-ink)', track: arc(SMALL, 1), fill: min ? arc(SMALL, ratio) : NONE };
+    const reached = (p.goal ?? 0) > 0 && (p.min ?? 0) >= p.goal, tone = p.cat ?? 'sen';
+    return { full: reached ? '1' : '0', subInk: reached ? 'var(--ink)' : 'var(--muted)', dial: 'color-mix(in srgb, var(--cat-' + tone + ') var(--goal-' + tone + ', var(--goal)), var(--card))', ...split(min), cat, icon: p.icon ?? cat, sub: p.sub ?? 'z 8 h', color: 'var(--cat-' + cat + ')', ink: 'var(--ink-' + cat + ', var(--action-ink))', track: arc(SMALL, 1), fill: min ? arc(SMALL, ratio) : NONE };
   }
 }
 </script>

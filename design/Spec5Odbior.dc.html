@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Specyfikacja Chrono, 05 Dostępność, kolejność i odbiór</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="czas-light" style="width: 1226px; min-height: 834px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Dostępność, kolejność i odbiór</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Jak pracować i kiedy etap 1 jest skończony.</p>
+</header>
+<div class="spec dwie">
+<h2>Dostępność</h2>
+<p>Pole dotyku co najmniej 44 px. Widoczny fokus z klawiatury: reguła <code>:focus-visible</code> w <code>chrono-tokens.css</code>. Odstępy bierz ze zmiennych <code>--space-*</code>. Arkusze i dialogi: fokus do środka, Escape zamyka, fokus wraca. Toast jako <code>role="status"</code>. Kategoria zawsze z ikoną, nie samym kolorem. <code>prefers-reduced-motion</code> wyłącza przesuwanie. Uwzględnij <code>env(safe-area-inset-*)</code>. Rozmiary tekstu zapisz w <code>rem</code>, żeby działało powiększanie czcionki. Przy 200% nic nie może się ucinać. Wzór ma 390 px szerokości, układ ma działać od 320 px (<code>MalyEkran</code>: strzałki schodzą niżej, obok ikony zegara), a na szerokim ekranie stać wyśrodkowany w kolumnie do 480 px.</p>
+<h2>Kolejność pracy</h2>
+<ol>
+<li>Szkielet projektu, tokeny, fonty.</li>
+<li>Czyste funkcje z testami: <code>fmt</code>, zakresy dat, plan okresu, łuki, <code>sunTimes</code>.</li>
+<li>Baza i ustawienia.</li>
+<li>Komponenty.</li>
+<li>Ekrany: Przegląd, podgląd kategorii, formularz, Dziennik, Plan, edytor kategorii, ustawienia.</li>
+<li>Swipe, zakresy, stany.</li>
+<li>PWA i test na telefonie.</li>
+</ol>
+<p>Po każdym kroku uruchom testy i <code>npm run build</code>.</p>
+<h2>Gotowe, gdy</h2>
+<ul>
+<li>Wpis dodany, zamknięta i ponownie otwarta aplikacja: wpis jest na miejscu.</li>
+<li>Działa w trybie samolotowym po pierwszym otwarciu.</li>
+<li>Suma dużego zegara równa się sumie małych.</li>
+<li>Wpis dodany o 23:30 trafia na właściwy dzień.</li>
+<li>Zmiana czasu w marcu i październiku nie przesuwa dni.</li>
+<li>Odmowa zgody na lokalizację niczego nie psuje.</li>
+<li>Oba motywy zgadzają się z tablicami w projekcie.</li>
+<li>Eksport CSV otwiera się poprawnie z polskimi znakami (UTF-8 z BOM).</li>
+<li>Kopia zapasowa wczytana na czystej przeglądarce odtwarza kategorie, wpisy, plan, stałe wpisy i ustawienia.</li>
+<li>Własna kategoria dodana, zmieniona i usunięta z przeniesieniem wpisów: suma dnia się nie zmienia.</li>
+<li>Sen 23:00–7:00 widać w obu dniach, a zmiana jednej części zmienia cały wpis.</li>
+</ul>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":834}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

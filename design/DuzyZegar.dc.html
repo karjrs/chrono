@@ -14,24 +14,29 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="position: relative; width: 350px; height: 246px; color: var(--ink); font-family: Manrope, sans-serif">
-<svg role="img" aria-label="{{label}}" width="350" height="246" viewBox="0 0 350 246" fill="none" style="display: block">
+<div style="position: relative; margin: 0 calc(50% - 175px); width: 350px; height: 246px; color: var(--ink); font-family: Manrope, sans-serif">
+<div aria-hidden="true" style="position: absolute; left: 91px; top: 36px; width: 168px; height: 168px; border-radius: 50%; background: {{dial}}; opacity: {{full}}; transition: opacity var(--move) ease"></div>
+<svg role="img" aria-label="{{label}}" width="350" height="246" viewBox="0 0 350 246" fill="none" style="position: relative; display: block">
 <path d="{{track}}" style="stroke: var(--track)" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s5}}" style="stroke: var(--cat-obow)" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s4}}" style="stroke: var(--cat-regen)" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s3}}" style="stroke: var(--cat-sport)" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s2}}" style="stroke: var(--cat-rozwoj)" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s1}}" style="stroke: var(--cat-praca)" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s0}}" style="stroke: var(--cat-sen)" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s9}}" style="stroke: {{c9}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s8}}" style="stroke: {{c8}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s7}}" style="stroke: {{c7}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s6}}" style="stroke: {{c6}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s5}}" style="stroke: {{c5}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s4}}" style="stroke: {{c4}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s3}}" style="stroke: {{c3}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s2}}" style="stroke: {{c2}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s1}}" style="stroke: {{c1}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s0}}" style="stroke: {{c0}}" stroke-width="16" stroke-linecap="round"></path>
 <path d="{{light}}" style="stroke: var(--day)" stroke-width="4" stroke-linecap="round"></path>
 <path d="{{night1}}" style="stroke: var(--night)" stroke-width="4" stroke-linecap="round"></path>
 <path d="{{night2}}" style="stroke: var(--night)" stroke-width="4" stroke-linecap="round"></path>
 <circle cx="{{nowX}}" cy="{{nowY}}" r="6" style="fill: var(--ink); stroke: var(--bg)" stroke-width="3"></circle>
 </svg>
-<div style="position: absolute; left: 155px; top: 206px; width: 40px; height: 40px; border-radius: 20px; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center"><dc-import name="Ikona" icon="{{icon}}" size="{{ 24 }}" hint-size="24px,24px"></dc-import></div>
-<div style="position: absolute; left: 75px; top: 82px; width: 200px; text-align: center">
+<div style="position: absolute; left: 155px; top: 206px; width: 40px; height: 40px; border-radius: 20px; background: {{badge}}; color: {{badgeInk}}; display: flex; align-items: center; justify-content: center"><dc-import name="Ikona" icon="{{icon}}" size="{{ 24 }}" hint-size="24px,24px"></dc-import></div>
+<div style="position: absolute; left: 75px; top: 82px; width: 200px; text-align: center; color: {{mainInk}}">
 <div style="font: 600 40px/50px Outfit, sans-serif; display: flex; justify-content: center; align-items: baseline; gap: 6px; white-space: nowrap"><sc-if value="{{hasH}}" hint-placeholder-val="{{ true }}"><span>{{h}}<span style="font-size: 19px"> h</span></span></sc-if><sc-if value="{{hasM}}" hint-placeholder-val="{{ true }}"><span>{{m}}<span style="font-size: 19px"> min</span></span></sc-if></div>
-<div style="font-size: 15px; font-weight: 600; line-height: 22px; color: var(--muted)">{{sub}}</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 22px; color: {{subInk}}">{{sub}}</div>
 </div>
 </div>
 </x-dc>
@@ -52,12 +57,13 @@ class Component extends DCLogic {
     const p = this.props, none = () => {};
     const d = p.data ?? { mins: [450, 340, 70, 45, 50, 60], cap: 1440, total: 1015, sub: 'z 24 h', sun: [466, 933], now: 1066, icon: 'sen' };
     // Łuki leżą jeden na drugim: wcześniejszy przykrywa początek następnego, więc złącza są gładkie.
+    const ids = d.ids ?? ['sen', 'praca', 'rozwoj', 'sport', 'regen', 'obow'];
     let sum = 0;
     const s = d.mins.map((m) => { const from = sum / d.cap; sum += m; return m ? arc(BIG, sum / d.cap, from) : NONE; });
     const [rise, set] = d.sun ?? [], [nowX, nowY] = d.now == null ? ['-99', '-99'] : pt(SKY, d.now / 1440).split(' ');
-    return {
-      ...split(d.total), sub: d.sub, icon: d.icon, label: d.label ?? 'Wpisany czas', track: arc(BIG, 1),
-      s0: s[0], s1: s[1], s2: s[2], s3: s[3], s4: s[4], s5: s[5], nowX, nowY,
+    return { badge: (p.data ?? {}).tone ? 'var(--cat-' + p.data.tone + ')' : 'var(--ink)', badgeInk: !(p.data ?? {}).tone ? 'var(--bg)' : 'var(--ink-' + p.data.tone + ', var(--action-ink))',
+      ...split(d.total), full: d.full ? '1' : '0', dial: d.tone ? 'color-mix(in srgb, var(--cat-' + d.tone + ') var(--goal-on-' + d.tone + ', var(--goal-on)), var(--card))' : 'var(--done)', subInk: d.full ? 'inherit' : 'var(--muted)', mainInk: d.full && !d.tone ? 'var(--done-ink)' : 'var(--ink)', sub: d.sub, icon: d.icon, label: d.label ?? 'Wpisany czas', track: arc(BIG, 1),
+      ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((k) => [['s' + k, s[k] ?? NONE], ['c' + k, 'var(--cat-' + (ids[k] ?? 'sen') + ')']])), nowX, nowY,
       light: d.sun ? arc(SKY, set / 1440 - 0.013, rise / 1440 + 0.013) : NONE,
       night1: d.sun ? arc(SKY, rise / 1440 - 0.004) : NONE, night2: d.sun ? arc(SKY, 1, set / 1440 + 0.004) : NONE
     };

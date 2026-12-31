@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wybór koloru</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="radiogroup" aria-label="Kolor" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; justify-items: center"><sc-for list="{{items}}" as="i" hint-placeholder-count="10"><button type="button" role="radio" aria-checked="{{i.on}}" aria-label="{{i.name}}" disabled="{{i.off}}" onClick="{{i.pick}}" style="opacity: {{i.fade}}; width: 50px; height: 50px; box-sizing: border-box; padding: 4px; border: {{i.border}}; border-radius: 25px; background: transparent; cursor: pointer"><span style="width: 100%; height: 100%; border-radius: 50%; background: {{i.c}}; color: {{i.ink}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{i.on}}" hint-placeholder-val="{{ false }}"><dc-import name="Ikona" icon="check" size="{{ 18 }}" weight="{{ 3 }}" hint-size="18px,18px"></dc-import></sc-if><sc-if value="{{i.x}}" hint-placeholder-val="{{ false }}"><dc-import name="Ikona" icon="x" size="{{ 16 }}" hint-size="16px,16px"></dc-import></sc-if></span></button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":108}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const active = this.state?.v ?? p.active ?? 'roz';
+    return { items: [['sliwka', 'Śliwka'], ['bursztyn', 'Bursztyn'], ['lawenda', 'Lawenda'], ['koral', 'Koral'], ['szalwia', 'Szałwia'], ['piasek', 'Piasek'], ['roz', 'Róż'], ['blekit', 'Błękit'], ['oliwka', 'Oliwka'], ['grafit', 'Grafit']].map(([id, name]) => ({ off: !!p.taken?.[id] && id !== active, fade: p.taken?.[id] && id !== active ? '.3' : '1', x: !!p.taken?.[id] && id !== active, name: name + (p.taken?.[id] && id !== active ? ', zajęty: ' + p.taken[id] : ''), c: 'var(--c-' + id + ')', ink: id === 'sliwka' ? 'var(--senink)' : 'var(--action-ink)', on: id === active, border: id === active ? '2px solid var(--ink)' : '2px solid transparent', pick: () => { this.setState({ v: id }); (p.onPick ?? none)(id); } })) };
+  }
+}
+</script>
+</body>
+</html>

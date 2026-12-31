@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Specyfikacja Chrono, 04 Reguły</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="czas-light" style="width: 1226px; min-height: 2021px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Reguły</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Liczenie, wygląd i zachowanie. Obowiązują w całej aplikacji.</p>
+</header>
+<div class="spec dwie">
+<ul>
+<li><strong>Plan okresu:</strong> dzień <code>plan</code>, tydzień <code>plan × dni</code>, miesiąc i rok <code>plan × dni / 7 × liczba dni okresu</code>.</li>
+<li><strong>Miesiąc i rok</strong> pokazują pełne godziny. Poniżej godziny zostają minuty.</li>
+<li><strong>Duży zegar:</strong> 24 h, 168 h, godziny miesiąca albo roku. Kolejność łuków jest stała: sześć kategorii na start (sen, praca, rozwój, sport, regeneracja, obowiązki), potem własne w kolejności dodania. Priorytet jej nie zmienia. Wcześniejszy łuk przykrywa początek następnego.</li>
+<li><strong>Pasek doby:</strong> tylko w widoku dnia. Kropka i ikona słońca albo księżyca tylko dziś. Wschód i zachód liczy <code>sunTimes(data, miejsce)</code>.</li>
+<li><strong>Miejsce:</strong> domyślnie Warszawa, do zmiany w Wygląd i kalendarz: lista miast (<code>CITIES</code>) albo lokalizacja telefonu. O zgodę pytaj dopiero po włączeniu przełącznika, nigdy przy starcie. Zapisz współrzędne zaokrąglone do 0,1 stopnia, tylko na telefonie. Odczytaj je ponownie przy otwarciu aplikacji, najwyżej raz dziennie. Po odmowie przełącznik wraca, a zostaje ostatnie miasto. Gdy słońce nie wschodzi albo nie zachodzi (daleka północ), pokaż cały pasek jako noc albo dzień.</li>
+<li><strong>Mały zegar</strong> zapełnia się do 100% i dalej się nie przepełnia.</li>
+<li><strong>Bez limitu doby:</strong> kilka rzeczy można robić naraz i każda liczy się w całości, więc dzień i plan mogą mieć ponad 24 h. Żadnych ostrzeżeń ani blokad. Podpis zegara do 24 h to „z 24 h", od 24 h „cała doba". Zegar i <code>PasekDoby</code> są wtedy pełne, a kategorie dzielą je proporcjonalnie (<code>cap = max(okres, suma)</code>). Tak samo w tygodniu, miesiącu i roku. Wpisy się nie łączą i nic nie jest odejmowane.</li>
+<li><strong>Typ kategorii:</strong> <code>czas</code> (sama długość, domyślnie) albo <code>od-do</code> (godzina początku i końca, na start tylko Sen). Zmienia się w Planie, w rozwiniętym wierszu: „Wpisuję: Długość / Od–do" (<code>PlanTyp</code>). Formularz pyta tylko o pola swojego typu: długość i dzień albo „Od", „Do" i dzień zakończenia (<code>WpisOdDo</code>, <code>PoleOdDo</code>). Zmiana typu nie rusza starych wpisów, a edycja otwiera wpis w tym typie, w którym powstał. Godziny podpowiadają się z ostatniego wpisu tej kategorii, dla snu na początek 23:00–7:00.</li>
+<li><strong>Własne kategorie:</strong> najwyżej 10 razem z ukrytymi (<code>MAX_CATS</code>), bo tyle jest kolorów. Ekran <code>NowaKategoria</code>: podgląd zegara na żywo, nazwa, kolor (<code>WyborKoloru</code>), ikona (<code>WyborIkony</code>), sposób wpisywania, plan i dni w tygodniu. Wymagana jest tylko nazwa. Reszta ma wartości na start: pierwszy wolny kolor i ikona, długość, 1 h, 7 dni. Kolory i ikony zajęte przez inne kategorie są nieaktywne, a czytnik ekranu mówi, przez którą. Błędy: „Wpisz nazwę.", „Masz już kategorię o tej nazwie.". Przy limicie toast „Masz już 10 kategorii. Usuń którąś, żeby dodać nową". Nowa kategoria trafia na koniec kolejności. Kategorie na start edytuje się i usuwa tak samo.</li>
+<li><strong>Kolor kategorii w kodzie:</strong> paleta to <code>--c-*</code>. Na głównym elemencie aplikacji ustaw dla każdej kategorii <code>--cat-&lt;id&gt;</code>, <code>--ink-&lt;id&gt;</code>, <code>--goal-&lt;id&gt;</code>, <code>--goal-on-&lt;id&gt;</code> i <code>--accent-&lt;id&gt;</code> (wzór w <code>look</code>). Śliwka jest ciemna, więc ma własne wartości z końcówką <code>-sliwka</code> i jasną ikonę. Komponenty dostają <code>cat</code> (kolor) i osobno <code>icon</code>.</li>
+<li><strong>Usuwanie kategorii</strong> (<code>UsunKategorie</code>): z ekranu edycji. Gdy ma wpisy, do wyboru jest ukrycie (wyróżnione), przeniesienie wpisów i stałych wpisów do innej kategorii albo usunięcie razem z nimi. Bez wpisów samo potwierdzenie. Wszystko w jednej transakcji. Ostatniej widocznej kategorii nie da się usunąć ani ukryć.</li>
+<li><strong>Podpowiedzi nazw</strong> dla własnej kategorii to trzy ostatnio użyte nazwy z 30 dni, a zanim powstaną, nazwa kategorii.</li>
+<li><strong>Wpis przez północ</strong> (<code>OdDoWieczor</code>, <code>OdDoRano</code>): gdy „od" jest późniejsze niż „do", wpis zaczął się dzień wcześniej. Nie pytaj o datę początku. Zapisz go raz, w dniu zakończenia, z <code>from</code> i <code>to</code> w minutach. Dziel dopiero przy liczeniu i wyświetlaniu: pierwszy dzień dostaje <code>1440 − from</code>, drugi <code>to</code>. Widać go w obu dniach, z dopiskiem „od 23:00" i „do 7:00". Edycja i usunięcie dowolnej części dotyczą całego wpisu. Równe godziny to błąd. W noc zmiany czasu licz prawdziwą długość. Stały wpis może mieć <code>from</code> i <code>to</code>, wtedy sen dodaje się jednym dotknięciem.</li>
+<li><strong>Pełna doba</strong> (<code>PelnaDoba</code>): gdy suma okresu osiągnie jego długość (24 h, 168 h i dalej), środek dużego zegara płynnie zmienia kolor na <code>--done</code> w czasie <code>--move</code>, a podpis na „cała doba", „cały tydzień", „cały miesiąc" albo „cały rok". Bez okienek, dźwięku i punktów. Tekst na tarczy ma wtedy kolor <code>--done-ink</code>. W <code>PasekDni</code> pełny dzień ma po prostu pełne kółko.</li>
+<li><strong>Cel osiągnięty</strong> (<code>CeleOsiagniete</code>, <code>CelKategorii</code>): gdy czas kategorii jest równy planowi albo większy, tarcza jej zegara, małego i dużego w podglądzie, wypełnia się jasnym odcieniem tej kategorii: <code>color-mix(kolor kategorii --goal, --card)</code>, dla snu <code>--goal-sen</code>. Duży zegar w podglądzie stoi na kolorowym tle, więc ma mocniejsze <code>--goal-on</code> i <code>--goal-on-sen</code>. Drugi tekst na tarczy ma kolor <code>--ink</code>. Po przekroczeniu nic więcej się nie zmienia. Granat <code>--done</code> jest zarezerwowany dla pełnej doby.</li>
+<li><strong>Czas zero:</strong> błąd „Wpisz, ile to trwało." Godziny do 24, minuty do 59, jeden wpis najwyżej 24 h.</li>
+<li><strong>Zapis czasu:</strong> „1 h 10 min", „45 min", „8 h". Nigdy samo „1 h 10".</li>
+<li><strong>Strzałki przy dużym zegarze</strong> stoją nieruchomo nad przesuwaną treścią, w tym samym miejscu dla dnia, tygodnia, miesiąca i roku.</li>
+<li><strong>Header</strong> (<code>HeaderAplikacji</code>): po lewej miejsce na cofanie, na środku logo, po prawej konto. Lewa strona jest pusta, gdy nie ma dokąd wracać. W podglądzie kategorii i na ekranach ustawień i konta stoi tam zwykła strzałka. Poza Przeglądem w miejscu logo stoi tytuł zakładki. Stany konta: ikona osoby bez logowania, inicjał, zdjęcie z Google, Apple albo Facebooka. Gdy zdjęcie się nie wczyta, pokaż inicjał. W etapie 1 zamiast konta koło zębate.</li>
+<li><strong>Data i zakres</strong> (<code>NawigacjaDaty</code>) stoją nad dużym zegarem, tak samo na ekranie głównym i w podglądzie kategorii. Wybór zakresu otwiera się w tym samym miejscu.</li>
+<li><strong>Kolor w podglądzie kategorii</strong> (wzór w <code>accent</code>): warstwa pod treścią w kolorze kategorii, od góry ekranu, gaśnie pod nazwą. Przewija się z treścią, przy zmianie kategorii kolor przechodzi w 420 ms, na ekranie głównym jej nie ma. Drugorzędny tekst jest wtedy ciemniejszy (w ciemnym motywie jaśniejszy). Siła z <code>--accent</code>, dla snu <code>--accent-sen</code>, drugi tekst z <code>--muted-on</code>. </li>
+<li><strong>Dolne menu:</strong> Przegląd, Dziennik, plus, Plan, Znajomi (<code>MenuDolne</code>). Zawsze widoczne na dole. Znajomi to na razie ekran „Wkrótce".</li>
+<li><strong>Zamiana zegarów:</strong> 420 ms, <code>cubic-bezier(.22,.8,.3,1)</code>, tylko <code>transform</code> i <code>opacity</code>. Mały i duży zegar zamieniają się miejscami, a zegar całego dnia wlatuje w strzałkę cofania (<code>playGhost</code>) i przy powrocie z niej wyrasta. Każdy zegar rusza z miejsca drugiego (technika FLIP, wzór w <code>playFlip</code>). Szczegóły pojawiają się po 160 ms. Przy <code>prefers-reduced-motion</code> samo przenikanie. Po powrocie wraca pozycja przewinięcia.</li>
+<li><strong>Pasek dni:</strong> tydzień zaczyna się w dniu z ustawień. Kółko to suma wpisów z 24 h. Dni w przyszłości są nieaktywne. Zmiana tygodnia zostawia ten sam dzień tygodnia, ale nigdy nie wchodzi w przyszłość.</li>
+<li><strong>Swipe:</strong> próg 28% szerokości albo szybki ruch, poniżej wraca. Pionowe przewijanie ma działać normalnie.</li>
+<li><strong>Ukryta kategoria</strong> znika z formularza, a w Planie przechodzi na dół, do „Ukryte". Na zegarach zostaje w dniach, w których ma wpisy.</li>
+<li><strong>Dodawanie w podglądzie kategorii:</strong> tylko plusem w menu, formularz otwiera się z tą kategorią.</li>
+<li><strong>Stałe wpisy w formularzu:</strong> dotknięcie dodaje wpis do dnia ustawionego w formularzu i zamyka go. Widać je tylko przy dodawaniu i tylko gdy są zapisane.</li>
+<li><strong>Stałe wpisy w ustawieniach:</strong> plus dodaje do dzisiaj, „Wstaw stałe wpisy" wypełnia oglądany pusty dzień.</li>
+<li><strong>Kopia zapasowa:</strong> jeden plik JSON z numerem wersji. Najpierw sprawdź plik, potem pokaż datę i liczbę wpisów i zapytaj, czy zastąpić dane. Zamiana w jednej transakcji: albo wszystko, albo nic.</li>
+<li><strong>Usuwanie wpisu:</strong> od razu, bez pytania. Toast z „Cofnij" przez 6 sekund przywraca wpis na to samo miejsce. Pytanie zostaje tylko przy usuwaniu wszystkich danych, konta i przy zastępowaniu danych kopią.</li>
+<li><strong>Nieudany zapis:</strong> formularz zostaje otwarty z wpisanym tekstem.</li>
+<li><strong>Nowa wersja:</strong> włącza się sama przy następnym otwarciu. Informacja jest tylko w Ustawieniach, bez okienek.</li>
+<li><strong>Klawiatura:</strong> aktywne pole przewija się nad przyklejony przycisk „Dodaj". Pola czasu mają <code>inputmode="numeric"</code>. Uwzględnij <code>visualViewport</code>.</li>
+<li><strong>Trwałość danych:</strong> po pierwszym wpisie wywołaj <code>navigator.storage.persist()</code>.</li>
+<li><strong>Teksty</strong> przepisuj z projektu bez zmian.</li>
+</ul>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":2021}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ Next.js here is newer than most training data: before using a Next API, read its
 
 - `design/CHRONO.md`: product spec (screens, data, rules, accessibility). Where it names a different stack (Vite, Dexie, CSS Modules) or Polish ids, this file wins.
 - `design/chrono-tokens.css` → `frontend/src/app/globals.css`, with shadcn names and English category names (`sleep`, `work`, `growth`, `sport`, `recovery`, `chores`).
-- `design/<Name>.dc.html` = one React component (same name, similar props); `DS01`–`DS08` = design-system pages; `Main.dc.html` = the whole app. In them `{{x}}` comes from `renderVals()`, `<sc-if>`/`<sc-for>` are if/loop, `<dc-import name="X">` is component X, `on-press` is `onPress`. Don't port `support.js`, sample data (`TODAY`, `sample`), demo state (`SHOWN`, `stan`) or the `pora`/`drag` props.
+- `design/<Name>.dc.html` = one React component (same name, similar props); `DS01`–`DS13` = design-system pages (`DS09`–`DS11` are future screens, not stage 1, except `WyborIkony` and `WyborKoloru` from `DS10`); `Dok…` pages = the spec for people, `Spec…` pages = `CHRONO.md` on screen (read the file); `Main.dc.html` = the whole app. In them `{{x}}` comes from `renderVals()`, `<sc-if>`/`<sc-for>` are if/loop, `<dc-import name="X">` is component X, `on-press` is `onPress`. Don't port `support.js`, sample data (`TODAY`, `sample`), demo state (`SHOWN`, `stan`) or the `pora`/`drag` props.
 - UI text is copied from the design word for word (`pl`), with an `en` translation.
 
 ## Quality gate
@@ -27,17 +27,26 @@ Next.js here is newer than most training data: before using a Next API, read its
 ## Code style
 
 - Smallest complete change: reuse an existing component, hook or helper before writing a new one; no abstractions, options or "for later" code nobody asked for.
-- Comments only for the *why* the code can't show. A known shortcut gets `// shortcut: <limit>, <when to upgrade>`.
+- Comments only for the *why* the code can't show; no design-file pointers or summaries of what the code does. A known shortcut gets `// shortcut: <limit>, <when to upgrade>`.
 - Named exports with arrow functions: `export const Name = ({ … }: NameProps) => …`. Default exports only where Next requires them (`page.tsx`, `layout.tsx`, `manifest.ts`, configs).
 - Props types are named `<ComponentName>Props` and live in `types.ts`. Always `type`, never `interface`; `import type` for type-only imports.
 - `"use client"` only where needed.
-- Build UI from `components/common` primitives before native elements: `ui/` `Button` (`default`, `secondary`, `ghost`, `destructive`, `card`, `soft`; sizes `default`, `icon`, `icon-lg`), `Badge`, `Alert`, `Skeleton`, `Sheet`, `AlertDialog`, `Toaster` (call `toast.success()` from `sonner`), `Separator`; `inputs/` `Input`, `Textarea`, `NativeSelect`, `RadioGroup`, `Suggestions`; `forms/` `Field`/`FieldSet`/`FieldLegend`/`FieldLabel`/`FieldError`, `Label`. Category UI (`CategoryMark`, `CategoryPill`, `CategoryPicker`, icons and colours) is in `components/category/`, the clocks (`ClockBig` with the day band, `ClockSmall`) in `components/clock/`, the − value + control is `inputs/` `Stepper`; add new ones with the shadcn CLI (`components.json`), into the same `common/{ui,inputs,forms}/<name>/` layout. They use the shadcn style `export { Name }` and theme tokens (`bg-primary`, `text-muted-foreground`, `bg-card`, `text-destructive`, …) from `globals.css`, never raw palette colours.
+- Build UI from `components/common` primitives before native elements: `ui/` `Button` (`default`, `secondary`, `ghost`, `destructive`, `card`, `soft`; sizes `default`, `icon`, `icon-lg`), `Badge`, `Alert`, `Skeleton`, `Sheet`, `AlertDialog`, `Toaster` (call `toast.success()` from `sonner`), `Separator`; `inputs/` `Input`, `Textarea`, `NativeSelect`, `RadioGroup`, `Switch`, `Suggestions`; `forms/` `Field`/`FieldSet`/`FieldLegend`/`FieldLabel`/`FieldError`, `Label`. Category UI (`CategoryMark`, `CategoryPill`, `CategoryPicker`, icons and colours) is in `components/category/`, the clocks (`ClockBig` with the day band, `ClockSmall`) in `components/clock/`, the − value + control is `inputs/` `Stepper`; add new ones with the shadcn CLI (`components.json`), into the same `common/{ui,inputs,forms}/<name>/` layout. They use the shadcn style `export { Name }` and theme tokens (`bg-primary`, `text-muted-foreground`, `bg-card`, `text-destructive`, …) from `globals.css`, never raw palette colours.
 - Class names are merged with `cn()` (`@utils/helpers/cn`); components that take `className` pass it last.
+- No hand-typed values in classes:
+  - sizes, spacing, positions, line heights: the scale (`h-22`, `gap-0.75`, `leading-5.75`; 1 step = 4 px), never `h-[88px]`; inside `calc()` / `max()` / grid templates use `--spacing(n)`, not px;
+  - font sizes: `rem` tokens from `globals.css` (`text-2xs` 11, `text-note` 13, `text-body` 15, `text-unit` 19, `text-title` 28, `text-clock` 40, plus Tailwind's `text-xs`…), never `text-[15px]` (px blocks font zoom);
+  - radii: `rounded-full` when it is half the height, else `rounded-field` / `row` / `card` / `tile` or Tailwind's; shadows: `shadow-card` / `lift` / `thumb`, `ring-*`; numbers Tailwind takes as-is (`duration-420`, `border-7`, `underline-offset-3`) without brackets;
+  - a new design value becomes a token in `@theme`, not a bracket. Brackets stay for percentages, `env()` and grid templates.
 - Icons: `lucide-react`.
 - Mobile first: design for a ~390 px phone, `max-w-md` column, touch targets ≥ 44 px, respect `env(safe-area-inset-*)`. Larger screens come later.
 - Accessibility: buttons have `type`, inputs have a visible `<label>`, icon-only buttons have `aria-label`, decorative glyphs `aria-hidden`, errors `role="alert"`.
-- No hardcoded UI text: every string comes from next-intl (`useTranslations("<namespace>.<section>")`), in both `en` and `pl`. Dates and times format with `useLocale()`.
-- Theme: light and dark via next-themes (`.dark` on `<html>`); every colour is a token with a value in both `:root` and `.dark` in `globals.css`.
+- No hardcoded UI text: every string comes from next-intl (`useTranslations("<namespace>.<section>")`), in both `en` and `pl`.
+- Theme: light and dark via next-themes (`.dark` on `<html>`); every colour is a token with a value in both `:root` and `.dark` in `globals.css`. `@theme inline` emits no `--color-*` variables: inline styles read the raw tokens (`var(--cat-${id})`, `var(--foreground)`), and a token is a value, not a `var()` alias of another one (Turbopack dropped `--cat-sleep: var(--sleep)`).
+- Dates and times: `new Intl.DateTimeFormat(useLocale(), …)`, never next-intl's `useFormatter` (no global time zone, it logs errors).
+- Every fire-and-forget `mutate()` gets `onError` with a toast (`errors.unexpected`), or a failure vanishes silently after the optimistic update; `mutateAsync` in a form shows the error in the form instead.
+- A new field on a persisted type (settings, entries…) is read with a default (see `services/settings/index.ts`): phones hold the old shape in localStorage until the refetch. Never bust the cache for it, that drops the queued offline changes.
+- An effect that calls a browser API (geolocation, storage, network) has dependencies and a guard against repeats: screens re-render every minute.
 
 ## File layout
 
@@ -60,12 +69,12 @@ Sub-parts of a component are nested folders (`entrySheet/form/`), named `<Parent
 | `app/` | `[locale]/` holds the routes: `layout.tsx` (html, fonts, metadata, `generateStaticParams`), `providers.tsx` (ThemeProvider, NextIntlClientProvider, QueryClient), one folder per route. `manifest.ts`, `apple-icon.png`, `globals.css` (theme tokens) sit in `app/`. Never name a folder `pages`. |
 | `components/common/{ui,inputs,forms}/<name>/` | Generic, resource-agnostic primitives (shadcn). `common/page/types.ts`: `PageProps` (`params: Promise<{ locale }>`). |
 | `components/header/` | Logo and the account link (`/account`). |
-| `components/<screen>/` | Screen UI, e.g. `today/` (`categoryCard/`, `heading/` with the range picker, `skeleton/`; the range is in the URL, `?range=week&offset=-1`), `entries/` (`row/`, `menu/`), `plan/` (`row/`), `account/` (`days/`, `section/`, `back/`; theme, language, week start, days per week, CSV export). Shared across screens: `entrySheet/` (the add / edit sheet with its form and toasts; a screen holds its `EntrySheetState`), `bottomNav/` (one item per existing screen), `emptyDay/`, `category/`, `clock/`, `serviceWorker/` (registers `public/sw.js`). |
+| `components/<screen>/` | Screen UI, e.g. `today/` (`categoryCard/`, `heading/` with the range picker, `preview/` the category preview with `chart/` and `tile/`, `skeleton/`; the range and the open category are in the URL, `?range=week&offset=-1&cat=work`), `entries/` (`row/`, `menu/`), `plan/` (`row/`), `account/` (Ustawienia: `row/`, `section/`, `back/` and one folder per panel: `categories/` days a week and hiding, `look/` theme, language, week start, `saved/` saved (regular) entries, `data/` CSV export, JSON backup save / load, delete all entries, `help/`, `install/`), `people/` (Znajomi, "coming soon"), `start/` (first-run plan, shown by `today/` until `settings.startDone`). Shared across screens: `entrySheet/` (the add / edit sheet with its form and toasts; a screen holds its `EntrySheetState`), `bottomNav/` (one item per existing screen), `emptyDay/`, `category/`, `clock/`, `serviceWorker/` (registers `public/sw.js`), `queuedErrors/` (toast when a change queued offline fails later). |
 | `forms/<resource>/` | Form logic split from the component: `schema.ts` (zod, error keys as messages), `consts.ts` (defaults), `types.ts`, `index.ts` (`useXForm`, react-hook-form + `zodResolver`). The zod schema mirrors the backend one by hand. |
-| `hooks/<domain>/<useName>/` | One hook per folder: `time/useNow` (ticks every minute), `time/useDayLabel` ("Today, December 31"), `time/useRangeLabel` (heading and sub of a day / week / month / year), `errors/useErrorMessage`. |
+| `hooks/<domain>/<useName>/` | One hook per folder: `time/useNow` (ticks every minute), `time/useDayLabel` ("Today, December 31"), `time/useRangeLabel` (heading and sub of a day / week / month / year), `errors/useErrorMessage`, `entries/useRemoveEntry` (delete at once, toast with Undo for 6 s), `entries/useAddSaved` (saved entries into a day), `entries/useEntryActions` (the entry menu's repeat and keep), `place/usePlace` (city or phone location for the sun times, kept only in localStorage), `app/useNewVersion` (compares with `/version.json`, shown only in Ustawienia). |
 | `i18n/` | `routing.ts` (`en`/`pl`, `localePrefix: "never"`: the locale comes from the `NEXT_LOCALE` cookie or `Accept-Language`, never the URL), `navigation.ts`, `request.ts`, `consts.ts` (`NAMESPACES`), `<locale>/<namespace>.json`: `common`, `errors`, `header`, `entrySheet`, one per screen (`today`, `entries`, `plan`, `account`). `src/proxy.ts` is the next-intl middleware. |
 | `services/<resource>/` | One TanStack Query hook per file: `index.ts` (list), `create.ts`, `update.ts`, `delete.ts`, plus `types.ts`, `consts.ts` (query and mutation keys). A mutation hook only names its `mutationKey`; its options live in `defaults.ts` (`set<Resource>MutationDefaults`, registered in `providers.tsx`): optimistic update, rollback, invalidate, one `scope` so queued changes run in order. |
-| `utils/helpers/<name>/` | Small helpers (`api`, `cn`, `getFieldErrors`, `generateStaticParams`, `localDate`, `formatMinutes`, `period`, `periodPlan`, `wholeHours`, `arc`, `sunTimes`, `minutesByCategory`, `mergeSettings`, `toCsv`). |
+| `utils/helpers/<name>/` | Small helpers (`api`, `cn`, `getFieldErrors`, `generateStaticParams`, `localDate`, `formatMinutes`, `period`, `periodPlan`, `wholeHours`, `arc`, `sunTimes` (with `CITIES`), `minutesByCategory`, `mergeSettings`, `toCsv`, `readBackup`, `categoryStats`). |
 | `utils/types/` | Cross-cutting types (`Children`). |
 
 - The browser calls the backend only through `api()` (`@utils/helpers/api`), which hits `/api/*`; `next.config.ts` rewrites that to `BACKEND_URL` (default `http://localhost:4000`). Same origin, so no CORS.
@@ -81,14 +90,14 @@ Sub-parts of a component are nested folders (`entrySheet/form/`), named `<Parent
 | --- | --- |
 | `app.ts` | Express app: `helmet`, `express.json()`, routers under `/api/<resource>`, `errorHandler` last. |
 | `index.ts` | Env check, migrations on start, listen, graceful shutdown. |
-| `db/` | `schema.ts` (Drizzle tables), `index.ts` (`db`), `fixtures.ts` + `seed.ts` (`pnpm --dir backend db:seed`). |
+| `db/` | `schema.ts` (Drizzle tables: `entries`, `saved_entries`, `settings`), `index.ts` (`db`), `fixtures.ts` + `seed.ts` (`pnpm --dir backend db:seed`). |
 | `routes/<resource>/` | `index.ts` (Router), `schemas.ts` (zod), `index.test.ts`. |
 | `utils/middleware/<name>/` | Express middleware, e.g. `errorHandler`. |
 | `utils/consts/errors/` | Stable error keys. |
 | `utils/consts/categories/` | The six category ids, mirrored in `frontend/src/services/entries/consts.ts`. |
 | `utils/consts/settings/` | `Settings` and `DEFAULT_SETTINGS` (one row for now), mirrored in `frontend/src/services/settings/types.ts`. |
 
-- Validate every input (body, query, params) with zod `.parse()` at the top of the handler. Express 5 forwards the thrown `ZodError` to `errorHandler`, which answers `400 { errors: { field: [keys] } }`. Other errors: `{ error: key }` (404 `entryNotFound`, 500 `unexpected`).
+- Validate every input (body, query, params) with zod `.parse()` at the top of the handler, including what the database would reject (unique ids in a list), so bad input is a 400, never a 500. Express 5 forwards the thrown `ZodError` to `errorHandler`, which answers `400 { errors: { field: [keys] } }`. Other errors: `{ error: key }` (404 `entryNotFound`, 500 `unexpected`).
 - Error messages are stable camelCase keys from `utils/consts/errors` (`nameRequired`), never prose. Adding a key means adding it to `frontend/src/i18n/{en,pl}/errors.json` too.
 - An entry is minutes on a local day: `date` is Postgres `date`, sent as `YYYY-MM-DD` and made on the phone with `toLocalDate()`, never `toISOString()` (the UTC day is wrong late in the evening). Other timestamps are `timestamptz`, sent as ISO strings.
 - Schema change: edit `db/schema.ts`, then `pnpm --dir backend db:generate` (commit the SQL in `drizzle/`). Migrations run on server start and in tests.

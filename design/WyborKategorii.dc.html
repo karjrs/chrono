@@ -14,7 +14,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div role="group" aria-label="Kategoria" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{items}}" as="c" hint-placeholder-count="6"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height: 72px; padding: 0; border: 0; border-radius: 20px; background: {{c.bg}}; color: {{c.ink}}; font: 700 13px/18px Manrope, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer"><span style="color: {{c.glyph}}"><dc-import name="Ikona" icon="{{c.id}}" size="{{ 20 }}" hint-size="20px,20px"></dc-import></span>{{c.name}}</button></sc-for></div>
+<div role="group" aria-label="Kategoria" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{items}}" as="c" hint-placeholder-count="6"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height: 72px; padding: 0; border: 0; border-radius: 20px; background: {{c.bg}}; color: {{c.ink}}; font: 700 13px/18px Manrope, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer"><span style="color: {{c.glyph}}"><dc-import name="Ikona" icon="{{c.icon}}" size="{{ 20 }}" hint-size="20px,20px"></dc-import></span>{{c.name}}</button></sc-for></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":152}}'>
 class Component extends DCLogic {
@@ -22,7 +22,7 @@ class Component extends DCLogic {
     const p = this.props, none = () => {};
     const active = p.active ?? 'sport';
     const list = p.items ?? [['sen', 'Sen'], ['praca', 'Praca'], ['rozwoj', 'Rozwój'], ['sport', 'Sport'], ['regen', 'Regeneracja'], ['obow', 'Obowiązki']].map(([id, name]) => ({ id, name }));
-    return { items: list.map(({ id, name }) => { const on = id === active; return { id, name, on, bg: on ? 'var(--sel)' : 'var(--card)', ink: on ? 'var(--selink)' : 'var(--ink)', glyph: on ? 'var(--selink)' : 'var(--cat-' + id + ')', pick: () => (p.onPick ?? none)(id) }; }) };
+    return { items: list.map(({ id, name, icon = id }) => { const on = id === active; return { id, icon, name, on, bg: on ? 'var(--sel)' : 'var(--card)', ink: on ? 'var(--selink)' : 'var(--ink)', glyph: on ? 'var(--selink)' : 'var(--cat-' + id + ')', pick: () => (p.onPick ?? none)(id) }; }) };
   }
 }
 </script>

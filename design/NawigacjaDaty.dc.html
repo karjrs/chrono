@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Data ze strzałkami</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="padding: 0 max(0px, calc((100% - 302px) / 2)); display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><span><sc-if value="{{arrows}}" hint-placeholder-val="{{ true }}"><dc-import name="PrzyciskOkragly" kind="clear" icon="left" glyph="{{ 18 }}" label="{{backLabel}}" tab="{{tab}}" on-press="{{back}}" hint-size="44px,44px"></dc-import></sc-if></span><dc-import name="NaglowekEkranu" heading="{{heading}}" sub="{{sub}}" tab="{{tab}}" on-press="{{press}}" hint-size="100%,48px"></dc-import><span><sc-if value="{{arrows}}" hint-placeholder-val="{{ true }}"><dc-import name="PrzyciskOkragly" kind="clear" icon="right" glyph="{{ 18 }}" label="{{nextLabel}}" disabled="{{end}}" tab="{{tab}}" on-press="{{next}}" hint-size="44px,44px"></dc-import></sc-if></span></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":48}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    return { arrows: p.arrows ?? true, heading: p.heading ?? 'Dziś', sub: p.sub ?? 'Czwartek, 31 grudnia', tab: p.tab ?? 0, press: p.onPress ?? none, back: p.onBack ?? none, next: p.onNext ?? none, end: p.end ?? false, backLabel: p.backLabel ?? 'Poprzedni dzień', nextLabel: p.nextLabel ?? 'Następny dzień' };
+  }
+}
+</script>
+</body>
+</html>

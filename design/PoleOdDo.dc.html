@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Od–do</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 10px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="PoleGodziny" label="Od" value="{{from}}" on-pick="{{onFrom}}" hint-size="100%,78px"></dc-import><dc-import name="PoleGodziny" label="Do" value="{{to}}" on-pick="{{onTo}}" hint-size="100%,78px"></dc-import></div><sc-if value="{{bad}}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13px; font-weight: 700; line-height: 18px; color: var(--danger); display: flex; align-items: center; gap: 6px"><dc-import name="Ikona" icon="alert" size="{{ 16 }}" hint-size="16px,16px"></dc-import>Początek i koniec są o tej samej godzinie.</div></sc-if><sc-if value="{{good}}" hint-placeholder-val="{{ true }}"><div aria-live="polite" style="padding: 8px 16px; border-radius: 18px; background: var(--soft); color: var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px"><span style="font: 600 20px/26px Outfit, sans-serif">{{total}}</span><span style="font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">{{split}}</span></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const d = p.data ?? { from: '23:00', to: '07:00', total: '8 h', parts: [{ day: 'Środa', time: '1 h' }, { day: 'Czwartek', time: '7 h' }] };
+    return { from: d.from, to: d.to, onFrom: d.onFrom ?? none, onTo: d.onTo ?? none, bad: !!p.error, good: !p.error, total: d.total, split: d.parts.map((x, i) => (i ? x.day.toLowerCase() : x.day) + ' ' + x.time).join(', ') };
+  }
+}
+</script>
+</body>
+</html>

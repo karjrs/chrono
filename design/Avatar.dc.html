@@ -14,14 +14,14 @@
 body{margin:0}
 </style>
 </helmet>
-<span style="width: {{box}}; height: {{box}}; border-radius: 50%; background: {{bg}}; color: {{ink}}; font: {{font}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{letter}}" hint-placeholder-val="{{ false }}"><span>{{letter}}</span></sc-if><sc-if value="{{guest}}" hint-placeholder-val="{{ true }}"><dc-import name="Ikona" icon="user" size="{{glyph}}" hint-size="20px,20px"></dc-import></sc-if></span>
+<span style="width: {{box}}; height: {{box}}; overflow: hidden; border-radius: 50%; background: {{bg}}; color: {{ink}}; font: {{font}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{photo}}" hint-placeholder-val="{{ false }}"><img src="{{photo}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><sc-if value="{{letter}}" hint-placeholder-val="{{ false }}"><span>{{letter}}</span></sc-if><sc-if value="{{guest}}" hint-placeholder-val="{{ true }}"><dc-import name="Ikona" icon="user" size="{{glyph}}" hint-size="20px,20px"></dc-import></sc-if></span>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":44,"height":44}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const size = p.size ?? 44, letter = p.letter ?? '';
-    return { letter, guest: !letter, box: size + 'px', glyph: Math.round(size * 0.5), font: '600 ' + Math.round(size * 0.42) + 'px/1 Outfit, sans-serif', bg: letter ? 'var(--sel)' : 'var(--soft)', ink: letter ? 'var(--selink)' : 'var(--ink)' };
+    const size = p.size ?? 44, photo = p.photo ?? '', letter = photo ? '' : p.letter ?? '';
+    return { photo, letter, guest: !letter && !photo, box: size + 'px', glyph: Math.round(size * 0.5), font: '600 ' + Math.round(size * 0.42) + 'px/1 Outfit, sans-serif', bg: letter ? 'var(--sel)' : 'var(--soft)', ink: letter ? 'var(--selink)' : 'var(--ink)' };
   }
 }
 </script>

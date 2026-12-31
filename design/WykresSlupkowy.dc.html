@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wykres słupkowy</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="group" aria-label="{{title}}" style="box-sizing: border-box; padding: 18px 16px 14px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif">
+<div style="margin-bottom: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span style="font-size: 15px; font-weight: 700; line-height: 20px">{{title}}</span><span aria-live="polite" style="font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">{{now}}</span></div>
+<div style="position: relative; height: 190px"><div style="position: absolute; left: 0; right: 0; bottom: {{lineAt}}; border-top: 2px dashed var(--line)"></div><div style="position: absolute; right: 0; bottom: {{lineAt}}; padding: 0 0 3px 6px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">{{planText}}</div>
+<div style="position: relative; height: 190px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><button type="button" aria-label="{{b.label}}" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="height: 190px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: {{b.font}} 13px/20px Manrope, sans-serif; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; cursor: pointer"><span style="width: 100%; max-width: 24px; height: {{b.h}}; border-radius: 8px 8px 3px 3px; background: {{color}}; opacity: {{b.op}}"></span>{{b.day}}</button></sc-for></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":262}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const d = p.data ?? { title: 'Praca', cat: 'praca', plan: 480, bars: [['Pn', 465], ['Wt', 500], ['Śr', 420], ['Cz', 340], ['Pt', 390], ['So', 0], ['Nd', 60]] };
+    const top = Math.max(d.plan, ...d.bars.map((b) => b[1])) * 1.12, on = Math.min(d.bars.length - 1, this.state?.on ?? d.on ?? 3), full = 160;
+    const fmt = (m) => [m >= 60 || !m ? Math.floor(m / 60) + ' h' : '', m % 60 ? m % 60 + ' min' : ''].filter(Boolean).join(' ');
+    return { title: d.title, color: 'var(--cat-' + d.cat + ')', now: d.bars[on][0] + ', ' + fmt(d.bars[on][1]), planText: (d.planWord ?? 'plan') + ' ' + fmt(d.plan), lineAt: 26 + full * d.plan / top + 'px',
+      bars: d.bars.map(([day, m], i) => ({ day, h: Math.max(3, full * m / top) + 'px', on: i === on, op: i === on ? '1' : '0.5', font: i === on ? '700' : '500', label: day + ', ' + fmt(m), pick: () => this.setState({ on: i }) })) };
+  }
+}
+</script>
+</body>
+</html>

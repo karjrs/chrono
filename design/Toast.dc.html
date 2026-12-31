@@ -14,14 +14,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div role="status" style="width: fit-content; min-height: 44px; box-sizing: border-box; padding: 10px 18px 10px 14px; border-radius: 22px; background: var(--toast); color: #FBF7F2; box-shadow: var(--shadow); font: 600 14px/20px Manrope, sans-serif; display: flex; align-items: center; gap: 9px"><span style="flex: none; color: {{color}}"><dc-import name="Ikona" icon="{{icon}}" size="{{ 18 }}" weight="{{ 2.4 }}" hint-size="18px,18px"></dc-import></span>{{text}}</div>
+<div role="status" style="width: fit-content; min-height: 44px; box-sizing: border-box; padding: 10px 18px 10px 14px; border-radius: 22px; background: var(--toast); color: #FBF7F2; box-shadow: var(--shadow); font: 600 14px/20px Manrope, sans-serif; display: flex; align-items: center; gap: 9px"><span style="flex: none; color: {{color}}"><dc-import name="Ikona" icon="{{icon}}" size="{{ 18 }}" weight="{{ 2.4 }}" hint-size="18px,18px"></dc-import></span><span>{{text}}</span><sc-if value="{{action}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{press}}" style="flex: none; height: 44px; margin: -10px -10px -10px 0; padding: 0 10px; border: 0; border-radius: 22px; background: transparent; color: #FBF7F2; font: 700 14px Manrope, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{action}}</button></sc-if></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":300,"height":44}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const [icon, color] = { ok: ['check', '#8ED1C8'], info: ['info', '#BDB6D2'], error: ['alert', '#F5A08A'], time: ['clock', '#E8A24C'] }[p.kind ?? 'ok'];
-    return { icon, color, text: p.text ?? 'Dodano: Bieganie, 45 min' };
+    const [icon, color] = { ok: ['check', '#8ED1C8'], info: ['info', '#BDB6D2'], error: ['alert', '#F5A08A'], time: ['clock', '#E8A24C'], undo: ['trash', '#F5A08A'] }[p.kind ?? 'ok'];
+    return { icon, color, action: p.action ?? '', press: p.onPress ?? none, text: p.text ?? 'Dodano: Bieganie, 45 min' };
   }
 }
 </script>

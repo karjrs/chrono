@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Dokumentacja Chrono, 01 Założenia</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="czas-light" style="width: 1226px; min-height: 1012px; box-sizing: border-box; padding: 56px 56px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 44px; max-width: 820px">
+<h1 style="margin: 0 0 12px; font: 600 40px/50px Outfit, sans-serif">Założenia</h1>
+<p style="margin: 0; font: 500 19px/30px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Chrono pokazuje, na co idzie czas. Działa jak licznik kalorii, tylko dla godzin: sam dopisujesz, co robiłeś, a zegary pokazują resztę.</p>
+</header>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Po co powstaje</h2><p style="margin: 0; font: 500 16px/26px Manrope, sans-serif; color: var(--ink); text-wrap: pretty">W ciągu dnia łatwo stracić z oczu, ile czasu naprawdę poszło na sen, pracę, sport czy obowiązki. Chrono zbiera to w jednym miejscu i porównuje z planem, który sam ustalasz.</p></section>
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Zasady, których się trzymamy</h2><div style="padding: 4px 20px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><div style="padding: 14px 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Narzędzie, nie strażnik</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Aplikacja pokazuje dane i nie ocenia. Nie pogania i nie wysyła powiadomień bez Twojej zgody.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Wpis w kilka sekund</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Każde pole w formularzu musi mieć powód. Stałe wpisy dodaje się jednym dotknięciem.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Jedno spojrzenie</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Najważniejsza odpowiedź jest na pierwszym ekranie, bez przewijania i bez tabel.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Dane należą do Ciebie</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Aplikacja działa bez konta i bez internetu. Dane możesz w każdej chwili wyeksportować albo usunąć.</div></div><div style="padding: 14px 0; border-top: 1px solid var(--track); display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px"><div style="font: 700 15px/24px Manrope, sans-serif">Sukces po cichu</div><div style="font: 500 15px/24px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Osiągnięty cel zmienia kolor zegara. Nie ma okienek, dźwięków ani punktów.</div></div></div></section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<figure style="margin: 0; padding: 20px 0 16px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); display: flex; flex-direction: column; align-items: center; gap: 12px"><dc-import name="DuzyZegar" data="{{v0}}" hint-size="350px,246px"></dc-import><figcaption style="padding: 0 20px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted); text-align: center">Główny zegar: cała doba i to, co już wpisane</figcaption></figure>
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Czego świadomie nie ma</h2><ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px"><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Stopera i śledzenia w tle. Czas wpisuje się ręcznie.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Punktów, serii i odznak.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Rankingów ze znajomymi.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Limitu 24 godzin. Rzeczy robione naraz liczą się w całości.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Łączenia wpisów i odejmowania przerw.</li></ul></section>
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Skąd pomysł</h2><p style="margin: 0; font: 500 16px/26px Manrope, sans-serif; color: var(--ink); text-wrap: pretty">Punktem wyjścia był licznik kalorii i zegary z deski rozdzielczej samochodu. Wygląd wyrasta z design systemu Aurely: ciepłe tło, granat, koral i spokojne kształty. Chrono jest jednak osobną aplikacją.</p></section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1012}}'>
+class Component extends DCLogic {
+  renderVals() { return {"v0": {"mins": [450, 340, 70, 45, 50, 60], "cap": 1440, "total": 1015, "sub": "z 24 h", "icon": "sen", "sun": [466, 933], "now": 1066}}; }
+}
+</script>
+</body>
+</html>

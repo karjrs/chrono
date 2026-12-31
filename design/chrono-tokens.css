@@ -1,6 +1,16 @@
 /* Tokeny Chrono: jedno źródło dla aplikacji i design systemu. */
 :root, .czas-light {
   --action: #EF7F63;
+  --c-sliwka: #5B5487;
+  --c-bursztyn: #E8A24C;
+  --c-lawenda: #9086AE;
+  --c-koral: #EF7F63;
+  --c-szalwia: #5BA39B;
+  --c-piasek: #C9B48C;
+  --c-roz: #C9798F;
+  --c-blekit: #6A9CC4;
+  --c-oliwka: #95A35E;
+  --c-grafit: #8A8F9C;
   --action-ink: #211E36;
   --cat-praca: #E8A24C;
   --cat-rozwoj: #9086AE;
@@ -9,10 +19,34 @@
   --cat-obow: #C9B48C;
   --font-display: "Outfit", sans-serif;
   --font-ui: "Manrope", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
   --radius-field: 18px;
   --radius-row: 22px;
   --radius-card: 28px;
+  --radius-bar: 16px;
+  --radius-tab: 10px;
   --radius-full: 999px;
+  --accent: .42;
+  --accent-sen: .29;
+  --move: 420ms;
+  --ease: cubic-bezier(.22,.8,.3,1);
+  --muted-on: color-mix(in srgb, var(--ink) 78%, var(--bg));
+  --done: #2E2A4A;
+  --done-ink: #FBF7F2;
+  --goal: 34%;
+  --goal-sen: 44%;
+  --goal-on: 62%;
+  --goal-on-sen: 56%;
+  --goal-sliwka: 44%;
+  --goal-on-sliwka: 56%;
+  --accent-sliwka: .29;
+  --ink-sen: var(--senink);
   --cat-sen: #5B5487;
   --bg: #FBF7F2;
   --card: #FFFFFF;
@@ -26,7 +60,8 @@
   --sel: #2E2A4A;
   --selink: #FBF7F2;
   --toast: #2E2A4A;
-  --bar: #FFFFFF;
+  --bar: #EDE4D8;
+  --tab: #FFFFFF;
   --fade: rgba(251,247,242,0);
   --night: #7D769C;
   --day: #F0DFC4;
@@ -36,6 +71,17 @@
 }
 
 .czas-dark {
+  --c-sliwka: #E6DFF2;
+  --done: #E6DFF2;
+  --done-ink: #211E36;
+  --goal: 42%;
+  --goal-sen: 36%;
+  --goal-on: 50%;
+  --goal-on-sen: 38%;
+  --goal-sliwka: 36%;
+  --goal-on-sliwka: 38%;
+  --ink-sen: var(--senink);
+  --muted-on: color-mix(in srgb, var(--ink) 78%, var(--bg));
   --cat-sen: #E6DFF2;
   --bg: #1B182D;
   --card: #28243F;
@@ -50,6 +96,7 @@
   --selink: #211E36;
   --toast: #423C63;
   --bar: #342F50;
+  --tab: #4D4772;
   --fade: rgba(27,24,45,0);
   --night: #5F578A;
   --day: #D9BE92;
@@ -84,3 +131,29 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .chrono-pulse { animation: none; }
 }
+
+/* Widoczny fokus z klawiatury, wspólny dla wszystkich komponentów. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.chrono-spin {
+  animation: chrono-spin 1s linear infinite;
+}
+
+@keyframes chrono-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrono-spin { animation-duration: 4s; }
+}
+
+.chrono-row { scrollbar-width: none; }
+.chrono-row::-webkit-scrollbar { display: none; }

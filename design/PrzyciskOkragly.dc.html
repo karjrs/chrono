@@ -25,8 +25,8 @@ class Component extends DCLogic {
       label: p.label ?? 'Dodaj aktywność', icon: p.icon ?? 'plus', press: p.onPress ?? none, tab: p.tab ?? 0,
       size: add ? '54px' : '44px', glyph: add ? 24 : p.glyph ?? 20,
       bg: { add: 'var(--action)', card: 'var(--card)', soft: 'var(--soft)', clear: 'transparent' }[kind],
-      ink: add ? 'var(--action-ink)' : 'var(--ink)', shadow: kind === 'card' ? 'var(--lift)' : 'none',
-      off: !!p.disabled, opacity: p.disabled ? '0.35' : '1'
+      ink: p.disabled && kind === 'card' ? 'var(--tick)' : add ? 'var(--action-ink)' : 'var(--ink)', shadow: kind === 'card' ? 'var(--lift)' : 'none',
+      off: !!p.disabled, opacity: p.disabled && kind !== 'card' ? '0.35' : '1'
     };
   }
 }

@@ -14,7 +14,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div class="{{theme}}" style="width: 1226px; min-height: 857px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="{{theme}}" style="width: 1226px; min-height: 1798px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
 <h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Zegary i nawigacja</h1>
 <button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
@@ -24,54 +24,85 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Duży zegar, dzień</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Łuk pokazuje wpisane godziny. Cienki pasek w środku to doba, a kropka to teraz.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Łuk pokazuje wpisane godziny. Cienki pasek w środku to doba, a kropka to teraz. Ponad 24 h zegar jest pełny, a łuki dzielą go proporcjonalnie.</div>
 </div>
-<dc-import name="DuzyZegar" data="{{v37}}" hint-size="350px,246px"></dc-import>
+<dc-import name="DuzyZegar" data="{{v41}}" hint-size="350px,246px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pełna doba</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Od 24 h środek zegara robi się granatowy (--done), w ciemnym motywie jasnofioletowy, a podpis zmienia się na „cała doba".</div>
+</div>
+<dc-import name="DuzyZegar" data="{{v42}}" hint-size="350px,246px"></dc-import>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Duży zegar, dłuższy okres</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Bez paska doby. Ikona zmienia się na kalendarz.</div>
 </div>
-<dc-import name="DuzyZegar" data="{{v38}}" hint-size="350px,246px"></dc-import>
+<dc-import name="DuzyZegar" data="{{v43}}" hint-size="350px,246px"></dc-import>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
-<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Karta kategorii</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Dwie w rzędzie, w kolejności priorytetów.</div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Cel osiągnięty</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Gdy czas dojdzie do planu, tarcza dostaje jasny odcień kategorii: --goal, dla snu --goal-sen. Granat --done jest tylko dla pełnej doby.</div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="KartaKategorii" data="{{v39}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v40}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v41}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v42}}" hint-size="100%,172px"></dc-import></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="KartaKategorii" data="{{v44}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v45}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v46}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v47}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v48}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v49}}" hint-size="100%,172px"></dc-import></div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
-<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Zmiana dnia</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Strzałki przy zegarze robią to samo co przesunięcie palcem. Na dzisiejszym dniu prawa jest wygaszona.</div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Karta kategorii</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Dwie w rzędzie, w kolejności priorytetów.</div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><dc-import name="PrzyciskOkragly" icon="left" label="Poprzedni dzień" kind="card" hint-size="44px,44px"></dc-import><dc-import name="PrzyciskOkragly" icon="right" label="Następny dzień" kind="card" disabled="{{v43}}" hint-size="44px,44px"></dc-import></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="KartaKategorii" data="{{v50}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v51}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v52}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v53}}" hint-size="100%,172px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Cofanie</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Strzałka stoi zawsze po lewej stronie headera. W podglądzie kategorii wraca do wszystkich zegarów.</div>
+</div>
+<dc-import name="HeaderAplikacji" back="left" letter="A" hint-size="100%,48px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pasek dni</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">W Dzienniku. Kółko pokazuje, ile doby jest wpisane. Przyszłe dni są nieaktywne, strzałki obok zmieniają tydzień.</div>
+</div>
+<dc-import name="PasekDni" hint-size="100%,66px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Strzałki przy zegarze</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Robią to samo co przesunięcie palcem i stoją zawsze w tym samym miejscu. Na dzisiejszym dniu prawa jest wygaszona.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><dc-import name="PrzyciskOkragly" icon="left" label="Poprzedni dzień" kind="card" hint-size="44px,44px"></dc-import><dc-import name="PrzyciskOkragly" icon="right" label="Następny dzień" kind="card" disabled="{{v54}}" hint-size="44px,44px"></dc-import></div>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Header aplikacji</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Znak, nazwa i wejście do konta z ustawieniami.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Logo albo tytuł zakładki na środku, konto po prawej. Nic więcej.</div>
 </div>
-<dc-import name="HeaderAplikacji" hint-size="100%,44px"></dc-import>
-<dc-import name="HeaderAplikacji" letter="A" hint-size="100%,44px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Niezalogowany</div><dc-import name="HeaderAplikacji" hint-size="100%,48px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Zalogowany</div><dc-import name="HeaderAplikacji" letter="A" hint-size="100%,48px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Wersja bez kont</div><dc-import name="HeaderAplikacji" plain="{{v55}}" hint-size="100%,48px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Podgląd kategorii</div><dc-import name="HeaderAplikacji" back="left" letter="A" hint-size="100%,48px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Zakładka</div><dc-import name="HeaderAplikacji" letter="A" heading="Dziennik" hint-size="100%,48px"></dc-import>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Nagłówek ekranu</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Dotknięcie rozwija zakres czasu w tym samym miejscu.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Stoi nad dużym zegarem. Dotknięcie rozwija zakres czasu w tym samym miejscu.</div>
 </div>
 <dc-import name="NaglowekEkranu" hint-size="100%,48px"></dc-import>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pływające menu</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Trzy miejsca i plus pod kciukiem. Zawsze na dole ekranu.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Cztery miejsca, a plus pośrodku, trochę wyżej. Zawsze na dole ekranu. Zaokrąglenie paska 16 px, wybranej zakładki 10 px, odstęp między nimi 6 px z każdej strony.</div>
 </div>
 <dc-import name="MenuDolne" hint-size="100%,70px"></dc-import>
 </section>
@@ -79,13 +110,13 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":857}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":1798}}'>
 class Component extends DCLogic {
   state = {  };
   renderVals() {
     const s = this.state, dark = s.dark ?? this.props.dark ?? false;
     const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
-    Object.assign(vals, {"v37": {"mins": [450, 340, 70, 45, 50, 60], "cap": 1440, "total": 1015, "sub": "z 24 h", "icon": "sen", "sun": [466, 933], "now": 1066}, "v38": {"mins": [1880, 1610, 220, 195, 260, 275], "cap": 10080, "total": 4440, "sub": "z 168 h", "icon": "cal"}, "v39": {"id": "sen", "name": "Sen", "min": 450, "goal": 480, "sub": "z 8 h", "rank": 1}, "v40": {"id": "praca", "name": "Praca", "min": 340, "goal": 480, "sub": "z 8 h", "rank": 2}, "v41": {"id": "rozwoj", "name": "Rozwój", "min": 70, "goal": 90, "sub": "z 1 h 30 min", "rank": 3}, "v42": {"id": "sport", "name": "Sport", "min": 45, "goal": 60, "sub": "z 1 h", "rank": 4}, "v43": true});
+    Object.assign(vals, {"v41": {"mins": [450, 340, 70, 45, 50, 60], "cap": 1440, "total": 1015, "sub": "z 24 h", "icon": "sen", "sun": [466, 933], "now": 1066}, "v42": {"mins": [450, 340, 230, 45, 195, 180], "cap": 1440, "total": 1440, "sub": "cała doba", "icon": "sen", "sun": [466, 933], "now": 1270, "full": true}, "v43": {"mins": [1880, 1610, 220, 195, 260, 275], "cap": 10080, "total": 4440, "sub": "z 168 h", "icon": "cal"}, "v44": {"id": "sen", "name": "Sen", "min": 480, "goal": 480, "sub": "z 8 h", "rank": 1}, "v45": {"id": "praca", "name": "Praca", "min": 480, "goal": 480, "sub": "z 8 h", "rank": 2}, "v46": {"id": "rozwoj", "name": "Rozwój", "min": 90, "goal": 90, "sub": "z 1 h 30 min", "rank": 3}, "v47": {"id": "sport", "name": "Sport", "min": 60, "goal": 60, "sub": "z 1 h", "rank": 4}, "v48": {"id": "regen", "name": "Regeneracja", "min": 90, "goal": 90, "sub": "z 1 h 30 min", "rank": 5}, "v49": {"id": "obow", "name": "Obowiązki", "min": 90, "goal": 90, "sub": "z 1 h 30 min", "rank": 6}, "v50": {"id": "sen", "name": "Sen", "min": 450, "goal": 480, "sub": "z 8 h", "rank": 1}, "v51": {"id": "praca", "name": "Praca", "min": 340, "goal": 480, "sub": "z 8 h", "rank": 2}, "v52": {"id": "rozwoj", "name": "Rozwój", "min": 70, "goal": 90, "sub": "z 1 h 30 min", "rank": 3}, "v53": {"id": "sport", "name": "Sport", "min": 45, "goal": 60, "sub": "z 1 h", "rank": 4}, "v54": true, "v55": true});
     return vals;
   }
 }

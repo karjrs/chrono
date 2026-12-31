@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pastylka filtra</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<button type="button" aria-pressed="{{on}}" onClick="{{flip}}" style="height: 44px; box-sizing: border-box; padding: 0 16px 0 {{pad}}; border: 0; border-radius: 22px; background: {{bg}}; color: {{ink}}; box-shadow: var(--lift); font: 700 14px Manrope, sans-serif; white-space: nowrap; display: flex; align-items: center; gap: 8px; cursor: pointer"><sc-if value="{{cat}}" hint-placeholder-val="{{ true }}"><dc-import name="ZnakKategorii" cat="{{cat}}" size="{{ 26 }}" solid="{{ true }}" hint-size="26px,26px"></dc-import></sc-if>{{text}}</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":130,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const on = this.state?.on ?? !!p.on, cat = p.cat ?? '';
+    return { on, cat, text: p.text ?? 'Wszystkie', pad: cat ? '9px' : '16px', bg: on ? 'var(--sel)' : 'var(--card)', ink: on ? 'var(--selink)' : 'var(--ink)', flip: () => { this.setState({ on: !on }); (p.onToggle ?? none)(!on); } };
+  }
+}
+</script>
+</body>
+</html>

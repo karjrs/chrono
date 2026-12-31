@@ -26,7 +26,7 @@ body{margin:0}
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pusty dzień</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Bez poganiania. Jedno zdanie i jedna akcja.</div>
 </div>
-<dc-import name="PustyDzien" hint-size="100%,150px"></dc-import>
+<dc-import name="PustyDzien" hint-size="100%,216px"></dc-import>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
@@ -45,7 +45,7 @@ body{margin:0}
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Stany małego zegara</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Nic, w trakcie, plan zrobiony i więcej niż plan. Pełny zegar się nie przepełnia.</div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="rozwoj" min="{{v29}}" goal="{{v30}}" sub="z 1 h 30 min" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Pusty</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="praca" min="{{v31}}" goal="{{v32}}" sub="z 8 h" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">W trakcie</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="regen" min="{{v33}}" goal="{{v34}}" sub="z 1 h 30 min" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Plan zrobiony</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="sen" min="{{v35}}" goal="{{v36}}" sub="z 8 h" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Ponad plan</div></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="rozwoj" min="{{v33}}" goal="{{v34}}" sub="z 1 h 30 min" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Pusty</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="praca" min="{{v35}}" goal="{{v36}}" sub="z 8 h" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">W trakcie</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="regen" min="{{v37}}" goal="{{v38}}" sub="z 1 h 30 min" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Plan zrobiony</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="MalyZegar" cat="sen" min="{{v39}}" goal="{{v40}}" sub="z 8 h" hint-size="104px,109px"></dc-import><div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Ponad plan</div></div></div>
 </section>
 </div>
 </div>
@@ -57,7 +57,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, dark = s.dark ?? this.props.dark ?? false;
     const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
-    Object.assign(vals, {"v29": 0, "v30": 90, "v31": 340, "v32": 480, "v33": 90, "v34": 90, "v35": 500, "v36": 480});
+    Object.assign(vals, {"v33": 0, "v34": 90, "v35": 340, "v36": 480, "v37": 90, "v38": 90, "v39": 500, "v40": 480});
     return vals;
   }
 }

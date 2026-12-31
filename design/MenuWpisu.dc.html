@@ -16,14 +16,14 @@ body{margin:0}
 </helmet>
 <div role="dialog" aria-label="{{title}}" style="padding: 20px 20px 18px; border-radius: 32px 32px 0 0; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font: 600 24px/32px Outfit, sans-serif">{{title}}</div><div style="font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">{{sub}}</div></div><dc-import name="PrzyciskOkragly" kind="soft" icon="x" label="Zamknij" on-press="{{close}}" hint-size="44px,44px"></dc-import></div>
-<div style="margin: 12px -12px 0"><dc-import name="AkcjeWpisu" on-edit="{{edit}}" on-repeat="{{repeat}}" on-remove="{{remove}}" hint-size="100%,144px"></dc-import></div>
+<div style="margin: 12px -12px 0"><dc-import name="AkcjeWpisu" on-edit="{{edit}}" on-repeat="{{repeat}}" on-keep="{{keep}}" on-remove="{{remove}}" hint-size="100%,192px"></dc-import></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":250}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":298}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    return { title: p.heading ?? 'Bieganie', sub: p.sub ?? 'Sport, 45 min', close: p.onClose ?? none, edit: p.onEdit ?? none, repeat: p.onRepeat ?? none, remove: p.onRemove ?? none };
+    return { title: p.heading ?? 'Bieganie', sub: p.sub ?? 'Sport, 45 min', close: p.onClose ?? none, edit: p.onEdit ?? none, repeat: p.onRepeat ?? none, keep: p.onKeep ?? none, remove: p.onRemove ?? none };
   }
 }
 </script>

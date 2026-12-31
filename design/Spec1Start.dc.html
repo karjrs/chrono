@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Specyfikacja Chrono, 01 Zacznij tutaj</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="czas-light" style="width: 1226px; min-height: 1588px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Zacznij tutaj</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Ta strona pokazuje treść pliku CHRONO.md. Agent powinien czytać sam plik, a tablice traktować jako wzór wyglądu.</p>
+</header>
+<div class="spec">
+<h2>Polecenie na start</h2>
+<pre><code>Projekt: https://claude.ai/artifact/Dpxsh7GMCFTQcYw6PEcCQb
+Przeczytaj project/CHRONO.md i zbuduj tylko Etap 1, w kolejności z sekcji „Kolejność pracy”.
+Wygląd bierz z Main.dc.html, komponentów i chrono-tokens.css. Pliki .dc.html to wzór, nie kod do importu.
+Technologia jest ustalona w CHRONO.md. Najpierw pokaż mi plan i poczekaj na zgodę. Potem po każdym kroku uruchom testy i build.
+</code></pre>
+<h2>O projekcie</h2>
+<p>Aplikacja do ręcznego wpisywania, na co poszedł czas w ciągu dnia. Działa jak licznik kalorii, tylko dla godzin. To narzędzie, a nie strażnik: bez stopera, bez punktów, bez poganiania.</p>
+<h2>Gdzie szukać wzoru</h2>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Do czego</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Main.dc.html</code></td>
+<td>Cała aplikacja: układ ekranów i logika (przesuwanie dni, zakresy, wschód i zachód, walidacja)</td>
+</tr>
+<tr>
+<td><code>chrono-tokens.css</code></td>
+<td>Kolory, fonty, zaokrąglenia, jasny i ciemny motyw. Skopiuj bez zmian</td>
+</tr>
+<tr>
+<td><code>DuzyZegar</code>, <code>MalyZegar</code></td>
+<td>Geometria łuków: funkcje <code>pt</code> i <code>arc</code>, stałe <code>BIG</code>, <code>SKY</code>, <code>SMALL</code></td>
+</tr>
+<tr>
+<td>Pozostałe komponenty (strona „Komponenty")</td>
+<td>Jeden plik <code>.dc.html</code> to jeden komponent Reacta o tej samej nazwie i podobnych propsach</td>
+</tr>
+<tr>
+<td><code>DS01</code>–<code>DS08</code>, <code>DS12</code>, <code>DS13</code></td>
+<td>Design system pierwszej wersji: opisy, stany, ikony, podgląd kategorii i ruch</td>
+</tr>
+<tr>
+<td><code>DS09</code>–<code>DS11</code></td>
+<td>Komponenty przyszłych ekranów: raporty, kalendarz, historia, cele, plan płatny, znajomi. Nie buduj ich w etapie 1, oprócz <code>WyborIkony</code> i <code>WyborKoloru</code> z <code>DS10</code></td>
+</tr>
+<tr>
+<td>Strona „Dokumentacja" (pliki <code>Dok…</code>)</td>
+<td>Założenia, zasady i decyzje opisane dla ludzi. Nie jest częścią aplikacji. Przy różnicy obowiązuje ten plik</td>
+</tr>
+<tr>
+<td>Strona „Specyfikacja dla agenta" (pliki <code>Spec…</code>)</td>
+<td>Ten plik w wersji do czytania na ekranie. Czytaj plik, nie tablice</td>
+</tr>
+<tr>
+<td>Pozostałe tablice</td>
+<td>Ten sam <code>Main</code> w konkretnym stanie, do porównania wyglądu</td>
+</tr>
+<tr>
+<td><code>icon.svg</code></td>
+<td>Ikona aplikacji</td>
+</tr>
+</tbody>
+</table>
+<p>Pliki <code>.dc.html</code> to wzór, a nie kod do importu. <code>{&#8288;{nazwa}&#8288;}</code> pochodzi z <code>renderVals()</code>, <code>&lt;sc-if&gt;</code> to warunek, <code>&lt;sc-for&gt;</code> to pętla, <code>&lt;dc-import name="X"&gt;</code> to komponent X, <code>on-press</code> to prop <code>onPress</code>. Nie przenoś <code>support.js</code>, danych przykładowych (<code>TODAY</code>, <code>sample</code>), stanów pokazowych (<code>SHOWN</code>, <code>stan</code>) ani propsów <code>pora</code> i <code>drag</code>.</p>
+<h2>Marka</h2>
+<p>Nazwa: Chrono. Znak: <code>ZnakChrono</code>, ikona aplikacji: <code>icon.svg</code>. PNG 192, 512, maskable i 180 px wygeneruj z <code>icon.svg</code>. Nagłówki, liczby i nazwa: Outfit, reszta: Manrope.</p>
+<h2>Technologia</h2>
+<p>Ustalona: Vite, React, TypeScript, PWA (<code>vite-plugin-pwa</code>), Dexie (IndexedDB), <code>lucide-react</code> tam, gdzie ikona wygląda tak samo, Vitest. Fonty Outfit i Manrope z paczek <code>@fontsource</code>, żeby działały bez internetu. Style: CSS Modules i zmienne z <code>chrono-tokens.css</code>.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1588}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

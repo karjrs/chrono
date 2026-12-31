@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pole wyboru</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<button type="button" role="checkbox" aria-checked="{{on}}" aria-label="{{label}}" onClick="{{flip}}" style="width: 44px; height: 44px; padding: 10px; border: 0; border-radius: 14px; background: transparent; cursor: pointer"><span style="width: 24px; height: 24px; box-sizing: border-box; border: {{border}}; border-radius: 8px; background: {{bg}}; color: var(--selink); display: flex; align-items: center; justify-content: center"><sc-if value="{{on}}" hint-placeholder-val="{{ true }}"><dc-import name="Ikona" icon="check" size="{{ 16 }}" weight="{{ 3 }}" hint-size="16px,16px"></dc-import></sc-if></span></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":44,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const on = this.state?.on ?? p.on ?? true;
+    return { on, label: p.label ?? 'Zaznacz wpis', border: on ? '0' : '2px solid var(--line)', bg: on ? 'var(--sel)' : 'transparent', flip: () => { this.setState({ on: !on }); (p.onToggle ?? none)(!on); } };
+  }
+}
+</script>
+</body>
+</html>

@@ -14,13 +14,13 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 220px; box-sizing: border-box; padding: 6px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow)"><dc-import name="AkcjeWpisu" on-edit="{{edit}}" on-repeat="{{repeat}}" on-remove="{{remove}}" hint-size="100%,144px"></dc-import></div>
+<div style="width: 220px; box-sizing: border-box; padding: 6px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow)"><dc-import name="AkcjeWpisu" on-edit="{{edit}}" on-repeat="{{repeat}}" on-keep="{{keep}}" on-remove="{{remove}}" hint-size="100%,192px"></dc-import></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":220,"height":156}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":220,"height":204}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    return { edit: p.onEdit ?? none, repeat: p.onRepeat ?? none, remove: p.onRemove ?? none };
+    return { edit: p.onEdit ?? none, repeat: p.onRepeat ?? none, keep: p.onKeep ?? none, remove: p.onRemove ?? none };
   }
 }
 </script>

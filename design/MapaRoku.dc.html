@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Mapa roku</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 16px 14px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif"><div style="padding: 0 4px 10px; font: 600 18px/24px Outfit, sans-serif">{{title}}</div><svg role="img" aria-label="{{label}}" width="322" height="214" viewBox="0 0 322 214" style="display: block"><sc-for list="{{levels}}" as="l" hint-placeholder-count="5"><path d="{{l.d}}" style="fill: {{l.c}}; opacity: {{l.o}}"></path></sc-for><sc-for list="{{months}}" as="m" hint-placeholder-count="12"><text x="{{m.x}}" y="{{m.y}}" style="font: 600 11px Manrope, sans-serif; fill: var(--muted)">{{m.t}}</text></sc-for></svg><div style="margin-top: 10px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted); display: flex; align-items: center; justify-content: flex-end; gap: 5px">mniej<sc-for list="{{levels}}" as="l" hint-placeholder-count="5"><span style="width: 11px; height: 11px; border-radius: 3px; background: {{l.c}}; opacity: {{l.o}}"></span></sc-for>więcej</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":316}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    // Poziom dnia 0-4. Bez danych pokazuje przykład.
+    const year = p.year ?? 2026, cat = p.cat ?? 'sen', levelOf = p.levelOf ?? ((n) => n % 11 === 0 ? 0 : 1 + (n * 7 + (n >> 3) * 5) % 4), paths = ['', '', '', '', ''], months = [];
+    const T = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+    for (const half of [0, 1]) {
+      const from = new Date(year, half * 6, 1), shift = (from.getDay() + 6) % 7, y0 = half * 114;
+      for (let n = 0; ; n++) {
+        const d = new Date(year, half * 6, 1 + n);
+        if (d.getFullYear() !== year || (half === 0 && d.getMonth() > 5)) break;
+        const c = Math.floor((n + shift) / 7), x = (c * 11.9).toFixed(1), y = y0 + 16 + (n + shift) % 7 * 12;
+        paths[levelOf(n + half * 181)] += 'M' + (Number(x) + 2) + ' ' + y + 'h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z';
+        if (d.getDate() === 1) months.push({ t: T[d.getMonth()], x, y: y0 + 10 });
+      }
+    }
+    return { title: p.title ?? 'Sen, ' + year, label: (p.title ?? 'Sen') + ', mapa roku', months, levels: paths.map((d, i) => ({ d, c: i ? 'var(--cat-' + cat + ')' : 'var(--track)', o: ['1', '0.25', '0.5', '0.75', '1'][i] })) };
+  }
+}
+</script>
+</body>
+</html>
