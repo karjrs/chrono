@@ -46,9 +46,20 @@ export const mockApi = async (page: Page, seed: Omit<Entry, "id">[] = []) => {
   let entries: Entry[] = seed.map((entry, i) => ({ id: `seed${i}`, ...entry }));
   let nextId = 1;
 
-  await page.route("**/api/settings", (route) =>
-    route.fulfill({ json: settings }),
-  );
+  let current = structuredClone(settings);
+  await page.route("**/api/settings", (route) => {
+    const request = route.request();
+    if (request.method() === "PATCH") {
+      const changes = request.postDataJSON();
+      current = {
+        ...current,
+        ...changes,
+        planMinutes: { ...current.planMinutes, ...changes.planMinutes },
+        daysPerWeek: { ...current.daysPerWeek, ...changes.daysPerWeek },
+      };
+    }
+    return route.fulfill({ json: current });
+  });
   await page.route("**/api/entries**", async (route) => {
     const request = route.request();
     const url = new URL(request.url());

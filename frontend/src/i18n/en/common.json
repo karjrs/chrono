@@ -13,7 +13,8 @@
     "label": "Main menu",
     "today": "Today",
     "add": "Add activity",
-    "entries": "Entries"
+    "entries": "Entries",
+    "plan": "Plan"
   },
   "emptyDay": {
     "text": "This day is still empty. Add something when you have a moment.",

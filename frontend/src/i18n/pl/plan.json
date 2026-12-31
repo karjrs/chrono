@@ -1,0 +1,15 @@
+{
+  "heading": "Plan dnia",
+  "sub": "Strzałki zmieniają priorytet, plus i minus godziny",
+  "loading": "Ładowanie…",
+  "loadError": "Nie udało się pobrać planu. Czy backend działa?",
+  "tooMuch": "Plan ma razem {total}, a doba 24 h. Zmniejsz którąś kategorię.",
+  "row": {
+    "days": "{count, plural, =7 {codziennie} one {# dzień w tygodniu} other {# dni w tygodniu}}",
+    "priority": "priorytet {rank}",
+    "up": "{name}: wyższy priorytet",
+    "down": "{name}: niższy priorytet",
+    "less": "{name}: 15 minut mniej",
+    "more": "{name}: 15 minut więcej"
+  }
+}

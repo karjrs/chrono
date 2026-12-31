@@ -1,0 +1,15 @@
+{
+  "heading": "Daily plan",
+  "sub": "Arrows change the priority, plus and minus the hours",
+  "loading": "Loading…",
+  "loadError": "Could not load the plan. Is the backend running?",
+  "tooMuch": "The plan adds up to {total}, and a day has 24 h. Reduce one of the categories.",
+  "row": {
+    "days": "{count, plural, =7 {every day} one {# day a week} other {# days a week}}",
+    "priority": "priority {rank}",
+    "up": "{name}: higher priority",
+    "down": "{name}: lower priority",
+    "less": "{name}: 15 minutes less",
+    "more": "{name}: 15 minutes more"
+  }
+}

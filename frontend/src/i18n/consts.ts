@@ -4,5 +4,6 @@ export const NAMESPACES = [
   "entrySheet",
   "errors",
   "header",
+  "plan",
   "today",
 ] as const;

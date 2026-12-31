@@ -13,7 +13,8 @@
     "label": "Menu główne",
     "today": "Dziś",
     "add": "Dodaj aktywność",
-    "entries": "Wpisy"
+    "entries": "Wpisy",
+    "plan": "Plan"
   },
   "emptyDay": {
     "text": "Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.",
