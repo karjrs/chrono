@@ -1,5 +1,6 @@
 import { db } from "@db/index.js";
 import { savedEntriesTable } from "@db/schema.js";
+import { loadCategoryIds } from "@routes/categories/index.js";
 import { idSchema } from "@routes/entries/schemas.js";
 import { SAVED_NOT_FOUND } from "@utils/consts/errors/index.js";
 import { asc, eq } from "drizzle-orm";
@@ -18,7 +19,7 @@ savedRouter.get("/", async (_req, res) => {
 });
 
 savedRouter.post("/", async (req, res) => {
-  const input = createSavedSchema.parse(req.body);
+  const input = createSavedSchema(await loadCategoryIds()).parse(req.body);
   const [created] = await db
     .insert(savedEntriesTable)
     .values(input)

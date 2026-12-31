@@ -1,4 +1,3 @@
-import { CATEGORY_COLORS } from "@components/category/consts";
 import { CategoryMark } from "@components/category/mark";
 import { arcPath } from "@utils/helpers/arc";
 import { NONE, SMALL } from "@utils/helpers/arc/consts";
@@ -38,7 +37,7 @@ export const ClockSmall = ({
         <path d={arcPath(SMALL, 1)} className="stroke-track" />
         <path
           d={minutes ? arcPath(SMALL, minutes / goal) : NONE}
-          className={CATEGORY_COLORS[category].stroke}
+          style={{ stroke: `var(--cat-${category})` }}
         />
       </svg>
       <ClockDuration

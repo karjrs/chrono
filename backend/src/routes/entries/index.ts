@@ -1,5 +1,6 @@
 import { db } from "@db/index.js";
 import { entriesTable } from "@db/schema.js";
+import { loadCategoryIds } from "@routes/categories/index.js";
 import { ENTRY_NOT_FOUND } from "@utils/consts/errors/index.js";
 import { asc, between, eq } from "drizzle-orm";
 import { Router } from "express";
@@ -23,7 +24,7 @@ entriesRouter.get("/", async (req, res) => {
 });
 
 entriesRouter.post("/", async (req, res) => {
-  const input = createEntrySchema.parse(req.body);
+  const input = createEntrySchema(await loadCategoryIds()).parse(req.body);
   const [created] = await db
     .insert(entriesTable)
     .values(input)
@@ -45,7 +46,7 @@ entriesRouter.patch("/:id", async (req, res) => {
   const { id } = idSchema.parse(req.params);
   const [entry] = await db
     .update(entriesTable)
-    .set(updateEntrySchema.parse(req.body))
+    .set(updateEntrySchema(await loadCategoryIds()).parse(req.body))
     .where(eq(entriesTable.id, id))
     .returning();
   if (!entry) {

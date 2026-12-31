@@ -13,6 +13,7 @@ export type Settings = {
 export type SettingsChanges = Partial<
   Omit<Settings, "planMinutes" | "daysPerWeek">
 > & {
-  planMinutes?: Partial<Settings["planMinutes"]>;
-  daysPerWeek?: Partial<Settings["daysPerWeek"]>;
+  // Only the categories that change; a missing key keeps its value.
+  planMinutes?: Settings["planMinutes"];
+  daysPerWeek?: Settings["daysPerWeek"];
 };

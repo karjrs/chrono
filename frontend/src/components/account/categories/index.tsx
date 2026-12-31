@@ -3,6 +3,7 @@
 import { CategoryMark } from "@components/category/mark";
 import { Stepper } from "@components/common/inputs/stepper";
 import { Button } from "@components/common/ui/button";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import type { Category } from "@services/entries/types";
 import { useSettings } from "@services/settings";
 import type { SettingsChanges } from "@services/settings/types";
@@ -15,7 +16,7 @@ import { AccountBack } from "../back";
 
 export const AccountCategories = () => {
   const t = useTranslations("account");
-  const tCategories = useTranslations("common.categories");
+  const { name: categoryName } = useCategoryInfo();
   const tErrors = useTranslations("errors");
   const settings = useSettings();
   const updateSettings = useUpdateSettings();
@@ -39,7 +40,7 @@ export const AccountCategories = () => {
         <ul className="flex flex-col gap-2.5">
           {settings.data.order.map((category) => {
             const { hidden } = settings.data;
-            const name = tCategories(category);
+            const name = categoryName(category);
             const days = settings.data.daysPerWeek[category];
             const isHidden = hidden.includes(category);
             const lastVisible =

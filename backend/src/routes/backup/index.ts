@@ -1,5 +1,6 @@
 import { db } from "@db/index.js";
 import { entriesTable, savedEntriesTable, settingsTable } from "@db/schema.js";
+import { loadCategoryIds } from "@routes/categories/index.js";
 import { loadSettings } from "@routes/settings/index.js";
 import { asc } from "drizzle-orm";
 import { Router } from "express";
@@ -30,7 +31,7 @@ backupRouter.get("/", async (_req, res) => {
 });
 
 backupRouter.put("/", async (req, res) => {
-  const backup = backupSchema.parse(req.body);
+  const backup = backupSchema(await loadCategoryIds()).parse(req.body);
   await db.transaction(async (tx) => {
     await tx.delete(entriesTable);
     await tx.delete(savedEntriesTable);

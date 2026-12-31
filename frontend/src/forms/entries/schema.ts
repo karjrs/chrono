@@ -1,4 +1,3 @@
-import { CATEGORIES } from "@services/entries/consts";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { z } from "zod";
 
@@ -11,7 +10,7 @@ const digits = z.string().trim().regex(/^\d*$/, "durationInvalid");
 // allowed: the form sends the category's name instead.
 export const schema = z
   .object({
-    category: z.enum(CATEGORIES, "categoryRequired"),
+    category: z.string().min(1, "categoryRequired"),
     name: z.string().trim(),
     hours: digits,
     minutes: digits,

@@ -1,6 +1,7 @@
 import { Stepper } from "@components/common/inputs/stepper";
 import { Badge } from "@components/common/ui/badge";
 import { Button } from "@components/common/ui/button";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -19,7 +20,7 @@ export const PlanRow = ({
   onPlan,
 }: PlanRowProps) => {
   const t = useTranslations("plan.row");
-  const name = useTranslations("common.categories")(category);
+  const name = useCategoryInfo().name(category);
 
   return (
     <li className="flex h-23 items-center rounded-row bg-card pr-2.5 pl-0.5 text-foreground shadow-lift">

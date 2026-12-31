@@ -1,6 +1,5 @@
-import type { CATEGORIES } from "./consts";
-
-export type Category = (typeof CATEGORIES)[number];
+// A category id: one of the six on the start (sleep, work…) or a UUID.
+export type Category = string;
 
 export type Entry = {
   id: string;

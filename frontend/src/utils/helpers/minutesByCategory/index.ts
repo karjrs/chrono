@@ -1,10 +1,10 @@
-import { CATEGORIES } from "@services/entries/consts";
-import type { Entry } from "@services/entries/types";
+import type { Category, Entry } from "@services/entries/types";
 
 export const minutesByCategory = (
   entries: Pick<Entry, "category" | "minutes">[],
+  categories: Category[],
 ) =>
-  CATEGORIES.map((category) =>
+  categories.map((category) =>
     entries.reduce(
       (sum, entry) => sum + (entry.category === category ? entry.minutes : 0),
       0,

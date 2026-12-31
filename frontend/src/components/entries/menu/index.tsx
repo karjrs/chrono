@@ -7,6 +7,7 @@ import {
   SheetContent,
   SheetTitle,
 } from "@components/common/ui/sheet";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { cn } from "@utils/helpers/cn";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { Copy, SquarePen, Star, Trash2, X } from "lucide-react";
@@ -22,7 +23,7 @@ export const EntriesMenu = ({
   onRemove,
 }: EntriesMenuProps) => {
   const t = useTranslations("entries.menu");
-  const tCategory = useTranslations("common.categories");
+  const { name: categoryName } = useCategoryInfo();
   const actions = [
     { key: "edit", Icon: SquarePen, run: onEdit },
     { key: "repeat", Icon: Copy, run: onRepeat },
@@ -39,7 +40,7 @@ export const EntriesMenu = ({
               <div>
                 <SheetTitle>{entry.name}</SheetTitle>
                 <p className="text-sm leading-5 font-semibold text-muted-foreground">
-                  {tCategory(entry.category)}, {formatMinutes(entry.minutes)}
+                  {categoryName(entry.category)}, {formatMinutes(entry.minutes)}
                 </p>
               </div>
               <SheetClose asChild>

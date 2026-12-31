@@ -1,6 +1,7 @@
 import common from "@i18n/en/common.json";
 import entrySheet from "@i18n/en/entrySheet.json";
 import errors from "@i18n/en/errors.json";
+import { CATEGORIES_KEY } from "@services/categories/consts";
 import { setEntryMutationDefaults } from "@services/entries/defaults";
 import type { Entry } from "@services/entries/types";
 import type { Saved } from "@services/saved/types";
@@ -41,8 +42,18 @@ const renderForm = (
   );
 
 const makeClient = () => {
-  const client = new QueryClient();
+  // Categories stay as set here: fetch is stubbed for the entries only.
+  const client = new QueryClient({
+    defaultOptions: { queries: { staleTime: Number.POSITIVE_INFINITY } },
+  });
   setEntryMutationDefaults(client);
+  client.setQueryData(
+    [CATEGORIES_KEY],
+    ["sleep", "work", "growth", "sport", "recovery", "chores"].map((id) => ({
+      id,
+      name: null,
+    })),
+  );
   return client;
 };
 

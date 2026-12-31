@@ -1,5 +1,6 @@
 import { CategoryMark } from "@components/category/mark";
 import { Button } from "@components/common/ui/button";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { Ellipsis } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -7,7 +8,7 @@ import type { EntriesRowProps } from "./types";
 
 export const EntriesRow = ({ entry, onEdit, onMore }: EntriesRowProps) => {
   const t = useTranslations("entries.row");
-  const tCategory = useTranslations("common.categories");
+  const { name: categoryName } = useCategoryInfo();
   const time = formatMinutes(entry.minutes);
 
   return (
@@ -24,7 +25,7 @@ export const EntriesRow = ({ entry, onEdit, onMore }: EntriesRowProps) => {
             {entry.name}
           </span>
           <span className="block truncate text-note leading-4.5 font-medium text-muted-foreground">
-            {tCategory(entry.category)}
+            {categoryName(entry.category)}
             {entry.note && `, ${entry.note}`}
           </span>
         </span>

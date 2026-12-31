@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
 } from "@components/common/ui/alertDialog";
 import { Button } from "@components/common/ui/button";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useDeleteAllEntries } from "@services/entries/deleteAll";
 import type { Entry } from "@services/entries/types";
 import { useQueryClient } from "@tanstack/react-query";
@@ -41,7 +42,7 @@ const download = (blob: Blob, name: string) => {
 // queue in localStorage); build one from the cache if people ask.
 export const AccountData = () => {
   const t = useTranslations("account");
-  const tCategories = useTranslations("common.categories");
+  const { name: categoryName } = useCategoryInfo();
   const tErrors = useTranslations("errors");
   const locale = useLocale();
   const queryClient = useQueryClient();
@@ -68,7 +69,7 @@ export const AccountData = () => {
         ],
         ...entries.map((e) => [
           e.date,
-          tCategories(e.category),
+          categoryName(e.category),
           e.name,
           e.minutes,
           e.note,

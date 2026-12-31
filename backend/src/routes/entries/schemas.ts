@@ -1,4 +1,3 @@
-import { CATEGORIES } from "@utils/consts/categories/index.js";
 import {
   AT_LEAST_ONE_FIELD_REQUIRED,
   CATEGORY_REQUIRED,
@@ -13,32 +12,36 @@ import { z } from "zod";
 
 const day = z.iso.date(INVALID_DATE);
 
-export const entryFields = z.object({
-  date: day,
-  category: z.enum(CATEGORIES, CATEGORY_REQUIRED),
-  name: z.string(NAME_REQUIRED).trim().min(1, NAME_REQUIRED),
-  minutes: z
-    .int(DURATION_REQUIRED)
-    .min(1, DURATION_REQUIRED)
-    .max(24 * 60, DURATION_TOO_LONG),
-  note: z.string().trim().default(""),
-});
+// Built from the category ids of the request: an unknown one is a 400.
+export const entryFields = (categories: string[]) =>
+  z.object({
+    date: day,
+    category: z.enum(categories, CATEGORY_REQUIRED),
+    name: z.string(NAME_REQUIRED).trim().min(1, NAME_REQUIRED),
+    minutes: z
+      .int(DURATION_REQUIRED)
+      .min(1, DURATION_REQUIRED)
+      .max(24 * 60, DURATION_TOO_LONG),
+    note: z.string().trim().default(""),
+  });
 
 // The phone may pick the id, so an entry made offline keeps it once synced.
 // An undone delete sends its old createdAt, so the entry returns to its place.
-export const createEntrySchema = entryFields.extend({
-  id: z.uuid(INVALID_ID).optional(),
-  createdAt: z.iso
-    .datetime({ offset: true, error: INVALID_DATE })
-    .transform((value) => new Date(value))
-    .optional(),
-});
-
-export const updateEntrySchema = entryFields
-  .partial()
-  .refine((entry) => Object.keys(entry).length > 0, {
-    message: AT_LEAST_ONE_FIELD_REQUIRED,
+export const createEntrySchema = (categories: string[]) =>
+  entryFields(categories).extend({
+    id: z.uuid(INVALID_ID).optional(),
+    createdAt: z.iso
+      .datetime({ offset: true, error: INVALID_DATE })
+      .transform((value) => new Date(value))
+      .optional(),
   });
+
+export const updateEntrySchema = (categories: string[]) =>
+  entryFields(categories)
+    .partial()
+    .refine((entry) => Object.keys(entry).length > 0, {
+      message: AT_LEAST_ONE_FIELD_REQUIRED,
+    });
 
 // Both ends inclusive; ISO dates compare correctly as strings.
 export const rangeSchema = z

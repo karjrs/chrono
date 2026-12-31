@@ -14,8 +14,8 @@ import { Textarea } from "@components/common/inputs/textarea";
 import { Alert } from "@components/common/ui/alert";
 import { Button } from "@components/common/ui/button";
 import { toMinutes, useEntryForm } from "@forms/entries";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
-import { CATEGORIES } from "@services/entries/consts";
 import { useCreateEntry } from "@services/entries/create";
 import type { Category } from "@services/entries/types";
 import { useUpdateEntry } from "@services/entries/update";
@@ -44,12 +44,13 @@ export const EntrySheetForm = ({
   onDelete,
 }: EntrySheetFormProps) => {
   const t = useTranslations("entrySheet.form");
-  const tCategory = useTranslations("common.categories");
+  const { ids, name: categoryName } = useCategoryInfo();
   const errorMessage = useErrorMessage();
   const createEntry = useCreateEntry();
   const updateEntry = useUpdateEntry();
-  const ideas = (of: Category): string[] => t.raw(`ideas.${of}`);
-  const shown = CATEGORIES.filter(
+  const ideas = (of: Category): string[] =>
+    t.has(`ideas.${of}`) ? t.raw(`ideas.${of}`) : [];
+  const shown = ids.filter(
     (other) => !hidden.includes(other) || other === entry?.category,
   );
   const category = shown.includes(asked) ? asked : (shown[0] ?? asked);
@@ -74,7 +75,7 @@ export const EntrySheetForm = ({
         }
       : {
           category,
-          name: ideas(category)[0],
+          name: ideas(category)[0] ?? "",
           hours: "",
           minutes: "",
           date,
@@ -104,7 +105,7 @@ export const EntrySheetForm = ({
     setFormError(null);
     const input = {
       ...values,
-      name: name || tCategory(values.category),
+      name: name || categoryName(values.category),
       minutes: toMinutes({ hours, minutes }),
     };
     // Offline the change is queued and already on screen: don't wait for the network.
@@ -168,7 +169,7 @@ export const EntrySheetForm = ({
               onValueChange={(next) => {
                 field.onChange(next);
                 // Swap the suggested name, but never one the user typed.
-                if (!dirtyFields.name) setValue("name", ideas(next)[0]);
+                if (!dirtyFields.name) setValue("name", ideas(next)[0] ?? "");
               }}
             />
           )}
@@ -182,7 +183,7 @@ export const EntrySheetForm = ({
         <FieldLabel htmlFor="name">{t("nameLabel")}</FieldLabel>
         <Input
           id="name"
-          placeholder={tCategory(picked)}
+          placeholder={categoryName(picked)}
           aria-invalid={!!errors.name}
           {...register("name")}
         />

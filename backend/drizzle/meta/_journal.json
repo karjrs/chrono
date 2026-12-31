@@ -50,6 +50,13 @@
       "when": 1798745693404,
       "tag": "0006_settings_start_done",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798750464456,
+      "tag": "0007_categories",
+      "breakpoints": true
     }
   ]
 }

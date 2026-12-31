@@ -12,24 +12,27 @@ const createdAt = z.iso
   .datetime({ offset: true, error: INVALID_DATE })
   .transform((value) => new Date(value));
 
-export const backupSchema = z.object(
-  {
-    version: z.literal(BACKUP_VERSION, BACKUP_INVALID),
-    entries: z
-      .array(
-        createEntrySchema
-          .required({ id: true })
-          .extend({ createdAt, updatedAt: createdAt }),
-        BACKUP_INVALID,
-      )
-      .refine(uniqueIds, BACKUP_INVALID),
-    saved: z
-      .array(
-        createSavedSchema.required({ id: true }).extend({ createdAt }),
-        BACKUP_INVALID,
-      )
-      .refine(uniqueIds, BACKUP_INVALID),
-    settings: settingsSchema,
-  },
-  BACKUP_INVALID,
-);
+export const backupSchema = (categories: string[]) =>
+  z.object(
+    {
+      version: z.literal(BACKUP_VERSION, BACKUP_INVALID),
+      entries: z
+        .array(
+          createEntrySchema(categories)
+            .required({ id: true })
+            .extend({ createdAt, updatedAt: createdAt }),
+          BACKUP_INVALID,
+        )
+        .refine(uniqueIds, BACKUP_INVALID),
+      saved: z
+        .array(
+          createSavedSchema(categories)
+            .required({ id: true })
+            .extend({ createdAt }),
+          BACKUP_INVALID,
+        )
+        .refine(uniqueIds, BACKUP_INVALID),
+      settings: settingsSchema(categories),
+    },
+    BACKUP_INVALID,
+  );

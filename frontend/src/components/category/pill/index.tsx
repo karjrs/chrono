@@ -1,10 +1,10 @@
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { cn } from "@utils/helpers/cn";
-import { useTranslations } from "next-intl";
 import { CategoryMark } from "../mark";
 import type { CategoryPillProps } from "./types";
 
 export const CategoryPill = ({ category, className }: CategoryPillProps) => {
-  const t = useTranslations("common.categories");
+  const { name } = useCategoryInfo();
 
   return (
     <span
@@ -14,7 +14,7 @@ export const CategoryPill = ({ category, className }: CategoryPillProps) => {
       )}
     >
       <CategoryMark category={category} size={22} solid />
-      {t(category)}
+      {name(category)}
     </span>
   );
 };

@@ -1,5 +1,6 @@
 import { ClockSmall } from "@components/clock/small";
 import { Badge } from "@components/common/ui/badge";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { useTranslations } from "next-intl";
 import { ViewTransition } from "react";
@@ -13,8 +14,8 @@ export const TodayCategoryCard = ({
   onPress,
 }: TodayCategoryCardProps) => {
   const t = useTranslations("today");
-  const tCategory = useTranslations("common.categories");
-  const name = tCategory(category);
+  const { name: categoryName } = useCategoryInfo();
+  const name = categoryName(category);
 
   return (
     <button

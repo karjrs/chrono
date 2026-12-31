@@ -1,6 +1,4 @@
-import type { CATEGORIES } from "../categories/index.js";
-
-type Category = (typeof CATEGORIES)[number];
+type Category = string;
 
 export type Settings = {
   order: Category[];

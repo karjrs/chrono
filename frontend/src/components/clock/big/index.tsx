@@ -1,5 +1,3 @@
-import { CATEGORY_COLORS } from "@components/category/consts";
-import { CATEGORIES } from "@services/entries/consts";
 import { arcPath, arcPoint, skyArcs, stackArcs } from "@utils/helpers/arc";
 import { BIG, SKY } from "@utils/helpers/arc/consts";
 import { cn } from "@utils/helpers/cn";
@@ -7,6 +5,7 @@ import { ClockDuration } from "../duration";
 import type { ClockBigProps } from "./types";
 
 export const ClockBig = ({
+  categories,
   minutes,
   cap,
   total,
@@ -47,14 +46,16 @@ export const ClockBig = ({
       >
         <path d={arcPath(BIG, 1)} strokeWidth={16} className="stroke-track" />
         {/* Last category first: each arc covers the start of the next one, so joins stay smooth. */}
-        {CATEGORIES.map((category, i) => (
-          <path
-            key={category}
-            d={arcs[i]}
-            strokeWidth={16}
-            className={CATEGORY_COLORS[category].stroke}
-          />
-        )).reverse()}
+        {categories
+          .map((category, i) => (
+            <path
+              key={category}
+              d={arcs[i]}
+              strokeWidth={16}
+              style={{ stroke: `var(--cat-${category})` }}
+            />
+          ))
+          .reverse()}
         {sky && (
           <>
             <path d={sky.day} strokeWidth={4} className="stroke-day" />

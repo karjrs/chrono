@@ -1,4 +1,3 @@
-import { CATEGORY_COLORS } from "@components/category/consts";
 import { cn } from "@utils/helpers/cn";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { useTranslations } from "next-intl";
@@ -62,10 +61,12 @@ export const TodayPreviewChart = ({
               )}
             >
               <span
-                style={{ height: Math.max(3, height(bar.minutes)) }}
+                style={{
+                  height: Math.max(3, height(bar.minutes)),
+                  backgroundColor: `var(--cat-${category})`,
+                }}
                 className={cn(
                   "w-full max-w-6 rounded-t-lg rounded-b-sm",
-                  CATEGORY_COLORS[category].bg,
                   i !== on && "opacity-50",
                 )}
               />

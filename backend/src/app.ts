@@ -1,4 +1,5 @@
 import { backupRouter } from "@routes/backup/index.js";
+import { categoriesRouter } from "@routes/categories/index.js";
 import { entriesRouter } from "@routes/entries/index.js";
 import { savedRouter } from "@routes/saved/index.js";
 import { settingsRouter } from "@routes/settings/index.js";
@@ -19,6 +20,7 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 app.use("/api/backup", backupRouter);
+app.use("/api/categories", categoriesRouter);
 app.use("/api/entries", entriesRouter);
 app.use("/api/saved", savedRouter);
 app.use("/api/settings", settingsRouter);

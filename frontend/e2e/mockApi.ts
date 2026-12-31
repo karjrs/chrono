@@ -46,6 +46,22 @@ export const localDay = (days = 0) => {
 // In-memory stand-in for the backend, so specs need no database.
 type Saved = Pick<Entry, "category" | "name" | "minutes"> & { id: string };
 
+// The six the migration inserts, in the clock's order.
+const CATEGORIES = [
+  ["sleep", "moon", "plum"],
+  ["work", "briefcase", "amber"],
+  ["growth", "book", "lavender"],
+  ["sport", "activity", "coral"],
+  ["recovery", "leaf", "sage"],
+  ["chores", "house", "sand"],
+].map(([id, icon, color], i) => ({
+  id,
+  name: null,
+  icon,
+  color,
+  createdAt: `2026-01-01T00:00:0${i}Z`,
+}));
+
 export const mockApi = async (
   page: Page,
   seed: Omit<Entry, "id">[] = [],
@@ -58,6 +74,10 @@ export const mockApi = async (
     ...item,
   }));
   let nextId = 1;
+
+  await page.route("**/api/categories", (route) =>
+    route.fulfill({ json: CATEGORIES }),
+  );
 
   let current = { ...structuredClone(settings), ...seedSettings };
   await page.route("**/api/settings", (route) => {

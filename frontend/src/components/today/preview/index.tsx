@@ -1,9 +1,8 @@
 import { AccountRow } from "@components/account/row";
-import { CATEGORY_COLORS } from "@components/category/consts";
 import { Badge } from "@components/common/ui/badge";
 import { EntriesRow } from "@components/entries/row";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { categoryStats } from "@utils/helpers/categoryStats";
-import { cn } from "@utils/helpers/cn";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { fromLocalDate } from "@utils/helpers/localDate";
 import { SlidersHorizontal } from "lucide-react";
@@ -28,7 +27,7 @@ export const TodayPreview = ({
 }: TodayPreviewProps) => {
   const t = useTranslations("today.preview");
   const tToday = useTranslations("today");
-  const tCategory = useTranslations("common.categories");
+  const { name: categoryName } = useCategoryInfo();
   const locale = useLocale();
   const plan = settings.planMinutes[category];
   const daysPerWeek = settings.daysPerWeek[category];
@@ -72,7 +71,7 @@ export const TodayPreview = ({
           }}
           className="font-display text-4xl leading-11 font-semibold"
         >
-          {tCategory(category)}
+          {categoryName(category)}
         </h2>
         <p className="text-sm leading-5 font-medium text-muted-foreground">
           {t(`about.${category}`)}
@@ -112,11 +111,11 @@ export const TodayPreview = ({
                 className="h-2.5 overflow-hidden rounded-full bg-track"
               >
                 <span
-                  style={{ width: `${Math.round((spent / most) * 100)}%` }}
-                  className={cn(
-                    "block h-2.5 rounded-full",
-                    CATEGORY_COLORS[category].bg,
-                  )}
+                  style={{
+                    width: `${Math.round((spent / most) * 100)}%`,
+                    backgroundColor: `var(--cat-${category})`,
+                  }}
+                  className="block h-2.5 rounded-full"
                 />
               </span>
             </li>
@@ -131,7 +130,7 @@ export const TodayPreview = ({
         // A new period starts on its own selected bar.
         key={period.from}
         category={category}
-        title={tCategory(category)}
+        title={categoryName(category)}
         bars={stats.bars.map((bar) => ({
           label: barLabel(bar),
           minutes: bar.minutes,

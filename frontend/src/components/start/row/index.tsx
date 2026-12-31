@@ -1,13 +1,14 @@
 import { CategoryMark } from "@components/category/mark";
 import { Stepper } from "@components/common/inputs/stepper";
 import { PLAN_MAX, PLAN_MIN, PLAN_STEP } from "@components/plan/consts";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { useTranslations } from "next-intl";
 import type { StartRowProps } from "./types";
 
 export const StartRow = ({ category, plan, onPlan }: StartRowProps) => {
   const t = useTranslations("plan.row");
-  const name = useTranslations("common.categories")(category);
+  const name = useCategoryInfo().name(category);
 
   return (
     <li className="flex min-h-15 flex-wrap items-center gap-x-2.5 rounded-row bg-card p-2 shadow-lift">

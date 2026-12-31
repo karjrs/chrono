@@ -1,5 +1,5 @@
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { cn } from "@utils/helpers/cn";
-import { CATEGORY_COLORS, CATEGORY_ICONS } from "../consts";
 import type { CategoryMarkProps } from "./types";
 
 export const CategoryMark = ({
@@ -8,25 +8,28 @@ export const CategoryMark = ({
   solid = false,
   className,
 }: CategoryMarkProps) => {
-  const Icon = CATEGORY_ICONS[category];
-  const colors = CATEGORY_COLORS[category];
+  const Icon = useCategoryInfo().icon(category);
+  const color = `var(--cat-${category})`;
   const glyph = solid ? Math.round(size * (size > 40 ? 0.46 : 0.65)) : 20;
 
   return (
     <span
       aria-hidden
-      style={{ width: size, height: size }}
+      style={
+        solid
+          ? { width: size, height: size, backgroundColor: color }
+          : { width: size, height: size, color }
+      }
       className={cn(
         "flex shrink-0 items-center justify-center",
         solid
           ? cn(
               "rounded-full",
-              colors.bg,
               category === "sleep"
                 ? "text-sleep-foreground"
                 : "text-primary-foreground",
             )
-          : cn("rounded-2xl bg-muted", colors.text),
+          : "rounded-2xl bg-muted",
         className,
       )}
     >

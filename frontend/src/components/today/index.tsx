@@ -1,7 +1,6 @@
 "use client";
 
 import { BottomNav } from "@components/bottomNav";
-import { CATEGORY_ICONS } from "@components/category/consts";
 import { ClockBig } from "@components/clock/big";
 import { Button } from "@components/common/ui/button";
 import { EmptyDay } from "@components/emptyDay";
@@ -10,6 +9,7 @@ import { EntrySheet } from "@components/entrySheet";
 import { CLOSED_SHEET } from "@components/entrySheet/consts";
 import { Header } from "@components/header";
 import { Start } from "@components/start";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useAddSaved } from "@hooks/entries/useAddSaved";
 import { useEntryActions } from "@hooks/entries/useEntryActions";
 import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
@@ -18,7 +18,6 @@ import { useNow } from "@hooks/time/useNow";
 import { useRangeLabel } from "@hooks/time/useRangeLabel";
 import { useRouter } from "@i18n/navigation";
 import { useEntries } from "@services/entries";
-import { CATEGORIES } from "@services/entries/consts";
 import type { Category, Entry } from "@services/entries/types";
 import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
@@ -64,7 +63,9 @@ export const Today = () => {
   const scope: Scope =
     SCOPES.find((value) => value === params.get("range")) ?? "day";
   const offset = Math.min(0, Math.trunc(Number(params.get("offset"))) || 0);
-  const category = CATEGORIES.find((value) => value === params.get("cat"));
+  const categories = useCategoryInfo();
+  const ids = categories.ids;
+  const category = ids.find((value) => value === params.get("cat"));
   // Ticks every minute, so after midnight the screen moves to the new day.
   const now = useNow();
   const today = toLocalDate(now);
@@ -88,11 +89,11 @@ export const Today = () => {
   const live = day && offset === 0;
   const long = scope === "month" || scope === "year";
   const list = entries.data ?? [];
-  const minutes = minutesByCategory(list);
+  const minutes = minutesByCategory(list, ids);
   const sum = minutes.reduce((total, value) => total + value, 0);
   const total = long ? wholeHours(sum) : sum;
   const spentOf = (value: Category) => {
-    const spent = minutes[CATEGORIES.indexOf(value)];
+    const spent = minutes[ids.indexOf(value)];
     return long ? wholeHours(spent) : spent;
   };
   const cap = period.days * 1440;
@@ -124,7 +125,7 @@ export const Today = () => {
     (value) =>
       value === category ||
       !settings.data?.hidden.includes(value) ||
-      minutes[CATEGORIES.indexOf(value)] > 0,
+      minutes[ids.indexOf(value)] > 0,
   );
   const goalOf = (value: Category) =>
     settings.data
@@ -205,10 +206,12 @@ export const Today = () => {
         />
         <Header
           back={
-            category && {
-              label: t(`preview.back.${day ? "day" : "other"}`),
-              onClick: () => openCategory(null),
-            }
+            category
+              ? {
+                  label: t(`preview.back.${day ? "day" : "other"}`),
+                  onClick: () => openCategory(null),
+                }
+              : undefined
           }
         />
         <TodayHeading
@@ -217,11 +220,13 @@ export const Today = () => {
           scope={scope}
           onScope={pickScope}
           steps={
-            category && {
-              onPrevious: () => go({ offset: offset - 1 }),
-              onNext: () => go({ offset: offset + 1 }),
-              atEnd: offset >= 0,
-            }
+            category
+              ? {
+                  onPrevious: () => go({ offset: offset - 1 }),
+                  onNext: () => go({ offset: offset + 1 }),
+                  atEnd: offset >= 0,
+                }
+              : undefined
           }
         />
 
@@ -247,7 +252,7 @@ export const Today = () => {
               event.stopPropagation();
           }}
         >
-          {entries.isPending || settings.isPending ? (
+          {entries.isPending || settings.isPending || categories.isPending ? (
             <TodaySkeleton />
           ) : (
             <div className="relative">
@@ -261,7 +266,8 @@ export const Today = () => {
                   default="none"
                 >
                   <ClockBig
-                    minutes={CATEGORIES.map((value) =>
+                    categories={ids}
+                    minutes={ids.map((value) =>
                       value === category
                         ? Math.min(spentOf(value), goalOf(value))
                         : 0,
@@ -272,11 +278,11 @@ export const Today = () => {
                       cap: formatMinutes(goalOf(category)),
                     })}
                     label={t("preview.clock", {
-                      name: tCommon(`categories.${category}`),
+                      name: categories.name(category),
                       total: formatMinutes(spentOf(category)),
                       cap: formatMinutes(goalOf(category)),
                     })}
-                    icon={CATEGORY_ICONS[category]}
+                    icon={categories.icon(category)}
                     full={
                       goalOf(category) > 0 &&
                       spentOf(category) >= goalOf(category)
@@ -287,6 +293,7 @@ export const Today = () => {
               ) : (
                 <ViewTransition name="clock-all" share="morph" default="none">
                   <ClockBig
+                    categories={ids}
                     minutes={minutes}
                     cap={Math.max(cap, sum)}
                     total={total}
@@ -317,7 +324,7 @@ export const Today = () => {
                 aria-label={
                   category
                     ? t("preview.previousCategory", {
-                        name: tCommon(`categories.${neighbour(-1)}`),
+                        name: categories.name(neighbour(-1)),
                       })
                     : t(`range.previous.${scope}`)
                 }
@@ -337,7 +344,7 @@ export const Today = () => {
                 aria-label={
                   category
                     ? t("preview.nextCategory", {
-                        name: tCommon(`categories.${neighbour(1)}`),
+                        name: categories.name(neighbour(1)),
                       })
                     : t(`range.next.${scope}`)
                 }

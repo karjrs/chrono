@@ -13,6 +13,18 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
+// The six on the start come with the migration; their name stays null until
+// renamed, so the app shows them in the phone's language.
+export const categoriesTable = pgTable("categories", {
+  id: text("id").primaryKey(),
+  name: text("name"),
+  icon: text("icon").notNull(),
+  color: text("color").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const entriesTable = pgTable(
   "entries",
   {
