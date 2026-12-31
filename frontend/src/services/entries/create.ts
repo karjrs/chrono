@@ -1,14 +1,7 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "@utils/helpers/api";
-import { ENTRIES_KEY } from "./consts";
-import type { Entry, EntryInput } from "./types";
+import { useMutation } from "@tanstack/react-query";
+import { CREATE_ENTRY_KEY } from "./consts";
+import type { Entry, EntryCreate } from "./types";
 
-export const useCreateEntry = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (input: EntryInput) =>
-      api<Entry>("/entries", { method: "POST", body: JSON.stringify(input) }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: [ENTRIES_KEY] }),
-  });
-};
+// Options in ./defaults.
+export const useCreateEntry = () =>
+  useMutation<Entry, Error, EntryCreate>({ mutationKey: CREATE_ENTRY_KEY });

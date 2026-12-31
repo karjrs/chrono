@@ -31,6 +31,18 @@ describe("/api/entries", () => {
     expect(span.body).toHaveLength(2);
   });
 
+  it("keeps an id picked by the phone and ignores the same request twice", async () => {
+    const id = "6f1c2a7e-3b4d-4e5f-8a9b-0c1d2e3f4a5b";
+    await create({ ...work, id }).expect(201);
+    const again = await create({ ...work, id, name: "Changed" }).expect(200);
+    expect(again.body).toMatchObject({ id, name: "Coding" });
+
+    const day = await request(app)
+      .get("/api/entries?from=2026-01-01&to=2026-01-01")
+      .expect(200);
+    expect(day.body).toHaveLength(1);
+  });
+
   it("rejects invalid input with field errors", async () => {
     const res = await create({
       ...work,

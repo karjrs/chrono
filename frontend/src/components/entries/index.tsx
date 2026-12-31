@@ -59,21 +59,19 @@ export const Entries = () => {
 
   const total = (entries.data ?? []).reduce((sum, e) => sum + e.minutes, 0);
   const failed = () => toast.error(tErrors("unexpected"));
+  // Optimistic, so offline too: the list changes and the toast shows at once.
   const repeat = ({ category, name, minutes, note }: Entry) => {
     setMenuFor(undefined);
     createEntry.mutate(
-      { date: today, category, name, minutes, note },
-      {
-        onSuccess: () => toast.success(tSheet("repeated", { name })),
-        onError: failed,
-      },
+      { id: crypto.randomUUID(), date: today, category, name, minutes, note },
+      { onError: failed },
     );
+    toast.success(tSheet("repeated", { name }));
   };
-  const remove = (entry: Entry) =>
-    deleteEntry.mutate(entry.id, {
-      onSuccess: () => toast.success(tSheet("deleted", { name: entry.name })),
-      onError: failed,
-    });
+  const remove = (entry: Entry) => {
+    deleteEntry.mutate(entry.id, { onError: failed });
+    toast.success(tSheet("deleted", { name: entry.name }));
+  };
 
   return (
     <>

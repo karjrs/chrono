@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The browser must always ask for a new service worker, or updates stall.
+  headers: async () => [
+    {
+      source: "/sw.js",
+      headers: [
+        { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+      ],
+    },
+  ],
   // Same-origin API for the browser: no CORS, and the PWA has a single origin.
   rewrites: async () => [
     {

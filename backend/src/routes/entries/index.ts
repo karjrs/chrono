@@ -24,11 +24,22 @@ entriesRouter.get("/", async (req, res) => {
 });
 
 entriesRouter.post("/", async (req, res) => {
-  const [entry] = await db
+  const input = createEntrySchema.parse(req.body);
+  const [created] = await db
     .insert(entriesTable)
-    .values(createEntrySchema.parse(req.body))
+    .values(input)
+    .onConflictDoNothing({ target: entriesTable.id })
     .returning();
-  res.status(201).json(entry);
+  if (created) {
+    res.status(201).json(created);
+    return;
+  }
+  // A queued request sent again after the first one got through: no duplicate.
+  const [existing] = await db
+    .select()
+    .from(entriesTable)
+    .where(eq(entriesTable.id, input.id ?? ""));
+  res.status(200).json(existing);
 });
 
 entriesRouter.patch("/:id", async (req, res) => {

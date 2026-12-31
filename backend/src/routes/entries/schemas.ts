@@ -25,7 +25,10 @@ const entryFields = z.object({
   note: z.string().trim().default(""),
 });
 
-export const createEntrySchema = entryFields;
+// The phone may pick the id, so an entry made offline keeps it once synced.
+export const createEntrySchema = entryFields.extend({
+  id: z.uuid(INVALID_ID).optional(),
+});
 
 export const updateEntrySchema = entryFields
   .partial()

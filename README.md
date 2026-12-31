@@ -26,7 +26,7 @@ Open http://localhost:3000. On a phone in the same network, open `http://<your-i
 | --- | --- | --- |
 | GET | `/api/health` | — |
 | GET | `/api/entries` | `?from=YYYY-MM-DD&to=YYYY-MM-DD`: entries of those local days, both included |
-| POST | `/api/entries` | `{ date, category, name, minutes, note? }`; `category`: `sleep`, `work`, `growth`, `sport`, `recovery`, `chores`; `minutes` 1–1440 |
+| POST | `/api/entries` | `{ id?, date, category, name, minutes, note? }`; `id` (uuid) may come from the phone, and a repeated id returns the saved entry (200) instead of a duplicate; `category`: `sleep`, `work`, `growth`, `sport`, `recovery`, `chores`; `minutes` 1–1440 |
 | PATCH | `/api/entries/:id` | any subset of the fields, e.g. `{ date }` to move it to another day |
 | DELETE | `/api/entries/:id` | — |
 | GET | `/api/settings` | — (returns `{ order, planMinutes, daysPerWeek, weekStart }`, the defaults until saved) |

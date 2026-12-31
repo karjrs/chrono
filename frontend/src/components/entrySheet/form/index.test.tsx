@@ -1,6 +1,7 @@
 import common from "@i18n/en/common.json";
 import entrySheet from "@i18n/en/entrySheet.json";
 import errors from "@i18n/en/errors.json";
+import { setEntryMutationDefaults } from "@services/entries/defaults";
 import type { Entry } from "@services/entries/types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
@@ -19,7 +20,7 @@ const renderForm = (entry?: Entry) =>
       locale="en"
       messages={{ common, errors, entrySheet }}
     >
-      <QueryClientProvider client={new QueryClient()}>
+      <QueryClientProvider client={makeClient()}>
         <EntrySheetForm
           date="2026-01-01"
           category="sleep"
@@ -30,6 +31,12 @@ const renderForm = (entry?: Entry) =>
       </QueryClientProvider>
     </NextIntlClientProvider>,
   );
+
+const makeClient = () => {
+  const client = new QueryClient();
+  setEntryMutationDefaults(client);
+  return client;
+};
 
 const stubFetch = (body: object = { id: "1" }, status = 200) => {
   const fetchMock = vi
@@ -106,6 +113,7 @@ describe("EntrySheetForm", () => {
 
     expect(fetchMock.mock.calls[0][0]).toBe("/api/entries");
     expect(sent(fetchMock)).toEqual({
+      id: expect.stringMatching(/^[0-9a-f-]{36}$/),
       date: "2025-12-30",
       category: "growth",
       name: "Growth",

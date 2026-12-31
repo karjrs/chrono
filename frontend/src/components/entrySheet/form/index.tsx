@@ -28,6 +28,7 @@ import { useCreateEntry } from "@services/entries/create";
 import { useDeleteEntry } from "@services/entries/delete";
 import type { Category } from "@services/entries/types";
 import { useUpdateEntry } from "@services/entries/update";
+import { onlineManager } from "@tanstack/react-query";
 import { cn } from "@utils/helpers/cn";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
 import { toLocalDate } from "@utils/helpers/localDate";
@@ -107,14 +108,25 @@ export const EntrySheetForm = ({
       name: name || tCategory(values.category),
       minutes: toMinutes({ hours, minutes }),
     };
+    // Offline the change is queued and already on screen: don't wait for the network.
+    const offline = !onlineManager.isOnline();
     try {
       if (entry) {
-        onSaved(
-          await updateEntry.mutateAsync({ id: entry.id, ...input }),
-          "saved",
-        );
+        const changes = { id: entry.id, ...input };
+        if (offline) {
+          updateEntry.mutate(changes);
+          onSaved({ ...entry, ...input }, "saved");
+        } else {
+          onSaved(await updateEntry.mutateAsync(changes), "saved");
+        }
       } else {
-        onSaved(await createEntry.mutateAsync(input), "added");
+        const created = { id: crypto.randomUUID(), ...input };
+        if (offline) {
+          createEntry.mutate(created);
+          onSaved({ ...created, createdAt: "", updatedAt: "" }, "added");
+        } else {
+          onSaved(await createEntry.mutateAsync(created), "added");
+        }
       }
     } catch (error) {
       showErrors(error);
@@ -124,6 +136,11 @@ export const EntrySheetForm = ({
   const remove = async () => {
     if (!entry) return;
     setFormError(null);
+    if (!onlineManager.isOnline()) {
+      deleteEntry.mutate(entry.id);
+      onDeleted(entry);
+      return;
+    }
     try {
       await deleteEntry.mutateAsync(entry.id);
       onDeleted(entry);

@@ -1,22 +1,54 @@
 "use client";
 
 import { Toaster } from "@components/common/ui/toaster";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ServiceWorker } from "@components/serviceWorker";
+import { setEntryMutationDefaults } from "@services/entries/defaults";
+import { setSettingsMutationDefaults } from "@services/settings/defaults";
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import { QueryClient } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { NextIntlClientProvider } from "next-intl";
 import { ThemeProvider } from "next-themes";
 import { useState } from "react";
+import { OFFLINE_MAX_AGE } from "./consts";
 import type { ProvidersProps } from "./types";
 
+const makeQueryClient = () => {
+  const queryClient = new QueryClient({
+    // Kept at least as long as the saved copy, or restoring drops it.
+    defaultOptions: { queries: { gcTime: OFFLINE_MAX_AGE } },
+  });
+  setEntryMutationDefaults(queryClient);
+  setSettingsMutationDefaults(queryClient);
+  return queryClient;
+};
+
 export const Providers = ({ children, locale, messages }: ProvidersProps) => {
-  const [queryClient] = useState(() => new QueryClient());
+  const [queryClient] = useState(makeQueryClient);
+  // Queries and changes made offline are saved on the phone, so the app opens
+  // with data and sends the queued changes when it is back online.
+  const [persister] = useState(() =>
+    createAsyncStoragePersister({
+      storage: typeof window === "undefined" ? undefined : window.localStorage,
+    }),
+  );
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <NextIntlClientProvider locale={locale} messages={messages}>
-        <QueryClientProvider client={queryClient}>
+        <PersistQueryClientProvider
+          client={queryClient}
+          persistOptions={{ persister, maxAge: OFFLINE_MAX_AGE }}
+          onSuccess={() =>
+            queryClient
+              .resumePausedMutations()
+              .then(() => queryClient.invalidateQueries())
+          }
+        >
           {children}
           <Toaster />
-        </QueryClientProvider>
+          <ServiceWorker />
+        </PersistQueryClientProvider>
       </NextIntlClientProvider>
     </ThemeProvider>
   );
