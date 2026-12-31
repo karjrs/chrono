@@ -31,6 +31,10 @@
   --sel: #2e2a4a;
   --sel-foreground: #fbf7f2;
   --toast: #2e2a4a;
+  --toast-foreground: #fbf7f2;
+  --toast-ok: #8ed1c8;
+  --toast-info: #bdb6d2;
+  --toast-error: #f5a08a;
   --bar: #ffffff;
   --fade: rgba(251, 247, 242, 0);
   --night: #7d769c;
@@ -70,6 +74,10 @@
   --sel: #e6dff2;
   --sel-foreground: #211e36;
   --toast: #423c63;
+  --toast-foreground: #fbf7f2;
+  --toast-ok: #8ed1c8;
+  --toast-info: #bdb6d2;
+  --toast-error: #f5a08a;
   --bar: #342f50;
   --fade: rgba(27, 24, 45, 0);
   --night: #5f578a;
@@ -102,6 +110,10 @@
   --color-sel: var(--sel);
   --color-sel-foreground: var(--sel-foreground);
   --color-toast: var(--toast);
+  --color-toast-foreground: var(--toast-foreground);
+  --color-toast-ok: var(--toast-ok);
+  --color-toast-info: var(--toast-info);
+  --color-toast-error: var(--toast-error);
   --color-bar: var(--bar);
   --color-fade: var(--fade);
   --color-night: var(--night);
