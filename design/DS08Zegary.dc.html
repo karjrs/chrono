@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Design system Chrono, 08 Zegary i nawigacja</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{theme}}" style="width: 1226px; min-height: 857px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Zegary i nawigacja</h1>
+<button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
+</header>
+<div style="display: grid; grid-template-columns: repeat(3, 350px); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Duży zegar, dzień</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Łuk pokazuje wpisane godziny. Cienki pasek w środku to doba, a kropka to teraz.</div>
+</div>
+<dc-import name="DuzyZegar" data="{{v37}}" hint-size="350px,246px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Duży zegar, dłuższy okres</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Bez paska doby. Ikona zmienia się na kalendarz.</div>
+</div>
+<dc-import name="DuzyZegar" data="{{v38}}" hint-size="350px,246px"></dc-import>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Karta kategorii</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Dwie w rzędzie, w kolejności priorytetów.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="KartaKategorii" data="{{v39}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v40}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v41}}" hint-size="100%,172px"></dc-import><dc-import name="KartaKategorii" data="{{v42}}" hint-size="100%,172px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Zmiana dnia</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Strzałki przy zegarze robią to samo co przesunięcie palcem. Na dzisiejszym dniu prawa jest wygaszona.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><dc-import name="PrzyciskOkragly" icon="left" label="Poprzedni dzień" kind="card" hint-size="44px,44px"></dc-import><dc-import name="PrzyciskOkragly" icon="right" label="Następny dzień" kind="card" disabled="{{v43}}" hint-size="44px,44px"></dc-import></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Header aplikacji</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Znak, nazwa i wejście do konta z ustawieniami.</div>
+</div>
+<dc-import name="HeaderAplikacji" hint-size="100%,44px"></dc-import>
+<dc-import name="HeaderAplikacji" letter="A" hint-size="100%,44px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Nagłówek ekranu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Dotknięcie rozwija zakres czasu w tym samym miejscu.</div>
+</div>
+<dc-import name="NaglowekEkranu" hint-size="100%,48px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pływające menu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Trzy miejsca i plus pod kciukiem. Zawsze na dole ekranu.</div>
+</div>
+<dc-import name="MenuDolne" hint-size="100%,70px"></dc-import>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":857}}'>
+class Component extends DCLogic {
+  state = {  };
+  renderVals() {
+    const s = this.state, dark = s.dark ?? this.props.dark ?? false;
+    const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
+    Object.assign(vals, {"v37": {"mins": [450, 340, 70, 45, 50, 60], "cap": 1440, "total": 1015, "sub": "z 24 h", "icon": "sen", "sun": [466, 933], "now": 1066}, "v38": {"mins": [1880, 1610, 220, 195, 260, 275], "cap": 10080, "total": 4440, "sub": "z 168 h", "icon": "cal"}, "v39": {"id": "sen", "name": "Sen", "min": 450, "goal": 480, "sub": "z 8 h", "rank": 1}, "v40": {"id": "praca", "name": "Praca", "min": 340, "goal": 480, "sub": "z 8 h", "rank": 2}, "v41": {"id": "rozwoj", "name": "Rozwój", "min": 70, "goal": 90, "sub": "z 1 h 30 min", "rank": 3}, "v42": {"id": "sport", "name": "Sport", "min": 45, "goal": 60, "sub": "z 1 h", "rank": 4}, "v43": true});
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

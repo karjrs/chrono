@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Licznik godzin</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center">
+<dc-import name="PrzyciskOkragly" kind="soft" icon="minus" glyph="{{ 18 }}" label="{{lessLabel}}" on-press="{{less}}" hint-size="44px,44px"></dc-import>
+<div aria-live="polite" style="width: 82px; text-align: center; white-space: nowrap; font-size: 14px; font-weight: 700">{{value}}</div>
+<dc-import name="PrzyciskOkragly" kind="soft" icon="plus" glyph="{{ 18 }}" label="{{moreLabel}}" on-press="{{more}}" hint-size="44px,44px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":170,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const who = p.label ? p.label + ': ' : '';
+    return { value: p.value ?? '8 h', less: p.onLess ?? none, more: p.onMore ?? none, lessLabel: who + (p.unit ?? '15 minut') + ' mniej', moreLabel: who + (p.unit ?? '15 minut') + ' więcej' };
+  }
+}
+</script>
+</body>
+</html>

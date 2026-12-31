@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wiersz ustawień</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<button type="button" onClick="{{press}}" style="width: 100%; min-height: 52px; padding: 0; border: 0; background: transparent; color: {{ink}}; font: 700 15px/20px Manrope, sans-serif; text-align: left; display: flex; align-items: center; gap: 14px; cursor: pointer"><dc-import name="Ikona" icon="{{icon}}" size="{{ 20 }}" hint-size="20px,20px"></dc-import><span style="flex: 1">{{label}}</span><sc-if value="{{leads}}" hint-placeholder-val="{{ true }}"><span style="color: var(--muted)"><dc-import name="Ikona" icon="right" size="{{ 18 }}" hint-size="18px,18px"></dc-import></span></sc-if></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":52}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    return { icon: p.icon ?? 'download', label: p.label ?? 'Eksport danych', leads: !p.plain, ink: p.danger ? 'var(--danger)' : 'var(--ink)', press: p.onPress ?? none };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pasek komunikatu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="padding: 14px 16px 14px 14px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; gap: 12px">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: {{bg}}; color: {{ink}}; display: flex; align-items: center; justify-content: center"><dc-import name="Ikona" icon="{{icon}}" size="{{ 18 }}" weight="{{ 2.4 }}" hint-size="18px,18px"></dc-import></span>
+<div style="flex: 1; padding-top: 8px; font-size: 14px; font-weight: 500; line-height: 20px">{{text}}<sc-if value="{{action}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{press}}" style="display: block; height: 44px; margin-bottom: -8px; padding: 0; border: 0; background: transparent; color: inherit; font: 700 14px Manrope, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{action}}</button></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":78}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const [icon, bg, ink] = { info: ['info', 'var(--soft)', 'var(--ink)'], ok: ['check', 'var(--cat-regen)', 'var(--action-ink)'], problem: ['alert', 'var(--danger)', 'var(--card)'] }[p.kind ?? 'problem'];
+    return { icon, bg, ink, text: p.text ?? 'Razem wychodzi 25 h. Sprawdź, czy coś nie jest wpisane dwa razy.', action: p.action ?? '', press: p.onPress ?? none };
+  }
+}
+</script>
+</body>
+</html>

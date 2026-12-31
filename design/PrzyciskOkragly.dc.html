@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Przycisk okrągły</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<button type="button" aria-label="{{label}}" aria-disabled="{{off}}" tabindex="{{tab}}" onClick="{{press}}" style="width: {{size}}; height: {{size}}; padding: 0; border: 0; border-radius: 50%; background: {{bg}}; color: {{ink}}; box-shadow: {{shadow}}; opacity: {{opacity}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><dc-import name="Ikona" icon="{{icon}}" size="{{glyph}}" weight="{{ 2.4 }}" hint-size="20px,20px"></dc-import></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":54,"height":54}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const kind = p.kind ?? 'add', add = kind === 'add';
+    return {
+      label: p.label ?? 'Dodaj aktywność', icon: p.icon ?? 'plus', press: p.onPress ?? none, tab: p.tab ?? 0,
+      size: add ? '54px' : '44px', glyph: add ? 24 : p.glyph ?? 20,
+      bg: { add: 'var(--action)', card: 'var(--card)', soft: 'var(--soft)', clear: 'transparent' }[kind],
+      ink: add ? 'var(--action-ink)' : 'var(--ink)', shadow: kind === 'card' ? 'var(--lift)' : 'none',
+      off: !!p.disabled, opacity: p.disabled ? '0.35' : '1'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zakres czasu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="group" aria-label="Zakres czasu" style="height: 48px; box-sizing: border-box; padding: 2px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{items}}" as="z" hint-placeholder-count="4"><button type="button" aria-pressed="{{z.on}}" onClick="{{z.pick}}" style="height: 44px; padding: 0; border: 0; border-radius: 22px; background: {{z.bg}}; color: {{z.ink}}; font: 700 14px Manrope, sans-serif; cursor: pointer">{{z.text}}</button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":48}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const active = p.active ?? 'day';
+    return { items: [['day', 'Dzień'], ['week', 'Tydzień'], ['month', 'Miesiąc'], ['year', 'Rok']].map(([id, text]) => {
+      const on = id === active;
+      return { text, on, bg: on ? 'var(--sel)' : 'transparent', ink: on ? 'var(--selink)' : 'var(--ink)', pick: () => (p.onPick ?? none)(id) };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

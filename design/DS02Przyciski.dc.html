@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Design system Chrono, 02 Przyciski i akcje</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{theme}}" style="width: 1226px; min-height: 466px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Przyciski i akcje</h1>
+<button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
+</header>
+<div style="display: grid; grid-template-columns: repeat(3, 350px); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Przyciski główne</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Wysokość 56 px. Jeden koralowy na ekran.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><div style=""><dc-import name="Przycisk" kind="primary" label="Dodaj" hint-size="100%,56px"></dc-import></div><div style=""><dc-import name="Przycisk" kind="secondary" label="Anuluj" hint-size="100%,56px"></dc-import></div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><div style=""><dc-import name="Przycisk" kind="ghost" label="Pomiń" hint-size="100%,56px"></dc-import></div><div style=""><dc-import name="Przycisk" kind="danger" label="Usuń wpis" icon="trash" hint-size="100%,56px"></dc-import></div></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Szerokość i stan nieaktywny</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">W arkuszu przycisk zajmuje całą szerokość. Usuwanie stoi obok i jest węższe.</div>
+</div>
+<div style=""><dc-import name="Przycisk" kind="primary" label="Dodaj" hint-size="100%,56px"></dc-import></div>
+<div style="display: flex; gap: 10px"><div style="flex: 1"><dc-import name="Przycisk" kind="danger" label="Usuń" hint-size="100%,56px"></dc-import></div><div style="flex: 2"><dc-import name="Przycisk" kind="primary" label="Zapisz" hint-size="100%,56px"></dc-import></div></div>
+<div style=""><dc-import name="Przycisk" kind="primary" label="Dodaj" disabled="{{v6}}" hint-size="100%,56px"></dc-import></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Przyciski okrągłe</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pole dotyku ma co najmniej 44 px.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px"><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="plus" label="Dodaj aktywność" kind="add" hint-size="44px,44px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Dodaj</div></div><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="left" label="Poprzedni dzień" kind="card" hint-size="44px,44px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Zmiana dnia</div></div><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="x" label="Zamknij" kind="soft" hint-size="44px,44px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Zamknij</div></div><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="more" label="Więcej opcji" kind="clear" hint-size="44px,44px"></dc-import>
+<div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Więcej</div></div></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Podpowiedzi</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Wypełniają pole jednym dotknięciem.</div>
+</div>
+<dc-import name="Podpowiedzi" hint-size="100%,44px"></dc-import>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":466}}'>
+class Component extends DCLogic {
+  state = {  };
+  renderVals() {
+    const s = this.state, dark = s.dark ?? this.props.dark ?? false;
+    const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
+    Object.assign(vals, {"v6": true});
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

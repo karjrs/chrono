@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Design system Chrono, 05 Nakładki</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{theme}}" style="width: 1226px; min-height: 752px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Nakładki</h1>
+<button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
+</header>
+<div style="display: grid; grid-template-columns: repeat(3, 350px); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Arkusz od dołu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pierwszy wybór dla większości akcji. Dotknięcie tła zamyka arkusz.</div>
+</div>
+<div style="height: 380px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: linear-gradient(rgba(33, 30, 54, .5), rgba(33, 30, 54, .5)), var(--track); display: flex; flex-direction: column; justify-content: flex-end"><dc-import name="MenuWpisu" hint-size="100%,250px"></dc-import></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Potwierdzenie</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Tylko gdy czegoś nie da się cofnąć. Najwyżej dwa przyciski.</div>
+</div>
+<div style="height: 380px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: linear-gradient(rgba(33, 30, 54, .5), rgba(33, 30, 54, .5)), var(--track); display: flex; flex-direction: column; justify-content: center"><div style="margin: 0 24px"><dc-import name="Potwierdzenie" heading="Usunąć ten wpis?" text="Bieganie, 45 min. Tej zmiany nie da się cofnąć." hint-size="100%,176px"></dc-import></div></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Informacja</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Jeden przycisk, bez decyzji do podjęcia. Używaj rzadko.</div>
+</div>
+<div style="height: 250px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: linear-gradient(rgba(33, 30, 54, .5), rgba(33, 30, 54, .5)), var(--track); display: flex; flex-direction: column; justify-content: center"><div style="margin: 0 24px"><dc-import name="Potwierdzenie" heading="To już ostatni dzień" text="Przyszłe dni pojawią się, gdy nadejdą." no="" yes="Rozumiem" kind="primary" hint-size="100%,176px"></dc-import></div></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Menu kontekstowe</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Po przytrzymaniu wpisu albo z ikony trzech kropek.</div>
+</div>
+<dc-import name="MenuKontekstowe" hint-size="220px,156px"></dc-import>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":752}}'>
+class Component extends DCLogic {
+  state = {  };
+  renderVals() {
+    const s = this.state, dark = s.dark ?? this.props.dark ?? false;
+    const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
+    Object.assign(vals, {});
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

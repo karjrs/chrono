@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pływające menu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Menu główne" style="height: 70px; box-sizing: border-box; padding: 0 8px; border-radius: 35px; background: var(--bar); box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 54px; gap: 4px; align-items: center">
+<sc-for list="{{items}}" as="n" hint-placeholder-count="3"><button type="button" aria-pressed="{{n.on}}" onClick="{{n.go}}" style="height: 54px; padding: 0; border: 0; border-radius: 27px; background: {{n.bg}}; color: {{n.ink}}; font: 700 12px/16px Manrope, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer"><dc-import name="Ikona" icon="{{n.icon}}" size="{{ 20 }}" hint-size="20px,20px"></dc-import>{{n.text}}</button></sc-for>
+<dc-import name="PrzyciskOkragly" kind="add" icon="plus" label="Dodaj aktywność" on-press="{{add}}" hint-size="54px,54px"></dc-import>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":358,"height":70}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const active = p.active ?? 'day';
+    return { add: p.onAdd ?? none, items: [['day', 'Dziś', 'day'], ['log', 'Wpisy', 'log'], ['plan', 'Plan', 'plan']].map(([id, text, icon]) => {
+      const on = id === active;
+      return { text, icon, on, bg: on ? 'var(--soft)' : 'transparent', ink: on ? 'var(--ink)' : 'var(--muted)', go: () => (p.onTab ?? none)(id) };
+    }) };
+  }
+}
+</script>
+</body>
+</html>

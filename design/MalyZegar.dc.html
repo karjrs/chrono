@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Mały zegar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 104px; height: 109px; color: var(--ink); font-family: Manrope, sans-serif">
+<svg aria-hidden="true" width="104" height="109" viewBox="0 0 104 109" fill="none" style="display: block"><path d="{{track}}" style="stroke: var(--track)" stroke-width="8" stroke-linecap="round"></path><path d="{{fill}}" style="stroke: {{color}}" stroke-width="8" stroke-linecap="round"></path></svg>
+<div style="position: absolute; left: 39px; top: 83px"><dc-import name="ZnakKategorii" cat="{{cat}}" size="{{ 26 }}" solid="{{ true }}" hint-size="26px,26px"></dc-import></div>
+<div style="position: absolute; left: 0; top: 31px; width: 104px; display: flex; justify-content: center; align-items: baseline; gap: 3px; white-space: nowrap; font-size: 16px; font-weight: 700; line-height: 22px"><sc-if value="{{hasH}}" hint-placeholder-val="{{ true }}"><span>{{h}}<span style="font-size: 11px"> h</span></span></sc-if><sc-if value="{{hasM}}" hint-placeholder-val="{{ true }}"><span>{{m}}<span style="font-size: 11px"> min</span></span></sc-if></div>
+<div style="position: absolute; left: 0; top: 52px; width: 104px; text-align: center; white-space: nowrap; font-size: 11px; font-weight: 600; line-height: 15px; color: var(--muted)">{{sub}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":104,"height":109}}'>
+const SMALL = [52, 50, 46, 114, 312];
+const pt = (g, f) => {
+  const a = (g[3] + g[4] * f) * Math.PI / 180;
+  return (g[0] + g[2] * Math.cos(a)).toFixed(2) + ' ' + (g[1] + g[2] * Math.sin(a)).toFixed(2);
+};
+const arc = (g, to, from = 0) => {
+  const a = Math.min(0.9995, from), b = Math.max(a + 0.0005, Math.min(1, to));
+  return 'M' + pt(g, a) + ' A' + g[2] + ' ' + g[2] + ' 0 ' + ((b - a) * g[4] > 180 ? 1 : 0) + ' 1 ' + pt(g, b);
+};
+const NONE = 'M-99 -99';
+const split = (min) => { const h = Math.floor(min / 60), m = min % 60; return { h, m, hasH: h > 0, hasM: m > 0 || h === 0 }; };
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const cat = p.cat ?? 'praca', min = p.min ?? 340, ratio = min / (p.goal ?? 480);
+    return { ...split(min), cat, sub: p.sub ?? 'z 8 h', color: 'var(--cat-' + cat + ')', ink: cat === 'sen' ? 'var(--senink)' : 'var(--action-ink)', track: arc(SMALL, 1), fill: min ? arc(SMALL, ratio) : NONE };
+  }
+}
+</script>
+</body>
+</html>

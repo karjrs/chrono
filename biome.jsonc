@@ -5,6 +5,10 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+  "files": {
+    // design/ is the exported design reference, read-only, never built.
+    "includes": ["**", "!design"]
+  },
   "formatter": {
     "enabled": true,
     "formatWithErrors": false,

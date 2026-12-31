@@ -1,0 +1,86 @@
+/* Tokeny Chrono: jedno źródło dla aplikacji i design systemu. */
+:root, .czas-light {
+  --action: #EF7F63;
+  --action-ink: #211E36;
+  --cat-praca: #E8A24C;
+  --cat-rozwoj: #9086AE;
+  --cat-sport: #EF7F63;
+  --cat-regen: #5BA39B;
+  --cat-obow: #C9B48C;
+  --font-display: "Outfit", sans-serif;
+  --font-ui: "Manrope", sans-serif;
+  --radius-field: 18px;
+  --radius-row: 22px;
+  --radius-card: 28px;
+  --radius-full: 999px;
+  --cat-sen: #5B5487;
+  --bg: #FBF7F2;
+  --card: #FFFFFF;
+  --ink: #211E36;
+  --muted: #6B6580;
+  --track: #EEE7DE;
+  --tick: #CFC5B8;
+  --soft: #F3EDE5;
+  --line: #8F889F;
+  --senink: #FFFFFF;
+  --sel: #2E2A4A;
+  --selink: #FBF7F2;
+  --toast: #2E2A4A;
+  --bar: #FFFFFF;
+  --fade: rgba(251,247,242,0);
+  --night: #7D769C;
+  --day: #F0DFC4;
+  --shadow: 0 10px 30px rgba(46,42,74,.16);
+  --lift: 0 2px 10px rgba(46,42,74,.05);
+  --danger: #A8482F;
+}
+
+.czas-dark {
+  --cat-sen: #E6DFF2;
+  --bg: #1B182D;
+  --card: #28243F;
+  --ink: #FBF7F2;
+  --muted: #BDB6D2;
+  --track: #3D3858;
+  --tick: #5A547A;
+  --soft: #38334F;
+  --line: #8F889F;
+  --senink: #211E36;
+  --sel: #E6DFF2;
+  --selink: #211E36;
+  --toast: #423C63;
+  --bar: #342F50;
+  --fade: rgba(27,24,45,0);
+  --night: #5F578A;
+  --day: #D9BE92;
+  --shadow: 0 10px 30px rgba(0,0,0,.4);
+  --lift: none;
+  --danger: #F5A08A;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.chrono-date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chrono-pulse {
+  animation: chrono-pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes chrono-pulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrono-pulse { animation: none; }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Design system Chrono, 03 Formularze</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{theme}}" style="width: 1226px; min-height: 1111px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Formularze</h1>
+<button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
+</header>
+<div style="display: grid; grid-template-columns: repeat(3, 350px); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pola tekstowe</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Etykieta zawsze nad polem.</div>
+</div>
+<dc-import name="PoleTekstowe" label="Co robisz?" value="{{name}}" on-text="{{set_name}}" hint-size="100%,78px"></dc-import>
+<dc-import name="PoleNotatki" value="{{note}}" on-text="{{set_note}}" hint-size="100%,124px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Ile czasu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Godziny i minuty wpisywane z palca.</div>
+</div>
+<dc-import name="PoleCzasu" hours="{{h}}" minutes="{{m}}" on-hours="{{set_h}}" on-minutes="{{set_m}}" hint-size="100%,88px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Błąd</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Grubsza ramka i komunikat z ikoną pod polem. Bez potrząsania.</div>
+</div>
+<dc-import name="PoleCzasu" hours="{{eh}}" minutes="{{em}}" error="Wpisz, ile to trwało." on-hours="{{set_eh}}" on-minutes="{{set_em}}" hint-size="100%,114px"></dc-import>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Wybór kategorii</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Główny wybór w formularzu wpisu.</div>
+</div>
+<dc-import name="WyborKategorii" active="{{cat}}" on-pick="{{set_cat}}" hint-size="100%,152px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Lista i data</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Ta sama wysokość i ramka co pole tekstowe.</div>
+</div>
+<dc-import name="PoleListy" value="{{sel}}" on-pick="{{set_sel}}" hint-size="100%,78px"></dc-import>
+<dc-import name="PoleDaty" value="{{date}}" on-pick="{{set_date}}" hint-size="100%,78px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Zakres czasu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Wybrana opcja ma kolor „Wybrane”.</div>
+</div>
+<dc-import name="ZakresCzasu" active="{{scope}}" on-pick="{{set_scope}}" hint-size="100%,48px"></dc-import>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pojedynczy wybór</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Przykład: motyw aplikacji.</div>
+</div>
+<dc-import name="WyborPojedynczy" active="{{radio}}" on-pick="{{set_radio}}" hint-size="100%,132px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Przełącznik</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Ustawienia włączone albo wyłączone. Zmiana działa od razu.</div>
+</div>
+<dc-import name="Przelacznik" on="{{on}}" on-toggle="{{set_on}}" hint-size="100%,58px"></dc-import><dc-import name="Przelacznik" label="Podsumowanie tygodnia" sub="W niedzielę wieczorem." on="{{off}}" on-toggle="{{set_off}}" hint-size="100%,58px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Licznik</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Krok 15 minut w Planie, jeden dzień w ustawieniach.</div>
+</div>
+<dc-import name="LicznikGodzin" value="{{step}}" on-less="{{less}}" on-more="{{plusStep}}" hint-size="170px,44px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">E-mail i hasło</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Hasło można podejrzeć. Błąd stoi pod swoim polem.</div>
+</div>
+<dc-import name="PoleTekstowe" kind="email" label="E-mail" value="{{mail}}" error="Podaj e-mail w formacie nazwa@domena.pl." on-text="{{set_mail}}" hint-size="100%,104px"></dc-import>
+<dc-import name="PoleTekstowe" kind="password" label="Hasło" value="{{pass}}" on-text="{{set_pass}}" hint-size="100%,122px"></dc-import>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":1111}}'>
+class Component extends DCLogic {
+  state = { name: 'Bieganie', note: 'Lekki trening, trasa przez park.', h: '0', m: '45', eh: '', em: '', sel: '1', date: '2026-12-31', mail: 'ala@example', pass: 'przyklad', cat: 'sport', scope: 'day', radio: 'Systemowy', on: true, off: false, plan: 480 };
+  renderVals() {
+    const s = this.state, dark = s.dark ?? this.props.dark ?? false;
+    const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
+    const bind = {};
+    for (const k of ['name', 'note', 'h', 'm', 'eh', 'em', 'sel', 'date', 'cat', 'scope', 'radio', 'on', 'off', 'mail', 'pass']) { bind[k] = s[k]; bind['set_' + k] = (v) => this.setState({ [k]: v?.target ? v.target.value : v }); }
+    const hh = Math.floor(s.plan / 60), mm = s.plan % 60;
+    Object.assign(vals, bind, {
+      step: [hh ? hh + ' h' : '', mm ? mm + ' min' : ''].filter(Boolean).join(' '),
+      less: () => this.setState((p) => ({ plan: Math.max(15, p.plan - 15) })), plusStep: () => this.setState((p) => ({ plan: Math.min(1440, p.plan + 15) }))
+    });
+    Object.assign(vals, {});
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
