@@ -2,9 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import common from "../src/i18n/en/common.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import errors from "../src/i18n/en/errors.json";
-import header from "../src/i18n/en/header.json";
 import today from "../src/i18n/en/today.json";
-import todayPl from "../src/i18n/pl/today.json";
 import { mockApi } from "./mockApi";
 
 const form = entrySheet.form;
@@ -61,15 +59,4 @@ test("shows validation errors without calling the API", async ({ page }) => {
   await page.getByRole("button", { name: form.add, exact: true }).click();
 
   await expect(page.getByText(errors.durationRequired)).toBeVisible();
-});
-
-test("switches language and theme", async ({ page }) => {
-  await page.getByRole("button", { name: header.language.switchToPl }).click();
-  await expect(
-    page.getByRole("heading", { name: todayPl.heading }),
-  ).toBeVisible();
-
-  await expect(page.locator("html")).not.toHaveClass(/dark/);
-  await page.getByRole("button", { name: "Włącz ciemny motyw" }).click();
-  await expect(page.locator("html")).toHaveClass(/dark/);
 });

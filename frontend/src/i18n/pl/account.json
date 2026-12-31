@@ -1,0 +1,34 @@
+{
+  "back": "Wróć",
+  "heading": "Konto",
+  "theme": {
+    "title": "Motyw",
+    "system": "Systemowy",
+    "light": "Jasny",
+    "dark": "Ciemny"
+  },
+  "language": "Język",
+  "plan": "Plan",
+  "daysLink": "Dni w tygodniu dla kategorii",
+  "weekStart": {
+    "label": "Pierwszy dzień tygodnia",
+    "1": "Poniedziałek",
+    "0": "Niedziela"
+  },
+  "data": "Dane",
+  "export": "Eksport danych",
+  "csv": {
+    "date": "Data",
+    "category": "Kategoria",
+    "name": "Nazwa",
+    "minutes": "Minuty",
+    "note": "Notatka"
+  },
+  "days": {
+    "heading": "Dni w tygodniu",
+    "sub": "Na tej podstawie liczy się plan tygodnia, miesiąca i roku.",
+    "value": "{count, plural, one {# dzień} other {# dni}}",
+    "less": "{name}: 1 dzień mniej",
+    "more": "{name}: 1 dzień więcej"
+  }
+}

@@ -1,4 +1,5 @@
 export const NAMESPACES = [
+  "account",
   "common",
   "entries",
   "entrySheet",

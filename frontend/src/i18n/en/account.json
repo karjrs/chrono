@@ -1,0 +1,34 @@
+{
+  "back": "Back",
+  "heading": "Account",
+  "theme": {
+    "title": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": "Language",
+  "plan": "Plan",
+  "daysLink": "Days a week per category",
+  "weekStart": {
+    "label": "First day of the week",
+    "1": "Monday",
+    "0": "Sunday"
+  },
+  "data": "Data",
+  "export": "Export data",
+  "csv": {
+    "date": "Date",
+    "category": "Category",
+    "name": "Name",
+    "minutes": "Minutes",
+    "note": "Note"
+  },
+  "days": {
+    "heading": "Days a week",
+    "sub": "The week, month and year plans are based on this.",
+    "value": "{count, plural, one {# day} other {# days}}",
+    "less": "{name}: 1 day less",
+    "more": "{name}: 1 day more"
+  }
+}

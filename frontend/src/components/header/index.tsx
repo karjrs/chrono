@@ -1,11 +1,12 @@
+import { Button } from "@components/common/ui/button";
+import { Link } from "@i18n/navigation";
+import { User } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { HeaderLanguage } from "./language";
-import { HeaderTheme } from "./theme";
 
-// design/HeaderAplikacji.dc.html.
-// shortcut: language and theme toggles stand in for the account button; move them to the Account screen (step 5.5).
+// design/HeaderAplikacji.dc.html; the avatar is the guest one until accounts exist.
 export const Header = () => {
   const t = useTranslations("common");
+  const tHeader = useTranslations("header");
 
   return (
     <header className="flex h-11 items-center justify-between">
@@ -23,10 +24,18 @@ export const Header = () => {
           {t("appName")}
         </span>
       </div>
-      <div className="-mr-1 flex">
-        <HeaderLanguage />
-        <HeaderTheme />
-      </div>
+      <Button
+        asChild
+        variant="ghost"
+        size="icon"
+        className="-mr-1 rounded-full"
+      >
+        <Link href="/account" aria-label={tHeader("account")}>
+          <span className="flex size-9 items-center justify-center rounded-full bg-muted text-foreground">
+            <User aria-hidden size={18} />
+          </span>
+        </Link>
+      </Button>
     </header>
   );
 };
