@@ -85,6 +85,7 @@ Sub-parts of a component are nested folders (`today/entryForm/`), named `<Parent
 | `utils/middleware/<name>/` | Express middleware, e.g. `errorHandler`. |
 | `utils/consts/errors/` | Stable error keys. |
 | `utils/consts/categories/` | The six category ids, mirrored in `frontend/src/services/entries/consts.ts`. |
+| `utils/consts/settings/` | `Settings` and `DEFAULT_SETTINGS` (one row for now), mirrored in `frontend/src/services/settings/types.ts`. |
 
 - Validate every input (body, query, params) with zod `.parse()` at the top of the handler. Express 5 forwards the thrown `ZodError` to `errorHandler`, which answers `400 { errors: { field: [keys] } }`. Other errors: `{ error: key }` (404 `entryNotFound`, 500 `unexpected`).
 - Error messages are stable camelCase keys from `utils/consts/errors` (`nameRequired`), never prose. Adding a key means adding it to `frontend/src/i18n/{en,pl}/errors.json` too.

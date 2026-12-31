@@ -9,3 +9,7 @@ export const INVALID_ID = "invalidId";
 export const AT_LEAST_ONE_FIELD_REQUIRED = "atLeastOneFieldRequired";
 export const ENTRY_NOT_FOUND = "entryNotFound";
 export const UNEXPECTED = "unexpected";
+export const ORDER_INVALID = "orderInvalid";
+export const PLAN_INVALID = "planInvalid";
+export const DAYS_PER_WEEK_INVALID = "daysPerWeekInvalid";
+export const WEEK_START_INVALID = "weekStartInvalid";

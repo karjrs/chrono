@@ -29,6 +29,8 @@ Open http://localhost:3000. On a phone in the same network, open `http://<your-i
 | POST | `/api/entries` | `{ date, category, name, minutes, note? }`; `category`: `sleep`, `work`, `growth`, `sport`, `recovery`, `chores`; `minutes` 1–1440 |
 | PATCH | `/api/entries/:id` | any subset of the fields, e.g. `{ date }` to move it to another day |
 | DELETE | `/api/entries/:id` | — |
+| GET | `/api/settings` | — (returns `{ order, planMinutes, daysPerWeek, weekStart }`, the defaults until saved) |
+| PATCH | `/api/settings` | any subset, e.g. `{ planMinutes: { sport: 75 } }`; merged into the stored settings |
 
 Validation errors: `400 { errors: { field: [keys] } }`, other errors `{ error: key }`. Keys live in `backend/src/utils/consts/errors`.
 

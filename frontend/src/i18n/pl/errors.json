@@ -9,5 +9,9 @@
   "invalidId": "Nieprawidłowy identyfikator.",
   "atLeastOneFieldRequired": "Nie ma nic do zmiany.",
   "entryNotFound": "Ten wpis już nie istnieje.",
+  "orderInvalid": "Każda kategoria musi wystąpić raz.",
+  "planInvalid": "Plan: od 15 min do 24 h, co 15 min.",
+  "daysPerWeekInvalid": "Dni w tygodniu: od 1 do 7.",
+  "weekStartInvalid": "Tydzień zaczyna się w poniedziałek albo w niedzielę.",
   "unexpected": "Coś poszło nie tak. Spróbuj ponownie."
 }

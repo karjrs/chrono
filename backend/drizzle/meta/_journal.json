@@ -22,6 +22,13 @@
       "when": 1798738522930,
       "tag": "0002_minutes_entries",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798739109099,
+      "tag": "0003_settings",
+      "breakpoints": true
     }
   ]
 }
