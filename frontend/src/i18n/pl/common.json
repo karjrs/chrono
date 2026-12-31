@@ -1,4 +1,12 @@
 {
   "appName": "Chrono",
-  "description": "Sprawdzaj, na co idzie Twój czas."
+  "description": "Sprawdzaj, na co idzie Twój czas.",
+  "categories": {
+    "sleep": "Sen",
+    "work": "Praca",
+    "growth": "Rozwój",
+    "sport": "Sport",
+    "recovery": "Regeneracja",
+    "chores": "Obowiązki"
+  }
 }

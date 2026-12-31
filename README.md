@@ -1,6 +1,6 @@
 # Chrono
 
-Mobile-first PWA for tracking where your time goes: start a timer for an activity, stop it, see today's entries and total.
+Mobile-first PWA for tracking where your time goes: type in how long something took, by category, and see today's entries and total. No stopwatch.
 
 ## Structure
 
@@ -25,9 +25,9 @@ Open http://localhost:3000. On a phone in the same network, open `http://<your-i
 | Method | Path | Body / query |
 | --- | --- | --- |
 | GET | `/api/health` | — |
-| GET | `/api/entries` | `?from=ISO&to=ISO`: entries overlapping the range, running ones included |
-| POST | `/api/entries` | `{ activity, category, startedAt, endedAt? }`, `endedAt: null` = running timer |
-| PATCH | `/api/entries/:id` | any subset of the fields, e.g. `{ endedAt }` to stop |
+| GET | `/api/entries` | `?from=YYYY-MM-DD&to=YYYY-MM-DD`: entries of those local days, both included |
+| POST | `/api/entries` | `{ date, category, name, minutes, note? }`; `category`: `sleep`, `work`, `growth`, `sport`, `recovery`, `chores`; `minutes` 1–1440 |
+| PATCH | `/api/entries/:id` | any subset of the fields, e.g. `{ date }` to move it to another day |
 | DELETE | `/api/entries/:id` | — |
 
 Validation errors: `400 { errors: { field: [keys] } }`, other errors `{ error: key }`. Keys live in `backend/src/utils/consts/errors`.

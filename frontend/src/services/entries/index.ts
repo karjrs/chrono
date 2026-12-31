@@ -1,14 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@utils/helpers/api";
-import type { DayRange } from "@utils/helpers/dayRange";
 import { ENTRIES_KEY } from "./consts";
-import type { Entry } from "./types";
+import type { Entry, EntryRange } from "./types";
 
-export const useEntries = ({ from, to }: DayRange) =>
+export const useEntries = ({ from, to }: EntryRange) =>
   useQuery({
-    queryKey: [ENTRIES_KEY, from.toISOString(), to.toISOString()],
+    queryKey: [ENTRIES_KEY, from, to],
     queryFn: () =>
-      api<Entry[]>(
-        `/entries?${new URLSearchParams({ from: from.toISOString(), to: to.toISOString() })}`,
-      ),
+      api<Entry[]>(`/entries?${new URLSearchParams({ from, to })}`),
   });

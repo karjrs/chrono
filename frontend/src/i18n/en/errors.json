@@ -1,8 +1,10 @@
 {
-  "activityRequired": "Say what you're doing.",
+  "nameRequired": "Say what you're doing.",
   "categoryRequired": "Pick a category.",
+  "durationRequired": "Enter how long it took.",
+  "durationTooLong": "At most 24 h.",
+  "durationInvalid": "Hours 0–24, minutes 0–59.",
   "invalidDate": "Invalid date.",
-  "endBeforeStart": "The end must be after the start.",
   "rangeInvalid": "Invalid time range.",
   "invalidId": "Invalid id.",
   "atLeastOneFieldRequired": "Nothing to change.",

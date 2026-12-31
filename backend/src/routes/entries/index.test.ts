@@ -2,66 +2,75 @@ import { app } from "@root/app.js";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 
-const range = "from=2026-01-01T00:00:00Z&to=2026-01-02T00:00:00Z";
-
 const create = (body: object) => request(app).post("/api/entries").send(body);
 
 const work = {
-  activity: "Coding",
+  date: "2026-01-01",
   category: "work",
-  startedAt: "2026-01-01T09:00:00Z",
-  endedAt: "2026-01-01T10:00:00Z",
+  name: "Coding",
+  minutes: 90,
 };
 
 describe("/api/entries", () => {
-  it("creates and lists entries overlapping the range", async () => {
-    await create(work).expect(201);
-    await create({
-      ...work,
-      startedAt: "2025-12-31T23:30:00Z",
-      endedAt: "2026-01-01T00:30:00Z",
-    }).expect(201);
-    await create({
-      ...work,
-      startedAt: "2026-01-02T09:00:00Z",
-      endedAt: "2026-01-02T10:00:00Z",
-    }).expect(201);
+  it("creates and lists the entries of a date range", async () => {
+    const { body } = await create(work).expect(201);
+    expect(body).toMatchObject({ ...work, note: "" });
+    await create({ ...work, date: "2025-12-31" }).expect(201);
+    await create({ ...work, date: "2026-01-02" }).expect(201);
 
-    const res = await request(app).get(`/api/entries?${range}`).expect(200);
-    expect(res.body.map((e: { startedAt: string }) => e.startedAt)).toEqual([
-      "2025-12-31T23:30:00.000Z",
-      "2026-01-01T09:00:00.000Z",
+    const day = await request(app)
+      .get("/api/entries?from=2026-01-01&to=2026-01-01")
+      .expect(200);
+    expect(day.body.map((e: { date: string }) => e.date)).toEqual([
+      "2026-01-01",
     ]);
+
+    const span = await request(app)
+      .get("/api/entries?from=2026-01-01&to=2026-01-02")
+      .expect(200);
+    expect(span.body).toHaveLength(2);
   });
 
   it("rejects invalid input with field errors", async () => {
-    const res = await create({ ...work, activity: " " }).expect(400);
-    expect(res.body.errors.activity).toEqual(["activityRequired"]);
-
-    const reversed = await create({
+    const res = await create({
       ...work,
-      endedAt: "2026-01-01T08:00:00Z",
+      name: " ",
+      category: "naps",
+      minutes: 0,
+      date: "2026-01-01T09:00:00Z",
     }).expect(400);
-    expect(reversed.body.errors.endedAt).toEqual(["endBeforeStart"]);
+    expect(res.body.errors).toEqual({
+      name: ["nameRequired"],
+      category: ["categoryRequired"],
+      minutes: ["durationRequired"],
+      date: ["invalidDate"],
+    });
+
+    const long = await create({ ...work, minutes: 24 * 60 + 1 }).expect(400);
+    expect(long.body.errors.minutes).toEqual(["durationTooLong"]);
+    await create({ ...work, minutes: 24 * 60 }).expect(201);
 
     await request(app).get("/api/entries").expect(400);
+    await request(app)
+      .get("/api/entries?from=2026-01-02&to=2026-01-01")
+      .expect(400);
   });
 
-  it("stops a running timer and refuses an end before the start", async () => {
-    const { body } = await create({ ...work, endedAt: null }).expect(201);
-    expect(body.endedAt).toBeNull();
-
-    const early = await request(app)
+  it("updates an entry, moving it to another day", async () => {
+    const { body } = await create(work).expect(201);
+    const moved = await request(app)
       .patch(`/api/entries/${body.id}`)
-      .send({ endedAt: "2026-01-01T08:00:00Z" })
-      .expect(400);
-    expect(early.body.errors.endedAt).toEqual(["endBeforeStart"]);
-
-    const stopped = await request(app)
-      .patch(`/api/entries/${body.id}`)
-      .send({ endedAt: "2026-01-01T09:45:00Z" })
+      .send({ date: "2026-01-03", minutes: 30, note: "late" })
       .expect(200);
-    expect(stopped.body.endedAt).toBe("2026-01-01T09:45:00.000Z");
+    expect(moved.body).toMatchObject({
+      date: "2026-01-03",
+      minutes: 30,
+      note: "late",
+    });
+    await request(app)
+      .patch(`/api/entries/${body.id}`)
+      .send({ minutes: 0 })
+      .expect(400);
   });
 
   it("deletes an entry, 404 when missing", async () => {
@@ -73,7 +82,7 @@ describe("/api/entries", () => {
     expect(missing.body).toEqual({ error: "entryNotFound" });
     await request(app)
       .patch(`/api/entries/${body.id}`)
-      .send({ activity: "x" })
+      .send({ name: "x" })
       .expect(404);
   });
 });

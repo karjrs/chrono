@@ -1,14 +1,31 @@
-import { index, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  date,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 
-// One block of time spent on an activity. `endedAt` null = timer still running.
+// Time spent on one thing on one local day, typed in by hand (no stopwatch).
 export const entriesTable = pgTable(
   "entries",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    activity: text("activity").notNull(),
+    // The phone's local day ('YYYY-MM-DD'), never derived from a UTC timestamp.
+    date: date("date").notNull(),
     category: text("category").notNull(),
-    startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
-    endedAt: timestamp("ended_at", { withTimezone: true }),
+    name: text("name").notNull(),
+    minutes: integer("minutes").notNull(),
+    note: text("note").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
   },
-  (table) => [index("entries_started_at_idx").on(table.startedAt)],
+  (table) => [index("entries_date_idx").on(table.date)],
 );

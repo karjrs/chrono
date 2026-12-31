@@ -11,12 +11,12 @@ export const useEntryForm = (
     register,
     handleSubmit,
     setError,
-    resetField,
+    reset,
     formState: { errors },
   } = useForm<EntryFormValues>({
     resolver: zodResolver(schema),
     defaultValues: initialValues,
   });
 
-  return { register, handleSubmit, setError, resetField, errors };
+  return { register, handleSubmit, setError, reset, errors };
 };

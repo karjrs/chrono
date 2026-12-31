@@ -3,27 +3,16 @@
 import { Button } from "@components/common/ui/button";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
 import { useDeleteEntry } from "@services/entries/delete";
-import { getEntryDuration } from "@utils/helpers/entryDuration";
-import { formatDuration } from "@utils/helpers/formatDuration";
+import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { X } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { TodayEntryListProps } from "./types";
 
-export const TodayEntryList = ({
-  entries,
-  now,
-  range,
-}: TodayEntryListProps) => {
+export const TodayEntryList = ({ entries }: TodayEntryListProps) => {
   const t = useTranslations("today");
-  const locale = useLocale();
+  const tCategory = useTranslations("common.categories");
   const errorMessage = useErrorMessage();
   const deleteEntry = useDeleteEntry();
-  const formatTime = (iso: string) =>
-    new Date(iso).toLocaleTimeString(locale, {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-
   if (entries.length === 0) {
     return (
       <p className="py-8 text-center text-muted-foreground">{t("empty")}</p>
@@ -41,20 +30,17 @@ export const TodayEntryList = ({
         {entries.toReversed().map((entry) => (
           <li key={entry.id} className="flex items-center gap-3 py-3">
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium">{entry.activity}</p>
+              <p className="truncate font-medium">{entry.name}</p>
               <p className="text-sm text-muted-foreground">
-                {entry.category} · {formatTime(entry.startedAt)}–
-                {entry.endedAt ? formatTime(entry.endedAt) : t("now")}
+                {tCategory(entry.category)}
               </p>
             </div>
-            <span className="font-mono tabular-nums">
-              {formatDuration(getEntryDuration(entry, now, range))}
-            </span>
+            <span className="tabular-nums">{formatMinutes(entry.minutes)}</span>
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              aria-label={t("delete", { activity: entry.activity })}
+              aria-label={t("delete", { name: entry.name })}
               disabled={deleteEntry.isPending}
               onClick={() => deleteEntry.mutate(entry.id)}
               className="size-11 rounded-full text-muted-foreground"

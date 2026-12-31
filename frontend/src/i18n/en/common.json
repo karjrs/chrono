@@ -1,4 +1,12 @@
 {
   "appName": "Chrono",
-  "description": "Track where your time goes."
+  "description": "Track where your time goes.",
+  "categories": {
+    "sleep": "Sleep",
+    "work": "Work",
+    "growth": "Growth",
+    "sport": "Sport",
+    "recovery": "Recovery",
+    "chores": "Chores"
+  }
 }

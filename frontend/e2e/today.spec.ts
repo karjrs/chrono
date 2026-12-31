@@ -1,14 +1,16 @@
 import { expect, type Page, test } from "@playwright/test";
+import errors from "../src/i18n/en/errors.json";
 import header from "../src/i18n/en/header.json";
 import today from "../src/i18n/en/today.json";
 import todayPl from "../src/i18n/pl/today.json";
 
 type Entry = {
   id: string;
-  activity: string;
+  date: string;
   category: string;
-  startedAt: string;
-  endedAt: string | null;
+  name: string;
+  minutes: number;
+  note: string;
 };
 
 // In-memory stand-in for the backend, so the spec needs no database.
@@ -48,37 +50,33 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("starts, stops and deletes a timer", async ({ page }) => {
+test("adds and deletes an entry", async ({ page }) => {
+  const form = today.entryForm;
   await expect(
     page.getByRole("heading", { name: today.heading }),
   ).toBeVisible();
   await expect(page.getByText(today.empty)).toBeVisible();
 
-  await page.getByLabel(today.startForm.activityLabel).fill("Reading");
-  await page.getByLabel(today.startForm.categoryLabel).fill("rest");
-  await page.getByRole("button", { name: today.startForm.start }).click();
+  await page.getByLabel(form.nameLabel).fill("Reading");
+  await page.getByLabel(form.hours, { exact: true }).fill("1");
+  await page.getByLabel(form.minutes, { exact: true }).fill("10");
+  await page.getByRole("button", { name: form.add }).click();
 
-  const stop = page.getByRole("button", { name: today.timer.stop });
-  await expect(stop).toBeVisible();
-  await stop.click();
-
-  await expect(
-    page.getByRole("button", { name: today.startForm.start }),
-  ).toBeVisible();
   await expect(page.getByRole("listitem")).toContainText("Reading");
+  await expect(page.getByRole("listitem")).toContainText("1 h 10 min");
+  await expect(page.getByLabel(form.nameLabel)).toHaveValue("");
 
   await page
-    .getByRole("button", {
-      name: today.delete.replace("{activity}", "Reading"),
-    })
+    .getByRole("button", { name: today.delete.replace("{name}", "Reading") })
     .click();
   await expect(page.getByText(today.empty)).toBeVisible();
 });
 
 test("shows validation errors without calling the API", async ({ page }) => {
-  await page.getByRole("button", { name: today.startForm.start }).click();
+  await page.getByRole("button", { name: today.entryForm.add }).click();
 
-  await expect(page.getByText("Say what you're doing.")).toBeVisible();
+  await expect(page.getByText(errors.nameRequired)).toBeVisible();
+  await expect(page.getByText(errors.durationRequired)).toBeVisible();
   await expect(page.getByText(today.empty)).toBeVisible();
 });
 

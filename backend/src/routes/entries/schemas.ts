@@ -1,38 +1,42 @@
+import { CATEGORIES } from "@utils/consts/categories/index.js";
 import {
-  ACTIVITY_REQUIRED,
   AT_LEAST_ONE_FIELD_REQUIRED,
   CATEGORY_REQUIRED,
-  END_BEFORE_START,
+  DURATION_REQUIRED,
+  DURATION_TOO_LONG,
   INVALID_DATE,
   INVALID_ID,
+  NAME_REQUIRED,
   RANGE_INVALID,
 } from "@utils/consts/errors/index.js";
 import { z } from "zod";
 
-const date = z.coerce.date(INVALID_DATE);
+// A local calendar day, 'YYYY-MM-DD'.
+const day = z.iso.date(INVALID_DATE);
 
 const entryFields = z.object({
-  activity: z.string(ACTIVITY_REQUIRED).trim().min(1, ACTIVITY_REQUIRED),
-  category: z.string(CATEGORY_REQUIRED).trim().min(1, CATEGORY_REQUIRED),
-  startedAt: date,
-  endedAt: date.nullable().optional(),
+  date: day,
+  category: z.enum(CATEGORIES, CATEGORY_REQUIRED),
+  name: z.string(NAME_REQUIRED).trim().min(1, NAME_REQUIRED),
+  minutes: z
+    .int(DURATION_REQUIRED)
+    .min(1, DURATION_REQUIRED)
+    .max(24 * 60, DURATION_TOO_LONG),
+  note: z.string().trim().default(""),
 });
 
-export const createEntrySchema = entryFields.refine(
-  (entry) => !entry.endedAt || entry.endedAt > entry.startedAt,
-  { message: END_BEFORE_START, path: ["endedAt"] },
-);
+export const createEntrySchema = entryFields;
 
-// The start/end order is checked in the route, against the stored entry.
 export const updateEntrySchema = entryFields
   .partial()
   .refine((entry) => Object.keys(entry).length > 0, {
     message: AT_LEAST_ONE_FIELD_REQUIRED,
   });
 
+// Both ends inclusive; ISO dates compare correctly as strings.
 export const rangeSchema = z
-  .object({ from: date, to: date })
-  .refine((range) => range.to > range.from, {
+  .object({ from: day, to: day })
+  .refine((range) => range.to >= range.from, {
     message: RANGE_INVALID,
     path: ["to"],
   });

@@ -1,8 +1,10 @@
 {
-  "activityRequired": "Napisz, co robisz.",
+  "nameRequired": "Napisz, co robisz.",
   "categoryRequired": "Wybierz kategorię.",
+  "durationRequired": "Wpisz, ile to trwało.",
+  "durationTooLong": "Najwyżej 24 h.",
+  "durationInvalid": "Godziny 0–24, minuty 0–59.",
   "invalidDate": "Nieprawidłowa data.",
-  "endBeforeStart": "Koniec musi być po początku.",
   "rangeInvalid": "Nieprawidłowy zakres czasu.",
   "invalidId": "Nieprawidłowy identyfikator.",
   "atLeastOneFieldRequired": "Nie ma nic do zmiany.",

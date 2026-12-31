@@ -1,20 +1,13 @@
-const today = (hours: number, minutes = 0) => {
-  const date = new Date();
-  date.setHours(hours, minutes, 0, 0);
-  return date;
-};
+const now = new Date();
+// The server's local day; fine for demo data.
+const today = [
+  now.getFullYear(),
+  String(now.getMonth() + 1).padStart(2, "0"),
+  String(now.getDate()).padStart(2, "0"),
+].join("-");
 
 export const seedEntries = [
-  {
-    activity: "Morning run",
-    category: "sport",
-    startedAt: today(7),
-    endedAt: today(7, 40),
-  },
-  {
-    activity: "Deep work",
-    category: "work",
-    startedAt: today(9),
-    endedAt: today(11, 30),
-  },
+  { date: today, category: "sleep", name: "Sen", minutes: 7 * 60 + 30 },
+  { date: today, category: "sport", name: "Bieganie", minutes: 40 },
+  { date: today, category: "work", name: "Praca", minutes: 2 * 60 + 30 },
 ];

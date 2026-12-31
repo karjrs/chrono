@@ -4,16 +4,15 @@
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać dzisiejszych wpisów. Czy backend działa?",
   "empty": "Dziś jeszcze nic nie zapisano.",
-  "now": "teraz",
-  "delete": "Usuń {activity}",
-  "startForm": {
-    "activityLabel": "Co robisz?",
-    "activityPlaceholder": "np. Czytanie",
+  "delete": "Usuń {name}",
+  "entryForm": {
     "categoryLabel": "Kategoria",
-    "categoryPlaceholder": "np. odpoczynek",
-    "start": "Start"
-  },
-  "timer": {
-    "stop": "Stop"
+    "nameLabel": "Co robisz?",
+    "namePlaceholder": "np. Czytanie",
+    "durationLabel": "Ile czasu?",
+    "hours": "godz.",
+    "minutes": "min",
+    "noteLabel": "Notatka",
+    "add": "Dodaj"
   }
 }

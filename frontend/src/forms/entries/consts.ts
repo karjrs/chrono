@@ -1,6 +1,9 @@
 import type { EntryFormValues } from "./types";
 
 export const defaultValues: EntryFormValues = {
-  activity: "",
-  category: "",
+  category: "sleep",
+  name: "",
+  hours: 0,
+  minutes: 0,
+  note: "",
 };

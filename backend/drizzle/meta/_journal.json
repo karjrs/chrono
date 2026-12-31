@@ -8,6 +8,20 @@
       "when": 1798734452269,
       "tag": "0000_typical_snowbird",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798738512934,
+      "tag": "0001_drop_timer_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798738522930,
+      "tag": "0002_minutes_entries",
+      "breakpoints": true
     }
   ]
 }
