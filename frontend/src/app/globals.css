@@ -37,6 +37,7 @@
   --day: #f0dfc4;
   --shadow: 0 10px 30px rgba(46, 42, 74, 0.16);
   --lift: 0 2px 10px rgba(46, 42, 74, 0.05);
+  --scrim: rgba(33, 30, 54, 0.5);
 
   --cat-work: #e8a24c;
   --cat-growth: #9086ae;
@@ -75,6 +76,7 @@
   --day: #d9be92;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   --lift: none;
+  --scrim: rgba(33, 30, 54, 0.5);
 }
 
 @theme inline {
@@ -104,6 +106,7 @@
   --color-fade: var(--fade);
   --color-night: var(--night);
   --color-day: var(--day);
+  --color-scrim: var(--scrim);
   --color-cat-sleep: var(--sleep);
   --color-cat-work: var(--cat-work);
   --color-cat-growth: var(--cat-growth);
