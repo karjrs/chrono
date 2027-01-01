@@ -101,7 +101,7 @@ Sub-parts of a component are nested folders (`entrySheet/form/`), named `<Parent
 - Categories are data (`GET /api/categories`, ordered by `createdAt`): the migration inserts the six on the start (`sleep`, `work`…, `name` null, so the app shows the `common.categories` translation), new ones get a UUID. Read them through `useCategoryInfo`, never a list in code; colour a category with `var(--cat-${id})` (also `--ink-`, `--goal-`, `--goal-on-`, `--wash-`) in an inline style; `categoryStyles` defines them from each category's stored colour. Up to 10 (one per colour); `POST/PATCH/DELETE /api/categories` (delete moves or deletes the entries and routines in one transaction). Schemas that take a category id are built from the ids loaded in the handler (`entryFields(await loadCategoryIds())`).
 - Error messages are stable camelCase keys from `utils/consts/errors` (`nameRequired`), never prose. Adding a key means adding it to `frontend/src/i18n/{en,pl}/errors.json` too.
 - An entry is minutes on a local day: `date` is Postgres `date`, sent as `YYYY-MM-DD` and made on the phone with `toLocalDate()`, never `toISOString()` (the UTC day is wrong late in the evening). Other timestamps are `timestamptz`, sent as ISO strings.
-- Schema change: edit `db/schema.ts`, then `pnpm --dir backend db:generate` (commit the SQL in `drizzle/`). Migrations run on server start and in tests.
+- Schema change: edit `db/schema.ts`, then `pnpm --dir backend db:generate` (commit the SQL in `drizzle/`). Migrations run on server start and in tests. Rename the generated file to say what it does (`0015_category_kind.sql`) and change its `tag` in `drizzle/meta/_journal.json` to match; values for existing rows go as an `UPDATE` in the same migration. A new column that backups carry gets a default in the backup schema, so older files still load.
 - Imports use aliases (`@db/*`, `@routes/*`, `@utils/*`, `@root/*`) with `.js` extensions (NodeNext).
 
 ## Tests
@@ -110,3 +110,6 @@ Sub-parts of a component are nested folders (`entrySheet/form/`), named `<Parent
 - Frontend component tests use Testing Library + `userEvent`, wrap in `NextIntlClientProvider` (messages imported from `@i18n/en/*.json`) and a fresh `QueryClientProvider`, and stub `fetch` with `vi.stubGlobal` (see `entrySheet/form/index.test.tsx`).
 - E2E: Playwright in `frontend/e2e/`, one spec per user flow, on a phone viewport (Pixel 7). The backend is mocked with `page.route` (`e2e/mockApi.ts`, filters entries by day), and selectors read their text from the `en` catalogs.
 - Test non-trivial logic (branches, time math, validation, routes, form error flows). No tests for plain markup.
+- E2E traps: "Add entry" is both the empty day's button and the bottom nav's plus (`.first()` or scope to `main`); the form opens on Sleep, a from–to category without a duration field, so pick another category before filling minutes.
+- To look at a screen (320 px, dark, 200% text), use the `chrono-shot` skill; its temporary `e2e/zz-shot.spec.ts` is never committed.
+- Biome printing only "Found 1 warning": rerun as `rtk bypass npx biome check <path>` to see it.
