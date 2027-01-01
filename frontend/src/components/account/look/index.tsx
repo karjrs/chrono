@@ -14,6 +14,7 @@ import { useSettings } from "@services/settings";
 import { useUpdateSettings } from "@services/settings/update";
 import { getSunTimes } from "@utils/helpers/sunTimes";
 import { CITIES } from "@utils/helpers/sunTimes/consts";
+import { CircleHelp } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useState } from "react";
@@ -33,6 +34,7 @@ export const AccountLook = () => {
   const updateSettings = useUpdateSettings();
   const { place, coords, setCity, setDevice } = usePlace();
   const [refused, setRefused] = useState(false);
+  const [tip, setTip] = useState(false);
   const today = new Date();
   const clock = (minutes: number) =>
     new Date(
@@ -54,17 +56,50 @@ export const AccountLook = () => {
           value={theme}
           onValueChange={setTheme}
         >
-          {THEMES.map((value) => (
-            <RadioGroupItem key={value} value={value}>
-              {t(`theme.${value}`)}
-            </RadioGroupItem>
-          ))}
+          {THEMES.map((value) =>
+            value === "dynamic" ? (
+              <div key={value} className="relative flex items-center">
+                <RadioGroupItem value={value}>
+                  {t(`theme.${value}`)}
+                </RadioGroupItem>
+                <button
+                  type="button"
+                  aria-label={t("theme.tipLabel", {
+                    name: t(`theme.${value}`),
+                  })}
+                  aria-expanded={tip}
+                  onClick={() => setTip(!tip)}
+                  onBlur={() => setTip(false)}
+                  onKeyDown={(e) => e.key === "Escape" && setTip(false)}
+                  className="relative flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <CircleHelp aria-hidden className="size-5" />
+                  {tip && (
+                    <span
+                      aria-hidden
+                      className="absolute top-10.75 left-4 z-5 size-3 rotate-45 bg-toast"
+                    />
+                  )}
+                </button>
+                {tip && (
+                  <div
+                    role="tooltip"
+                    className="absolute inset-x-0 top-12 z-4 rounded-2xl bg-toast px-4 py-3 text-sm leading-5.25 font-medium text-pretty text-toast-foreground shadow-card"
+                  >
+                    {t("theme.dynamicTip", {
+                      rise: clock(rise),
+                      set: clock(set),
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <RadioGroupItem key={value} value={value}>
+                {t(`theme.${value}`)}
+              </RadioGroupItem>
+            ),
+          )}
         </RadioGroup>
-        {theme === "dynamic" && (
-          <p className="pt-2 pb-1 text-note leading-4.75 font-medium text-pretty text-muted-foreground">
-            {t("theme.dynamicTip", { rise: clock(rise), set: clock(set) })}
-          </p>
-        )}
       </AccountSection>
 
       <AccountSection title={t("language")}>

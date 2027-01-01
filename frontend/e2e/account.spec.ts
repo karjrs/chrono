@@ -23,6 +23,21 @@ test("opens from the header, switches theme and language", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("the dynamic theme explains itself in a bubble", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/account/look");
+  const help = page.getByRole("button", {
+    name: account.theme.tipLabel.replace("{name}", account.theme.dynamic),
+  });
+  await help.click();
+  await expect(page.getByRole("tooltip")).toContainText("Light by day");
+  await help.click();
+  await expect(page.getByRole("tooltip")).toBeHidden();
+  await help.click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("tooltip")).toBeHidden();
+});
+
 test("exports entries as CSV", async ({ page }) => {
   await mockApi(page, [
     {
@@ -85,9 +100,6 @@ test("the dynamic theme is dark after sunset, light at noon", async ({
   await mockApi(page);
   await page.goto("/account/look");
   await page.getByRole("radio", { name: account.theme.dynamic }).click();
-  await expect(
-    page.getByText(/^Light by day, dark after sunset/),
-  ).toBeVisible();
   await expect(page.locator("html")).toHaveClass(/dark/);
 
   await page.clock.setFixedTime(new Date(2027, 0, 15, 12, 0));

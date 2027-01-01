@@ -15,6 +15,7 @@
     "light": "Light",
     "dark": "Dark",
     "dynamic": "Dynamic",
+    "tipLabel": "{name}: how it works",
     "dynamicTip": "Light by day, dark after sunset. Today light from {rise} to {set}. The hours change every day and depend on the place set below."
   },
   "language": "Language",

@@ -15,6 +15,7 @@
     "light": "Jasny",
     "dark": "Ciemny",
     "dynamic": "Dynamiczny",
+    "tipLabel": "{name}: jak działa",
     "dynamicTip": "Jasny w dzień, ciemny po zachodzie słońca. Dziś jasny od {rise} do {set}. Godziny zmieniają się codziennie i zależą od miejsca ustawionego niżej."
   },
   "language": "Język",
