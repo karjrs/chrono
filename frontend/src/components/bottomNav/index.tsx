@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { NAV_ITEMS } from "./consts";
 import type { BottomNavProps } from "./types";
 
-export const BottomNav = ({ onAdd }: BottomNavProps) => {
+export const BottomNav = ({ onAdd, historyCategory }: BottomNavProps) => {
   const t = useTranslations("common.nav");
   const pathname = usePathname();
   const tabs = NAV_ITEMS.map(({ href, key, Icon }) => {
@@ -17,7 +17,11 @@ export const BottomNav = ({ onAdd }: BottomNavProps) => {
     return (
       <Link
         key={key}
-        href={href}
+        href={
+          key === "entries" && historyCategory
+            ? { pathname: href, query: { cat: historyCategory } }
+            : href
+        }
         aria-current={active ? "page" : undefined}
         onClick={() => {
           const from = tabKeyOf(pathname);

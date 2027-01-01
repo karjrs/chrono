@@ -1,7 +1,7 @@
 import { NAV_ITEMS } from "@components/bottomNav/consts";
 import { usePathname, useRouter } from "@i18n/navigation";
 import { useEffect, useState } from "react";
-import { TRAIL_KEY, TRAIL_MAX } from "./consts";
+import { BACK_KEY, TRAIL_KEY, TRAIL_MAX } from "./consts";
 import type { TabStop } from "./types";
 
 // Each route loads its own copy of a module, so the trail lives in the tab's
@@ -36,6 +36,9 @@ export const useTabBack = () => {
     key: last.key,
     go: () => {
       write(read().slice(0, -1));
+      try {
+        sessionStorage.setItem(BACK_KEY, last.href);
+      } catch {}
       router.push(last.href);
     },
   };

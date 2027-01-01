@@ -3,7 +3,6 @@ import common from "../src/i18n/en/common.json";
 import entries from "../src/i18n/en/entries.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import routines from "../src/i18n/en/routines.json";
-import today from "../src/i18n/en/today.json";
 import { localDay, mockApi } from "./mockApi";
 
 const openSheet = (page: import("@playwright/test").Page) =>
@@ -29,7 +28,7 @@ test("saves an entry as a routine and adds it from the sheet", async ({
   await page.getByRole("button", { name: entries.menu.keep }).click();
   await expect(page.getByText("Saved as a routine: Running")).toBeVisible();
 
-  await page.getByRole("button", { name: today.range.previous.day }).click();
+  await page.goto("/?range=day&offset=-1");
   await openSheet(page);
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
   await expect(sheet.getByText(/^Adding to: /)).toBeVisible();
@@ -37,12 +36,14 @@ test("saves an entry as a routine and adds it from the sheet", async ({
     .getByRole("button", { name: "Add routine: Running, 45 min" })
     .click();
   await expect(page.getByText(/^Added: Running, 45 min/)).toBeVisible();
+  await page.goto("/entries");
+  const yesterday = page.getByRole("region", { name: /^Yesterday/ });
   await expect(
-    page.getByRole("button", { name: /^Edit entry: Running, 45 min/ }),
+    yesterday.getByRole("button", { name: /^Edit entry: Running, 45 min/ }),
   ).toBeVisible();
 
   // Editing has no switch.
-  await page
+  await yesterday
     .getByRole("button", { name: /^Edit entry: Running, 45 min/ })
     .click();
   await expect(
@@ -113,7 +114,7 @@ test("orders, edits and adds routines on their tab", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: /^Edit entry: Walk, 45 min/ }),
   ).toBeVisible();
-  await page.getByRole("button", { name: today.range.previous.day }).click();
+  await page.goto("/?range=day&offset=-1");
   await page.getByRole("button", { name: common.emptyDay.fill }).click();
   await expect(page.getByText(common.emptyDay.filled)).toBeVisible();
 });
@@ -132,9 +133,9 @@ test("makes an automatic routine from tomorrow, marks what it added", async ({
     },
   ]);
   await page.goto("/entries");
-  await expect(
-    page.getByRole("region", { name: common.categories.sleep }),
-  ).toContainText(entries.span.auto);
+  await expect(page.getByRole("region", { name: /^Today/ })).toContainText(
+    entries.span.auto,
+  );
 
   await page.goto("/routines");
   await page.getByRole("button", { name: routines.new }).click();
