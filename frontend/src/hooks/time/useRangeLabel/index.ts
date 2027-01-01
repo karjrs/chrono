@@ -24,7 +24,10 @@ export const useRangeLabel = () => {
           day: "numeric",
           month: "long",
         });
-        return recent
+        // Only the Plan goes into the future.
+        if (offset === 1)
+          return { heading: t("tomorrow"), sub: `${weekday}, ${dayMonth}` };
+        return recent && offset <= 0
           ? { heading: named, sub: `${weekday}, ${dayMonth}` }
           : { heading: weekday, sub: dayMonth };
       }

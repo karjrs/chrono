@@ -76,7 +76,7 @@ export const TodayHeading = ({
   if (!steps) return title;
 
   return (
-    <div className="grid grid-cols-[--spacing(11)_minmax(0,1fr)_--spacing(11)] items-center">
+    <div className="mx-auto grid w-full max-w-75.5 grid-cols-[--spacing(11)_minmax(0,1fr)_--spacing(11)] items-center">
       <Button
         type="button"
         variant="ghost"

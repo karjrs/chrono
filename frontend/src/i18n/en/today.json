@@ -9,13 +9,16 @@
       "week": "whole week",
       "month": "whole month",
       "year": "whole year"
-    }
+    },
+    "done": "done",
+    "extra": "extra",
+    "noPlan": "no plan"
   },
   "loading": "Loading…",
   "loadError": "Could not load the entries. Is the backend running?",
   "card": {
     "priority": "priority {rank}",
-    "label": "{name}, {minutes} of {goal}, priority {rank}. Show details"
+    "label": "{name}, {minutes} {sub}, priority {rank}. Show details"
   },
   "range": {
     "scopes": {
@@ -50,7 +53,8 @@
       "week": "Next week",
       "month": "Next month",
       "year": "Next year"
-    }
+    },
+    "tomorrow": "Tomorrow"
   },
   "preview": {
     "back": {
@@ -67,10 +71,6 @@
       "recovery": "Rest and time for yourself",
       "chores": "Home, shopping and commuting"
     },
-    "left": "{time} left to the plan",
-    "missed": "{time} short of the plan",
-    "exact": "Exactly as planned",
-    "over": "{time} over the plan",
     "entries": "Entries",
     "top": "Where the time went",
     "none": "Nothing here yet.",
@@ -81,13 +81,31 @@
       "year": "Month by month"
     },
     "planLine": "plan {time}",
-    "mean": "Average, 30 days",
-    "more": "{time} more than before",
-    "less": "{time} less than before",
+    "mean": "Average, {days, plural, one {# day} other {# days}}",
     "same": "same as before",
     "week": "This week",
     "plan": "Plan",
-    "planValue": "{time}, {days, plural, =7 {every day} one {# day a week} other {# days a week}}",
-    "clock": "{name}, {total} of {cap}"
+    "clock": "{name}, {total} of {cap}",
+    "status": {
+      "left": "{time} more to the plan",
+      "percent": "{percent}% of the plan",
+      "empty": "No entries",
+      "done": "Done",
+      "doneExtra": "Done and {time} extra",
+      "extra": "Extra time",
+      "noPlan": "No plan for this {scope, select, day {day} week {week} month {month} other {year}}"
+    },
+    "before": "before {time}",
+    "daily": "a day",
+    "weekFrom": "Week from {date}",
+    "summary": "Summary"
+  },
+  "unplanned": "No plan for this day: {names}",
+  "views": {
+    "cards": "Categories",
+    "progress": "Progress",
+    "next": "Change view, now {heading}",
+    "rowLabel": "{name}, {minutes} {sub}. Show details",
+    "chartLabel": "{name}, {title}: {minutes} in total. Show details"
   }
 }

@@ -3,17 +3,13 @@ import type { Category } from "@services/entries/types";
 // Mirrors backend/src/utils/consts/settings.
 export type Settings = {
   order: Category[];
-  planMinutes: Record<Category, number>;
-  daysPerWeek: Record<Category, number>;
   weekStart: 0 | 1;
   hidden: Category[];
   startDone: boolean;
+  // A missing category is "duration".
+  entryType: Partial<Record<Category, "duration" | "span">>;
+  // "category/name" in lower case: asked once whether to keep it as a routine.
+  savedAsked: string[];
 };
 
-export type SettingsChanges = Partial<
-  Omit<Settings, "planMinutes" | "daysPerWeek">
-> & {
-  // Only the categories that change; a missing key keeps its value.
-  planMinutes?: Settings["planMinutes"];
-  daysPerWeek?: Settings["daysPerWeek"];
-};
+export type SettingsChanges = Partial<Settings>;

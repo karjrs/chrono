@@ -1,3 +1,4 @@
 {
-  "settings": "Ustawienia"
+  "settings": "Ustawienia",
+  "back": "Wróć: {name}"
 }

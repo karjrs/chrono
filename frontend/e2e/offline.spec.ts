@@ -13,7 +13,8 @@ test("adds an entry offline and sends it when back online", async ({
   await mockApi(page);
   const posts: string[] = [];
   page.on("request", (request) => {
-    if (request.method() === "POST") posts.push(request.url());
+    if (request.method() === "POST" && request.url().includes("/api/entries"))
+      posts.push(request.url());
   });
   await page.goto("/");
   await expect(page.getByText(common.emptyDay.text)).toBeVisible();
@@ -46,9 +47,9 @@ test("sends a change queued offline after the app is reopened", async ({
   page,
 }) => {
   await mockApi(page);
-  let patches = 0;
+  let puts = 0;
   page.on("request", (request) => {
-    if (request.method() === "PATCH") patches++;
+    if (request.method() === "PUT") puts++;
   });
   await page.goto("/plan");
   const more = page.getByRole("button", {
@@ -63,9 +64,9 @@ test("sends a change queued offline after the app is reopened", async ({
   await expect(sport).toContainText("1 h 15 min");
   // Let the throttled save reach localStorage.
   await page.waitForTimeout(1500);
-  expect(patches).toBe(0);
+  expect(puts).toBe(0);
 
   await page.reload();
-  await expect.poll(() => patches).toBe(1);
+  await expect.poll(() => puts).toBe(1);
   await expect(sport).toContainText("1 h 15 min");
 });

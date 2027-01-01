@@ -1,10 +1,10 @@
 {
-  "title": "Nowa aktywność",
+  "title": "Nowy wpis",
   "editTitle": "Edycja wpisu",
   "close": "Zamknij",
   "form": {
     "categoryLabel": "Kategoria",
-    "nameLabel": "Co robisz?",
+    "nameLabel": "Nazwa wpisu",
     "durationLabel": "Ile czasu?",
     "hours": "godz.",
     "minutes": "min",
@@ -22,7 +22,14 @@
       "recovery": ["Spacer", "Medytacja", "Kąpiel"],
       "chores": ["Zakupy", "Sprzątanie", "Dojazd"]
     },
-    "saveFailed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj jeszcze raz."
+    "saveFailed": "Nie udało się zapisać. Sprawdź połączenie i spróbuj jeszcze raz.",
+    "noName": "Bez nazwy",
+    "fromLabel": "Od",
+    "toLabel": "Do",
+    "endDateLabel": "Dzień zakończenia",
+    "autoLabel": "Dodawaj automatycznie",
+    "autoSub": "Od jutra, w wybrane dni.",
+    "oneDay": "Zostaw co najmniej jeden dzień"
   },
   "added": "Dodano: {name}, {duration}",
   "addedOn": "Dodano: {name}, {duration} ({day})",
@@ -32,8 +39,25 @@
   "repeated": "Dodano do dzisiaj: {name}",
   "undo": "Cofnij",
   "restored": "Przywrócono: {name}",
-  "quick": {
-    "label": "Dodaj od razu stały wpis",
-    "add": "Dodaj stały wpis: {name}, {time}"
+  "routineNew": "Nowa rutyna",
+  "routineTitle": "Rutyna",
+  "routineSaved": "Zapisano rutynę: {name}",
+  "routineDeleted": "Usunięto rutynę: {name}",
+  "mode": {
+    "label": "Sposób dodawania",
+    "routines": "Rutyny",
+    "other": "Inny wpis"
+  },
+  "routines": {
+    "day": "Dodajesz do dnia: {day}",
+    "add": "Dodaj rutynę: {name}, {time}",
+    "new": "Nowa rutyna",
+    "emptyTitle": "Nie masz jeszcze rutyn",
+    "emptyText": "Zapisz to, co się powtarza, np. sen albo dojazd. Potem dodasz to jednym dotknięciem albo automatycznie."
+  },
+  "ask": {
+    "text": "Dodano. Zapisać jako rutynę?",
+    "save": "Zapisz",
+    "saved": "Zapisano jako rutynę: {name}"
   }
 }

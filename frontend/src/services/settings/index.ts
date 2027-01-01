@@ -9,6 +9,8 @@ const withNewFields = (settings: Settings): Settings => ({
   ...settings,
   hidden: settings.hidden ?? [],
   startDone: settings.startDone ?? true,
+  entryType: settings.entryType ?? { sleep: "span" },
+  savedAsked: settings.savedAsked ?? [],
 });
 
 export const useSettings = () =>

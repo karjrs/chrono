@@ -12,19 +12,51 @@
   "nav": {
     "label": "Main menu",
     "today": "Overview",
-    "add": "Add activity",
+    "add": "Add entry",
     "entries": "Log",
     "plan": "Plan",
-    "people": "Friends"
+    "routines": "Routines"
   },
   "emptyDay": {
     "text": "This day is still empty. Add something when you have a moment.",
-    "add": "Add activity",
-    "fill": "Add regular entries",
-    "filled": "Regular entries added"
+    "add": "Add entry",
+    "fill": "Add the routines",
+    "filled": "Added the routines"
   },
   "days": {
     "today": "Today",
     "yesterday": "Yesterday"
+  },
+  "weekdays": {
+    "label": "Days of the week",
+    "every": "every day",
+    "count": "{count} days a week",
+    "short": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "pick": {
+      "1": "Mo",
+      "2": "Tu",
+      "3": "We",
+      "4": "Th",
+      "5": "Fr",
+      "6": "Sa",
+      "7": "Su"
+    },
+    "long": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    }
   }
 }

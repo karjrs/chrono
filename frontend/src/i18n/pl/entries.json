@@ -1,6 +1,4 @@
 {
-  "previous": "Poprzedni tydzień",
-  "next": "Następny tydzień",
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać wpisów. Czy backend działa?",
   "row": {
@@ -12,23 +10,17 @@
     "repeat": "Powtórz dzisiaj",
     "delete": "Usuń",
     "close": "Zamknij",
-    "keep": "Zapisz jako stały"
+    "keep": "Zapisz jako rutynę"
   },
-  "kept": "Zapisano jako stały wpis: {name}",
-  "sum": {
-    "of": "{total} z 24 h",
-    "over": "{total} razem"
+  "kept": "Zapisano jako rutynę: {name}",
+  "byCategory": "Wpisy według kategorii",
+  "group": {
+    "edit": "Edytuj wpis: {name}, {time}, kategoria {category}",
+    "more": "Opcje: {name}"
   },
-  "days": {
-    "label": "Dni tygodnia",
-    "short": {
-      "0": "Nd",
-      "1": "Pn",
-      "2": "Wt",
-      "3": "Śr",
-      "4": "Cz",
-      "5": "Pt",
-      "6": "So"
-    }
+  "span": {
+    "from": "od {time}",
+    "to": "do {time}",
+    "auto": "automatycznie"
   }
 }

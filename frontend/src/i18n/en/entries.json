@@ -1,6 +1,4 @@
 {
-  "previous": "Previous week",
-  "next": "Next week",
   "loading": "Loading…",
   "loadError": "Could not load the entries. Is the backend running?",
   "row": {
@@ -12,23 +10,17 @@
     "repeat": "Repeat today",
     "delete": "Delete",
     "close": "Close",
-    "keep": "Save as regular"
+    "keep": "Save as a routine"
   },
-  "kept": "Saved as regular: {name}",
-  "sum": {
-    "of": "{total} of 24 h",
-    "over": "{total} in total"
+  "kept": "Saved as a routine: {name}",
+  "byCategory": "Entries by category",
+  "group": {
+    "edit": "Edit entry: {name}, {time}, category {category}",
+    "more": "Options: {name}"
   },
-  "days": {
-    "label": "Days of the week",
-    "short": {
-      "0": "Su",
-      "1": "Mo",
-      "2": "Tu",
-      "3": "We",
-      "4": "Th",
-      "5": "Fr",
-      "6": "Sa"
-    }
+  "span": {
+    "from": "from {time}",
+    "to": "until {time}",
+    "auto": "automatically"
   }
 }

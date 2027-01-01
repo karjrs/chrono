@@ -2,6 +2,7 @@ import { arcPath, arcPoint, skyArcs, stackArcs } from "@utils/helpers/arc";
 import { BIG, SKY } from "@utils/helpers/arc/consts";
 import { cn } from "@utils/helpers/cn";
 import { ClockDuration } from "../duration";
+import { ClockHourDot } from "../hourDot";
 import type { ClockBigProps } from "./types";
 
 export const ClockBig = ({
@@ -28,7 +29,7 @@ export const ClockBig = ({
         aria-hidden
         style={{
           background: tone
-            ? `color-mix(in srgb, var(--cat-${tone}) var(${tone === "sleep" ? "--goal-on-sleep" : "--goal-on"}), var(--card))`
+            ? `color-mix(in srgb, var(--cat-${tone}) var(--goal-on-${tone}), var(--card))`
             : "var(--done)",
         }}
         className={cn(
@@ -67,16 +68,17 @@ export const ClockBig = ({
             <path d={sky.nightAfter} strokeWidth={4} className="stroke-night" />
           </>
         )}
-        {dot && (
-          <circle
-            cx={dot[0]}
-            cy={dot[1]}
-            r={6}
-            strokeWidth={3}
-            className="fill-foreground stroke-background"
-          />
-        )}
       </svg>
+      {dot && sun && now !== undefined && (
+        <ClockHourDot
+          night={now < sun[0] || now >= sun[1]}
+          style={{
+            left: `${(Number(dot[0]) / 350) * 100}%`,
+            top: `${(Number(dot[1]) / 246) * 100}%`,
+          }}
+          className="-translate-x-1/2 -translate-y-1/2"
+        />
+      )}
       <div
         aria-hidden
         className={cn(

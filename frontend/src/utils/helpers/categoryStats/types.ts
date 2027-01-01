@@ -1,4 +1,5 @@
 import type { Category, Entry } from "@services/entries/types";
+import type { Plan } from "@services/plans/types";
 import type { Period, Scope } from "../period/types";
 
 export type CategoryStatsInput = {
@@ -8,8 +9,7 @@ export type CategoryStatsInput = {
   period: Period;
   today: string;
   weekStart: number;
-  plan: number;
-  daysPerWeek: number;
+  plans: Plan[];
 };
 
 export type CategoryBar = { from: string; to: string; minutes: number };

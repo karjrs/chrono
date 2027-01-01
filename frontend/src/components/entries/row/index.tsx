@@ -1,6 +1,7 @@
 import { CategoryMark } from "@components/category/mark";
 import { Button } from "@components/common/ui/button";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { useSpanText } from "@hooks/entries/useSpanText";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { Ellipsis } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -10,6 +11,7 @@ export const EntriesRow = ({ entry, onEdit, onMore }: EntriesRowProps) => {
   const t = useTranslations("entries.row");
   const { name: categoryName } = useCategoryInfo();
   const time = formatMinutes(entry.minutes);
+  const spanText = useSpanText()(entry);
 
   return (
     <li className="flex h-17 items-center rounded-row bg-card pr-1 text-foreground shadow-lift">
@@ -25,8 +27,9 @@ export const EntriesRow = ({ entry, onEdit, onMore }: EntriesRowProps) => {
             {entry.name}
           </span>
           <span className="block truncate text-note leading-4.5 font-medium text-muted-foreground">
-            {categoryName(entry.category)}
-            {entry.note && `, ${entry.note}`}
+            {[categoryName(entry.category), spanText, entry.note]
+              .filter(Boolean)
+              .join(", ")}
           </span>
         </span>
         <span className="text-body font-bold whitespace-nowrap">{time}</span>

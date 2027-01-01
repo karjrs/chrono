@@ -1,54 +1,61 @@
 "use client";
 
 import { BottomNav } from "@components/bottomNav";
-import { Button } from "@components/common/ui/button";
+import { ClockDay } from "@components/clock/day";
 import { Skeleton } from "@components/common/ui/skeleton";
+import { DayTop } from "@components/dayTop";
 import { EmptyDay } from "@components/emptyDay";
 import { EntrySheet } from "@components/entrySheet";
 import { CLOSED_SHEET } from "@components/entrySheet/consts";
 import { Header } from "@components/header";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useAddSaved } from "@hooks/entries/useAddSaved";
 import { useEntryActions } from "@hooks/entries/useEntryActions";
 import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
-import { useDayLabel } from "@hooks/time/useDayLabel";
 import { useNow } from "@hooks/time/useNow";
+import { useRangeLabel } from "@hooks/time/useRangeLabel";
+import { useSharedDay } from "@hooks/time/useSharedDay";
 import { useEntries } from "@services/entries";
 import type { Entry } from "@services/entries/types";
 import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
+import { minutesByCategory } from "@utils/helpers/minutesByCategory";
 import { getPeriod, periodOffset } from "@utils/helpers/period";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { splitDay } from "@utils/helpers/span";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
-import { EntriesDays } from "./days";
+import { EntriesGroup } from "./group";
 import { EntriesMenu } from "./menu";
-import { EntriesRow } from "./row";
 
 export const Entries = () => {
   const t = useTranslations("entries");
-  const tNav = useTranslations("common.nav");
-  const today = toLocalDate(useNow());
-  const dayLabel = useDayLabel(today);
+  const now = useNow();
+  const today = toLocalDate(now);
+  const rangeLabel = useRangeLabel();
   const askedDay = useSearchParams().get("day");
-  const [offset, setOffset] = useState(() =>
-    askedDay
-      ? Math.min(0, periodOffset("day", new Date(), fromLocalDate(askedDay))) ||
-        0
-      : 0,
-  );
-  const date = shiftDay(today, offset);
-  const weekStart = useSettings().data?.weekStart ?? 1;
-  const week = getPeriod("week", fromLocalDate(date), weekStart);
-  const entries = useEntries({ from: week.from, to: week.to });
-  const all = entries.data ?? [];
-  const minutesOf = (day: string) =>
-    all.reduce((sum, e) => (e.date === day ? sum + e.minutes : sum), 0);
-  const list = all.filter((e) => e.date === date);
-  const total = minutesOf(date);
+  const [date, setDate] = useSharedDay(today, false, askedDay);
+  const offset = periodOffset("day", now, fromLocalDate(date));
+  const period = getPeriod("day", fromLocalDate(date));
+  const { heading, sub } = rangeLabel("day", offset, period);
+  const settings = useSettings();
+  const categories = useCategoryInfo();
+  const entries = useEntries({ from: date, to: date });
+  const next = useEntries({ from: shiftDay(date, 1), to: shiftDay(date, 1) });
+  const own = entries.data ?? [];
+  const list = splitDay(own, next.data ?? []);
+  // A part of an entry over midnight edits the whole entry.
+  const whole = (entry: Entry) =>
+    [...own, ...(next.data ?? [])].find((other) => other.id === entry.id) ??
+    entry;
+  const groups = (settings.data?.order ?? [])
+    .map((category) => ({
+      category,
+      own: list.filter((entry) => entry.category === category),
+    }))
+    .filter((group) => group.own.length > 0);
   const { repeat, keep } = useEntryActions();
   const removeEntry = useRemoveEntry();
   const saved = useSaved();
@@ -60,50 +67,21 @@ export const Entries = () => {
   return (
     <>
       <main className="mx-auto flex w-full max-w-120 flex-1 flex-col gap-2.5 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(--spacing(27)+env(safe-area-inset-bottom))]">
-        <Header title={tNav("entries")} />
+        <Header title={tCommon("nav.entries")} />
 
-        <div className="grid grid-cols-[--spacing(11)_minmax(0,1fr)_--spacing(11)] items-center">
-          <Button
-            type="button"
-            variant="card"
-            size="icon"
-            aria-label={t("previous")}
-            onClick={() => setOffset(offset - 7)}
-          >
-            <ChevronLeft aria-hidden strokeWidth={2.4} />
-          </Button>
-          <div aria-live="polite" className="text-center">
-            <p className="text-body leading-5.5 font-bold">{dayLabel(date)}</p>
-            <p className="text-sm leading-5 font-semibold text-muted-foreground">
-              {t(total > 1440 ? "sum.over" : "sum.of", {
-                total: formatMinutes(total),
-              })}
-            </p>
-          </div>
-          <Button
-            type="button"
-            variant="card"
-            size="icon"
-            aria-label={t("next")}
-            disabled={week.to >= today}
-            onClick={() => setOffset(Math.min(0, offset + 7))}
-          >
-            <ChevronRight aria-hidden strokeWidth={2.4} />
-          </Button>
-        </div>
-        <EntriesDays
-          days={Array.from({ length: 7 }, (_, i) => {
-            const day = shiftDay(week.from, i);
-            return { date: day, minutes: minutesOf(day) };
-          })}
-          selected={date}
-          today={today}
-          onPick={(day) =>
-            setOffset(
-              periodOffset("day", fromLocalDate(today), fromLocalDate(day)),
-            )
-          }
-        />
+        <DayTop
+          heading={heading}
+          sub={sub}
+          onStep={(step) => setDate(shiftDay(date, step))}
+          atEnd={offset >= 0}
+        >
+          <ClockDay
+            date={date}
+            now={now}
+            categories={categories.ids}
+            minutes={minutesByCategory(list, categories.ids)}
+          />
+        </DayTop>
 
         {entries.isPending && (
           <div
@@ -145,18 +123,26 @@ export const Entries = () => {
               }
             />
           ) : (
-            <ul className="flex flex-col gap-2.5">
-              {list.map((entry) => (
-                <EntriesRow
-                  key={entry.id}
-                  entry={entry}
-                  onEdit={() =>
-                    setSheet({ open: true, category: entry.category, entry })
+            <>
+              <h2 className="text-sm leading-5 font-semibold text-muted-foreground">
+                {t("byCategory")}
+              </h2>
+              {groups.map(({ category, own }) => (
+                <EntriesGroup
+                  key={category}
+                  category={category}
+                  entries={own}
+                  onEdit={(entry) =>
+                    setSheet({
+                      open: true,
+                      category: entry.category,
+                      entry: whole(entry),
+                    })
                   }
-                  onMore={() => setMenuFor(entry)}
+                  onMore={(entry) => setMenuFor(whole(entry))}
                 />
               ))}
-            </ul>
+            </>
           ))}
       </main>
 

@@ -9,3 +9,20 @@ export type CategoryDetails = {
   color: string;
   createdAt: string;
 };
+
+export type CategoryLook = Pick<CategoryDetails, "name" | "icon" | "color">;
+
+// A new category comes with its plan from `from` on.
+export type CategoryCreate = CategoryLook & {
+  id: Category;
+  name: string;
+  minutes: number;
+  days: number[];
+  from: string;
+  entryType: "duration" | "span";
+};
+
+export type CategoryUpdate = Partial<CategoryLook> & { id: Category };
+
+// Without `move` its entries and routines go with it.
+export type CategoryDelete = { id: Category; move?: Category };

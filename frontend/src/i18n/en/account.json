@@ -4,18 +4,18 @@
   "app": "App",
   "dataHelp": "Data and help",
   "rows": {
-    "categories": "Categories",
     "look": "Look and calendar",
     "data": "Your data",
     "help": "Help",
-    "install": "Install on your phone",
-    "saved": "Regular entries"
+    "install": "Install on your phone"
   },
   "theme": {
     "title": "Theme",
     "system": "System",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "dynamic": "Dynamic",
+    "dynamicTip": "Light by day, dark after sunset. Today light from {rise} to {set}. The hours change every day and depend on the place set below."
   },
   "language": "Language",
   "weekStart": {
@@ -30,17 +30,6 @@
     "deviceSub": "It stays on the phone.",
     "refused": "The phone didn't share its location. Pick a city from the list or allow it in the phone's settings.",
     "city": "City"
-  },
-  "categories": {
-    "sub": "The number of days sets the week, month and year plans. A hidden category leaves the form; its old entries stay.",
-    "days": "Days a week",
-    "value": "{count, plural, one {# day} other {# days}}",
-    "less": "{name}: 1 day less",
-    "more": "{name}: 1 day more",
-    "hide": "Hide",
-    "show": "Show",
-    "hideLabel": "Hide: {name}",
-    "showLabel": "Show: {name}"
   },
   "data": {
     "take": "Take it with you",
@@ -66,6 +55,8 @@
     "category": "Category",
     "name": "Name",
     "minutes": "Minutes",
+    "from": "From",
+    "to": "To",
     "note": "Note"
   },
   "help": {
@@ -73,11 +64,11 @@
     "questions": [
       {
         "ask": "How do I add an entry for yesterday?",
-        "answer": "Swipe the screen right and tap plus. You can also change the day in the form itself."
+        "answer": "Swipe the big clock right and tap plus. You can also change the day in the form itself."
       },
       {
         "ask": "What is the thin band in the clock?",
-        "answer": "The whole day: the dark part is night, the light part is day, and the dot shows the time now."
+        "answer": "The dial of the day: midnight at the bottom, noon at the top. The dark part is night, the light part is day, and the dot is now. The coloured arc outside shows the sum of hours, not the time of day."
       },
       {
         "ask": "How do I reorder the categories?",
@@ -85,7 +76,7 @@
       },
       {
         "ask": "What if it adds up to more than 24 hours?",
-        "answer": "Nothing gets blocked. Chrono suggests checking whether something is entered twice."
+        "answer": "Nothing. You can do several things at once and each counts in full, so the clock is simply full."
       },
       {
         "ask": "Does it work offline?",
@@ -109,14 +100,6 @@
       "Open the three-dot menu.",
       "Choose Install app or Add to Home screen."
     ]
-  },
-  "saved": {
-    "sub": "Things that repeat. Plus adds one to today, and an empty day takes them all at once.",
-    "how": "Save a new regular entry in the Log, from the three-dot menu.",
-    "add": "Add to today: {name}",
-    "added": "Added to today: {name}",
-    "drop": "Delete regular entry: {name}",
-    "dropped": "Deleted regular entry: {name}"
   },
   "update": {
     "text": "A new version of Chrono is ready. It turns on by itself the next time you open the app.",

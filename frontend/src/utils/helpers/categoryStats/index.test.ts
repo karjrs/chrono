@@ -13,8 +13,14 @@ const base = {
   category: "work" as const,
   today: "2026-12-31",
   weekStart: 1,
-  plan: 480,
-  daysPerWeek: 5,
+  plans: [
+    {
+      category: "work" as const,
+      from: "2000-01-01",
+      minutes: 480,
+      days: [1, 2, 3, 4, 5],
+    },
+  ],
 };
 
 describe("categoryStats", () => {
@@ -82,13 +88,51 @@ describe("categoryStats", () => {
       ],
     });
     expect(stats.mean).toBe(20);
-    expect(stats.meanBefore).toBe(10);
+    expect(stats.meanDays).toBe(30);
+    expect(stats.meanBefore).toBeUndefined();
     expect(stats.week).toBe(630);
     expect(stats.weekPlan).toBe(2400);
+    expect(stats.thisWeek).toBe(true);
     expect(stats.top).toEqual([
       ["Calls", 330],
       ["Report", 300],
     ]);
+  });
+
+  it("divides the mean by the days since the first entry in the app", () => {
+    const stats = categoryStats({
+      ...base,
+      scope: "day",
+      period: getPeriod("day", new Date(2026, 11, 31)),
+      entries: [
+        entry("2026-12-31", 300),
+        { ...entry("2026-12-29", 60), category: "sport" },
+      ],
+    });
+    expect(stats.meanDays).toBe(3);
+    expect(stats.mean).toBe(100);
+  });
+
+  it("compares with the 30 days before only after 60 days", () => {
+    const stats = categoryStats({
+      ...base,
+      scope: "day",
+      period: getPeriod("day", new Date(2026, 11, 31)),
+      entries: [entry("2026-12-31", 300), entry("2026-11-02", 600)],
+    });
+    expect(stats.meanBefore).toBe(20);
+  });
+
+  it("shows the week of the viewed day, not this week", () => {
+    const stats = categoryStats({
+      ...base,
+      scope: "day",
+      period: getPeriod("day", new Date(2026, 11, 9)),
+      entries: [entry("2026-12-08", 60), entry("2026-12-31", 300)],
+    });
+    expect(stats.week).toBe(60);
+    expect(stats.weekFrom).toBe("2026-12-07");
+    expect(stats.thisWeek).toBe(false);
   });
 });
 

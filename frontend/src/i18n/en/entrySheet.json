@@ -1,10 +1,10 @@
 {
-  "title": "New activity",
+  "title": "New entry",
   "editTitle": "Edit entry",
   "close": "Close",
   "form": {
     "categoryLabel": "Category",
-    "nameLabel": "What are you doing?",
+    "nameLabel": "Entry name",
     "durationLabel": "How long?",
     "hours": "h",
     "minutes": "min",
@@ -22,7 +22,14 @@
       "recovery": ["Walk", "Meditation", "Bath"],
       "chores": ["Shopping", "Cleaning", "Commute"]
     },
-    "saveFailed": "Could not save. Check the connection and try again."
+    "saveFailed": "Could not save. Check the connection and try again.",
+    "noName": "Untitled",
+    "fromLabel": "From",
+    "toLabel": "To",
+    "endDateLabel": "End day",
+    "autoLabel": "Add automatically",
+    "autoSub": "From tomorrow, on the days you pick.",
+    "oneDay": "Leave at least one day"
   },
   "added": "Added: {name}, {duration}",
   "addedOn": "Added: {name}, {duration} ({day})",
@@ -32,8 +39,25 @@
   "repeated": "Added to today: {name}",
   "undo": "Undo",
   "restored": "Restored: {name}",
-  "quick": {
-    "label": "Add a regular entry right away",
-    "add": "Add regular entry: {name}, {time}"
+  "routineNew": "New routine",
+  "routineTitle": "Routine",
+  "routineSaved": "Saved the routine: {name}",
+  "routineDeleted": "Deleted the routine: {name}",
+  "mode": {
+    "label": "How to add",
+    "routines": "Routines",
+    "other": "Other entry"
+  },
+  "routines": {
+    "day": "Adding to: {day}",
+    "add": "Add routine: {name}, {time}",
+    "new": "New routine",
+    "emptyTitle": "No routines yet",
+    "emptyText": "Save what repeats, like sleep or the commute. Then add it with one tap, or automatically."
+  },
+  "ask": {
+    "text": "Added. Keep it as a routine?",
+    "save": "Save",
+    "saved": "Saved as a routine: {name}"
   }
 }

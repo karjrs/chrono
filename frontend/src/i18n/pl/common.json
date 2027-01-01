@@ -12,19 +12,51 @@
   "nav": {
     "label": "Menu główne",
     "today": "Przegląd",
-    "add": "Dodaj aktywność",
+    "add": "Dodaj wpis",
     "entries": "Dziennik",
     "plan": "Plan",
-    "people": "Znajomi"
+    "routines": "Rutyny"
   },
   "emptyDay": {
     "text": "Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.",
-    "add": "Dodaj aktywność",
-    "fill": "Wstaw stałe wpisy",
-    "filled": "Wstawiono stałe wpisy"
+    "add": "Dodaj wpis",
+    "fill": "Wstaw rutyny",
+    "filled": "Wstawiono rutyny"
   },
   "days": {
     "today": "Dziś",
     "yesterday": "Wczoraj"
+  },
+  "weekdays": {
+    "label": "Dni tygodnia",
+    "every": "codziennie",
+    "count": "{count} dni w tyg.",
+    "short": {
+      "1": "pn",
+      "2": "wt",
+      "3": "śr",
+      "4": "cz",
+      "5": "pt",
+      "6": "so",
+      "7": "nd"
+    },
+    "pick": {
+      "1": "Pn",
+      "2": "Wt",
+      "3": "Śr",
+      "4": "Cz",
+      "5": "Pt",
+      "6": "So",
+      "7": "Nd"
+    },
+    "long": {
+      "1": "Poniedziałek",
+      "2": "Wtorek",
+      "3": "Środa",
+      "4": "Czwartek",
+      "5": "Piątek",
+      "6": "Sobota",
+      "7": "Niedziela"
+    }
   }
 }

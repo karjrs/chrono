@@ -1,15 +1,34 @@
 {
-  "heading": "Plan dnia",
-  "sub": "Kolejność i liczba godzin",
+  "categories": "Kategorie",
+  "hiddenTitle": "Ukryte kategorie",
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać planu. Czy backend działa?",
-  "tooMuch": "Plan ma razem {total}, a doba 24 h. Zmniejsz którąś kategorię.",
+  "fromToday": "Zmiany działają od dzisiaj. Wcześniejsze dni zostają bez zmian.",
+  "oneDay": "Zostaw co najmniej jeden dzień",
+  "oneCategory": "Zostaw co najmniej jedną kategorię",
+  "clock": {
+    "planned": "zaplanowane",
+    "whole": "plan na całą dobę",
+    "label": "Zaplanowane {total} z 24 h"
+  },
   "row": {
-    "days": "{count, plural, =7 {codziennie} one {# dzień w tygodniu} other {# dni w tygodniu}}",
     "priority": "priorytet {rank}",
     "up": "{name}: wyższy priorytet",
     "down": "{name}: niższy priorytet",
     "less": "{name}: 15 minut mniej",
-    "more": "{name}: 15 minut więcej"
-  }
+    "days": "W które dni",
+    "hide": "Ukryj",
+    "show": "Pokaż",
+    "showLabel": "Pokaż: {name}",
+    "toggle": "{name}, {days}: pokaż ustawienia",
+    "more": "{name}: 15 minut więcej",
+    "entryType": "Wpisuję",
+    "entryTypeLabel": "{name}: sposób wpisywania",
+    "entryTypes": {
+      "duration": "Długość",
+      "span": "Od–do"
+    },
+    "edit": "Edytuj"
+  },
+  "add": "Dodaj kategorię"
 }

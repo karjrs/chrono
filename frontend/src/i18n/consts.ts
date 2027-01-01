@@ -1,12 +1,13 @@
 export const NAMESPACES = [
   "account",
+  "category",
   "common",
   "entries",
   "entrySheet",
   "errors",
   "header",
-  "people",
   "plan",
+  "routines",
   "start",
   "today",
 ] as const;

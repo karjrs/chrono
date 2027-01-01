@@ -14,6 +14,13 @@ export const schema = z
     name: z.string().trim(),
     hours: digits,
     minutes: digits,
+    // From–to entries: "HH:MM" from <input type="time">.
+    span: z.boolean(),
+    // Routines only: added by itself on these weekdays.
+    auto: z.boolean(),
+    autoDays: z.array(z.number()),
+    from: z.string(),
+    to: z.string(),
     date: z.iso.date("invalidDate"),
     note: z.string().trim(),
   })
@@ -21,10 +28,16 @@ export const schema = z
     const hours = Number(values.hours || 0);
     const minutes = Number(values.minutes || 0);
     const total = hours * 60 + minutes;
-    const fail = (path: "hours" | "minutes" | "date", message: string) =>
+    const fail = (path: "hours" | "minutes" | "date" | "to", message: string) =>
       context.addIssue({ code: "custom", path: [path], message });
+    const time = /^\d{2}:\d{2}$/;
 
-    if (hours > 24 || total > 24 * 60) fail("minutes", "durationTooLong");
+    if (values.span) {
+      if (!time.test(values.from) || !time.test(values.to))
+        fail("to", "spanRequired");
+      else if (values.from === values.to) fail("to", "spanInvalid");
+    } else if (hours > 24 || total > 24 * 60)
+      fail("minutes", "durationTooLong");
     else if (minutes > 59) fail("minutes", "durationInvalid");
     else if (total === 0) fail("minutes", "durationRequired");
     if (values.date > toLocalDate()) fail("date", "dateInFuture");

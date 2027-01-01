@@ -1,0 +1,24 @@
+{
+  "heading": "Rutyny",
+  "sub": "Wpisy, które się powtarzają. Dodają się automatycznie albo plusem, do dzisiaj.",
+  "new": "Nowa rutyna",
+  "added": "Dodano do dzisiaj: {name}",
+  "row": {
+    "up": "{name}: wyżej",
+    "down": "{name}: niżej",
+    "edit": "Zmień rutynę: {name}",
+    "add": "Dodaj do dzisiaj: {name}",
+    "auto": "Automatycznie, {days}"
+  },
+  "category": {
+    "change": "Zmień kategorię",
+    "edit": "Edytuj kategorię",
+    "pickToEdit": "Wybierz, którą chcesz edytować",
+    "editButton": "Edytuj",
+    "new": "Dodaj nową",
+    "back": "Wróć do wyboru",
+    "close": "Zamknij",
+    "now": "{name}: teraz {category}",
+    "label": "{name}: zmień kategorię ({category})"
+  }
+}

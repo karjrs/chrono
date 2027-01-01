@@ -22,14 +22,33 @@
   --input: #cfc5b8;
   --ring: #ef7f63;
 
-  --track: #eee7de;
+  --track: #e6ddd1;
   --tick: #cfc5b8;
   --line: #8f889f;
-  --sleep: #5b5487;
-  --sleep-foreground: #ffffff;
-  /* = --sleep, under the name the other five use, for styles built from a
-     category id. */
-  --cat-sleep: #5b5487;
+  /* The hour dot on the big clock: a sun by day, a moon at night. */
+  --sun-lit: #fcd076;
+  --sun: #f8bc54;
+  --sun-deep: #f2a036;
+  --sun-edge: #ee8f48;
+  --sun-glow: rgba(246, 166, 52, 0.7);
+  --moon: #a9a8bc;
+  --moon-lit: #f6f5fa;
+  --moon-glow: rgba(140, 140, 162, 0.65);
+  /* The palette of category colours; components/categoryStyles maps each
+     category to its colour as --cat-<id>, --ink-<id>, --goal-<id>… Plum is
+     dark, so it has its own ink and shades. */
+  --c-plum: #5b5487;
+  --c-amber: #e8a24c;
+  --c-lavender: #9086ae;
+  --c-coral: #ef7f63;
+  --c-sage: #5ba39b;
+  --c-sand: #c9b48c;
+  --c-rose: #c9798f;
+  --c-blue: #6a9cc4;
+  --c-olive: #95a35e;
+  --c-graphite: #8a8f9c;
+  --c-foreground: #211e36;
+  --c-plum-foreground: #ffffff;
   --sel: #2e2a4a;
   --sel-foreground: #fbf7f2;
   --toast: #2e2a4a;
@@ -37,11 +56,13 @@
   --toast-ok: #8ed1c8;
   --toast-info: #bdb6d2;
   --toast-error: #f5a08a;
-  --bar: #ede4d8;
-  --tab: #ffffff;
+  --bar: #2e2a4a;
+  --bar-ink: #cfc8e0;
+  --tab: #fbf7f2;
+  --tab-ink: #211e36;
   --thumb: #ffffff;
   --wash: 0.42;
-  --wash-sleep: 0.29;
+  --wash-plum: 0.29;
   --muted-on: color-mix(in srgb, var(--foreground) 78%, var(--background));
   --fade: rgba(251, 247, 242, 0);
   --night: #7d769c;
@@ -52,15 +73,9 @@
   --done: #2e2a4a;
   --done-foreground: #fbf7f2;
   --goal: 34%;
-  --goal-sleep: 44%;
+  --goal-plum: 44%;
   --goal-on: 62%;
-  --goal-on-sleep: 56%;
-
-  --cat-work: #e8a24c;
-  --cat-growth: #9086ae;
-  --cat-sport: #ef7f63;
-  --cat-recovery: #5ba39b;
-  --cat-chores: #c9b48c;
+  --goal-on-plum: 56%;
 }
 
 .dark {
@@ -82,9 +97,27 @@
   --track: #3d3858;
   --tick: #5a547a;
   --line: #8f889f;
-  --sleep: #e6dff2;
-  --sleep-foreground: #211e36;
-  --cat-sleep: #e6dff2;
+  /* The hour dot on the big clock: a sun by day, a moon at night. */
+  --sun-lit: #fcd076;
+  --sun: #f8bc54;
+  --sun-deep: #f2a036;
+  --sun-edge: #ee8f48;
+  --sun-glow: rgba(255, 190, 84, 0.75);
+  --moon: #b9aee0;
+  --moon-lit: #dcd5f2;
+  --moon-glow: rgba(214, 204, 246, 0.6);
+  --c-plum: #e6dff2;
+  --c-amber: #e8a24c;
+  --c-lavender: #9086ae;
+  --c-coral: #ef7f63;
+  --c-sage: #5ba39b;
+  --c-sand: #c9b48c;
+  --c-rose: #c9798f;
+  --c-blue: #6a9cc4;
+  --c-olive: #95a35e;
+  --c-graphite: #8a8f9c;
+  --c-foreground: #211e36;
+  --c-plum-foreground: #211e36;
   --sel: #e6dff2;
   --sel-foreground: #211e36;
   --toast: #423c63;
@@ -92,11 +125,13 @@
   --toast-ok: #8ed1c8;
   --toast-info: #bdb6d2;
   --toast-error: #f5a08a;
-  --bar: #342f50;
-  --tab: #4d4772;
+  --bar: #4a446e;
+  --bar-ink: #e6dff2;
+  --tab: #e6dff2;
+  --tab-ink: #211e36;
   --thumb: #ffffff;
   --wash: 0.42;
-  --wash-sleep: 0.29;
+  --wash-plum: 0.29;
   --muted-on: color-mix(in srgb, var(--foreground) 78%, var(--background));
   --fade: rgba(27, 24, 45, 0);
   --night: #5f578a;
@@ -107,9 +142,9 @@
   --done: #e6dff2;
   --done-foreground: #211e36;
   --goal: 42%;
-  --goal-sleep: 36%;
+  --goal-plum: 36%;
   --goal-on: 50%;
-  --goal-on-sleep: 38%;
+  --goal-on-plum: 38%;
 }
 
 @theme inline {
@@ -130,8 +165,6 @@
   --color-track: var(--track);
   --color-tick: var(--tick);
   --color-line: var(--line);
-  --color-sleep: var(--sleep);
-  --color-sleep-foreground: var(--sleep-foreground);
   --color-sel: var(--sel);
   --color-sel-foreground: var(--sel-foreground);
   --color-toast: var(--toast);
@@ -141,6 +174,8 @@
   --color-toast-error: var(--toast-error);
   --color-bar: var(--bar);
   --color-tab: var(--tab);
+  --color-bar-ink: var(--bar-ink);
+  --color-tab-ink: var(--tab-ink);
   --color-thumb: var(--thumb);
   --color-fade: var(--fade);
   --color-night: var(--night);
@@ -148,12 +183,7 @@
   --color-scrim: var(--scrim);
   --color-done: var(--done);
   --color-done-foreground: var(--done-foreground);
-  --color-cat-sleep: var(--sleep);
-  --color-cat-work: var(--cat-work);
-  --color-cat-growth: var(--cat-growth);
-  --color-cat-sport: var(--cat-sport);
-  --color-cat-recovery: var(--cat-recovery);
-  --color-cat-chores: var(--cat-chores);
+  --color-c-sage: var(--c-sage);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
@@ -161,6 +191,8 @@
   --radius-row: 22px;
   --radius-card: 28px;
   --radius-tile: 20px;
+  --radius-bar: 16px;
+  --radius-tab: 10px;
   --shadow-thumb: 0 1px 3px rgb(33 30 54 / 0.3);
   --text-2xs: 0.6875rem;
   --text-note: 0.8125rem;
@@ -174,6 +206,30 @@
   --font-display: var(--font-outfit);
   --font-mono: var(--font-geist-mono);
   --animate-late: late 260ms ease 160ms both;
+  /* The hour dot breathes; its shine flashes a bit more every few seconds. */
+  --animate-glow: glow 3.6s ease-in-out infinite;
+  --animate-shine: shine 3.6s ease-in-out infinite;
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.5;
+      transform: scale(0.95);
+    }
+    50% {
+      opacity: 0.75;
+      transform: scale(1);
+    }
+  }
+  @keyframes shine {
+    0%,
+    60%,
+    100% {
+      opacity: 0.5;
+    }
+    78% {
+      opacity: 0.75;
+    }
+  }
   @keyframes late {
     from {
       opacity: 0;

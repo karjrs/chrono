@@ -60,6 +60,11 @@ export const AccountLook = () => {
             </RadioGroupItem>
           ))}
         </RadioGroup>
+        {theme === "dynamic" && (
+          <p className="pt-2 pb-1 text-note leading-4.75 font-medium text-pretty text-muted-foreground">
+            {t("theme.dynamicTip", { rise: clock(rise), set: clock(set) })}
+          </p>
+        )}
       </AccountSection>
 
       <AccountSection title={t("language")}>

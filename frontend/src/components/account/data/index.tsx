@@ -19,6 +19,7 @@ import { ApiError, api } from "@utils/helpers/api";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { readBackup } from "@utils/helpers/readBackup";
 import type { Backup } from "@utils/helpers/readBackup/types";
+import { toClock } from "@utils/helpers/span";
 import { toCsv } from "@utils/helpers/toCsv";
 import { Download, Save, Trash2, Upload } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -65,6 +66,8 @@ export const AccountData = () => {
           t("csv.category"),
           t("csv.name"),
           t("csv.minutes"),
+          t("csv.from"),
+          t("csv.to"),
           t("csv.note"),
         ],
         ...entries.map((e) => [
@@ -72,6 +75,8 @@ export const AccountData = () => {
           categoryName(e.category),
           e.name,
           e.minutes,
+          e.from == null ? "" : toClock(e.from),
+          e.to == null ? "" : toClock(e.to),
           e.note,
         ]),
       ]);

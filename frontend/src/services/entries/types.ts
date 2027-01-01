@@ -7,15 +7,25 @@ export type Entry = {
   category: Category;
   name: string;
   minutes: number;
+  // Only from–to entries: minutes of the day. from > to started the day
+  // before; the entry is saved once, on its end day.
+  from?: number | null;
+  to?: number | null;
   note: string;
+  // The routine that added it by itself.
+  savedId?: string | null;
   createdAt: string;
   updatedAt: string;
 };
 
 export type EntryInput = Pick<
   Entry,
-  "date" | "category" | "name" | "minutes" | "note"
+  "date" | "category" | "name" | "minutes" | "note" | "from" | "to"
 >;
+
+// One day's share of an entry: an entry over midnight shows on both days,
+// `minutes` being that day's part.
+export type DayEntry = Entry & { part?: "from" | "to" };
 
 export type EntryRange = { from: string; to: string };
 

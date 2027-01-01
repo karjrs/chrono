@@ -7,6 +7,7 @@ import type { ClockSmallProps } from "./types";
 
 export const ClockSmall = ({
   category,
+  icon,
   minutes,
   goal,
   sub,
@@ -27,7 +28,7 @@ export const ClockSmall = ({
           cy={50}
           r={37}
           style={{
-            fill: `color-mix(in srgb, var(--cat-${category}) var(${category === "sleep" ? "--goal-sleep" : "--goal"}), var(--card))`,
+            fill: `color-mix(in srgb, var(--cat-${category}) var(--goal-${category}), var(--card))`,
           }}
           className={cn(
             "stroke-none opacity-0 transition-opacity duration-420 motion-reduce:transition-none",
@@ -55,6 +56,7 @@ export const ClockSmall = ({
       </p>
       <CategoryMark
         category={category}
+        icon={icon}
         size={26}
         solid
         className="absolute top-20.75 left-9.75"

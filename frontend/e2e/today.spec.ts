@@ -3,7 +3,7 @@ import common from "../src/i18n/en/common.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import errors from "../src/i18n/en/errors.json";
 import today from "../src/i18n/en/today.json";
-import { mockApi } from "./mockApi";
+import { localDay, mockApi } from "./mockApi";
 
 const form = entrySheet.form;
 
@@ -52,16 +52,13 @@ test("a category card opens its preview", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: common.categories.sport }),
   ).toBeVisible();
-  await expect(page.getByText("30 min left to the plan")).toBeVisible();
+  await expect(page.getByText("30 min more to the plan")).toBeVisible();
   await expect(page.getByRole("button", { name: /^Edit: Run/ })).toBeVisible();
   await page.getByRole("button", { name: "Options: Run" }).click();
   await expect(page.getByRole("dialog", { name: "Run" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(
     page.getByRole("heading", { name: common.categories.sport }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("group", { name: common.categories.sport }),
   ).toBeVisible();
 
   // The plus adds in the open category.
@@ -72,8 +69,9 @@ test("a category card opens its preview", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(sheet).toBeHidden();
 
-  // The arrows by the clock step to the next category in the Plan's order.
-  await page.getByRole("button", { name: /^Next category: Recovery/ }).click();
+  // The keyboard's next category button steps in the Plan's order.
+  await page.getByRole("button", { name: /^Next category: Recovery/ }).focus();
+  await page.keyboard.press("Enter");
   await expect(
     page.getByRole("heading", { name: common.categories.recovery }),
   ).toBeVisible();
@@ -85,7 +83,145 @@ test("a category card opens its preview", async ({ page }) => {
 
 test("shows validation errors without calling the API", async ({ page }) => {
   await openSheet(page);
+  await page.getByRole("radio", { name: common.categories.work }).click();
   await page.getByRole("button", { name: form.add, exact: true }).click();
 
   await expect(page.getByText(errors.durationRequired)).toBeVisible();
+});
+
+test("the header arrow goes back to the previous tab", async ({ page }) => {
+  const nav = page.getByRole("navigation", { name: common.nav.label });
+  await nav.getByRole("link", { name: common.nav.plan }).click();
+  await expect(page).toHaveURL(/\/plan$/);
+  await nav.getByRole("link", { name: common.nav.entries }).click();
+  await expect(page).toHaveURL(/\/entries$/);
+
+  await page.getByRole("button", { name: "Back: plan" }).click();
+  await expect(page).toHaveURL(/\/plan$/);
+  await page.getByRole("button", { name: "Back: overview" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("button", { name: /^Back:/ })).toHaveCount(0);
+});
+
+test("leaves out the card of a category without a plan that day", async ({
+  page,
+}) => {
+  const weekday = ((new Date().getDay() + 6) % 7) + 1;
+  const others = [1, 2, 3, 4, 5, 6, 7].filter((day) => day !== weekday);
+  await page.route("**/api/plans", (route) =>
+    route.fulfill({
+      json: ["sleep", "work", "growth", "sport", "recovery", "chores"].map(
+        (category) => ({
+          category,
+          from: "2000-01-01",
+          minutes: 60,
+          days: category === "work" ? others : [weekday],
+        }),
+      ),
+    }),
+  );
+  await page.reload();
+  await openSheet(page);
+  const sheet = page.getByRole("dialog", { name: entrySheet.title });
+  await sheet.getByRole("radio", { name: common.categories.growth }).click();
+  await sheet.getByLabel(form.minutes, { exact: true }).fill("10");
+  await sheet.getByRole("button", { name: form.add, exact: true }).click();
+
+  await expect(
+    page.getByText(today.unplanned.replace("{names}", common.categories.work)),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: new RegExp(`^${common.categories.work},`),
+    }),
+  ).toHaveCount(0);
+});
+
+test("switches the category views and keeps the last one", async ({ page }) => {
+  await mockApi(page, [
+    {
+      date: localDay(),
+      category: "sport",
+      name: "Run",
+      minutes: 30,
+      note: "",
+    },
+  ]);
+  await page.goto("/");
+  const next = (heading: string) =>
+    page.getByRole("button", {
+      name: today.views.next.replace("{heading}", heading),
+    });
+  await expect(
+    page.getByRole("button", { name: /^Sport, 30 min of 1 h, priority/ }),
+  ).toBeVisible();
+
+  await next(today.views.cards).click();
+  await expect(
+    page.getByRole("heading", { name: today.views.progress }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Sport, 30 min of 1 h. Show details" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: common.categories.sport }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: today.preview.back.day }).click();
+
+  await next(today.views.progress).click();
+  await expect(
+    page.getByRole("button", {
+      name: `Sport, ${today.preview.chart.day}: 30 min in total. Show details`,
+    }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: today.preview.chart.day }),
+  ).toBeVisible();
+});
+
+test("the preview's views, zones and edit", async ({ page }) => {
+  await mockApi(page, [
+    {
+      date: localDay(),
+      category: "sport",
+      name: "Run",
+      minutes: 30,
+      note: "",
+    },
+  ]);
+  await page.goto("/?cat=sport");
+  const heading = (name: string) => page.getByRole("heading", { name });
+  await expect(heading(today.preview.entries)).toBeVisible();
+
+  await page
+    .getByRole("button", {
+      name: today.views.next.replace("{heading}", today.preview.entries),
+    })
+    .click();
+  await expect(heading(today.preview.chart.day)).toBeVisible();
+
+  // A swipe over the data changes the view, over the name the category.
+  const swipe = async (target: import("@playwright/test").Locator) => {
+    const box = await target.boundingBox();
+    if (!box) throw new Error("no target");
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width - 20, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 20, y, { steps: 5 });
+    await page.mouse.up();
+  };
+  await swipe(page.locator('[data-zone="view"]'));
+  await expect(heading(today.preview.summary)).toBeVisible();
+  await swipe(heading(common.categories.sport));
+  await expect(heading(common.categories.recovery)).toBeVisible();
+
+  await page
+    .getByRole("button", {
+      name: `Edit the category ${common.categories.recovery}`,
+    })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "Edit category" }),
+  ).toBeVisible();
 });

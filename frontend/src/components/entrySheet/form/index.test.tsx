@@ -2,25 +2,30 @@ import common from "@i18n/en/common.json";
 import entrySheet from "@i18n/en/entrySheet.json";
 import errors from "@i18n/en/errors.json";
 import { CATEGORIES_KEY } from "@services/categories/consts";
+import { ENTRIES_KEY } from "@services/entries/consts";
 import { setEntryMutationDefaults } from "@services/entries/defaults";
 import type { Entry } from "@services/entries/types";
+import { setSavedMutationDefaults } from "@services/saved/defaults";
 import type { Saved } from "@services/saved/types";
+import type { Settings } from "@services/settings/types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import { NextIntlClientProvider } from "next-intl";
-import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EntrySheetForm } from ".";
 
 const entryForm = entrySheet.form;
 const onSaved = vi.fn();
 const onDelete = vi.fn();
+const onRoutine = vi.fn();
 
 const renderForm = (
   entry?: Entry,
   hidden?: Entry["category"][],
-  saved?: Saved[],
+  routine?: Saved | "new",
+  entryType?: Settings["entryType"],
 ) =>
   render(
     <NextIntlClientProvider
@@ -32,8 +37,10 @@ const renderForm = (
           date="2026-01-01"
           category="sleep"
           hidden={hidden}
-          saved={saved}
+          entryType={entryType}
           entry={entry}
+          routine={routine}
+          onRoutine={onRoutine}
           onSaved={onSaved}
           onDelete={onDelete}
         />
@@ -42,11 +49,13 @@ const renderForm = (
   );
 
 const makeClient = () => {
-  // Categories stay as set here: fetch is stubbed for the entries only.
+  // Categories and the recent names stay as set here: fetch is stubbed for
+  // the saved entry only.
   const client = new QueryClient({
     defaultOptions: { queries: { staleTime: Number.POSITIVE_INFINITY } },
   });
   setEntryMutationDefaults(client);
+  setSavedMutationDefaults(client);
   client.setQueryData(
     [CATEGORIES_KEY],
     ["sleep", "work", "growth", "sport", "recovery", "chores"].map((id) => ({
@@ -54,13 +63,20 @@ const makeClient = () => {
       name: null,
     })),
   );
+  const today = toLocalDate();
+  client.setQueryData([ENTRIES_KEY, shiftDay(today, -29), today], []);
   return client;
 };
 
 const stubFetch = (body: object = { id: "1" }, status = 200) => {
   const fetchMock = vi
     .fn()
-    .mockResolvedValue(new Response(JSON.stringify(body), { status }));
+    .mockImplementation(async (_url: string, init?: RequestInit) =>
+      // The refetch after a save reads the recent names again.
+      init?.method
+        ? new Response(JSON.stringify(body), { status })
+        : new Response("[]"),
+    );
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
 };
@@ -114,7 +130,7 @@ describe("EntrySheetForm", () => {
     expect(name()).toHaveValue("Gym");
   });
 
-  it("adds an entry on another day, named after the category when empty", async () => {
+  it("adds an entry on another day, untitled when the name is empty", async () => {
     const fetchMock = stubFetch({ id: "1" }, 201);
     renderForm();
 
@@ -135,11 +151,48 @@ describe("EntrySheetForm", () => {
       id: expect.stringMatching(/^[0-9a-f-]{36}$/),
       date: "2025-12-30",
       category: "growth",
-      name: "Growth",
+      name: entryForm.noName,
       minutes: 70,
       note: "Evening",
     });
     expect(onSaved).toHaveBeenCalledWith({ id: "1" }, "added");
+  });
+
+  it("asks a from–to category for its hours and saves it on its end day", async () => {
+    const fetchMock = stubFetch({ id: "1" }, 201);
+    renderForm(undefined, undefined, undefined, { sleep: "span" });
+
+    expect(screen.getByLabelText(entryForm.fromLabel)).toHaveValue("23:00");
+    expect(screen.getByLabelText(entryForm.toLabel)).toHaveValue("07:00");
+    expect(screen.getByText("8 h")).toBeVisible();
+    expect(screen.getByText("Wednesday 1 h, Thursday 7 h")).toBeVisible();
+    expect(screen.getByLabelText(entryForm.endDateLabel)).toBeVisible();
+
+    const to = screen.getByLabelText(entryForm.toLabel);
+    await userEvent.clear(to);
+    await userEvent.type(to, "23:00");
+    await click(entryForm.add);
+    expect(await screen.findByText(errors.spanInvalid)).toBeVisible();
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await userEvent.clear(to);
+    await userEvent.type(to, "06:30");
+    await click(entryForm.add);
+    expect(sent(fetchMock)).toMatchObject({
+      date: "2026-01-01",
+      category: "sleep",
+      from: 1380,
+      to: 390,
+      minutes: 450,
+    });
+
+    // Another category asks for the duration.
+    await userEvent.click(
+      screen.getByRole("radio", { name: common.categories.work }),
+    );
+    expect(
+      screen.getByLabelText(entryForm.hours, { exact: true }),
+    ).toBeVisible();
   });
 
   const entry: Entry = {
@@ -228,18 +281,48 @@ describe("EntrySheetForm", () => {
     expect(onSaved).not.toHaveBeenCalled();
   });
 
-  it("tells when a quick add of a regular entry fails", async () => {
-    stubFetch({ error: "unexpected" }, 500);
-    const failed = vi.spyOn(toast, "error");
-    renderForm(undefined, undefined, [
-      { id: "s1", category: "sport", name: "Run", minutes: 30, createdAt: "" },
+  it("saves a routine, without a day and a note", async () => {
+    const fetchMock = stubFetch({ id: "s1" }, 201);
+    renderForm(undefined, undefined, "new");
+    expect(screen.queryByLabelText(entryForm.dateLabel)).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: entryForm.addNote }),
+    ).toBeNull();
+
+    await type(entryForm.hours, "1");
+    await click(entryForm.add);
+
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/saved");
+    expect(sent(fetchMock)).toEqual({
+      id: expect.stringMatching(/^[0-9a-f-]{36}$/),
+      category: "sleep",
+      name: "Night sleep",
+      minutes: 60,
+      from: null,
+      to: null,
+      auto: null,
+    });
+    expect(onRoutine).toHaveBeenCalledWith("Night sleep", "added");
+  });
+
+  it("edits and deletes a routine", async () => {
+    const fetchMock = stubFetch({}, 204);
+    const walk: Saved = {
+      id: "s1",
+      category: "recovery",
+      name: "Walk",
+      minutes: 45,
+      position: 0,
+      createdAt: "",
+    };
+    renderForm(undefined, undefined, walk);
+    expect(name()).toHaveValue("Walk");
+
+    await click(entryForm.delete);
+    expect(fetchMock.mock.calls[0]).toEqual([
+      "/api/saved/s1",
+      expect.objectContaining({ method: "DELETE" }),
     ]);
-
-    await click("Add regular entry: Run, 30 min");
-
-    expect(onSaved).toHaveBeenCalled();
-    await vi.waitFor(() =>
-      expect(failed).toHaveBeenCalledWith(errors.unexpected),
-    );
+    expect(onRoutine).toHaveBeenCalledWith("Walk", "deleted");
   });
 });

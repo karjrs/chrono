@@ -2,15 +2,7 @@
 
 import { Alert, AlertAction } from "@components/common/ui/alert";
 import { useNewVersion } from "@hooks/app/useNewVersion";
-import { useSaved } from "@services/saved";
-import {
-  CircleHelp,
-  Contrast,
-  LayoutGrid,
-  Save,
-  Smartphone,
-  Star,
-} from "lucide-react";
+import { CircleHelp, Contrast, Save, Smartphone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { AccountBack } from "./back";
@@ -21,7 +13,6 @@ import { AccountSection } from "./section";
 export const Account = () => {
   const t = useTranslations("account");
   const { theme } = useTheme();
-  const saved = useSaved();
   const themeName = THEMES.find((value) => value === theme);
   const newVersion = useNewVersion();
 
@@ -39,17 +30,6 @@ export const Account = () => {
       )}
 
       <AccountSection title={t("app")}>
-        <AccountRow
-          href="/account/categories"
-          Icon={LayoutGrid}
-          label={t("rows.categories")}
-        />
-        <AccountRow
-          href="/account/saved"
-          Icon={Star}
-          label={t("rows.saved")}
-          value={saved.data && String(saved.data.length)}
-        />
         <AccountRow
           href="/account/look"
           Icon={Contrast}

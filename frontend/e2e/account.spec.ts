@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import account from "../src/i18n/en/account.json";
-import common from "../src/i18n/en/common.json";
 import header from "../src/i18n/en/header.json";
 import accountPl from "../src/i18n/pl/account.json";
 import { localDay, mockApi } from "./mockApi";
@@ -22,47 +21,6 @@ test("opens from the header, switches theme and language", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: accountPl.rows.look }),
   ).toBeVisible();
-});
-
-test("changes days a week, seen on the Plan screen", async ({ page }) => {
-  await mockApi(page);
-  await page.goto("/account");
-  await page.getByRole("link", { name: account.rows.categories }).click();
-
-  const sport = common.categories.sport;
-  await page
-    .getByRole("button", {
-      name: account.categories.more.replace("{name}", sport),
-    })
-    .click();
-  await expect(
-    page.getByRole("listitem").filter({ hasText: sport }),
-  ).toContainText("5 days");
-
-  await page.goto("/plan");
-  await expect(
-    page.getByRole("listitem").filter({ hasText: sport }),
-  ).toContainText("5 days a week");
-});
-
-test("hides a category from the Plan and the form", async ({ page }) => {
-  await mockApi(page);
-  await page.goto("/account/categories");
-  const sport = common.categories.sport;
-  const hide = page.getByRole("button", {
-    name: account.categories.hideLabel.replace("{name}", sport),
-  });
-  await hide.click();
-  await expect(
-    page.getByRole("button", {
-      name: account.categories.showLabel.replace("{name}", sport),
-    }),
-  ).toHaveAttribute("aria-pressed", "true");
-
-  await page.goto("/plan");
-  await expect(page.getByRole("listitem")).toHaveCount(5);
-  await page.getByRole("button", { name: common.nav.add }).click();
-  await expect(page.getByRole("radio", { name: sport })).toHaveCount(0);
 });
 
 test("exports entries as CSV", async ({ page }) => {
@@ -118,4 +76,22 @@ test("tells about a new version only in the settings", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: account.update.refresh }),
   ).toBeVisible();
+});
+
+test("the dynamic theme is dark after sunset, light at noon", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2027, 0, 15, 22, 0));
+  await mockApi(page);
+  await page.goto("/account/look");
+  await page.getByRole("radio", { name: account.theme.dynamic }).click();
+  await expect(
+    page.getByText(/^Light by day, dark after sunset/),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+
+  await page.clock.setFixedTime(new Date(2027, 0, 15, 12, 0));
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/dynamic/);
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
 });

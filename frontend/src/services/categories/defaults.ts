@@ -1,0 +1,49 @@
+import type { QueryClient } from "@tanstack/react-query";
+import { api } from "@utils/helpers/api";
+import {
+  CATEGORIES_KEY,
+  CREATE_CATEGORY_KEY,
+  DELETE_CATEGORY_KEY,
+  UPDATE_CATEGORY_KEY,
+} from "./consts";
+import type {
+  CategoryCreate,
+  CategoryDelete,
+  CategoryDetails,
+  CategoryUpdate,
+} from "./types";
+
+// No optimistic update: the form waits for the answer to show taken names.
+// A category also touches the settings, plans, entries and routines, so
+// everything is refetched.
+export const setCategoryMutationDefaults = (queryClient: QueryClient) => {
+  const shared = {
+    scope: { id: CATEGORIES_KEY },
+    onSettled: () => queryClient.invalidateQueries(),
+  };
+
+  queryClient.setMutationDefaults(CREATE_CATEGORY_KEY, {
+    ...shared,
+    mutationFn: (category: CategoryCreate) =>
+      api<CategoryDetails>("/categories", {
+        method: "POST",
+        body: JSON.stringify(category),
+      }),
+  });
+  queryClient.setMutationDefaults(UPDATE_CATEGORY_KEY, {
+    ...shared,
+    mutationFn: ({ id, ...changes }: CategoryUpdate) =>
+      api<CategoryDetails>(`/categories/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(changes),
+      }),
+  });
+  queryClient.setMutationDefaults(DELETE_CATEGORY_KEY, {
+    ...shared,
+    mutationFn: ({ id, move }: CategoryDelete) =>
+      api<void>(
+        `/categories/${id}${move ? `?move=${encodeURIComponent(move)}` : ""}`,
+        { method: "DELETE" },
+      ),
+  });
+};

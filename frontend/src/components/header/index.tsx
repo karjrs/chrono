@@ -1,34 +1,61 @@
 import { Button } from "@components/common/ui/button";
+import { useTabBack } from "@hooks/app/useTabBack";
 import { Link } from "@i18n/navigation";
 import { ChevronLeft, Settings } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ViewTransition } from "react";
+import { HEADER_MASK } from "./consts";
 import type { HeaderProps } from "./types";
 
-export const Header = ({ title, back }: HeaderProps) => {
+export const Header = ({ title, back, tone }: HeaderProps) => {
   const t = useTranslations("common");
   const tHeader = useTranslations("header");
+  const tabBack = useTabBack();
+  const backButton = (label: string, onClick: () => void) => (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-label={label}
+      onClick={onClick}
+    >
+      <ChevronLeft aria-hidden className="size-6" />
+    </Button>
+  );
 
   return (
-    <header className="-mx-1 grid h-12 grid-cols-[--spacing(11)_minmax(0,1fr)_--spacing(11)] items-center">
+    <header className="sticky top-[max(--spacing(2),env(safe-area-inset-top))] z-30 -mx-1 grid h-12 grid-cols-[--spacing(11)_minmax(0,1fr)_--spacing(11)] items-center">
+      {/* The content scrolls under the header and fades out at its edge. */}
+      <div
+        aria-hidden
+        style={{ maskImage: HEADER_MASK }}
+        className="pointer-events-none absolute -inset-x-4 -top-[max(--spacing(2),env(safe-area-inset-top))] -bottom-3 -z-10 bg-background"
+      >
+        {tone && (
+          <div
+            style={{
+              backgroundColor: `var(--cat-${tone})`,
+              opacity: `var(--wash-${tone})`,
+            }}
+            className="absolute inset-0"
+          />
+        )}
+      </div>
       {back ? (
         // The overview's big clock flies into this arrow and back (components/today).
         <ViewTransition name="clock-all" share="morph" default="none">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={back.label}
-            onClick={back.onClick}
-          >
-            <ChevronLeft aria-hidden className="size-6" />
-          </Button>
+          {backButton(back.label, back.onClick)}
         </ViewTransition>
+      ) : tabBack ? (
+        backButton(
+          tHeader("back", { name: t(`nav.${tabBack.key}`).toLowerCase() }),
+          tabBack.go,
+        )
       ) : (
         <span />
       )}
       {title ? (
-        <h1 className="text-center font-display text-2xl leading-7.5 font-semibold">
+        <h1 className="text-center font-display text-xl leading-6.5 font-semibold">
           {title}
         </h1>
       ) : (

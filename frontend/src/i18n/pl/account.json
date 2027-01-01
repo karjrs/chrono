@@ -4,18 +4,18 @@
   "app": "Aplikacja",
   "dataHelp": "Dane i pomoc",
   "rows": {
-    "categories": "Kategorie",
     "look": "Wygląd i kalendarz",
     "data": "Twoje dane",
     "help": "Pomoc",
-    "install": "Zainstaluj na telefonie",
-    "saved": "Stałe wpisy"
+    "install": "Zainstaluj na telefonie"
   },
   "theme": {
     "title": "Motyw",
     "system": "Systemowy",
     "light": "Jasny",
-    "dark": "Ciemny"
+    "dark": "Ciemny",
+    "dynamic": "Dynamiczny",
+    "dynamicTip": "Jasny w dzień, ciemny po zachodzie słońca. Dziś jasny od {rise} do {set}. Godziny zmieniają się codziennie i zależą od miejsca ustawionego niżej."
   },
   "language": "Język",
   "weekStart": {
@@ -30,17 +30,6 @@
     "deviceSub": "Zostaje na telefonie.",
     "refused": "Telefon nie udostępnił lokalizacji. Wybierz miasto z listy albo włącz zgodę w ustawieniach telefonu.",
     "city": "Miasto"
-  },
-  "categories": {
-    "sub": "Z liczby dni liczy się plan tygodnia, miesiąca i roku. Ukryta kategoria znika z formularza, a jej stare wpisy zostają.",
-    "days": "Dni w tygodniu",
-    "value": "{count, plural, one {# dzień} other {# dni}}",
-    "less": "{name}: 1 dzień mniej",
-    "more": "{name}: 1 dzień więcej",
-    "hide": "Ukryj",
-    "show": "Pokaż",
-    "hideLabel": "Ukryj: {name}",
-    "showLabel": "Pokaż: {name}"
   },
   "data": {
     "take": "Zabierz ze sobą",
@@ -66,6 +55,8 @@
     "category": "Kategoria",
     "name": "Nazwa",
     "minutes": "Minuty",
+    "from": "Od",
+    "to": "Do",
     "note": "Notatka"
   },
   "help": {
@@ -73,19 +64,19 @@
     "questions": [
       {
         "ask": "Jak dodać wpis za wczoraj?",
-        "answer": "Przesuń ekran w prawo i dotknij plusa. Możesz też zmienić dzień w samym formularzu."
+        "answer": "Przesuń duży zegar w prawo i dotknij plusa. Możesz też zmienić dzień w samym formularzu."
       },
       {
         "ask": "Co oznacza cienki pasek w zegarze?",
-        "answer": "To cała doba: ciemna część to noc, jasna to dzień, a kropka pokazuje obecną godzinę."
+        "answer": "To tarcza doby: północ na dole, południe na górze. Ciemna część to noc, jasna to dzień, a kropka to teraz. Kolorowy łuk na zewnątrz pokazuje sumę godzin, a nie porę."
       },
       {
         "ask": "Jak zmienić kolejność kategorii?",
-        "answer": "W Planie, strzałkami przy kategorii. Najważniejsze są na ekranie Przegląd na górze."
+        "answer": "W Planie, strzałkami przy kategorii. Najważniejsze są w Przeglądzie na górze."
       },
       {
         "ask": "Co, jeśli wyjdzie więcej niż 24 godziny?",
-        "answer": "Nic się nie zablokuje. Chrono podpowie, żeby sprawdzić, czy coś nie jest wpisane dwa razy."
+        "answer": "Nic. Kilka rzeczy można robić naraz i każda liczy się w całości, więc zegar jest po prostu pełny."
       },
       {
         "ask": "Czy działa bez internetu?",
@@ -109,14 +100,6 @@
       "Otwórz menu pod trzema kropkami.",
       "Wybierz Zainstaluj aplikację lub Dodaj do ekranu głównego."
     ]
-  },
-  "saved": {
-    "sub": "Rzeczy, które się powtarzają. Plus dodaje wpis do dzisiaj, a w pustym dniu wstawisz wszystkie naraz.",
-    "how": "Nowy stały wpis zapiszesz w Dzienniku, z menu pod trzema kropkami.",
-    "add": "Dodaj do dzisiaj: {name}",
-    "added": "Dodano do dzisiaj: {name}",
-    "drop": "Usuń stały wpis: {name}",
-    "dropped": "Usunięto stały wpis: {name}"
   },
   "update": {
     "text": "Nowa wersja Chrono jest gotowa. Włączy się sama przy następnym otwarciu.",

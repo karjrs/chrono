@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@components/common/ui/button";
+import { rememberTab, tabKeyOf } from "@hooks/app/useTabBack";
 import { Link, usePathname } from "@i18n/navigation";
 import { cn } from "@utils/helpers/cn";
 import { Plus } from "lucide-react";
@@ -18,9 +19,15 @@ export const BottomNav = ({ onAdd }: BottomNavProps) => {
         key={key}
         href={href}
         aria-current={active ? "page" : undefined}
+        onClick={() => {
+          const from = tabKeyOf(pathname);
+          if (!active && from) {
+            rememberTab({ href: pathname + window.location.search, key: from });
+          }
+        }}
         className={cn(
-          "flex h-13.5 min-w-0 flex-col items-center justify-center gap-0.75 rounded-full text-xs leading-4 font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-          active ? "bg-tab text-foreground" : "text-muted-foreground",
+          "flex h-14.5 min-w-0 flex-col items-center justify-center gap-0.75 rounded-tab text-xs leading-4 font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+          active ? "bg-tab text-tab-ink" : "text-bar-ink",
         )}
       >
         <Icon aria-hidden size={20} />
@@ -32,7 +39,7 @@ export const BottomNav = ({ onAdd }: BottomNavProps) => {
   return (
     <nav
       aria-label={t("label")}
-      className="fixed inset-x-4 bottom-[max(--spacing(4.5),env(safe-area-inset-bottom))] z-40 mx-auto grid h-17.5 max-w-112 grid-cols-[repeat(2,minmax(0,1fr))_--spacing(19)_repeat(2,minmax(0,1fr))] items-center rounded-full bg-bar px-1.25 shadow-card"
+      className="fixed inset-x-4 bottom-[max(--spacing(4.5),env(safe-area-inset-bottom))] z-40 mx-auto grid h-17.5 max-w-112 grid-cols-[repeat(2,minmax(0,1fr))_--spacing(19)_repeat(2,minmax(0,1fr))] items-center rounded-bar bg-bar px-1.5 shadow-card"
     >
       {tabs.slice(0, 2)}
       <span className="flex justify-center">

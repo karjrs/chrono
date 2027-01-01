@@ -1,6 +1,7 @@
 import { fromLocalDate, shiftDay } from "../localDate";
 import { getPeriod } from "../period";
 import type { Period, Scope } from "../period/types";
+import { periodPlan, planOn } from "../periodPlan";
 import { wholeHours } from "../wholeHours";
 import { MEAN_DAYS, TOP_NAMES } from "./consts";
 import type { CategoryBar, CategoryStatsInput } from "./types";
@@ -15,7 +16,7 @@ export const statsRange = (
   weekStart: number,
 ) => {
   const end = earlier(period.to, today);
-  const week = getPeriod("week", fromLocalDate(today), weekStart);
+  const week = getPeriod("week", fromLocalDate(end), weekStart);
   return {
     from: earlier(
       earlier(shiftDay(period.from, scope === "day" ? -6 : 0), week.from),
@@ -32,9 +33,11 @@ export const categoryStats = ({
   period,
   today,
   weekStart,
-  plan,
-  daysPerWeek,
+  plans,
 }: CategoryStatsInput) => {
+  const template = planOn(plans, category, today);
+  const plan = template?.minutes ?? 0;
+  const daysPerWeek = template?.days.length ?? 0;
   const mine = entries.filter((entry) => entry.category === category);
   const sum = (from: string, to: string) =>
     mine.reduce(
@@ -68,10 +71,23 @@ export const categoryStats = ({
   }
   const live = bars.findIndex((bar) => today >= bar.from && today <= bar.to);
 
-  const mean = (to: string) =>
-    Math.round(sum(shiftDay(to, 1 - MEAN_DAYS), to) / MEAN_DAYS / 5) * 5;
   const end = earlier(period.to, today);
-  const week = getPeriod("week", fromLocalDate(today), weekStart);
+  const reach = shiftDay(end, 1 - 2 * MEAN_DAYS);
+  // The first entry in the app, not of this category: a new user's mean is not
+  // spread over a month they did not use the app.
+  const first = entries.reduce(
+    (oldest, e) =>
+      e.date >= reach && e.date <= end ? earlier(oldest, e.date) : oldest,
+    end,
+  );
+  const age = Math.round(
+    (fromLocalDate(end).getTime() - fromLocalDate(first).getTime()) /
+      86_400_000,
+  );
+  const meanDays = Math.min(MEAN_DAYS, age + 1);
+  const mean = (to: string, days: number) =>
+    Math.round(sum(shiftDay(to, 1 - days), to) / days / 5) * 5;
+  const week = getPeriod("week", fromLocalDate(end), weekStart);
 
   const names = new Map<string, number>();
   for (const e of mine) {
@@ -84,10 +100,16 @@ export const categoryStats = ({
     bars,
     chartPlan,
     selected: live >= 0 ? live : scope === "day" ? 6 : 0,
-    mean: mean(end),
-    meanBefore: mean(shiftDay(end, -MEAN_DAYS)),
+    mean: mean(end, meanDays),
+    meanDays,
+    meanBefore:
+      age >= 2 * MEAN_DAYS - 1
+        ? mean(shiftDay(end, -MEAN_DAYS), MEAN_DAYS)
+        : undefined,
     week: sum(week.from, week.to),
-    weekPlan: plan * daysPerWeek,
+    weekFrom: week.from,
+    thisWeek: today >= week.from && today <= week.to,
+    weekPlan: periodPlan(plans, category, week.from, 7),
     top: [...names].sort((a, b) => b[1] - a[1]).slice(0, TOP_NAMES),
   };
 };

@@ -1,0 +1,24 @@
+{
+  "heading": "Routines",
+  "sub": "Entries that repeat. They add themselves, or with the plus, to today.",
+  "new": "New routine",
+  "added": "Added to today: {name}",
+  "row": {
+    "up": "{name}: up",
+    "down": "{name}: down",
+    "edit": "Change the routine: {name}",
+    "add": "Add to today: {name}",
+    "auto": "Automatically, {days}"
+  },
+  "category": {
+    "change": "Change category",
+    "edit": "Edit category",
+    "pickToEdit": "Choose the one to edit",
+    "editButton": "Edit",
+    "new": "Add new",
+    "back": "Back to choosing",
+    "close": "Close",
+    "now": "{name}: now {category}",
+    "label": "{name}: change category ({category})"
+  }
+}

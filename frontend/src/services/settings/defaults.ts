@@ -1,6 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { api } from "@utils/helpers/api";
-import { mergeSettings } from "@utils/helpers/mergeSettings";
 import { SETTINGS_KEY, UPDATE_SETTINGS_KEY } from "./consts";
 import type { Settings, SettingsChanges } from "./types";
 
@@ -16,10 +15,7 @@ export const setSettingsMutationDefaults = (queryClient: QueryClient) =>
       await queryClient.cancelQueries({ queryKey: [SETTINGS_KEY] });
       const previous = queryClient.getQueryData<Settings>([SETTINGS_KEY]);
       if (previous) {
-        queryClient.setQueryData(
-          [SETTINGS_KEY],
-          mergeSettings(previous, changes),
-        );
+        queryClient.setQueryData([SETTINGS_KEY], { ...previous, ...changes });
       }
       return { previous };
     },

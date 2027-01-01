@@ -1,14 +1,33 @@
 import {
   Activity,
+  Baby,
   BookOpen,
   BriefcaseBusiness,
+  Car,
+  Clock,
+  Coffee,
+  Gamepad2,
+  Heart,
   House,
   Leaf,
   type LucideIcon,
+  Monitor,
   Moon,
+  Music,
+  PawPrint,
+  Pencil,
+  Plane,
+  ShoppingCart,
+  Smartphone,
+  Star,
+  Sun,
+  Target,
+  Users,
+  Utensils,
 } from "lucide-react";
 
-// Keyed by the icon name a category stores.
+// Keyed by the icon name a category stores, in the picker's order. Mirrors
+// backend/src/utils/consts/categories.
 export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   moon: Moon,
   briefcase: BriefcaseBusiness,
@@ -16,4 +35,36 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   activity: Activity,
   leaf: Leaf,
   house: House,
+  music: Music,
+  heart: Heart,
+  coffee: Coffee,
+  car: Car,
+  people: Users,
+  screen: Monitor,
+  phone: Smartphone,
+  star: Star,
+  sun: Sun,
+  pencil: Pencil,
+  target: Target,
+  clock: Clock,
+  gamepad: Gamepad2,
+  paw: PawPrint,
+  baby: Baby,
+  cart: ShoppingCart,
+  plane: Plane,
+  utensils: Utensils,
 };
+
+// One colour per category, so there are at most as many categories.
+export const CATEGORY_COLORS = [
+  "plum",
+  "amber",
+  "lavender",
+  "coral",
+  "sage",
+  "sand",
+  "rose",
+  "blue",
+  "olive",
+  "graphite",
+];

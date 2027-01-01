@@ -1,11 +1,25 @@
 {
-  "label": "Your starting plan",
-  "title": "What should your day look like?",
-  "sub": "Roughly is fine. You can change it in the Plan any time.",
+  "label": "First run",
+  "step": "Step {step} of {of}",
+  "title": "What do you want to track?",
+  "sub": "Tap a category to turn it off. Set the hours roughly, you can change them in the Plan.",
+  "off": "Not tracking",
+  "addOwn": "Add your own",
   "total": "{total} in total",
   "left": "{left} left for the rest of the day.",
   "full": "The whole day is planned.",
-  "over": "A day has 24 h. Make one of the categories smaller.",
+  "next": "Next",
   "done": "Done",
-  "skip": "Skip"
+  "skip": "Skip",
+  "sleep": {
+    "title": "When do you usually sleep?",
+    "sub": "We'll save it as a routine. You can always fix the hours of one night.",
+    "from": "From",
+    "to": "To",
+    "total": "{total} in total",
+    "auto": "Add sleep automatically",
+    "autoSub": "Every day, from tomorrow.",
+    "skip": "Skip this step",
+    "name": "Night sleep"
+  }
 }

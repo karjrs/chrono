@@ -4,8 +4,12 @@ import plan from "../src/i18n/en/plan.json";
 import { mockApi } from "./mockApi";
 
 const row = plan.row;
-const label = (template: string, name: string) =>
-  template.replace("{name}", name);
+const label = (template: string, values: Record<string, string>) =>
+  Object.entries(values).reduce(
+    (text, [key, value]) => text.replace(`{${key}}`, value),
+    template,
+  );
+const sport = common.categories.sport;
 
 test.beforeEach(async ({ page }) => {
   await mockApi(page);
@@ -17,11 +21,15 @@ test("moves a category up and changes its plan", async ({ page }) => {
   const items = page.getByRole("listitem");
   await expect(items.first()).toContainText(common.categories.sleep);
 
-  await page.getByRole("button", { name: label(row.up, work) }).click();
+  await page
+    .getByRole("button", { name: label(row.up, { name: work }) })
+    .click();
   await expect(items.first()).toContainText(work);
   await expect(items.first()).toContainText("priority 1");
 
-  const more = page.getByRole("button", { name: label(row.more, work) });
+  const more = page.getByRole("button", {
+    name: label(row.more, { name: work }),
+  });
   await more.click();
   await more.click();
   await expect(items.first()).toContainText("8 h 30 min");
@@ -31,11 +39,57 @@ test("moves a category up and changes its plan", async ({ page }) => {
   await expect(items.first()).toContainText("8 h 30 min");
 });
 
-test("warns when the plan is over 24 hours", async ({ page }) => {
-  const more = page.getByRole("button", {
-    name: label(row.more, common.categories.sleep),
-  });
-  // 1290 min planned; 11 × 15 more passes 1440.
-  for (let i = 0; i < 11; i++) await more.click();
-  await expect(page.getByRole("main").getByRole("alert")).toContainText("24 h");
+test("picks the days of a plan, never none", async ({ page }) => {
+  await page
+    .getByRole("button", {
+      name: label(row.toggle, { name: sport, days: "every day" }),
+    })
+    .click();
+  const days = page.getByRole("group", { name: common.weekdays.label });
+  await days.getByRole("button", { name: "Sunday" }).click();
+  await expect(
+    page.getByRole("listitem").filter({ hasText: sport }),
+  ).toContainText("Mon–Sat");
+
+  for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]) {
+    await days.getByRole("button", { name: day }).click();
+  }
+  await days.getByRole("button", { name: "Saturday" }).click();
+  await expect(page.getByText(plan.oneDay)).toBeVisible();
+  await expect(days.getByRole("button", { name: "Saturday" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+
+test("hides a category from the Plan and the form", async ({ page }) => {
+  await page
+    .getByRole("button", {
+      name: label(row.toggle, { name: sport, days: "every day" }),
+    })
+    .click();
+  await page.getByRole("button", { name: row.hide }).click();
+  await expect(
+    page.getByRole("heading", { name: plan.hiddenTitle }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("list").first().getByRole("listitem"),
+  ).toHaveCount(5);
+
+  await page.getByRole("button", { name: common.nav.add }).click();
+  await expect(page.getByRole("radio", { name: sport })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+
+  await page
+    .getByRole("button", { name: label(row.showLabel, { name: sport }) })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: plan.hiddenTitle }),
+  ).toHaveCount(0);
+});
+
+test("goes to future days and shows the planned hours", async ({ page }) => {
+  await page.getByRole("button", { name: "Next day" }).click();
+  await expect(page.getByRole("heading", { name: /^Tomorrow/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Planned / })).toBeVisible();
 });

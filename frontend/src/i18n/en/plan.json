@@ -1,15 +1,34 @@
 {
-  "heading": "Daily plan",
-  "sub": "Order and hours",
+  "categories": "Categories",
+  "hiddenTitle": "Hidden categories",
   "loading": "Loading…",
   "loadError": "Could not load the plan. Is the backend running?",
-  "tooMuch": "The plan adds up to {total}, and a day has 24 h. Reduce one of the categories.",
+  "fromToday": "Changes work from today. Earlier days stay as they were.",
+  "oneDay": "Leave at least one day",
+  "oneCategory": "Leave at least one category",
+  "clock": {
+    "planned": "planned",
+    "whole": "plan for the whole day",
+    "label": "Planned {total} of 24 h"
+  },
   "row": {
-    "days": "{count, plural, =7 {every day} one {# day a week} other {# days a week}}",
     "priority": "priority {rank}",
     "up": "{name}: higher priority",
     "down": "{name}: lower priority",
     "less": "{name}: 15 minutes less",
-    "more": "{name}: 15 minutes more"
-  }
+    "days": "Which days",
+    "hide": "Hide",
+    "show": "Show",
+    "showLabel": "Show: {name}",
+    "toggle": "{name}, {days}: show settings",
+    "more": "{name}: 15 minutes more",
+    "entryType": "I enter",
+    "entryTypeLabel": "{name}: way of entering",
+    "entryTypes": {
+      "duration": "Length",
+      "span": "From–to"
+    },
+    "edit": "Edit"
+  },
+  "add": "Add category"
 }

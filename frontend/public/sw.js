@@ -2,9 +2,7 @@
 // Data offline is TanStack Query's job (saved in localStorage); /api is never cached here.
 // shortcut: one cache that only grows with each deploy's hashed files; prune old ones when it matters.
 const CACHE = "chrono-v1";
-const PAGES = ["/", "/entries", "/plan", "/people", "/account",
-  "/account/categories",
-  "/account/saved",
+const PAGES = ["/", "/entries", "/plan", "/routines", "/account",
   "/account/look",
   "/account/data",
   "/account/help",

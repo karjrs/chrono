@@ -30,7 +30,14 @@ export const usePlace = () => {
   const save = (next: Place) => {
     localStorage.setItem(PLACE_KEY, JSON.stringify(next));
     setPlace(next);
+    window.dispatchEvent(new Event(PLACE_KEY));
   };
+  // Another user of the hook (the dynamic theme) follows a change made here.
+  useEffect(() => {
+    const reload = () => setPlace(load());
+    window.addEventListener(PLACE_KEY, reload);
+    return () => window.removeEventListener(PLACE_KEY, reload);
+  }, []);
 
   // One try a day, also when it fails: the screen re-renders every minute.
   const tried = useRef<string>(undefined);

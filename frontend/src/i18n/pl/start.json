@@ -1,11 +1,25 @@
 {
-  "label": "Plan na start",
-  "title": "Jak ma wyglądać Twój dzień?",
-  "sub": "Ustaw mniej więcej. W każdej chwili zmienisz to w Planie.",
+  "label": "Pierwsze uruchomienie",
+  "step": "Krok {step} z {of}",
+  "title": "Co chcesz mierzyć?",
+  "sub": "Dotknij kategorii, żeby ją wyłączyć. Godziny ustaw mniej więcej, zmienisz je w Planie.",
+  "off": "Nie mierzę",
+  "addOwn": "Dodaj własną",
   "total": "Razem {total}",
   "left": "Zostaje {left} na resztę dnia.",
   "full": "Cała doba rozplanowana.",
-  "over": "Doba ma 24 h. Zmniejsz którąś kategorię.",
+  "next": "Dalej",
   "done": "Gotowe",
-  "skip": "Pomiń"
+  "skip": "Pomiń",
+  "sleep": {
+    "title": "O której zwykle śpisz?",
+    "sub": "Zapiszemy to jako rutynę. Godziny jednej nocy zawsze możesz poprawić.",
+    "from": "Od",
+    "to": "Do",
+    "total": "Razem {total}",
+    "auto": "Dodawaj sen automatycznie",
+    "autoSub": "Codziennie, od jutra.",
+    "skip": "Pomiń ten krok",
+    "name": "Sen nocny"
+  }
 }

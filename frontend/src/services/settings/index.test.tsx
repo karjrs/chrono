@@ -24,6 +24,8 @@ describe("useSettings", () => {
         weekStart: 1,
         hidden: [],
         startDone: true,
+        entryType: { sleep: "span" },
+        savedAsked: [],
       }),
     );
     vi.unstubAllGlobals();

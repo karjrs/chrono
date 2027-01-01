@@ -10,48 +10,83 @@ import {
 } from "@components/common/forms/field";
 import { Input } from "@components/common/inputs/input";
 import { Suggestions } from "@components/common/inputs/suggestions";
+import { Switch } from "@components/common/inputs/switch";
 import { Textarea } from "@components/common/inputs/textarea";
 import { Alert } from "@components/common/ui/alert";
 import { Button } from "@components/common/ui/button";
+import { PlanDays } from "@components/plan/days";
 import { toMinutes, useEntryForm } from "@forms/entries";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
+import { useEntries } from "@services/entries";
 import { useCreateEntry } from "@services/entries/create";
 import type { Category } from "@services/entries/types";
 import { useUpdateEntry } from "@services/entries/update";
-import type { Saved } from "@services/saved/types";
+import { useCreateSaved } from "@services/saved/create";
+import { useDeleteSaved } from "@services/saved/delete";
+import { useUpdateSaved } from "@services/saved/update";
 import { onlineManager } from "@tanstack/react-query";
 import { cn } from "@utils/helpers/cn";
+import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
-import { toLocalDate } from "@utils/helpers/localDate";
+import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
+import { fromTimeInput, spanMinutes, toTimeInput } from "@utils/helpers/span";
+import { suggestNames } from "@utils/helpers/suggestNames";
 import { CalendarDays, SquarePen } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { toast } from "sonner";
-import { EntrySheetFormQuick } from "./quick";
+import { HOURS, HOURS_FALLBACK } from "./consts";
 import type { EntrySheetFormProps } from "./types";
 
-const FIELDS = ["category", "name", "minutes", "date"] as const;
+const FIELDS = ["category", "name", "minutes", "date", "to"] as const;
 
 export const EntrySheetForm = ({
   date,
   category: asked,
   hidden = [],
-  saved = [],
+  entryType = {},
+  weekStart = 1,
   entry,
+  routine,
   onSaved,
   onDelete,
+  onRoutine,
 }: EntrySheetFormProps) => {
   const t = useTranslations("entrySheet.form");
-  const { ids, name: categoryName } = useCategoryInfo();
+  const { ids } = useCategoryInfo();
   const errorMessage = useErrorMessage();
   const createEntry = useCreateEntry();
   const updateEntry = useUpdateEntry();
-  const ideas = (of: Category): string[] =>
-    t.has(`ideas.${of}`) ? t.raw(`ideas.${of}`) : [];
+  const createSaved = useCreateSaved();
+  const updateSaved = useUpdateSaved();
+  const deleteSaved = useDeleteSaved();
+  const edited = routine === "new" ? undefined : routine;
+  // A routine fills the form like an entry, without a day and a note.
+  const source = entry ?? (edited && { ...edited, date, note: "" });
+  const today = toLocalDate();
+  const recent =
+    useEntries({ from: shiftDay(today, -29), to: today }).data ?? [];
+  const ideas = (of: Category) =>
+    suggestNames(recent, of, t.has(`ideas.${of}`) ? t.raw(`ideas.${of}`) : []);
+  // The last hours of the category, else its usual ones.
+  const hoursOf = (of: Category) => {
+    const last = [...recent]
+      .filter((other) => other.category === of && other.from != null)
+      .sort(
+        (a, b) =>
+          b.date.localeCompare(a.date) ||
+          b.createdAt.localeCompare(a.createdAt),
+      )[0];
+    return last?.from != null && last.to != null
+      ? { from: toTimeInput(last.from), to: toTimeInput(last.to) }
+      : (HOURS[of] ?? HOURS_FALLBACK);
+  };
+  const spanFor = (of: Category) =>
+    entryType[of] === "span" ? { span: true, ...hoursOf(of) } : { span: false };
   const shown = ids.filter(
-    (other) => !hidden.includes(other) || other === entry?.category,
+    (other) => !hidden.includes(other) || other === source?.category,
   );
   const category = shown.includes(asked) ? asked : (shown[0] ?? asked);
   const {
@@ -64,14 +99,24 @@ export const EntrySheetForm = ({
     errors,
     dirtyFields,
   } = useEntryForm(
-    entry
+    source
       ? {
-          category: entry.category,
-          name: entry.name,
-          hours: String(Math.floor(entry.minutes / 60)),
-          minutes: String(entry.minutes % 60),
-          date: entry.date,
-          note: entry.note,
+          category: source.category,
+          name: source.name,
+          hours: String(Math.floor(source.minutes / 60)),
+          minutes: String(source.minutes % 60),
+          date: source.date,
+          note: source.note,
+          // An entry keeps the way it was made in, whatever its category's now.
+          ...(source.from != null && source.to != null
+            ? {
+                span: true,
+                from: toTimeInput(source.from),
+                to: toTimeInput(source.to),
+              }
+            : { span: false, from: "", to: "" }),
+          auto: !!edited?.auto,
+          autoDays: edited?.auto?.days ?? [1, 2, 3, 4, 5, 6, 7],
         }
       : {
           category,
@@ -80,10 +125,20 @@ export const EntrySheetForm = ({
           minutes: "",
           date,
           note: "",
+          from: "",
+          to: "",
+          auto: false,
+          autoDays: [1, 2, 3, 4, 5, 6, 7],
+          ...spanFor(category),
         },
   );
   const picked = useWatch({ control, name: "category" });
   const day = useWatch({ control, name: "date" });
+  const span = useWatch({ control, name: "span" });
+  const auto = useWatch({ control, name: "auto" });
+  const from = useWatch({ control, name: "from" });
+  const to = useWatch({ control, name: "to" });
+  const locale = useLocale();
   const [formError, setFormError] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(Boolean(entry?.note));
   const noteOpenedByTap = useRef(false);
@@ -101,51 +156,93 @@ export const EntrySheetForm = ({
     if (known.length === 0) setFormError("unexpected");
   };
 
-  const submit = handleSubmit(async ({ hours, minutes, name, ...values }) => {
-    setFormError(null);
-    const input = {
-      ...values,
-      name: name || categoryName(values.category),
-      minutes: toMinutes({ hours, minutes }),
-    };
-    // Offline the change is queued and already on screen: don't wait for the network.
-    const offline = !onlineManager.isOnline();
-    try {
-      if (entry) {
-        const changes = { id: entry.id, ...input };
-        if (offline) {
-          updateEntry.mutate(changes);
-          onSaved({ ...entry, ...input }, "saved");
-        } else {
-          onSaved(await updateEntry.mutateAsync(changes), "saved");
-        }
-      } else {
-        const created = { id: crypto.randomUUID(), ...input };
-        if (offline) {
-          createEntry.mutate(created);
-          onSaved({ ...created, createdAt: "", updatedAt: "" }, "added");
-        } else {
-          onSaved(await createEntry.mutateAsync(created), "added");
-        }
-      }
-    } catch (error) {
-      showErrors(error);
-    }
-  });
-
-  const addSaved = ({ category, name, minutes }: Saved) => {
-    const created = {
-      id: crypto.randomUUID(),
-      date: day,
-      category,
-      name,
+  const submit = handleSubmit(
+    async ({
+      hours,
       minutes,
-      note: "",
-    };
-    createEntry.mutate(created, {
-      onError: () => toast.error(errorMessage("unexpected")),
-    });
-    onSaved({ ...created, createdAt: "", updatedAt: "" }, "added");
+      name,
+      span,
+      from,
+      to,
+      auto,
+      autoDays,
+      ...values
+    }) => {
+      setFormError(null);
+      const ends = { from: fromTimeInput(from), to: fromTimeInput(to) };
+      const input = {
+        ...values,
+        name: name || t("noName"),
+        ...(span
+          ? { ...ends, minutes: spanMinutes(values.date, ends.from, ends.to) }
+          : { minutes: toMinutes({ hours, minutes }) }),
+      };
+      if (routine) {
+        const template = {
+          category: input.category,
+          name: input.name,
+          minutes: input.minutes,
+          from: span ? ends.from : null,
+          to: span ? ends.to : null,
+          // On from tomorrow, never back; a routine already on keeps its days
+          // filled.
+          auto: auto
+            ? {
+                days: [...autoDays].sort((a, b) => a - b),
+                since: edited?.auto?.since ?? shiftDay(today, 1),
+                doneTo: edited?.auto?.doneTo ?? today,
+              }
+            : null,
+        };
+        const onError = () => toast.error(errorMessage("unexpected"));
+        if (edited) {
+          updateSaved.mutate({ id: edited.id, ...template }, { onError });
+        } else {
+          createSaved.mutate(
+            { id: crypto.randomUUID(), ...template },
+            { onError },
+          );
+        }
+        onRoutine?.(input.name, edited ? "saved" : "added");
+        return;
+      }
+      // Offline the change is queued and already on screen: don't wait for the network.
+      const offline = !onlineManager.isOnline();
+      try {
+        if (entry) {
+          const changes = { id: entry.id, ...input };
+          if (offline) {
+            updateEntry.mutate(changes);
+            onSaved({ ...entry, ...input }, "saved");
+          } else {
+            onSaved(await updateEntry.mutateAsync(changes), "saved");
+          }
+        } else {
+          const created = { id: crypto.randomUUID(), ...input };
+          if (offline) {
+            createEntry.mutate(created);
+            onSaved({ ...created, createdAt: "", updatedAt: "" }, "added");
+          } else {
+            onSaved(await createEntry.mutateAsync(created), "added");
+          }
+        }
+      } catch (error) {
+        showErrors(error);
+      }
+    },
+  );
+
+  // "Środa 1 h, czwartek 7 h": the two days of an entry over midnight.
+  const splitText = (date: string, start: number, end: number) => {
+    const weekday = (of: string) =>
+      new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
+        fromLocalDate(of),
+      );
+    const first = weekday(shiftDay(date, -1));
+    return [
+      `${first.charAt(0).toUpperCase()}${first.slice(1)} ${formatMinutes(24 * 60 - start)}`,
+      `${weekday(date)} ${formatMinutes(end)}`,
+    ].join(", ");
   };
 
   const durationError = errors.hours?.message ?? errors.minutes?.message;
@@ -153,9 +250,6 @@ export const EntrySheetForm = ({
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3.5">
-      {!entry && saved.length > 0 && (
-        <EntrySheetFormQuick items={saved} onPick={addSaved} />
-      )}
       <FieldSet>
         <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
         <Controller
@@ -170,6 +264,14 @@ export const EntrySheetForm = ({
                 field.onChange(next);
                 // Swap the suggested name, but never one the user typed.
                 if (!dirtyFields.name) setValue("name", ideas(next)[0] ?? "");
+                if (!entry) {
+                  const { span, ...hours } = spanFor(next);
+                  setValue("span", span);
+                  if ("from" in hours) {
+                    setValue("from", hours.from);
+                    setValue("to", hours.to);
+                  }
+                }
               }}
             />
           )}
@@ -183,7 +285,7 @@ export const EntrySheetForm = ({
         <FieldLabel htmlFor="name">{t("nameLabel")}</FieldLabel>
         <Input
           id="name"
-          placeholder={categoryName(picked)}
+          placeholder={t("noName")}
           aria-invalid={!!errors.name}
           {...register("name")}
         />
@@ -196,58 +298,144 @@ export const EntrySheetForm = ({
         />
       </Field>
 
-      <FieldSet>
-        <FieldLegend>{t("durationLabel")}</FieldLegend>
-        <div className="grid grid-cols-2 gap-2">
-          {(["hours", "minutes"] as const).map((part) => (
-            // The unit sits inside the box, so a bare input in a styled label.
-            <label
-              key={part}
-              className={cn(
-                "flex h-15 items-center gap-2 rounded-field border border-line bg-card px-4 text-body font-semibold text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
-                durationError && "border-2 border-destructive",
+      {span ? (
+        <FieldSet>
+          <div className="grid grid-cols-2 gap-2.5">
+            {(["from", "to"] as const).map((end) => (
+              <Field key={end} data-invalid={!!errors.to}>
+                <FieldLabel htmlFor={end}>{t(`${end}Label`)}</FieldLabel>
+                <Input
+                  id={end}
+                  type="time"
+                  aria-invalid={!!errors.to}
+                  {...register(end)}
+                />
+              </Field>
+            ))}
+          </div>
+          {errors.to?.message ? (
+            <FieldError>{errorMessage(errors.to.message)}</FieldError>
+          ) : (
+            from &&
+            to &&
+            from !== to && (
+              <div
+                aria-live="polite"
+                className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-tile bg-muted px-4 py-2"
+              >
+                <span className="font-display text-xl leading-6.5 font-semibold">
+                  {formatMinutes(
+                    spanMinutes(day, fromTimeInput(from), fromTimeInput(to)),
+                  )}
+                </span>
+                {from > to && !routine && (
+                  <span className="text-sm leading-5 font-semibold text-muted-foreground">
+                    {splitText(day, fromTimeInput(from), fromTimeInput(to))}
+                  </span>
+                )}
+              </div>
+            )
+          )}
+        </FieldSet>
+      ) : (
+        <FieldSet>
+          <FieldLegend>{t("durationLabel")}</FieldLegend>
+          <div className="grid grid-cols-2 gap-2">
+            {(["hours", "minutes"] as const).map((part) => (
+              // The unit sits inside the box, so a bare input in a styled label.
+              <label
+                key={part}
+                className={cn(
+                  "flex h-15 items-center gap-2 rounded-field border border-line bg-card px-4 text-body font-semibold text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
+                  durationError && "border-2 border-destructive",
+                )}
+              >
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={2}
+                  placeholder="0"
+                  aria-invalid={!!durationError}
+                  className="w-full min-w-0 bg-transparent font-display text-title font-semibold text-foreground outline-none placeholder:text-muted-foreground"
+                  {...register(part)}
+                />
+                {t(part)}
+              </label>
+            ))}
+          </div>
+          {durationError && (
+            <FieldError>{errorMessage(durationError)}</FieldError>
+          )}
+        </FieldSet>
+      )}
+
+      {!routine && (
+        <Field data-invalid={!!errors.date}>
+          <FieldLabel htmlFor="date">
+            {t(span ? "endDateLabel" : "dateLabel")}
+          </FieldLabel>
+          <div className="relative">
+            <Input
+              id="date"
+              type="date"
+              max={toLocalDate()}
+              aria-invalid={!!errors.date}
+              className="pl-12"
+              {...register("date")}
+            />
+            <CalendarDays
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-foreground"
+            />
+          </div>
+          {errors.date?.message && (
+            <FieldError>{errorMessage(errors.date.message)}</FieldError>
+          )}
+        </Field>
+      )}
+
+      {routine && (
+        <div className="rounded-row bg-card px-4 pt-1.5 pb-2.5 shadow-lift">
+          <div className="flex min-h-14.5 items-center gap-3.5">
+            <div className="flex-1">
+              <p id="auto-label" className="text-body leading-5 font-bold">
+                {t("autoLabel")}
+              </p>
+              <p className="text-note leading-4.5 font-medium text-muted-foreground">
+                {t("autoSub")}
+              </p>
+            </div>
+            <Controller
+              control={control}
+              name="auto"
+              render={({ field }) => (
+                <Switch
+                  aria-labelledby="auto-label"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
               )}
-            >
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={2}
-                placeholder="0"
-                aria-invalid={!!durationError}
-                className="w-full min-w-0 bg-transparent font-display text-title font-semibold text-foreground outline-none placeholder:text-muted-foreground"
-                {...register(part)}
-              />
-              {t(part)}
-            </label>
-          ))}
+            />
+          </div>
+          {auto && (
+            <Controller
+              control={control}
+              name="autoDays"
+              render={({ field }) => (
+                <PlanDays
+                  value={field.value}
+                  weekStart={weekStart}
+                  onChange={(days) =>
+                    days.length ? field.onChange(days) : toast.info(t("oneDay"))
+                  }
+                />
+              )}
+            />
+          )}
         </div>
-        {durationError && (
-          <FieldError>{errorMessage(durationError)}</FieldError>
-        )}
-      </FieldSet>
+      )}
 
-      <Field data-invalid={!!errors.date}>
-        <FieldLabel htmlFor="date">{t("dateLabel")}</FieldLabel>
-        <div className="relative">
-          <Input
-            id="date"
-            type="date"
-            max={toLocalDate()}
-            aria-invalid={!!errors.date}
-            className="pl-12"
-            {...register("date")}
-          />
-          <CalendarDays
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-foreground"
-          />
-        </div>
-        {errors.date?.message && (
-          <FieldError>{errorMessage(errors.date.message)}</FieldError>
-        )}
-      </Field>
-
-      {noteOpen ? (
+      {routine ? null : noteOpen ? (
         <Field>
           <FieldLabel htmlFor="note">{t("noteLabel")}</FieldLabel>
           <Textarea id="note" {...register("note")} />
@@ -267,18 +455,25 @@ export const EntrySheetForm = ({
       )}
 
       <div className="grid auto-cols-fr grid-flow-col gap-2.5">
-        {entry && (
+        {(entry || edited) && (
           <Button
             type="button"
             variant="destructive"
             disabled={busy}
-            onClick={() => onDelete(entry)}
+            onClick={() => {
+              if (entry) return onDelete(entry);
+              if (!edited) return;
+              deleteSaved.mutate(edited.id, {
+                onError: () => toast.error(errorMessage("unexpected")),
+              });
+              onRoutine?.(edited.name, "deleted");
+            }}
           >
             {t("delete")}
           </Button>
         )}
         <Button type="submit" disabled={busy}>
-          {t(entry ? "save" : "add")}
+          {t(entry || edited ? "save" : "add")}
         </Button>
       </div>
       {formError && (

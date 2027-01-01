@@ -1,4 +1,4 @@
-export const THEMES = ["system", "light", "dark"] as const;
+export const THEMES = ["system", "light", "dark", "dynamic"] as const;
 
 export const LANGUAGES = { pl: "Polski", en: "English" } as const;
 
