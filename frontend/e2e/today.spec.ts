@@ -323,3 +323,14 @@ test("an unfinished entry comes back until it is added or cleared", async ({
   await add.click();
   await expect(sheet.getByRole("status")).toHaveCount(0);
 });
+
+test("at 320 px every bottom nav label fits its tab", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  const tabs = page.getByRole("navigation").getByRole("link");
+  await expect(tabs).toHaveCount(4);
+  for (const tab of await tabs.all()) {
+    expect(await tab.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+  }
+});
