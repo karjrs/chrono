@@ -82,8 +82,8 @@ describe("/api/entries", () => {
       to: null,
     });
 
-    const same = await create({ ...night, to: 1380 }).expect(400);
-    expect(same.body.errors).toEqual({ to: ["spanInvalid"] });
+    const day = await create({ ...night, to: 1380, minutes: 1440 }).expect(201);
+    expect(day.body).toMatchObject({ from: 1380, to: 1380 });
     await create({ ...night, to: undefined }).expect(400);
     await create({ ...night, from: 1440 }).expect(400);
   });

@@ -32,17 +32,16 @@ export const entryFields = (categories: string[]) =>
     to: minuteOfDay.nullable().optional(),
   });
 
-// Both ends or neither, never the same minute.
+// Both ends or neither; equal ends are a whole day.
 export const withSpan = <
   T extends z.ZodType<{ from?: number | null; to?: number | null }>,
 >(
   schema: T,
 ) =>
-  schema.refine(
-    ({ from, to }) =>
-      (from == null) === (to == null) && (from == null || from !== to),
-    { message: SPAN_INVALID, path: ["to"] },
-  );
+  schema.refine(({ from, to }) => (from == null) === (to == null), {
+    message: SPAN_INVALID,
+    path: ["to"],
+  });
 
 // The phone may pick the id, so an entry made offline keeps it once synced.
 // An undone delete sends its old createdAt, so the entry returns to its place.

@@ -37,7 +37,7 @@ export const entriesTable = pgTable(
     category: text("category").notNull(),
     name: text("name").notNull(),
     minutes: integer("minutes").notNull(),
-    // Only for from–to entries: minutes of the day. from > to started the day
+    // Only for from–to entries: minutes of the day. from >= to started the day
     // before; the entry is saved once, on its end day.
     from: integer("from"),
     to: integer("to"),
