@@ -42,16 +42,12 @@ test("steps back a day with the arrow and a swipe", async ({ page }) => {
 test("picks the week range and keeps it in the URL", async ({ page }) => {
   await mockApi(page);
   await page.goto("/");
-  await page
-    .getByRole("heading", { name: range.now.day })
-    .getByRole("button")
-    .click();
-  await page.getByRole("button", { name: range.scopes.week }).click();
+  await page.getByRole("button", { name: "Show week" }).click();
 
   await expect(
     page.getByRole("heading", { name: range.now.week }),
   ).toBeVisible();
-  await expect(page.getByText("of 168 h")).toBeVisible();
+  await expect(page.getByRole("img", { name: /of 168 h/ })).toBeVisible();
   await expect(page).toHaveURL(/range=week/);
 
   await page.getByRole("link", { name: common.nav.today }).click();

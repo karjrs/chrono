@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arcPath, arcPoint, skyArcs, stackArcs } from ".";
+import { arcHit, arcPath, arcPoint, arcSpot, skyArcs, stackArcs } from ".";
 import { NONE, SKY } from "./consts";
 import type { ArcGeometry } from "./types";
 
@@ -47,5 +47,23 @@ describe("arc", () => {
       nightAfter: NONE,
     });
     expect(skyArcs([0, 1440]).day).toBe(arcPath(SKY, 1));
+  });
+
+  it("finds the finger on the clock at any size", () => {
+    const box = { left: 0, top: 0, width: 700 } as DOMRect;
+    // The top of the clock is the middle of the arc.
+    const top = arcSpot(box, 350, 240 - 212);
+    expect(top.f).toBeCloseTo(0.5);
+    expect(top.r).toBeCloseTo(106);
+  });
+
+  it("hits the arc under the finger, small ones from 14°", () => {
+    const parts = [0.5, 0.01, 0.2];
+    expect(arcHit(parts, 0.2)).toBe(0);
+    expect(arcHit(parts, 0.6)).toBe(2);
+    // 0.52 is past the tiny arc's own end but inside its 14°.
+    expect(arcHit(parts, 0.52)).toBe(1);
+    expect(arcHit(parts, 0.9)).toBeNull();
+    expect(arcHit([0, 0], 0.5)).toBeNull();
   });
 });

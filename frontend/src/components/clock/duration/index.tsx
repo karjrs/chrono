@@ -3,6 +3,7 @@ import type { ClockDurationProps } from "./types";
 
 export const ClockDuration = ({
   minutes,
+  running,
   unitClassName,
   className,
 }: ClockDurationProps) => {
@@ -12,7 +13,7 @@ export const ClockDuration = ({
   return (
     <span
       className={cn(
-        "flex items-baseline justify-center gap-1.5 whitespace-nowrap",
+        "flex items-baseline justify-center gap-1.5 whitespace-nowrap tabular-nums",
         className,
       )}
     >
@@ -22,9 +23,9 @@ export const ClockDuration = ({
           <span className={unitClassName}> h</span>
         </span>
       )}
-      {(rest > 0 || hours === 0) && (
+      {(rest > 0 || hours === 0 || (running && hours < 100)) && (
         <span>
-          {rest}
+          {running && hours > 0 ? String(rest).padStart(2, "0") : rest}
           <span className={unitClassName}> min</span>
         </span>
       )}

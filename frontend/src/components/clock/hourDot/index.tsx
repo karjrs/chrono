@@ -8,8 +8,10 @@ export const ClockHourDot = ({
   night,
   className,
   style,
+  ref,
 }: ClockHourDotProps) => (
   <span
+    ref={ref}
     aria-hidden
     style={style}
     className={cn("pointer-events-none absolute block size-8", className)}

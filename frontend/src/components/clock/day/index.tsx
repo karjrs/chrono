@@ -14,6 +14,7 @@ export const ClockDay = ({
   minutes,
   sub,
   label,
+  ...touch
 }: ClockDayProps) => {
   const t = useTranslations("today.clock");
   const { coords } = usePlace();
@@ -45,6 +46,7 @@ export const ClockDay = ({
       icon={live && night ? Moon : Sun}
       sun={sun}
       now={live ? minuteOfDay : undefined}
+      {...touch}
     />
   );
 };
