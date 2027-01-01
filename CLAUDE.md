@@ -4,6 +4,8 @@ Mobile-first PWA for tracking where your time goes. Proof of concept: features a
 
 Stack: pnpm, `frontend/` (Next.js 16 App Router, React, Tailwind 4, shadcn/ui primitives, next-intl, next-themes, TanStack Query, react-hook-form + zod) and `backend/` (Express 5, TypeScript, zod, Drizzle + Postgres). Tooling: Biome, Vitest, Playwright, Husky + lint-staged. Conventions carried over from Aurela.
 
+Work order, and which skill to use when (`spec-rollout`, `quality`, `shot`, `retro`): the `workflow` skill in `.claude/skills/`.
+
 Next.js here is newer than most training data: before using a Next API, read its guide in `frontend/node_modules/next/dist/docs/`.
 
 ## Design

@@ -1,6 +1,6 @@
 ---
 name: quality
-description: Use in the Chrono repo to check code quality - before a commit, after a feature, when the user asks for a review of a change, a folder or an area ("sprawdź jakość", "zrób review", "czy to jest porządnie zrobione"), or when writing new code in an area and wanting its rules. Split into frontend (components, hooks, styles, data, forms, i18n and a11y, tests) and backend (routes, database, security, tests) checklists, each with the repo's own good examples.
+description: Use in the Chrono repo to check code quality - before a commit, after a feature, when the user asks for a review of a change, a folder or an area ("sprawdź jakość", "zrób review", "czy to jest porządnie zrobione"), or when writing new code in an area and wanting its rules. Split into frontend (components, hooks, styles, data, forms, i18n and a11y, tests) and backend (routes, database, security, tests) checklists, each with the repo's own good examples. In this repo prefer it to a generic review skill.
 ---
 
 # quality: code quality checklists for Chrono

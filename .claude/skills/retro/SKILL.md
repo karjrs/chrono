@@ -35,8 +35,6 @@ Drop a lesson unless all hold:
 | The user's preference or decision (format, naming, when to ask) | memory (`feedback` or `project`), not a skill |
 | A procedure repeated with no home | a proposal for a new skill: name, trigger, steps |
 
-Global skills (`~/.claude/skills/`) take only lessons true in any project; a project lesson goes to the project's files.
-
 ## 4. Propose
 
 A numbered list, at most about 7, most useful first. Each item:
@@ -51,7 +49,7 @@ Also list rules that proved wrong or useless this session, to remove or rewrite.
 
 - Edit in place: merge into an existing rule or replace it; a file must not only grow. Keep checklists short enough to read in a minute.
 - Check every path or name written into a skill exists (grep).
-- Project files go into a commit only when the user asks (`docs: …`); global skills and memory are saved at once.
+- Skills and CLAUDE.md go into a commit only when the user asks (`docs: …`); memory is saved at once.
 
 ## Avoid
 

@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Use at the start of any Chrono work session and whenever the user gives the next step ("co dalej?", "tak rób", "lecimy dalej", "zrób wszystko po kolei", a spec link, "zrób review", "commit i push"). The way work goes in this repo, from a request to a pushed commit, and which skill to use at each step (spec-rollout, quality, shot, retro, ponytail-audit).
+description: Use at the start of any Chrono work session and whenever the user gives the next step ("co dalej?", "tak rób", "lecimy dalej", "zrób wszystko po kolei", a spec link, "zrób review", "commit i push"). The way work goes in this repo, from a request to a pushed commit, and which skill to use at each step (spec-rollout, quality, shot, retro, ponytail:ponytail-audit).
 ---
 
 # workflow: how work goes in Chrono
@@ -15,7 +15,7 @@ Reply in Polish, in the PANEL.md format (gesture and button chips, a `&nbsp;` li
 | "co dalej?" | Read the memory handoff (`spec-update-todo`), propose the next items, numbered |
 | "retro", "co dopisać do skilli", end of a batch | `retro`: lessons to the right skill, CLAUDE.md or memory |
 | "zrób review", "sprawdź jakość" of a change or area | `quality`: the checklists for the touched area |
-| "code review całego repo", "audyt" | `ponytail-audit`: one report, no code changes |
+| "code review całego repo", "audyt" | `ponytail:ponytail-audit`: one report, no code changes |
 | "jak to wygląda", a visual change to check | `shot`: screenshots at 390 / 320 px, dark, 200% |
 | "tak rób", "rób wszystko po kolei" | The item loop below, over the list just agreed |
 | "commit i push na maina" | Section 4 |
