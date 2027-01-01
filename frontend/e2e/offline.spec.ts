@@ -62,8 +62,16 @@ test("sends a change queued offline after the app is reopened", async ({
   await more.click();
   const sport = page.getByRole("dialog");
   await expect(sport).toContainText("1 h 15 min");
-  // Let the throttled save reach localStorage.
-  await page.waitForTimeout(1500);
+  // The throttled save puts the queued change in localStorage.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem("REACT_QUERY_OFFLINE_CACHE") ?? "{}")
+            .clientState?.mutations?.length ?? 0,
+      ),
+    )
+    .toBe(1);
   expect(puts).toBe(0);
 
   await page.reload();
