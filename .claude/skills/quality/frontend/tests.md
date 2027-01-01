@@ -9,6 +9,7 @@
 ## Check
 
 - **Queries by role and label** (`getByRole("button", { name })`, `getByLabel`), text from the `en` catalogs imported in the spec, never hard-coded English that drifts from the catalog.
+- **Native scrolling** (the time picker's scroll-snap wheels) does not run in jsdom: drive it by keyboard on the `spinbutton` (unit tests, `turn` / `setLength` in e2e); the finger feel is a phone check.
 - **Fresh providers per test**: `NextIntlClientProvider` with the real messages, a new `QueryClient`, `fetch` stubbed with `vi.stubGlobal`.
 - **Time is fixed** when the result depends on it (`vi.useFakeTimers` + `setSystemTime`, Playwright `page.clock.setFixedTime`); never rely on today's date unless the test builds its data with `localDay()`.
 - **Each test fails for the bug it guards**: break the code for a moment if unsure.

@@ -24,7 +24,7 @@ Never decide alone: the spec's open decisions, architecture (server-side search,
 
 ## 2. Item loop (one item at a time, in the agreed order)
 
-1. Read the code the item touches and its callers; grep for an existing component, hook or helper to reuse.
+1. Read the code the item touches and its callers; grep for an existing component, hook or helper to reuse. A new component or hook: read the `quality` checklist of its area first, not only at review.
 2. Smallest complete change; names in English, UI text from the spec word for word with both locales; comments only for the why.
 3. Test: unit for logic, e2e for a flow; update the tests the change breaks (selectors from the `en` catalogs).
 4. Quick gate on the touched files: `npx tsc --noEmit -p .`, `npx biome check --write <paths>`, the related specs (`npx playwright test e2e/<flow>.spec.ts`). Biome "Found N warning" counts as a failure: `pnpm check` and pre-push pass with warnings.
