@@ -14,7 +14,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div class="{{theme}}" style="width: 1226px; min-height: 1004px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="{{theme}}" style="width: 1226px; min-height: 1336px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
 <h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Przyciski i akcje</h1>
 <button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
@@ -68,7 +68,7 @@ body{margin:0}
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Przyciski okrągłe</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pole dotyku ma co najmniej 44 px.</div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px"><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="plus" label="Dodaj aktywność" kind="add" hint-size="44px,44px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px"><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="plus" label="Dodaj wpis" kind="add" hint-size="44px,44px"></dc-import>
 <div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Dodaj</div></div><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="left" label="Poprzedni dzień" kind="card" hint-size="44px,44px"></dc-import>
 <div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Zmiana dnia</div></div><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="x" label="Zamknij" kind="soft" hint-size="44px,44px"></dc-import>
 <div style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">Zamknij</div></div><div style="display: flex; flex-direction: column; gap: 6px"><dc-import name="PrzyciskOkragly" icon="more" label="Więcej opcji" kind="clear" hint-size="44px,44px"></dc-import>
@@ -76,10 +76,11 @@ body{margin:0}
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
-<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Stałe wpisy w formularzu</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Jedno dotknięcie dodaje wpis do wybranego dnia i zamyka formularz.</div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Rutyny w formularzu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pierwszy widok po dotknięciu plusa. Jedno dotknięcie dodaje wpis i zamyka okno.</div>
 </div>
-<dc-import name="SkrotyStale" hint-size="100%,78px"></dc-import>
+<dc-import name="SkrotyStale" hint-size="100%,248px"></dc-import>
+<dc-import name="SkrotyStale" items="{{v8}}" hint-size="100%,248px"></dc-import>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
@@ -99,13 +100,13 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":1004}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":1336}}'>
 class Component extends DCLogic {
   state = {  };
   renderVals() {
     const s = this.state, dark = s.dark ?? this.props.dark ?? false;
     const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
-    Object.assign(vals, {"v6": true, "v7": true});
+    Object.assign(vals, {"v6": true, "v7": true, "v8": []});
     return vals;
   }
 }

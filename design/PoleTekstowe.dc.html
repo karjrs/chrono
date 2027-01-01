@@ -23,7 +23,7 @@ class Component extends DCLogic {
     const p = this.props, none = () => {};
     const kind = p.kind ?? 'text', secret = kind === 'password', shown = !!(this.state && this.state.shown);
     return {
-      label: p.label ?? 'Co robisz?', value: p.value ?? 'Bieganie', error: p.error ?? '', change: (e) => (p.onText ?? none)(e.target.value),
+      label: p.label ?? 'Nazwa wpisu', value: p.value ?? 'Bieganie', error: p.error ?? '', change: (e) => (p.onText ?? none)(e.target.value),
       type: secret && shown ? 'text' : kind, auto: { email: 'email', password: 'current-password' }[kind] ?? 'off', room: '16px', border: p.error ? '2px solid var(--danger)' : '1px solid var(--line)',
       secret, shown, eye: shown ? 'eyeoff' : 'eye', eyeText: shown ? 'Ukryj hasło' : 'Pokaż hasło', flip: () => this.setState({ shown: !shown })
     };

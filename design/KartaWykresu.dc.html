@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Karta z wykresem</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<button type="button" tabindex="{{tab}}" aria-label="{{label}}" onClick="{{open}}" style="width: 100%; box-sizing: border-box; padding: 14px 16px 12px; border: 0; border-radius: 28px; background: var(--card); box-shadow: var(--lift); color: var(--ink); text-align: left; display: block; cursor: pointer"><span style="display: flex; align-items: center; gap: 10px; font: 700 15px/20px Manrope, sans-serif"><span data-flip="{{flip}}" data-oy="13" data-r="13" style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: {{tone}}; color: {{ink}}; display: flex; align-items: center; justify-content: center"><dc-import name="Ikona" icon="{{icon}}" size="{{ 15 }}" hint-size="15px,15px"></dc-import></span><span data-late="1" style="flex: 1; display: flex; justify-content: space-between; gap: 8px"><span>{{name}}</span><span style="white-space: nowrap; font-variant-numeric: tabular-nums">{{sum}}</span></span></span><span data-late="1" style="margin-top: 12px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="height: 64px; width: 100%; display: flex; align-items: flex-end; justify-content: center"><span style="width: 100%; max-width: 24px; height: {{b.h}}; border-radius: 7px 7px 3px 3px; background: {{tone}}; opacity: {{b.op}}"></span></span><span style="font: {{b.font}} 12px/16px Manrope, sans-serif; color: {{b.ink}}; white-space: nowrap">{{b.name}}</span></span></sc-for></span></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":148}}'>
+// Rok liczy w dniach od pełnej doby w górę: do 10 dni z jednym miejscem po przecinku, potem całe. end to wartość końcowa, według niej wybierany jest zapis w ruchu.
+const inDays = (min, end = min) => { const s = end >= 14400 ? String(Math.round(min / 1440)) : (min / 1440).toFixed(1).replace('.', ','), v = min === end ? s.replace(',0', '') : s; return [v, v === '1' ? 'dzień' : v.includes(',') ? 'dnia' : 'dni']; };
+class Component extends DCLogic {
+  // Liczby i wypełnienie płynnie przechodzą do nowej wartości (500 ms, zwalnia pod koniec), bez migania. Gdy zmienia się to, co pokazujemy (id), wartość jest od razu nowa.
+  glide(id, to) {
+    const g = this.g, still = typeof requestAnimationFrame === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!g || still || g.id !== id || g.to.length !== to.length) { this.g = { id, to, now: to, moved: false }; return to; }
+    if (to.some((v, k) => v !== g.to[k])) { const from = g.now; Object.assign(g, { from, to, moved: true, t0: performance.now() }); if (!this.raf) this.raf = requestAnimationFrame(this.step); }
+    return g.now;
+  }
+  step = () => {
+    const g = this.g, t = Math.min(1, (performance.now() - g.t0) / 500), e = 1 - (1 - t) ** 2.5; this.raf = null;
+    if (!g.moved) return;
+    g.now = t < 1 ? g.to.map((v, k) => g.from[k] + (v - g.from[k]) * e) : g.to;
+    if (t < 1) this.raf = requestAnimationFrame(this.step);
+    this.forceUpdate();
+  };
+  // W ruchu czas rośnie co minutę jak na zegarku, a minuty mają zawsze dwie cyfry, więc napis nie skacze. Długie okresy liczone są w godzinach.
+  count(now, to, unit) { if (unit === 'days' && to >= 1440) return inDays(now, to).join(' '); const long = to >= 6000 && to % 60 === 0, n = long ? Math.round(now / 60) * 60 : Math.round(now), h = Math.floor(n / 60); return long ? h + ' h' : (h ? h + ' h ' + String(n % 60).padStart(2, '0') : n % 60) + ' min'; }
+  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
+  renderVals() {
+    const d = this.props.data ?? { id: 'praca', icon: 'praca', name: 'Praca', time: '5 h 40 min', sub: 'z 8 h', part: 71, bars: [0, 0, 92, 92, 97, 100, 75], names: ['So', 'Nd', 'Pn', 'Wt', 'Śr', 'Cz', 'Pt'], on: 6, sum: '34 h 20 min', label: 'Praca' }, none = () => {};
+    const end = d.total ?? 0, now = this.glide(d.id, [end, ...d.bars]); return { flip: d.flip ?? '', tone: 'var(--cat-' + d.id + ')', ink: 'var(--ink-' + d.id + ', var(--action-ink))', icon: d.icon, name: d.name, label: d.label, tab: this.props.tab ?? 0, open: this.props.onPress ?? none, sum: now[0] === end ? d.sum : this.count(now[0], end, d.unit), bars: now.slice(1).map((p, k) => ({ h: Math.max(3, 64 * p / 100) + 'px', op: k === d.on ? '1' : '0.4', name: d.names?.[k] ?? '', font: k === d.on ? '700' : '500', ink: k === d.on ? 'var(--ink)' : 'var(--muted)' })) };
+  }
+}
+</script>
+</body>
+</html>

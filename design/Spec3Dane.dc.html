@@ -29,7 +29,7 @@ body{margin:0}
 .spec th{font-weight:700}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 1894px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 2400px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; max-width: 820px">
 <h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Model danych</h1>
 <p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Typy, indeks i wartości domyślne.</p>
@@ -39,6 +39,11 @@ body{margin:0}
 
 type ColorId = 'sliwka' | 'bursztyn' | 'lawenda' | 'koral' | 'szalwia' | 'piasek' | 'roz' | 'blekit' | 'oliwka' | 'grafit';
 
+// na start: sen, praca, nauka, ruch, odpoczynek, dom. Własna kategoria dostaje 'inne'
+type Kind = 'sen' | 'praca' | 'nauka' | 'ruch' | 'odpoczynek' | 'dom' | 'inne';
+
+type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;   // 1 to poniedziałek
+
 interface Category {
   id: CategoryId;
   name: string;               // 1–14 znaków, bez powtórzeń, wielkość liter bez znaczenia
@@ -46,7 +51,10 @@ interface Category {
   color: ColorId;             // każdy najwyżej raz
   about?: string;             // opis, tylko kategorie na start
   ideas?: string[];           // podpowiedzi nazw, tylko kategorie na start
+  kind: Kind;                 // rodzaj do porównań ze znajomymi, w etapie 1 bez pola w formularzu
   createdAt: number;          // kolejność łuków na głównym zegarze
+  updatedAt: number;
+  deletedAt?: number;
 }
 
 interface Entry {
@@ -58,71 +66,85 @@ interface Entry {
   from?: number;       // tylko od–do: minuta początku, przy from &gt; to dnia poprzedniego
   to?: number;         // tylko od–do: minuta końca w dniu date
   note: string;
+  savedId?: string;    // rutyna, z której powstał automatycznie
   createdAt: number;
+  updatedAt: number;
+  deletedAt?: number;  // usunięty: ukryty wszędzie, zostaje w bazie
+}
+
+interface Plan {       // szablon tygodnia, nowy rekord przy zmianie
+  id: string;
+  category: CategoryId;
+  from: string;        // obowiązuje od tego dnia, 'RRRR-MM-DD'
+  minutes: number;     // 15–1440, krok 15
+  days: Weekday[];     // co najmniej jeden dzień
   updatedAt: number;
 }
 
 interface Settings {
   order: CategoryId[];                       // priorytety
-  planMinutes: Record&lt;CategoryId, number&gt;;   // 15–1440, krok 15
-  daysPerWeek: Record&lt;CategoryId, number&gt;;   // 1–7
   entryType: Record&lt;CategoryId, 'czas' | 'od-do'&gt;;
-  theme: 'system' | 'light' | 'dark';
+  theme: 'system' | 'light' | 'dark' | 'dynamic';   // dynamic: ciemny od zachodu do wschodu
   weekStart: 0 | 1;
   startDone: boolean;                        // ekran startowy już był
+  savedAsked: string[];                      // o te nazwy już zapytaliśmy: kategoria/nazwa
   place: { mode: 'city'; city: string }      // domyślnie Warszawa
        | { mode: 'device'; lat: number; lon: number };
   hidden: CategoryId[];                      // zawsze zostaje co najmniej jedna widoczna
 }
 
-interface SavedEntry {   // stały wpis
+interface SavedEntry {   // rutyna
   id: string;
+  order: number;
   category: CategoryId;
   name: string;
   minutes: number;
   from?: number;
   to?: number;
+  auto?: { days: Weekday[]; since: string; doneTo: string };   // od kiedy i do którego dnia uzupełnione
+  updatedAt: number;
+  deletedAt?: number;
 }
 </code></pre>
-<p>Indeks po <code>date</code>. Data to zawsze lokalny dzień, nigdy <code>toISOString()</code>, bo wieczorem w Polsce dałoby to zły dzień.</p>
+<p>Indeks wpisów po <code>date</code> i po <code>[savedId+date]</code>, planu po <code>[category+from]</code>. Data to zawsze lokalny dzień, nigdy <code>toISOString()</code>, bo wieczorem w Polsce dałoby to zły dzień.</p>
 <table>
 <thead>
 <tr>
 <th>Kategoria</th>
 <th>Plan</th>
-<th>Dni w tygodniu</th>
+<th>Dni</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Sen</td>
 <td>8 h</td>
-<td>7</td>
+<td>codziennie</td>
 </tr>
 <tr>
 <td>Praca</td>
 <td>8 h</td>
-<td>5</td>
+<td>pn–pt</td>
 </tr>
 <tr>
 <td>Rozwój</td>
 <td>1 h 30 min</td>
-<td>5</td>
+<td>pn–pt</td>
 </tr>
 <tr>
 <td>Sport</td>
 <td>1 h</td>
-<td>4</td>
+<td>wt, cz, so, nd</td>
 </tr>
 <tr>
 <td>Regeneracja</td>
 <td>1 h 30 min</td>
-<td>7</td>
+<td>codziennie</td>
 </tr>
 <tr>
 <td>Obowiązki</td>
 <td>1 h 30 min</td>
-<td>7</td>
+<td>codziennie</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +152,7 @@ interface SavedEntry {   // stały wpis
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1894}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":2400}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

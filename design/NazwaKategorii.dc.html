@@ -14,13 +14,13 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="padding: 2px 0 6px; text-align: center; color: var(--ink); font-family: Manrope, sans-serif"><h2 style="margin: 0; font: 600 36px/44px Outfit, sans-serif; color: {{strong}}">{{label}}</h2><sc-if value="{{about}}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; font-weight: 500; line-height: 20px; color: var(--muted)">{{about}}</div></sc-if><div style="font: 700 16px/22px Manrope, sans-serif; margin: 14px 0 8px">{{status}}</div><dc-import name="Pastylka" text="{{prio}}" hint-size="78px,20px"></dc-import></div>
+<div style="padding: 8px 0 6px; text-align: center; color: var(--ink); font-family: Manrope, sans-serif"><h2 style="margin: 0; font: 600 36px/44px Outfit, sans-serif; color: {{strong}}"><button type="button" tabindex="{{tab}}" aria-label="Edytuj kategorię {{label}}" onClick="{{edit}}" style="padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer">{{label}}</button></h2><sc-if value="{{many}}" hint-placeholder-val="{{ true }}"><div style="margin-bottom: 4px"><dc-import name="KropkiKategorii" cat="{{cat}}" count="{{count}}" active="{{active}}" hint-size="100%,14px"></dc-import></div></sc-if><sc-if value="{{about}}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; font-weight: 500; line-height: 20px; color: var(--muted)">{{about}}</div></sc-if><div style="font: 700 16px/22px Manrope, sans-serif; margin: 14px 0 8px">{{status}}</div><dc-import name="Pastylka" text="{{prio}}" hint-size="78px,20px"></dc-import></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":146}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":170}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    return { strong: 'color-mix(in srgb, var(--cat-' + (p.cat ?? 'praca') + ') 55%, var(--ink))', label: p.label ?? 'Praca', about: p.about ?? 'Skupienie, spotkania i maile', status: p.status ?? 'Do planu zostało 2 h 20 min', prio: p.prio ?? 'priorytet 2' };
+    return { cat: p.cat ?? 'praca', count: p.count ?? 6, active: p.active ?? 1, many: (p.count ?? 6) > 1, edit: p.onEdit ?? none, tab: p.tab ?? 0, strong: 'color-mix(in srgb, var(--cat-' + (p.cat ?? 'praca') + ') 55%, var(--ink))', label: p.label ?? 'Praca', about: p.about ?? 'Skupienie, spotkania i maile', status: p.status ?? 'Jeszcze 2 h 20 min do planu', prio: p.prio ?? 'priorytet 2' };
   }
 }
 </script>

@@ -33,7 +33,7 @@ body{margin:0}
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Kafelek z liczbą</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Porównanie opisuje zmianę i jej nie ocenia. Bez zieleni i czerwieni.</div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="KafelekLiczby" hint-size="100%,118px"></dc-import><dc-import name="KafelekLiczby" data="{{v56}}" hint-size="100%,118px"></dc-import></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="KafelekLiczby" hint-size="100%,118px"></dc-import><dc-import name="KafelekLiczby" data="{{v58}}" hint-size="100%,118px"></dc-import></div>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
@@ -49,7 +49,7 @@ body{margin:0}
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Komórka dnia</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pusty, część doby, dzisiaj, wybrany i przyszły.</div>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px"><dc-import name="KomorkaDnia" data="{{v57}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v58}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v59}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v60}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v61}}" hint-size="44px,44px"></dc-import></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px"><dc-import name="KomorkaDnia" data="{{v59}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v60}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v61}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v62}}" hint-size="44px,44px"></dc-import><dc-import name="KomorkaDnia" data="{{v63}}" hint-size="44px,44px"></dc-import></div>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
@@ -77,7 +77,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, dark = s.dark ?? this.props.dark ?? false;
     const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
-    Object.assign(vals, {"v56": {"label": "Razem", "value": "36 h 15 min", "delta": "3 h więcej niż tydzień temu"}, "v57": {"day": 14, "part": 0}, "v58": {"day": 20, "part": 0.6}, "v59": {"day": 28, "part": 0.7, "today": true}, "v60": {"day": 24, "part": 0.95, "on": true}, "v61": {"day": 30, "off": true}});
+    Object.assign(vals, {"v58": {"label": "Razem", "value": "36 h 15 min", "delta": "3 h więcej niż tydzień temu"}, "v59": {"day": 14, "part": 0}, "v60": {"day": 20, "part": 0.6}, "v61": {"day": 28, "part": 0.7, "today": true}, "v62": {"day": 24, "part": 0.95, "on": true}, "v63": {"day": 30, "off": true}});
     return vals;
   }
 }

@@ -20,8 +20,9 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const on = this.state?.v ?? p.active ?? [1, 2, 3, 4, 5];
-    return { items: [['Pn', 'Poniedziałek'], ['Wt', 'Wtorek'], ['Śr', 'Środa'], ['Cz', 'Czwartek'], ['Pt', 'Piątek'], ['So', 'Sobota'], ['Nd', 'Niedziela']].map(([text, name], i) => { const has = on.includes(i + 1); return { text, name, on: has, bg: has ? 'var(--sel)' : 'var(--card)', ink: has ? 'var(--selink)' : 'var(--ink)', flip: () => { const v = has ? on.filter((x) => x !== i + 1) : [...on, i + 1]; this.setState({ v }); (p.onPick ?? none)(v); } }; }) };
+    const on = (p.onPick ? p.active : this.state?.v ?? p.active) ?? [1, 2, 3, 4, 5], first = p.first === 0;
+    const all = [['Pn', 'Poniedziałek'], ['Wt', 'Wtorek'], ['Śr', 'Środa'], ['Cz', 'Czwartek'], ['Pt', 'Piątek'], ['So', 'Sobota'], ['Nd', 'Niedziela']].map(([text, name], i) => { const has = on.includes(i + 1); return { text, name, on: has, bg: has ? 'var(--sel)' : 'var(--soft)', ink: has ? 'var(--selink)' : 'var(--ink)', flip: () => { const v = has ? on.filter((x) => x !== i + 1) : [...on, i + 1]; this.setState({ v }); (p.onPick ?? none)(v); } }; });
+    return { items: first ? [all[6], ...all.slice(0, 6)] : all };
   }
 }
 </script>

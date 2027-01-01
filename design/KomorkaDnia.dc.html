@@ -14,7 +14,7 @@
 body{margin:0}
 </style>
 </helmet>
-<button type="button" aria-label="{{label}}" aria-pressed="{{on}}" disabled="{{off}}" onClick="{{press}}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: {{bg}}; color: {{ink}}; opacity: {{op}}; font: {{weight}} 14px Manrope, sans-serif; cursor: pointer"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" style="position: absolute; inset: 0"><circle cx="22" cy="22" r="19" style="stroke: {{track}}" stroke-width="3"></circle><path d="{{arc}}" style="stroke: {{fill}}" stroke-width="3" stroke-linecap="round"></path></svg><span style="position: relative">{{day}}</span></button>
+<button type="button" aria-label="{{label}}" aria-pressed="{{on}}" disabled="{{off}}" onClick="{{press}}" style="position: relative; width: {{size}}; height: {{size}}; padding: 0; border: 0; border-radius: 50%; background: {{bg}}; color: {{ink}}; opacity: {{op}}; font: {{weight}} {{fs}} Manrope, sans-serif; cursor: pointer"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 44 44" fill="none" style="position: absolute; inset: 0"><circle cx="22" cy="22" r="19" style="stroke: {{track}}" stroke-width="{{sw}}"></circle><path d="{{arc}}" style="stroke: {{fill}}" stroke-width="{{sw}}" stroke-linecap="round"></path></svg><span style="position: relative">{{day}}</span></button>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":44,"height":44}}'>
 class Component extends DCLogic {
@@ -22,7 +22,11 @@ class Component extends DCLogic {
     const p = this.props, none = () => {};
     const d = p.data ?? { day: 24, part: 0.8 }, f = Math.min(0.9999, d.part ?? 0), a = 2 * Math.PI * f - Math.PI / 2;
     const arc = f > 0 ? 'M22 3A19 19 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + (22 + 19 * Math.cos(a)).toFixed(2) + ' ' + (22 + 19 * Math.sin(a)).toFixed(2) : 'M-9 -9';
-    return { day: d.day, arc, on: !!d.on, off: !!d.off, op: d.off ? '0.4' : '1', bg: d.on ? 'var(--sel)' : d.today ? 'var(--soft)' : 'transparent', ink: d.on ? 'var(--selink)' : 'var(--ink)', track: d.off || d.on ? 'transparent' : 'var(--track)', fill: d.on ? 'var(--selink)' : 'var(--cat-regen)', weight: d.on || d.today ? '700' : '500', label: d.label ?? d.day + ', wpisane ' + Math.round(f * 24) + ' z 24 h', press: d.pick ?? none };
+    // Bez wpisów nie ma kółka, nawet pustego.
+    // out: dzień z sąsiedniego miesiąca, przygaszony, ale do wybrania.
+    // band: dzień w zaznaczonym tygodniu, tło daje pas pod spodem. size: większe kółko miesiąca albo roku.
+    const size = d.size ?? 44, lit = d.on || d.band;
+    return { size: size + 'px', fs: size > 44 ? '15px' : '14px', sw: size > 44 ? 2.6 : 3, day: d.day, arc, on: !!d.on, off: !!d.off, op: d.off ? d.band ? '0.6' : '0.4' : d.out && !lit ? '0.5' : '1', bg: d.band ? 'transparent' : d.on ? 'var(--sel)' : d.today ? 'var(--soft)' : 'transparent', ink: lit ? 'var(--selink)' : 'var(--ink)', track: d.off || lit || d.bare || !(f > 0) ? 'transparent' : 'var(--track)', fill: lit ? 'var(--selink)' : d.tone ? 'var(--' + d.tone + ')' : 'var(--cat-regen)', weight: lit || d.today ? '700' : '500', label: d.label ?? d.day + ', wpisane ' + Math.round(f * 24) + ' z 24 h', press: d.pick ?? none };
   }
 }
 </script>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kropki kategorii</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div aria-hidden="true" style="height: 14px; display: flex; align-items: center; justify-content: center; gap: 7px"><sc-for list="{{dots}}" as="o" hint-placeholder-count="6"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{o}}"></span></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":14}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Po jednej kropce na widoczną kategorię, w rzędzie pod nazwą, w kolorze tej, którą oglądasz.
+    const p = this.props, n = p.count ?? 6, at = p.active ?? 1;
+    const mix = (on) => 'color-mix(in srgb, var(--cat-' + (p.cat ?? 'praca') + ') ' + (on ? '55%, var(--ink))' : '45%, var(--bg))');
+    return { dots: Array.from({ length: n }, (_, k) => mix(k === at)) };
+  }
+}
+</script>
+</body>
+</html>

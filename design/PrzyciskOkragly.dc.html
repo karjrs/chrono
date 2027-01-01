@@ -22,7 +22,7 @@ class Component extends DCLogic {
     const p = this.props, none = () => {};
     const kind = p.kind ?? 'add', add = kind === 'add';
     return {
-      label: p.label ?? 'Dodaj aktywność', icon: p.icon ?? 'plus', press: p.onPress ?? none, tab: p.tab ?? 0,
+      label: p.label ?? 'Dodaj wpis', icon: p.icon ?? 'plus', press: p.onPress ?? none, tab: p.tab ?? 0,
       size: add ? '54px' : '44px', glyph: add ? 24 : p.glyph ?? 20,
       bg: { add: 'var(--action)', card: 'var(--card)', soft: 'var(--soft)', clear: 'transparent' }[kind],
       ink: p.disabled && kind === 'card' ? 'var(--tick)' : add ? 'var(--action-ink)' : 'var(--ink)', shadow: kind === 'card' ? 'var(--lift)' : 'none',

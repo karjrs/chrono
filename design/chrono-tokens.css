@@ -52,7 +52,7 @@
   --card: #FFFFFF;
   --ink: #211E36;
   --muted: #6B6580;
-  --track: #EEE7DE;
+  --track: #E6DDD1;
   --tick: #CFC5B8;
   --soft: #F3EDE5;
   --line: #8F889F;
@@ -60,11 +60,17 @@
   --sel: #2E2A4A;
   --selink: #FBF7F2;
   --toast: #2E2A4A;
-  --bar: #EDE4D8;
-  --tab: #FFFFFF;
+  --bar: #2E2A4A;
+  --bar-ink: #CFC8E0;
+  --tab: #FBF7F2;
+  --tab-ink: #211E36;
   --fade: rgba(251,247,242,0);
-  --night: #7D769C;
+  --night: #B4ADD0;
   --day: #F0DFC4;
+  --moon: #A9A8BC;
+  --moon-lit: #F6F5FA;
+  --moon-glow: rgba(140,140,162,.65);
+  --sun-glow: rgba(246,166,52,.7);
   --shadow: 0 10px 30px rgba(46,42,74,.16);
   --lift: 0 2px 10px rgba(46,42,74,.05);
   --danger: #A8482F;
@@ -95,11 +101,17 @@
   --sel: #E6DFF2;
   --selink: #211E36;
   --toast: #423C63;
-  --bar: #342F50;
-  --tab: #4D4772;
+  --bar: #4A446E;
+  --bar-ink: #E6DFF2;
+  --tab: #E6DFF2;
+  --tab-ink: #211E36;
   --fade: rgba(27,24,45,0);
   --night: #5F578A;
   --day: #D9BE92;
+  --moon: #B9AEE0;
+  --moon-lit: #DCD5F2;
+  --moon-glow: rgba(214,204,246,.6);
+  --sun-glow: rgba(255,190,84,.75);
   --shadow: 0 10px 30px rgba(0,0,0,.4);
   --lift: none;
   --danger: #F5A08A;
@@ -157,3 +169,21 @@ body {
 
 .chrono-row { scrollbar-width: none; }
 .chrono-row::-webkit-scrollbar { display: none; }
+
+/* Kropka pory dnia: poświata oddycha, a połysk co kilka sekund mocniej błyska. */
+.chrono-blask { opacity: .65; animation: chrono-blask 3.6s ease-in-out infinite; }
+.chrono-polysk { opacity: .65; animation: chrono-polysk 3.6s ease-in-out infinite; }
+
+@keyframes chrono-blask {
+  0%, 100% { opacity: .5; transform: scale(.95); }
+  50% { opacity: .75; transform: scale(1); }
+}
+
+@keyframes chrono-polysk {
+  0%, 60%, 100% { opacity: .5; }
+  78% { opacity: .75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrono-blask, .chrono-polysk { animation: none; }
+}

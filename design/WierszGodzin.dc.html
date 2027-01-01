@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Wiersz godzin</title>
+<title>Kategoria na start</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="./chrono-tokens.css">
 </head>
@@ -14,14 +14,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="min-height: 60px; box-sizing: border-box; padding: 8px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px"><dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" hint-size="44px,44px"></dc-import><span style="flex: 1 1 90px; font-size: 15px; line-height: 22px; font-weight: 700">{{title}}</span><div style="margin-left: auto"><dc-import name="LicznikGodzin" label="{{title}}" value="{{plan}}" on-less="{{less}}" on-more="{{more}}" hint-size="170px,44px"></dc-import></div></div>
+<div style="min-height: 60px; box-sizing: border-box; padding: 8px; border-radius: 22px; background: {{bg}}; box-shadow: {{shadow}}; color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px"><button type="button" role="checkbox" aria-checked="{{on}}" onClick="{{flip}}" style="flex: 1 1 130px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: 700 15px/22px Manrope, sans-serif; display: flex; align-items: center; gap: 10px; cursor: pointer"><sc-if value="{{on}}" hint-placeholder-val="{{ true }}"><dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" solid="{{ true }}" hint-size="44px,44px"></dc-import></sc-if><sc-if value="{{off}}" hint-placeholder-val="{{ false }}"><span style="width: 44px; height: 44px; box-sizing: border-box; border: 2px dashed var(--line); border-radius: 50%; color: var(--muted); display: flex; align-items: center; justify-content: center"><dc-import name="Ikona" icon="plus" size="{{ 18 }}" hint-size="18px,18px"></dc-import></span></sc-if><span style="color: {{ink}}">{{title}}</span></button><sc-if value="{{on}}" hint-placeholder-val="{{ true }}"><div style="margin-left: auto"><dc-import name="LicznikGodzin" label="{{title}}" value="{{plan}}" on-less="{{less}}" on-more="{{more}}" hint-size="170px,44px"></dc-import></div></sc-if><sc-if value="{{off}}" hint-placeholder-val="{{ false }}"><span style="padding-right: 12px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">Nie mierzę</span></sc-if></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":60}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const c = p.data ?? { id: 'sen', name: 'Sen', plan: '8 h' };
-    return { cat: c.id, icon: c.icon ?? c.id, title: c.name, plan: c.plan, less: c.less ?? none, more: c.more ?? none };
+    const c = p.data ?? { id: 'sen', name: 'Sen', plan: '8 h' }, on = !c.hidden;
+    return { on, off: !on, bg: on ? 'var(--card)' : 'transparent', shadow: on ? 'var(--lift)' : 'inset 0 0 0 1px var(--track)', ink: on ? 'inherit' : 'var(--muted)', flip: c.flip ?? none, cat: c.id, icon: c.icon ?? c.id, title: c.name, plan: c.plan, less: c.less ?? none, more: c.more ?? none };
   }
 }
 </script>

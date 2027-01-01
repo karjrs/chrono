@@ -16,7 +16,7 @@ body{margin:0}
 </helmet>
 <svg aria-hidden="true" width="{{s}}" height="{{s}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{w}}" stroke-linecap="round" stroke-linejoin="round" style="display: block"><path d="{{d}}"></path></svg>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"icon":{"editor":"enum","options":["sen", "praca", "rozwoj", "sport", "regen", "obow", "plus", "minus", "x", "left", "right", "down", "up", "trash", "edit", "copy", "check", "info", "alert", "cal", "clock", "more", "sun", "day", "log", "plan", "user", "eye", "eyeoff", "download", "shield", "help", "logout", "star", "bell", "phone", "upload", "save", "mail", "grid", "contrast", "link", "lock", "settings", "search", "grip", "undo", "offline", "loader", "target", "chart", "heart", "music", "coffee", "car", "people", "screen"],"default":"sport"},"$preview":{"width":48,"height":48}}'>
+<script type="text/x-dc" data-dc-script data-props='{"icon":{"editor":"enum","options":["sen", "praca", "rozwoj", "sport", "regen", "obow", "plus", "minus", "x", "left", "right", "down", "up", "trash", "edit", "copy", "check", "info", "alert", "cal", "week", "month", "year", "clock", "more", "sun", "day", "log", "plan", "user", "eye", "eyeoff", "download", "shield", "help", "logout", "star", "bell", "phone", "upload", "save", "mail", "grid", "contrast", "link", "lock", "settings", "search", "grip", "undo", "offline", "loader", "target", "chart", "heart", "music", "coffee", "car", "people", "screen"],"default":"sport"},"$preview":{"width":48,"height":48}}'>
 const ICONS = {
  "gry": "M6 11L10 11M8 9L8 13M15 12L15.01 12M18 10L18.01 10M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5",
  "zwierzak": "M9 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M18 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z",
@@ -43,6 +43,9 @@ const ICONS = {
  "check": "M5 12.5l4.5 4.5L19 7.5",
  "info": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16v-4M12 8h.01",
  "alert": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v4M12 16h.01",
+ "week": "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4M16 3v4M3 10h18M7.5 15.5h9",
+ "month": "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4M16 3v4M3 10h18M7.7 13.7h.01M12 13.7h.01M16.3 13.7h.01M7.7 17.4h.01M12 17.4h.01M16.3 17.4h.01",
+ "year": "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4M16 3v4M3 10h18M7 13.8h10M7 15.5h10M7 17.2h10",
  "cal": "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
  "clock": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
  "more": "M12 5h.01M12 12h.01M12 19h.01",

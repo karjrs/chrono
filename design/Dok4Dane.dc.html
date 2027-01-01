@@ -14,14 +14,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 836px; box-sizing: border-box; padding: 56px 56px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 945px; box-sizing: border-box; padding: 56px 56px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 44px; max-width: 820px">
 <h1 style="margin: 0 0 12px; font: 600 40px/50px Outfit, sans-serif">Dane i technologia</h1>
 <p style="margin: 0; font: 500 19px/30px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Gdzie są dane, kto je widzi i na czym stanie aplikacja.</p>
 </header>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 44px">
-<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Dane w pierwszej wersji</h2><ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px"><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Wszystko zostaje w telefonie, w pamięci przeglądarki. Bez serwera i bez konta.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Eksport wpisów do pliku CSV i pełna kopia zapasowa w jednym pliku.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Wczytanie kopii najpierw sprawdza plik i pyta, czy zastąpić obecne dane.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Lokalizacja jest opcjonalna, przybliżona i nie opuszcza telefonu.</li></ul><p style="margin: 0; font: 500 16px/26px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Usunięcie danych przeglądarki usuwa też wpisy, dlatego kopia zapasowa jest w pierwszej wersji.</p></section>
+<section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Dane w pierwszej wersji</h2><ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px"><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Wszystko zostaje w telefonie, w pamięci przeglądarki. Bez serwera i bez konta.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Eksport wpisów do pliku CSV i pełna kopia zapasowa w jednym pliku.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Wczytanie kopii najpierw sprawdza plik i pyta, czy zastąpić obecne dane.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Lokalizacja jest opcjonalna, przybliżona i nie opuszcza telefonu.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Usunięty wpis znika z ekranów, ale zostaje oznaczony w bazie, żeby nie wrócił przy synchronizacji. „Usuń wszystkie wpisy" kasuje je naprawdę.</li></ul><p style="margin: 0; font: 500 16px/26px Manrope, sans-serif; color: var(--muted); text-wrap: pretty">Usunięcie danych przeglądarki usuwa też wpisy, dlatego kopia zapasowa jest w pierwszej wersji.</p></section>
 <section style="display: flex; flex-direction: column; gap: 14px"><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">Gdy dojdą konta</h2><ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px"><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Konto zostaje opcjonalne. Dane z telefonu przenoszą się na nie przy pierwszym logowaniu.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Każdy użytkownik ma dostęp tylko do swoich wpisów, pilnuje tego serwer.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Znajomi widzą tylko sumę tygodnia i plan kategorii, które ktoś sam włączy. Domyślnie nic.</li><li style="font: 500 16px/26px Manrope, sans-serif; text-wrap: pretty">Nazwy wpisów i notatki nigdy nie są widoczne dla innych.</li></ul></section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
@@ -31,7 +31,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":836}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":945}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

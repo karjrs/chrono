@@ -20,7 +20,7 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    return { items: [['edit', 'Edytuj', 'var(--ink)', p.onEdit], ['copy', 'Powtórz dzisiaj', 'var(--ink)', p.onRepeat], ['star', 'Zapisz jako stały', 'var(--ink)', p.onKeep], ['trash', 'Usuń', 'var(--danger)', p.onRemove]].map(([icon, text, ink, go]) => ({ icon, text, ink, go: go ?? none })) };
+    return { items: [['edit', 'Edytuj', 'var(--ink)', p.onEdit], ['copy', 'Powtórz dzisiaj', 'var(--ink)', p.onRepeat], ['star', 'Zapisz jako rutynę', 'var(--ink)', p.onKeep], ['trash', 'Usuń', 'var(--danger)', p.onRemove]].map(([icon, text, ink, go]) => ({ icon, text, ink, go: go ?? none })) };
   }
 }
 </script>

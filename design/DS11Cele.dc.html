@@ -27,7 +27,7 @@ body{margin:0}
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Cel może być dolny albo górny. Bez serii i odznak.</div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px"><dc-import name="KartaCelu" hint-size="100%,128px"></dc-import>
-<dc-import name="KartaCelu" data="{{v73}}" hint-size="100%,128px"></dc-import></div>
+<dc-import name="KartaCelu" data="{{v75}}" hint-size="100%,128px"></dc-import></div>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
@@ -43,9 +43,9 @@ body{margin:0}
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pasek postępu</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">W kolorze kategorii. Pełny się nie przepełnia.</div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="PasekPostepu" cat="sport" value="{{v74}}" hint-size="100%,10px"></dc-import>
-<dc-import name="PasekPostepu" cat="sen" value="{{v75}}" hint-size="100%,10px"></dc-import>
-<dc-import name="PasekPostepu" cat="rozwoj" value="{{v76}}" hint-size="100%,10px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="PasekPostepu" cat="sport" value="{{v76}}" hint-size="100%,10px"></dc-import>
+<dc-import name="PasekPostepu" cat="sen" value="{{v77}}" hint-size="100%,10px"></dc-import>
+<dc-import name="PasekPostepu" cat="rozwoj" value="{{v78}}" hint-size="100%,10px"></dc-import></div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
@@ -69,7 +69,7 @@ body{margin:0}
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Na wypadek płatnej wersji. Cena i okres widoczne od razu.</div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px"><dc-import name="KartaPlanu" hint-size="100%,84px"></dc-import>
-<dc-import name="KartaPlanu" on="{{v77}}" data="{{v78}}" hint-size="100%,84px"></dc-import></div>
+<dc-import name="KartaPlanu" on="{{v79}}" data="{{v80}}" hint-size="100%,84px"></dc-import></div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
@@ -85,7 +85,7 @@ body{margin:0}
 </div>
 <dc-import name="Zaproszenie" hint-size="100%,132px"></dc-import>
 <dc-import name="WierszZnajomego" hint-size="100%,76px"></dc-import>
-<dc-import name="WierszZnajomego" data="{{v79}}" hint-size="100%,76px"></dc-import>
+<dc-import name="WierszZnajomego" data="{{v81}}" hint-size="100%,76px"></dc-import>
 </section>
 </div>
 </div>
@@ -97,7 +97,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, dark = s.dark ?? this.props.dark ?? false;
     const vals = { theme: dark ? 'czas-dark' : 'czas-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
-    Object.assign(vals, {"v73": {"cat": "praca", "title": "Praca", "rule": "Najwyżej 40 h w tygodniu", "value": 85, "done": "34 h", "left": "zostało 6 h"}, "v74": 56, "v75": 100, "v76": 0, "v77": false, "v78": {"title": "Raz na zawsze", "sub": "Jedna płatność", "price": "[CENA]"}, "v79": {"name": "Ola", "cats": []}});
+    Object.assign(vals, {"v75": {"cat": "praca", "title": "Praca", "rule": "Najwyżej 40 h w tygodniu", "value": 85, "done": "34 h", "left": "zostało 6 h"}, "v76": 56, "v77": 100, "v78": 0, "v79": false, "v80": {"title": "Raz na zawsze", "sub": "Jedna płatność", "price": "[CENA]"}, "v81": {"name": "Ola", "cats": []}});
     return vals;
   }
 }

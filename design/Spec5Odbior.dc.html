@@ -29,14 +29,14 @@ body{margin:0}
 .spec th{font-weight:700}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 834px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 1285px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; max-width: 820px">
 <h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Dostępność, kolejność i odbiór</h1>
 <p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Jak pracować i kiedy etap 1 jest skończony.</p>
 </header>
 <div class="spec dwie">
 <h2>Dostępność</h2>
-<p>Pole dotyku co najmniej 44 px. Widoczny fokus z klawiatury: reguła <code>:focus-visible</code> w <code>chrono-tokens.css</code>. Odstępy bierz ze zmiennych <code>--space-*</code>. Arkusze i dialogi: fokus do środka, Escape zamyka, fokus wraca. Toast jako <code>role="status"</code>. Kategoria zawsze z ikoną, nie samym kolorem. <code>prefers-reduced-motion</code> wyłącza przesuwanie. Uwzględnij <code>env(safe-area-inset-*)</code>. Rozmiary tekstu zapisz w <code>rem</code>, żeby działało powiększanie czcionki. Przy 200% nic nie może się ucinać. Wzór ma 390 px szerokości, układ ma działać od 320 px (<code>MalyEkran</code>: strzałki schodzą niżej, obok ikony zegara), a na szerokim ekranie stać wyśrodkowany w kolumnie do 480 px.</p>
+<p>Pole dotyku co najmniej 44 px. Widoczny fokus z klawiatury: reguła <code>:focus-visible</code> w <code>chrono-tokens.css</code>. Odstępy bierz ze zmiennych <code>--space-*</code>. Arkusze i dialogi: fokus do środka, Escape zamyka, fokus wraca. Toast jako <code>role=&quot;status&quot;</code>. Kategoria zawsze z ikoną, nie samym kolorem. <code>prefers-reduced-motion</code> wyłącza przesuwanie. Uwzględnij <code>env(safe-area-inset-*)</code>. Rozmiary tekstu zapisz w <code>rem</code>, żeby działało powiększanie czcionki. Przy 200% nic nie może się ucinać. Wzór ma 390 px szerokości, układ ma działać od 320 px (<code>MalyEkran</code>), a na szerokim ekranie stać wyśrodkowany w kolumnie do 480 px.</p>
 <h2>Kolejność pracy</h2>
 <ol>
 <li>Szkielet projektu, tokeny, fonty.</li>
@@ -52,20 +52,39 @@ body{margin:0}
 <ul>
 <li>Wpis dodany, zamknięta i ponownie otwarta aplikacja: wpis jest na miejscu.</li>
 <li>Działa w trybie samolotowym po pierwszym otwarciu.</li>
-<li>Suma dużego zegara równa się sumie małych.</li>
+<li>Suma dużego zegara równa się sumie wpisów w Dzienniku.</li>
+<li>Po nocy 23:00–7:00 mały zegar Snu pokazuje 8 h, a duży liczy dziś 7 h.</li>
+<li>Aplikacja nieotwierana trzy dni uzupełnia automatyczne wpisy z tych dni, każdy raz.</li>
+<li>Usunięty automatyczny wpis nie wraca po ponownym otwarciu.</li>
+<li>Zmiana planu nie zmienia zegarów z wczoraj.</li>
+<li>Kalendarz przechodzi wszystkie testy z części „Kalendarz: wybór daty&quot;.</li>
+<li>Sobota nie pokazuje karty Pracy, gdy Praca jest zaplanowana pn–pt.</li>
 <li>Wpis dodany o 23:30 trafia na właściwy dzień.</li>
 <li>Zmiana czasu w marcu i październiku nie przesuwa dni.</li>
 <li>Odmowa zgody na lokalizację niczego nie psuje.</li>
 <li>Oba motywy zgadzają się z tablicami w projekcie.</li>
 <li>Eksport CSV otwiera się poprawnie z polskimi znakami (UTF-8 z BOM).</li>
-<li>Kopia zapasowa wczytana na czystej przeglądarce odtwarza kategorie, wpisy, plan, stałe wpisy i ustawienia.</li>
+<li>Kopia zapasowa wczytana na czystej przeglądarce odtwarza kategorie, wpisy, plan, rutyny i ustawienia.</li>
 <li>Własna kategoria dodana, zmieniona i usunięta z przeniesieniem wpisów: suma dnia się nie zmienia.</li>
 <li>Sen 23:00–7:00 widać w obu dniach, a zmiana jednej części zmienia cały wpis.</li>
+<li>Zmiana kategorii rutyny nie zmienia już dodanych wpisów.</li>
+<li>Kategoria dodana z Rutyn jest od razu przypisana rutynie i widoczna w Planie.</li>
+<li>Cofnięcie z formularza kategorii otwartego w Rutynach wraca do okna „Zmień kategorię&quot;.</li>
+<li>Liczba kropek w podglądzie równa się liczbie widocznych kategorii, a ciemniejsza zmienia się po swipe.</li>
+<li>Zegar w Planie zmienia się od razu po plusie, minusie i zmianie dni.</li>
+<li>Przy swipe data i strzałki nie ruszają się z miejsca, w żadnej zakładce.</li>
+<li>Swipe na zegarze w podglądzie zmienia dzień, a nazwa i opis nie ruszają się z miejsca. Swipe na nazwie zmienia kategorię i zostawia dzień. Swipe na danych zmienia tylko ich widok.</li>
+<li>Header zostaje na górze po przewinięciu każdego ekranu.</li>
+<li>Swipe na kategoriach w Przeglądzie zmienia tylko ich widok i nie otwiera podglądu.</li>
+<li>Plan 8 h: 7 h 55 min daje „z 8 h&quot;, 8 h „gotowe&quot;, a 8 h 5 min „ekstra&quot;.</li>
+<li>Przy zmianie kategorii w podglądzie duży zegar i sekcja z danymi nie ruszają się z miejsca.</li>
+<li>Przy zmianie dnia w Przeglądzie i podglądzie karty nie ruszają się z miejsca, a ich liczby zmieniają się razem z datą. Nic przy tym nie miga.</li>
 </ul>
+
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":834}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1285}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

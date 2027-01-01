@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Stały wpis</title>
+<title>Rutyna</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="./chrono-tokens.css">
 </head>
@@ -14,17 +14,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="height: 68px; box-sizing: border-box; padding: 0 8px 0 12px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center; gap: 4px">
-<dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" hint-size="44px,44px"></dc-import><div style="flex: 1; min-width: 0; padding-left: 10px"><div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; line-height: 20px">{{title}}</div><div style="font-size: 13px; font-weight: 500; line-height: 18px; color: var(--muted)">{{time}}</div></div>
-<dc-import name="PrzyciskOkragly" kind="clear" icon="trash" label="{{dropLabel}}" on-press="{{drop}}" hint-size="44px,44px"></dc-import><dc-import name="PrzyciskOkragly" kind="soft" icon="plus" label="{{addLabel}}" on-press="{{add}}" hint-size="44px,44px"></dc-import>
-</div>
+<div style="min-height: 112px; box-sizing: border-box; padding: 0 10px 0 2px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center; gap: 4px"><div style="flex: none; width: 44px"><button type="button" aria-label="{{upLabel}}" onClick="{{up}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; opacity: {{upOp}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><dc-import name="Ikona" icon="up" size="{{ 18 }}" hint-size="18px,18px"></dc-import></button><button type="button" aria-label="{{downLabel}}" onClick="{{down}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; opacity: {{downOp}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><dc-import name="Ikona" icon="down" size="{{ 18 }}" hint-size="18px,18px"></dc-import></button></div><div style="flex: 1; min-width: 0; padding: 10px 0"><button type="button" aria-label="{{editLabel}}" onClick="{{edit}}" style="width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font-family: Manrope, sans-serif; cursor: pointer"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; line-height: 20px">{{title}}</span><span style="display: block; font-size: 13px; font-weight: 500; line-height: 18px; color: var(--muted)">{{time}}</span><sc-if value="{{auto}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 13px; font-weight: 600; line-height: 18px">{{auto}}</span></sc-if></button><button type="button" aria-label="{{catLabel}}" onClick="{{pickCat}}" style="position: relative; max-width: 100%; height: 30px; margin-top: 6px; padding: 0 10px 0 4px; border: 0; border-radius: 15px; background: var(--soft); color: inherit; font: 700 13px/18px Manrope, sans-serif; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><span style="position: absolute; inset: -7px 0"></span><dc-import name="ZnakKategorii" cat="{{cat}}" icon="{{icon}}" size="{{ 22 }}" solid="{{ true }}" hint-size="22px,22px"></dc-import>{{catName}}<dc-import name="Ikona" icon="down" size="{{ 12 }}" weight="{{ 2.6 }}" hint-size="12px,12px"></dc-import></button></div><dc-import name="PrzyciskOkragly" kind="soft" icon="plus" label="{{addLabel}}" on-press="{{add}}" hint-size="44px,44px"></dc-import></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":68}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":124}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const t = p.data ?? { cat: 'sen', name: 'Sen nocny', time: '8 h' };
-    return { cat: t.cat, icon: t.icon ?? t.cat, title: t.name, time: t.time, add: t.add ?? none, drop: t.drop ?? none, addLabel: 'Dodaj do dzisiaj: ' + t.name, dropLabel: 'Usuń stały wpis: ' + t.name };
+    const t = p.data ?? { cat: 'sen', name: 'Sen nocny', catName: 'Sen', time: '8 h, 23:00–7:00', auto: 'Automatycznie, codziennie' };
+    return { catName: t.catName ?? '', catLabel: 'Zmień kategorię: ' + t.name + ', teraz ' + (t.catName ?? ''), pickCat: t.pickCat ?? none, cat: t.cat, icon: t.icon ?? t.cat, title: t.name, time: t.time, auto: t.auto ?? '', add: t.add ?? none, edit: t.edit ?? none, up: t.up ?? none, down: t.down ?? none, upOp: t.first ? '0.25' : '1', downOp: t.last ? '0.25' : '1', addLabel: 'Dodaj do dzisiaj: ' + t.name, editLabel: 'Zmień rutynę: ' + t.name, upLabel: t.name + ': wyżej', downLabel: t.name + ': niżej' };
   }
 }
 </script>
