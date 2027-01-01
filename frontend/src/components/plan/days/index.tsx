@@ -1,17 +1,17 @@
 import { cn } from "@utils/helpers/cn";
 import { useTranslations } from "next-intl";
+import { WEEK } from "../consts";
 import type { PlanDaysProps } from "./types";
 
 export const PlanDays = ({ value, weekStart, onChange }: PlanDaysProps) => {
   const t = useTranslations("common.weekdays");
-  const days = weekStart === 0 ? [7, 1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5, 6, 7];
 
   return (
     <fieldset
       aria-label={t("label")}
       className="grid grid-cols-7 justify-items-center"
     >
-      {days.map((day) => {
+      {WEEK[weekStart].map((day) => {
         const on = value.includes(day);
         return (
           <button

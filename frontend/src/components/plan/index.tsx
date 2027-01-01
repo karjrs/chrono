@@ -27,10 +27,12 @@ import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import { getPeriod, periodOffset } from "@utils/helpers/period";
 import { planOn, weekdayOf } from "@utils/helpers/periodPlan";
 import { Eye, Plus } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { PlanRow } from "./row";
+import { PlanSheet } from "./sheet";
 
 export const Plan = () => {
   const t = useTranslations("plan");
@@ -51,7 +53,14 @@ export const Plan = () => {
   const plans = usePlans();
   const updateSettings = useUpdateSettings();
   const setPlan = useSetPlan();
-  const [open, setOpen] = useState<Category>();
+  const params = useSearchParams();
+  const [planSheet, setPlanSheet] = useState<{
+    open: boolean;
+    category?: Category;
+  }>(() => {
+    const category = params.get("cat") ?? undefined;
+    return { open: !!category, category };
+  });
   const [sheet, setSheet] = useState(CLOSED_SHEET);
   const [categorySheet, setCategorySheet] = useState<CategorySheetState>({
     open: false,
@@ -66,13 +75,13 @@ export const Plan = () => {
   // The template in force today, shown for every day, past ones too.
   const current = (category: Category) =>
     planOn(plans.data ?? [], category, today);
-  const planned = categories.ids.map((category) => {
-    const plan = current(category);
-    return visible.includes(category) && plan?.days.includes(weekdayOf(date))
-      ? plan.minutes
-      : 0;
-  });
-  const total = planned.reduce((sum, value) => sum + value, 0);
+  const plannedOn = (day: string) =>
+    categories.ids.map((category) => {
+      const plan = current(category);
+      return visible.includes(category) && plan?.days.includes(weekdayOf(day))
+        ? plan.minutes
+        : 0;
+    });
   const move = (a: Category, b: Category) => {
     const next = [...order];
     const [from, to] = [next.indexOf(a), next.indexOf(b)];
@@ -93,11 +102,21 @@ export const Plan = () => {
     categories.ids.length >= CATEGORY_COLORS.length
       ? toast.info(tCategory("full", { max: CATEGORY_COLORS.length }))
       : setCategorySheet({ open: true });
+  const openPlan = (category: Category) => {
+    if (visible.includes(category)) setPlanSheet({ open: true, category });
+  };
+  const closePlan = () => {
+    setPlanSheet({ ...planSheet, open: false });
+    if (params.has("cat")) window.history.replaceState(null, "", "/plan");
+  };
   const hide = (category: Category) => {
     if (visible.length === 1) return toast.info(t("oneCategory"));
-    setOpen(undefined);
+    closePlan();
     save({ hidden: [...hidden, category] });
+    toast.success(t("hidden", { name: categories.name(category) }));
   };
+  const shown = planSheet.category;
+  const rank = shown ? visible.indexOf(shown) : -1;
 
   return (
     <>
@@ -109,16 +128,32 @@ export const Plan = () => {
           sub={sub}
           onStep={(step) => setDate(shiftDay(date, step))}
           atEnd={false}
-        >
-          <ClockDay
-            date={date}
-            now={now}
-            categories={categories.ids}
-            minutes={planned}
-            sub={total >= 24 * 60 ? t("clock.whole") : t("clock.planned")}
-            label={t("clock.label", { total: formatMinutes(total) })}
-          />
-        </DayTop>
+          calendar={{ date, today, onPick: setDate, future: true }}
+          clock={(day) => {
+            const planned = plannedOn(day);
+            const total = planned.reduce((sum, value) => sum + value, 0);
+            return (
+              <ClockDay
+                date={day}
+                now={now}
+                categories={categories.ids}
+                minutes={planned}
+                sub={total >= 24 * 60 ? t("clock.whole") : t("clock.planned")}
+                label={t("clock.label", { total: formatMinutes(total) })}
+                parts={categories.ids.map((category, i) => ({
+                  name: categories.name(category),
+                  icon: categories.icon(category),
+                  minutes: planned[i],
+                }))}
+                onPick={openPlan}
+                {...(day !== today && {
+                  onIcon: () => setDate(today),
+                  iconLabel: t("clock.today"),
+                })}
+              />
+            );
+          }}
+        />
 
         {(settings.isPending || plans.isPending) && (
           <p className="text-center text-muted-foreground">{t("loading")}</p>
@@ -144,31 +179,7 @@ export const Plan = () => {
                       rank={i + 1}
                       plan={plan}
                       weekStart={settings.data.weekStart}
-                      entryType={
-                        settings.data.entryType[category] ?? "duration"
-                      }
-                      onEntryType={(type) =>
-                        save({
-                          entryType: {
-                            ...settings.data.entryType,
-                            [category]: type,
-                          },
-                        })
-                      }
-                      open={open === category}
-                      first={i === 0}
-                      last={i === visible.length - 1}
-                      onToggle={() =>
-                        setOpen(open === category ? undefined : category)
-                      }
-                      onUp={() => move(category, visible[i - 1])}
-                      onDown={() => move(category, visible[i + 1])}
-                      onPlan={(changes) => change(category, changes)}
-                      onHide={() => hide(category)}
-                      onEdit={() => {
-                        setOpen(undefined);
-                        setCategorySheet({ open: true, category });
-                      }}
+                      onOpen={() => openPlan(category)}
                     />
                   )
                 );
@@ -233,6 +244,34 @@ export const Plan = () => {
       <BottomNav
         onAdd={() => setSheet({ open: true, category: sheet.category })}
       />
+      {settings.isSuccess && plans.isSuccess && (
+        <PlanSheet
+          open={planSheet.open && rank >= 0}
+          onClose={closePlan}
+          category={shown}
+          plan={shown ? current(shown) : undefined}
+          plans={plans.data}
+          today={today}
+          rank={rank + 1}
+          of={visible.length}
+          weekStart={settings.data.weekStart}
+          entryType={
+            (shown ? settings.data.entryType[shown] : undefined) ?? "duration"
+          }
+          onEntryType={(type) =>
+            shown &&
+            save({ entryType: { ...settings.data.entryType, [shown]: type } })
+          }
+          onPlan={(changes) => shown && change(shown, changes)}
+          onUp={() => shown && move(shown, visible[rank - 1])}
+          onDown={() => shown && move(shown, visible[rank + 1])}
+          onEdit={() => {
+            closePlan();
+            setCategorySheet({ open: true, category: shown });
+          }}
+          onHide={() => shown && hide(shown)}
+        />
+      )}
       <EntrySheet state={sheet} onStateChange={setSheet} date={today} />
       <CategorySheet
         state={categorySheet}

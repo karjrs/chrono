@@ -51,16 +51,16 @@ test("sends a change queued offline after the app is reopened", async ({
   page.on("request", (request) => {
     if (request.method() === "PUT") puts++;
   });
-  await page.goto("/plan");
+  await page.goto("/plan?cat=sport");
   const more = page.getByRole("button", {
-    name: plan.row.more.replace("{name}", common.categories.sport),
+    name: plan.sheet.more.replace("{name}", common.categories.sport),
   });
   await expect(more).toBeVisible();
 
   // The app thinks it is offline while the network still works, so it can reload.
   await page.evaluate(() => window.dispatchEvent(new Event("offline")));
   await more.click();
-  const sport = page.getByRole("listitem").filter({ hasText: "Sport" });
+  const sport = page.getByRole("dialog");
   await expect(sport).toContainText("1 h 15 min");
   // Let the throttled save reach localStorage.
   await page.waitForTimeout(1500);

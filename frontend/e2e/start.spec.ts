@@ -16,7 +16,7 @@ test("sets the plan and the night on the first run, then never again", async ({
   await expect(page.getByText("21 h 30 min in total")).toBeVisible();
 
   await page
-    .getByRole("button", { name: plan.row.more.replace("{name}", sport) })
+    .getByRole("button", { name: plan.sheet.more.replace("{name}", sport) })
     .click();
   await expect(page.getByText("2 h 15 min left")).toBeVisible();
   await page.getByRole("button", { name: chores, exact: true }).click();

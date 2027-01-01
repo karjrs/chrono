@@ -33,3 +33,20 @@ export const periodPlan = (
   }
   return total;
 };
+
+// The 7 days up to `today`: logged minutes against that day's plan, or the
+// current plan's minutes on a day off.
+export const pastDays = (
+  totals: Map<string, Map<Category, number>>,
+  plans: Plan[],
+  category: Category,
+  today: string,
+) => {
+  const usual = planOn(plans, category, today)?.minutes ?? 0;
+  return Array.from({ length: 7 }, (_, i) => {
+    const date = shiftDay(today, i - 6);
+    const minutes = totals.get(date)?.get(category) ?? 0;
+    const goal = plannedOn(plans, category, date) || usual;
+    return { date, minutes, part: goal ? Math.min(1, minutes / goal) : 0 };
+  });
+};

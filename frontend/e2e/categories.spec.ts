@@ -13,7 +13,7 @@ const fill = (template: string, values: Record<string, string | number>) =>
 const form = (page: Page, title: string) =>
   page.getByRole("dialog", { name: title });
 const openRow = (page: Page, name: string) =>
-  page.getByRole("button", { name: new RegExp(`^${name}, .*show settings`) });
+  page.getByRole("button", { name: new RegExp(`^${name}, .*Set the plan`) });
 
 test("adds a category, edits it and deletes it from the plan", async ({
   page,
@@ -42,7 +42,7 @@ test("adds a category, edits it and deletes it from the plan", async ({
   await expect(list.getByRole("listitem").last()).toContainText("Guitar");
 
   await openRow(page, "Guitar").click();
-  await page.getByRole("button", { name: plan.row.edit }).click();
+  await page.getByRole("button", { name: plan.sheet.edit }).click();
   const edit = form(page, category.edit);
   await edit.getByLabel(category.name, { exact: true }).fill("Sport");
   await edit.getByRole("button", { name: category.save }).click();
@@ -54,7 +54,7 @@ test("adds a category, edits it and deletes it from the plan", async ({
   await expect(list.getByRole("listitem").last()).toContainText("Bass");
 
   await openRow(page, "Bass").click();
-  await page.getByRole("button", { name: plan.row.edit }).click();
+  await page.getByRole("button", { name: plan.sheet.edit }).click();
   await form(page, category.edit)
     .getByRole("button", { name: category.delete })
     .click();
@@ -79,7 +79,7 @@ test("moves the entries when a used category is deleted", async ({ page }) => {
   ]);
   await page.goto("/plan");
   await openRow(page, common.categories.sport).click();
-  await page.getByRole("button", { name: plan.row.edit }).click();
+  await page.getByRole("button", { name: plan.sheet.edit }).click();
   await form(page, category.edit)
     .getByRole("button", { name: category.delete })
     .click();

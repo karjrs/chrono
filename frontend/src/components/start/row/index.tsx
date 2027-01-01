@@ -15,7 +15,7 @@ export const StartRow = ({
   onFlip,
   onPlan,
 }: StartRowProps) => {
-  const t = useTranslations("plan.row");
+  const t = useTranslations("plan.sheet");
   const tStart = useTranslations("start");
   const name = useCategoryInfo().name(category);
 
