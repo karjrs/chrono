@@ -17,7 +17,6 @@
     "editButton": "Edytuj",
     "new": "Dodaj nową",
     "back": "Wróć do wyboru",
-    "close": "Zamknij",
     "now": "{name}: teraz {category}",
     "label": "{name}: zmień kategorię ({category})"
   }

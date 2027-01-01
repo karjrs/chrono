@@ -198,6 +198,7 @@
   --text-note: 0.8125rem;
   --text-body: 0.9375rem;
   --text-unit: 1.1875rem;
+  --text-figure: 1.3125rem;
   --text-title: 1.75rem;
   --text-clock: 2.5rem;
   --shadow-card: var(--shadow);

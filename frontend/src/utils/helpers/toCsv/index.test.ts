@@ -8,7 +8,7 @@ describe("toCsv", () => {
         ["date", "minutes"],
         ["2026-12-31", 90],
       ]),
-    ).toBe('\uFEFF"date","minutes"\r\n"2026-12-31","90"\r\n');
+    ).toBe('\uFEFF"date";"minutes"\r\n"2026-12-31";"90"\r\n');
   });
 
   it("keeps commas, quotes and new lines inside a field", () => {

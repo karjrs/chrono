@@ -7,8 +7,9 @@ export type EntrySheetState = {
   entry?: Entry;
   // The routine form, opened from the Routines tab.
   routine?: Saved | "new";
-  // Straight to the form, past the routines (the category preview).
-  direct?: boolean;
+  // Opened inside one category (its preview, History filtered to it): only
+  // its routines, else straight to the form.
+  only?: boolean;
 };
 
 export type EntrySheetProps = {

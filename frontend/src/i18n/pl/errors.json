@@ -33,5 +33,7 @@
   "positionInvalid": "Nieprawidłowa pozycja.",
   "autoInvalid": "Nieprawidłowe ustawienia automatycznego dodawania.",
   "savedAskedInvalid": "Nieprawidłowa wartość.",
-  "savedNotFound": "Tej rutyny już nie ma."
+  "savedNotFound": "Tej rutyny już nie ma.",
+  "calendarRingsInvalid": "Nieprawidłowa wartość.",
+  "historyPercentInvalid": "Nieprawidłowa wartość."
 }

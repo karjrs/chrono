@@ -2,6 +2,9 @@ import type { Category, Entry } from "@services/entries/types";
 import type { Plan } from "@services/plans/types";
 import type { Settings } from "@services/settings/types";
 import type { Period, Scope } from "@utils/helpers/period/types";
+import type { YEAR_VIEWS } from "./consts";
+
+export type PreviewView = (typeof YEAR_VIEWS)[number];
 
 export type TodayPreviewProps = {
   category: Category;
@@ -18,10 +21,10 @@ export type TodayPreviewProps = {
   rank: number;
   onEdit: (entry: Entry) => void;
   onMore: (entry: Entry) => void;
-  // Which data view is open: the list, the chart or the summary.
-  view: number;
+  // A year also has its two maps; any other range shows their chart.
+  view: PreviewView;
   onNextView: () => void;
-  // One dot per shown category, under the name.
+  // One dot per shown category, under the name; its own is its icon.
   dots: { count: number; active: number };
   onEditCategory: () => void;
 };

@@ -42,7 +42,7 @@
     "moon": "Księżyc",
     "briefcase": "Teczka",
     "book": "Książka",
-    "activity": "Tętno",
+    "activity": "Hantle",
     "leaf": "Liść",
     "house": "Dom",
     "music": "Nuta",
@@ -72,7 +72,6 @@
     "move": "Przenieś i usuń kategorię",
     "dropAll": "Usuń razem z wpisami",
     "drop": "Usuń kategorię",
-    "cancel": "Anuluj",
     "hidden": "Ukryto: {name}",
     "deleted": "Usunięto kategorię: {name}"
   },

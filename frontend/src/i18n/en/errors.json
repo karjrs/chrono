@@ -33,5 +33,7 @@
   "positionInvalid": "Invalid position.",
   "autoInvalid": "Invalid automatic adding settings.",
   "savedAskedInvalid": "Invalid value.",
-  "savedNotFound": "This routine no longer exists."
+  "savedNotFound": "This routine no longer exists.",
+  "calendarRingsInvalid": "Invalid value.",
+  "historyPercentInvalid": "Invalid value."
 }

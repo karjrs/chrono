@@ -9,26 +9,35 @@
   "clock": {
     "planned": "planned",
     "whole": "plan for the whole day",
-    "label": "Planned {total} of 24 h"
+    "label": "Planned {total} of 24 h",
+    "today": "Back to today"
   },
+  "hidden": "Hidden: {name}",
   "row": {
-    "priority": "priority {rank}",
+    "label": "{name}, {hours}, {days}, priority {rank}. Set the plan",
+    "show": "Show",
+    "showLabel": "Show: {name}"
+  },
+  "sheet": {
+    "sub": "Week plan",
+    "less": "{name}: 15 minutes less",
+    "more": "{name}: 15 minutes more",
+    "days": "Which days",
+    "priority": "Priority",
+    "rank": "{rank} of {of}",
     "up": "{name}: higher priority",
     "down": "{name}: lower priority",
-    "less": "{name}: 15 minutes less",
-    "days": "Which days",
-    "hide": "Hide",
-    "show": "Show",
-    "showLabel": "Show: {name}",
-    "toggle": "{name}, {days}: show settings",
-    "more": "{name}: 15 minutes more",
     "entryType": "I enter",
-    "entryTypeLabel": "{name}: way of entering",
+    "entryTypeLabel": "Way of entering",
     "entryTypes": {
       "duration": "Length",
       "span": "From–to"
     },
-    "edit": "Edit"
+    "edit": "Edit category",
+    "hide": "Hide category",
+    "past": "How it went, last 7 days",
+    "pastLabel": "Last 7 days: {sum}",
+    "today": "today"
   },
   "add": "Add category"
 }

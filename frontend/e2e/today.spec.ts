@@ -225,3 +225,101 @@ test("the preview's views, zones and edit", async ({ page }) => {
     page.getByRole("dialog", { name: "Edit category" }),
   ).toBeVisible();
 });
+
+test("a year preview maps its days, and leaves the maps for the chart", async ({
+  page,
+}) => {
+  await mockApi(page, [
+    { date: localDay(), category: "sport", name: "Run", minutes: 30, note: "" },
+  ]);
+  await page.goto("/?range=year&cat=sport");
+  const heading = (name: string) => page.getByRole("heading", { name });
+  const nextView = (name: string) =>
+    page
+      .getByRole("button", {
+        name: today.views.next.replace("{heading}", name),
+      })
+      .click();
+  const year = new Date().getFullYear();
+  const map = page.getByRole("img", {
+    name: `Sport, ${year}: 1 day with an entry`,
+  });
+
+  await nextView(today.preview.top);
+  await expect(heading(today.preview.map.months)).toBeVisible();
+  await expect(map).toBeVisible();
+  await nextView(today.preview.map.months);
+  await expect(heading(today.preview.map.dial)).toBeVisible();
+  await expect(map).toBeVisible();
+
+  await page.getByRole("button", { name: "Show day" }).click();
+  await expect(heading(today.preview.chart.day)).toBeVisible();
+  for (const scope of ["week", "month", "year"]) {
+    await page.getByRole("button", { name: `Show ${scope}` }).click();
+  }
+  await expect(heading(today.preview.chart.year)).toBeVisible();
+});
+
+test("the add sheet in a preview lists only its routines", async ({ page }) => {
+  await mockApi(
+    page,
+    [],
+    [
+      { category: "sport", name: "Gym", minutes: 60 },
+      { category: "work", name: "Focus", minutes: 240 },
+    ],
+  );
+  await page.goto("/?cat=sport");
+  await page.getByRole("button", { name: common.nav.add }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(
+    sheet.getByRole("button", { name: /^Add routine: Gym/ }),
+  ).toBeVisible();
+  await expect(
+    sheet.getByRole("button", { name: /^Add routine: Focus/ }),
+  ).toHaveCount(0);
+  await expect(
+    sheet.getByRole("button", { name: /^Add routine: Gym/ }),
+  ).toHaveText("Gym1 h");
+  await expect(
+    sheet.getByRole("radio", { name: entrySheet.mode.routines }),
+  ).toHaveAttribute("style", /--cat-sport/);
+});
+
+test("an unfinished entry comes back until it is added or cleared", async ({
+  page,
+}) => {
+  await mockApi(page);
+  await page.goto("/");
+  const add = page
+    .getByRole("navigation")
+    .getByRole("button", { name: common.nav.add });
+  const sheet = page.getByRole("dialog", { name: entrySheet.title });
+  const name = sheet.getByLabel(form.nameLabel);
+
+  await add.click();
+  await page.keyboard.press("Escape");
+  await add.click();
+  await expect(sheet.getByRole("status")).toHaveCount(0);
+
+  await sheet.getByRole("radio", { name: common.categories.sport }).click();
+  await name.fill("Swim");
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await page.reload();
+  await add.click();
+  await expect(sheet.getByRole("status")).toHaveText(entrySheet.draft);
+  await expect(name).toHaveValue("Swim");
+
+  await sheet.getByRole("button", { name: entrySheet.clearDraft }).click();
+  await expect(sheet.getByRole("status")).toHaveCount(0);
+  await expect(name).not.toHaveValue("Swim");
+
+  await sheet.getByRole("radio", { name: common.categories.sport }).click();
+  await name.fill("Walk");
+  await sheet.getByLabel(form.minutes, { exact: true }).fill("20");
+  await sheet.getByRole("button", { name: form.add, exact: true }).click();
+  await expect(sheet).toBeHidden();
+  await add.click();
+  await expect(sheet.getByRole("status")).toHaveCount(0);
+});

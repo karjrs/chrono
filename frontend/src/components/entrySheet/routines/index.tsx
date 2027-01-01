@@ -9,6 +9,7 @@ import type { EntrySheetRoutinesProps } from "./types";
 
 export const EntrySheetRoutines = ({
   items,
+  names,
   date,
   day,
   onPick,
@@ -41,9 +42,11 @@ export const EntrySheetRoutines = ({
                     <span className="block truncate text-body leading-5 font-bold">
                       {routine.name}
                     </span>
-                    <span className="block truncate text-note leading-4.5 font-medium text-muted-foreground">
-                      {categoryName(routine.category)}
-                    </span>
+                    {names && (
+                      <span className="block truncate text-note leading-4.5 font-medium text-muted-foreground">
+                        {categoryName(routine.category)}
+                      </span>
+                    )}
                   </span>
                   <span className="text-body font-bold whitespace-nowrap">
                     {time}

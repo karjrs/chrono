@@ -104,5 +104,9 @@
   "update": {
     "text": "Nowa wersja Chrono jest gotowa. Włączy się sama przy następnym otwarciu.",
     "refresh": "Odśwież teraz"
+  },
+  "calendarRings": {
+    "label": "Kolory kategorii w kalendarzu",
+    "sub": "Kółka pokazują podział dnia."
   }
 }

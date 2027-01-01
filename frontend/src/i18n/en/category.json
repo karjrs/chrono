@@ -42,7 +42,7 @@
     "moon": "Moon",
     "briefcase": "Briefcase",
     "book": "Book",
-    "activity": "Pulse",
+    "activity": "Dumbbell",
     "leaf": "Leaf",
     "house": "House",
     "music": "Note",
@@ -72,7 +72,6 @@
     "move": "Move and delete the category",
     "dropAll": "Delete with the entries",
     "drop": "Delete category",
-    "cancel": "Cancel",
     "hidden": "Hidden: {name}",
     "deleted": "Category deleted: {name}"
   },

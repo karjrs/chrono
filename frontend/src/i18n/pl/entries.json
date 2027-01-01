@@ -9,18 +9,65 @@
     "edit": "Edytuj",
     "repeat": "Powtórz dzisiaj",
     "delete": "Usuń",
-    "close": "Zamknij",
     "keep": "Zapisz jako rutynę"
   },
   "kept": "Zapisano jako rutynę: {name}",
-  "byCategory": "Wpisy według kategorii",
-  "group": {
-    "edit": "Edytuj wpis: {name}, {time}, kategoria {category}",
-    "more": "Opcje: {name}"
-  },
   "span": {
     "from": "od {time}",
     "to": "do {time}",
     "auto": "automatycznie"
+  },
+  "search": {
+    "label": "Szukaj",
+    "placeholder": "Szukaj wpisu",
+    "clear": "Wyczyść"
+  },
+  "calendar": "Wybierz dzień",
+  "filter": {
+    "label": "Kategorie",
+    "all": "Wszystko",
+    "clear": "Wyczyść",
+    "remove": "Usuń z filtra: {name}"
+  },
+  "fromDay": "Od {day}",
+  "backToToday": "Wróć do dziś",
+  "day": {
+    "open": "{title}, {sub}, {sum}. Pokaż dzień w Przeglądzie",
+    "edit": "Edytuj wpis: {name}, {time}"
+  },
+  "end": "To początek Twojej historii.",
+  "none": {
+    "query": "Nie ma wpisów „{query}”{where}",
+    "empty": "Nie ma jeszcze wpisów{where}",
+    "inOne": " w kategorii {name}",
+    "inMany": " w wybranych kategoriach",
+    "queryHint": "Sprawdź pisownię albo wyłącz filtr.",
+    "hint": "Wyłącz filtr, żeby zobaczyć pozostałe.",
+    "showAll": "Pokaż wszystko"
+  },
+  "card": {
+    "of": {
+      "plan": "z {base} planu",
+      "one": "z {base} tej kategorii",
+      "many": "z {base} tych kategorii",
+      "all": "z {base} całego czasu"
+    },
+    "pct": {
+      "done": "planu, gotowe",
+      "extra": "planu, {time} ekstra",
+      "left": "planu, brakuje {time}",
+      "one": "czasu tej kategorii",
+      "many": "czasu tych kategorii",
+      "all": "całego czasu"
+    },
+    "note": "{count, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}, {when}",
+    "last": "ostatnio {day}",
+    "until": "do {day}",
+    "today": "dziś",
+    "yesterday": "wczoraj",
+    "show": {
+      "value": "Pokaż wartość",
+      "percent": "Pokaż procent"
+    }
   }
 }

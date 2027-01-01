@@ -1,11 +1,9 @@
 "use client";
 
-import {
-  RadioGroup,
-  RadioGroupItem,
-} from "@components/common/inputs/radioGroup";
+import { Segmented, SegmentedItem } from "@components/common/inputs/segmented";
+import { BottomSheet } from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
-import { Sheet, SheetContent, SheetTitle } from "@components/common/ui/sheet";
+import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useAddSaved } from "@hooks/entries/useAddSaved";
 import { useAskRoutine } from "@hooks/entries/useAskRoutine";
 import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
@@ -13,10 +11,11 @@ import { useDayLabel } from "@hooks/time/useDayLabel";
 import type { Entry } from "@services/entries/types";
 import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
+import { clearDraft, readDraft, saveDraft } from "@utils/helpers/draft";
+import type { EntryDraft } from "@utils/helpers/draft/types";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { timeOn } from "@utils/helpers/span";
-import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -31,18 +30,37 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
   const removeEntry = useRemoveEntry();
   const settings = useSettings().data;
   const hidden = settings?.hidden;
-  const routines = useSaved().data ?? [];
+  const routines = (useSaved().data ?? []).filter(
+    (routine) => !state.only || routine.category === state.category,
+  );
   const addSaved = useAddSaved();
   const askRoutine = useAskRoutine();
   const [mode, setMode] = useState<"routines" | "other">("routines");
   // "New routine" from the list: its form, then back to the list.
   const [inner, setInner] = useState<"new">();
+  const [picking, setPicking] = useState(false);
+  const { ids } = useCategoryInfo();
+  const [draft, setDraft] = useState<EntryDraft>();
+  // Bumped by "Clear": a fresh form.
+  const [fresh, setFresh] = useState(0);
   const [wasOpen, setWasOpen] = useState(state.open);
   if (state.open !== wasOpen) {
     setWasOpen(state.open);
     if (state.open) {
-      setMode(routines.length && !state.direct ? "routines" : "other");
+      const stored =
+        state.entry || state.routine || !ids.length ? undefined : readDraft();
+      // Gone with its category, or for another one's preview.
+      const lost =
+        stored &&
+        (!ids.includes(stored.category) ||
+          !!hidden?.includes(stored.category) ||
+          (state.only && stored.category !== state.category));
+      if (lost) clearDraft();
+      const kept = lost ? undefined : stored;
+      setDraft(kept);
+      setMode(routines.length && !kept ? "routines" : "other");
       setInner(undefined);
+      setPicking(false);
     }
   }
   const routine = state.routine ?? inner;
@@ -69,9 +87,10 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
     if (inner) setInner(undefined);
     else onStateChange({ ...state, open: false });
   };
-  const close = (open: boolean) => {
-    if (!open && inner) setInner(undefined);
-    else onStateChange({ ...state, open });
+  const close = () => {
+    if (picking) setPicking(false);
+    else if (inner) setInner(undefined);
+    else onStateChange({ ...state, open: false });
   };
   const remove = (entry: Entry) => {
     onStateChange({ ...state, open: false });
@@ -79,46 +98,73 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
   };
 
   return (
-    <Sheet open={state.open} onOpenChange={close}>
-      <SheetContent>
-        <div className="flex items-center justify-between">
-          <SheetTitle>
-            {t(
-              routine
-                ? routine === "new"
-                  ? "routineNew"
-                  : "routineTitle"
-                : state.entry
-                  ? "editTitle"
-                  : "title",
-            )}
-          </SheetTitle>
-          <Button
-            type="button"
-            variant="soft"
-            size="icon"
-            aria-label={t("close")}
-            onClick={() => close(false)}
-          >
-            <X aria-hidden />
-          </Button>
-        </div>
-        {switchable && (
-          <RadioGroup
+    <BottomSheet
+      open={state.open}
+      onClose={close}
+      page={picking ? "calendar" : routine ? "routine" : mode}
+      heading={t(
+        picking
+          ? "pickDay"
+          : routine
+            ? routine === "new"
+              ? "routineNew"
+              : "routineTitle"
+            : state.entry
+              ? "editTitle"
+              : "title",
+      )}
+    >
+      <div className="flex flex-col gap-3.5">
+        {switchable && !picking && (
+          <Segmented
             aria-label={t("mode.label")}
             value={mode}
             onValueChange={(value) => setMode(value as typeof mode)}
+            className="h-12 p-0.5"
           >
             {(["routines", "other"] as const).map((value) => (
-              <RadioGroupItem key={value} value={value}>
+              <SegmentedItem
+                key={value}
+                value={value}
+                // Inside one category the switch wears its colour.
+                style={
+                  state.only && value === mode
+                    ? {
+                        background: `var(--cat-${state.category})`,
+                        color: `var(--ink-${state.category})`,
+                      }
+                    : undefined
+                }
+                className="text-sm"
+              >
                 {t(`mode.${value}`)}
-              </RadioGroupItem>
+              </SegmentedItem>
             ))}
-          </RadioGroup>
+          </Segmented>
+        )}
+        {switchable && draft && mode === "other" && (
+          <div className="-my-1 flex min-h-11 items-center justify-between gap-3 text-sm leading-5">
+            <span role="status" className="font-semibold text-muted-foreground">
+              {t("draft")}
+            </span>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                clearDraft();
+                setDraft(undefined);
+                setFresh(fresh + 1);
+              }}
+              className="-mr-2 min-h-11 px-2 text-sm"
+            >
+              {t("clearDraft")}
+            </Button>
+          </div>
         )}
         {switchable && mode === "routines" && (
           <EntrySheetRoutines
             items={routines}
+            names={!state.only}
             date={date}
             day={date === today ? "" : dayLabel(date).toLowerCase()}
             onPick={(item) => {
@@ -134,7 +180,7 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
         {/* Kept while the routines show, so what was typed survives. */}
         <div hidden={switchable && mode === "routines"}>
           <EntrySheetForm
-            key={routine ? "routine" : "entry"}
+            key={routine ? "routine" : `entry-${fresh}`}
             date={date}
             category={state.category}
             hidden={hidden}
@@ -142,16 +188,21 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
             weekStart={settings?.weekStart}
             entry={state.entry}
             routine={routine}
-            onSaved={(entry, change) =>
-              change === "added" && askRoutine(entry)
-                ? onStateChange({ open: false, category: entry.category })
-                : saved(entry, change)
-            }
+            draft={switchable ? draft : undefined}
+            onDraft={switchable ? saveDraft : undefined}
+            onSaved={(entry, change) => {
+              if (change === "added") clearDraft();
+              if (change === "added" && askRoutine(entry))
+                onStateChange({ open: false, category: entry.category });
+              else saved(entry, change);
+            }}
             onDelete={remove}
             onRoutine={routineDone}
+            picking={picking}
+            onPicking={setPicking}
           />
         </div>
-      </SheetContent>
-    </Sheet>
+      </div>
+    </BottomSheet>
   );
 };

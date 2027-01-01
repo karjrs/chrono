@@ -26,6 +26,7 @@ const renderForm = (
   hidden?: Entry["category"][],
   routine?: Saved | "new",
   entryType?: Settings["entryType"],
+  date = "2026-01-01",
 ) =>
   render(
     <NextIntlClientProvider
@@ -34,7 +35,7 @@ const renderForm = (
     >
       <QueryClientProvider client={makeClient()}>
         <EntrySheetForm
-          date="2026-01-01"
+          date={date}
           category="sleep"
           hidden={hidden}
           entryType={entryType}
@@ -95,7 +96,7 @@ afterEach(() => {
 });
 
 describe("EntrySheetForm", () => {
-  it("validates the duration and day before calling the API", async () => {
+  it("validates the duration before calling the API", async () => {
     const fetchMock = stubFetch();
     renderForm();
 
@@ -104,12 +105,9 @@ describe("EntrySheetForm", () => {
 
     await type(entryForm.hours, "24");
     await type(entryForm.minutes, "1");
-    await userEvent.clear(screen.getByLabelText(entryForm.dateLabel));
-    await type(entryForm.dateLabel, "2099-01-01");
     await click(entryForm.add);
 
     expect(await screen.findByText(errors.durationTooLong)).toBeVisible();
-    expect(screen.getByText(errors.dateInFuture)).toBeVisible();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -132,7 +130,7 @@ describe("EntrySheetForm", () => {
 
   it("adds an entry on another day, untitled when the name is empty", async () => {
     const fetchMock = stubFetch({ id: "1" }, 201);
-    renderForm();
+    renderForm(undefined, undefined, undefined, undefined, "2025-12-30");
 
     await userEvent.click(
       screen.getByRole("radio", { name: common.categories.growth }),
@@ -140,8 +138,6 @@ describe("EntrySheetForm", () => {
     await userEvent.clear(name());
     await type(entryForm.hours, "1");
     await type(entryForm.minutes, "10");
-    await userEvent.clear(screen.getByLabelText(entryForm.dateLabel));
-    await type(entryForm.dateLabel, "2025-12-30");
     await click(entryForm.addNote);
     await userEvent.keyboard("Evening");
     await click(entryForm.add);

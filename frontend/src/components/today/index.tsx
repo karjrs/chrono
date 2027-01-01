@@ -1,8 +1,10 @@
 "use client";
 
 import { BottomNav } from "@components/bottomNav";
+import { CalendarSheet } from "@components/calendar/sheet";
+import type { CalendarPick } from "@components/calendar/types";
 import { CategorySheet } from "@components/categorySheet";
-import { ClockBig } from "@components/clock/big";
+import { ClockTape } from "@components/clock/tape";
 import { Button } from "@components/common/ui/button";
 import { EmptyDay } from "@components/emptyDay";
 import { EntriesMenu } from "@components/entries/menu";
@@ -14,8 +16,8 @@ import { useStoredView } from "@hooks/app/useStoredView";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useAddSaved } from "@hooks/entries/useAddSaved";
 import { useEntryActions } from "@hooks/entries/useEntryActions";
+import { usePeriodTotals } from "@hooks/entries/usePeriodTotals";
 import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
-import { usePlace } from "@hooks/place/usePlace";
 import { useBarLabel } from "@hooks/time/useBarLabel";
 import { useNow } from "@hooks/time/useNow";
 import { useRangeLabel } from "@hooks/time/useRangeLabel";
@@ -27,17 +29,14 @@ import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
 import { categoryStats, statsRange } from "@utils/helpers/categoryStats";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
-import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
-import { minutesByCategory } from "@utils/helpers/minutesByCategory";
-import { getPeriod, periodOffset, shiftPeriod } from "@utils/helpers/period";
+import { fromLocalDate, toLocalDate } from "@utils/helpers/localDate";
+import { periodOffset } from "@utils/helpers/period";
 import type { Scope } from "@utils/helpers/period/types";
-import { periodPlan, planOn } from "@utils/helpers/periodPlan";
 import { planNote } from "@utils/helpers/planNote";
-import { splitDay } from "@utils/helpers/span";
-import { getSunTimes } from "@utils/helpers/sunTimes";
-import { wholeHours } from "@utils/helpers/wholeHours";
 import {
   CalendarDays,
+  CalendarMinus2,
+  CalendarRange,
   ChevronLeft,
   ChevronRight,
   Moon,
@@ -45,20 +44,17 @@ import {
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  type CSSProperties,
-  useEffect,
-  useRef,
-  useState,
-  ViewTransition,
-} from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { TodayCategoryCard } from "./categoryCard";
 import { TodayChartCard } from "./chartCard";
+import { TodayClock } from "./clock";
 import { SWIPE_MIN, WASH_MASK } from "./consts";
 import { TodayHeading } from "./heading";
 import { SCOPES } from "./heading/consts";
 import { TodayPreview } from "./preview";
+import { PREVIEW_VIEWS, YEAR_VIEWS } from "./preview/consts";
+import type { PreviewView } from "./preview/types";
 import { TodayProgressRow } from "./progressRow";
 import { TodaySkeleton } from "./skeleton";
 import { TodayViewHeading } from "./viewHeading";
@@ -81,10 +77,49 @@ export const Today = () => {
   const settings = useSettings();
   const plans = usePlans();
   const weekStart = settings.data?.weekStart ?? 1;
-  const period = getPeriod(scope, shiftPeriod(scope, now, offset), weekStart);
-  const entries = useEntries({ from: period.from, to: period.to });
+  // A week picked in the calendar starts on the day tapped.
+  const firstParam = Number(params.get("first") ?? Number.NaN);
+  const first =
+    scope === "week" &&
+    Number.isInteger(firstParam) &&
+    firstParam >= 0 &&
+    firstParam <= 6 &&
+    firstParam !== weekStart
+      ? firstParam
+      : undefined;
+  const {
+    period,
+    entries,
+    day,
+    live,
+    list,
+    minutes,
+    spentOf,
+    night,
+    plannedOf,
+    goalOf,
+  } = usePeriodTotals({
+    scope,
+    offset,
+    first,
+    weekStart,
+    now,
+    ids,
+    plans: plans.data ?? [],
+  });
   const [view, stepView] = useStoredView("chrono-grid", 3);
-  const [previewView, stepPreviewView] = useStoredView("chrono-preview", 3);
+  const [chosenView, setPreviewView] = useState<PreviewView>("list");
+  const previewViews: readonly PreviewView[] =
+    scope === "year" ? YEAR_VIEWS : PREVIEW_VIEWS;
+  // A map left for a shorter range becomes the chart, also back in the year.
+  if (!previewViews.includes(chosenView)) setPreviewView("chart");
+  const previewView = previewViews.includes(chosenView) ? chosenView : "chart";
+  const stepPreviewView = (by: 1 | -1 = 1) => {
+    const n = previewViews.length;
+    setPreviewView(
+      previewViews[(previewViews.indexOf(previewView) + by + n) % n],
+    );
+  };
   const [editing, setEditing] = useState<Category>();
   const wide = useEntries(
     statsRange(scope, period, today, weekStart),
@@ -106,63 +141,51 @@ export const Today = () => {
     zone: string;
   }>(undefined);
 
-  const day = scope === "day";
-  const live = day && offset === 0;
-  const long = scope === "month" || scope === "year";
-  const list = entries.data ?? [];
-  const minutes = minutesByCategory(list, ids);
-  // Only the day's big clock splits an entry over midnight; the cards and the
-  // plan count it whole on its end day.
-  const next = useEntries(
-    { from: shiftDay(period.from, 1), to: shiftDay(period.from, 1) },
-    day,
+  const { heading, sub } = rangeLabel(
+    scope,
+    offset,
+    period,
+    first !== undefined,
   );
-  const clockMinutes = day
-    ? minutesByCategory(splitDay(list, next.data ?? []), ids)
-    : minutes;
-  const sum = clockMinutes.reduce((total, value) => total + value, 0);
-  const total = long ? wholeHours(sum) : sum;
-  const spentOf = (value: Category) => {
-    const spent = minutes[ids.indexOf(value)];
-    return long ? wholeHours(spent) : spent;
+  const _scopeIcon = day
+    ? live && night
+      ? Moon
+      : Sun
+    : { week: CalendarMinus2, month: CalendarDays, year: CalendarRange }[
+        scope as Exclude<Scope, "day">
+      ];
+  const nextScope = SCOPES[(SCOPES.indexOf(scope) + 1) % SCOPES.length];
+  const iconTap = {
+    onIcon: () => pickScope(nextScope),
+    iconLabel: t("clock.show", { scope: nextScope }),
   };
-  const cap = period.days * 1440;
-  const { coords } = usePlace();
-  const sun = getSunTimes(fromLocalDate(period.from), coords);
-  const minuteOfDay = now.getHours() * 60 + now.getMinutes();
-  const night = minuteOfDay < sun[0] || minuteOfDay >= sun[1];
-  const { heading, sub } = rangeLabel(scope, offset, period);
 
   const go = (next: {
     scope?: Scope;
     offset?: number;
     cat?: Category | null;
+    first?: number | null;
   }) => {
     const cat = next.cat === undefined ? category : next.cat;
+    const week =
+      next.first === undefined
+        ? (next.scope ?? scope) === scope
+          ? first
+          : undefined
+        : (next.first ?? undefined);
     router.replace(
       {
         pathname: "/",
         query: {
           range: next.scope ?? scope,
           offset: next.offset ?? offset,
+          ...(week !== undefined && { first: week }),
           ...(cat && { cat }),
         },
       },
       { scroll: false },
     );
   };
-  const plannedOf = (value: Category) => {
-    const planned = periodPlan(
-      plans.data ?? [],
-      value,
-      period.from,
-      period.days,
-    );
-    return long ? wholeHours(planned) : planned;
-  };
-  // Without a plan in the period the clock keeps the usual day's scale.
-  const goalOf = (value: Category) =>
-    plannedOf(value) || (planOn(plans.data ?? [], value, today)?.minutes ?? 0);
   const visible = (settings.data?.order ?? []).filter(
     (value) => !settings.data?.hidden.includes(value),
   );
@@ -218,16 +241,43 @@ export const Today = () => {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [category, router, scope, offset]);
+  // While the day the user started from lies in the period, going back to
+  // a day leads to it.
+  const anchor = useRef<string>(undefined);
   const pickScope = (next: Scope) => {
-    const first = offset === 0 ? now : fromLocalDate(period.from);
+    if (day) anchor.current = period.from;
+    const back =
+      next === "day" &&
+      anchor.current &&
+      anchor.current >= period.from &&
+      anchor.current <= period.to
+        ? anchor.current
+        : undefined;
+    const first = back
+      ? fromLocalDate(back)
+      : offset === 0
+        ? now
+        : fromLocalDate(period.from);
     go({ scope: next, offset: periodOffset(next, now, first, weekStart) });
+  };
+  const [calendar, setCalendar] = useState(false);
+  const pickDate = ({ scope: next, from }: CalendarPick) => {
+    const date = fromLocalDate(from);
+    const custom =
+      next === "week" && date.getDay() !== weekStart ? date.getDay() : null;
+    anchor.current = next === "week" ? from : undefined;
+    go({
+      scope: next,
+      offset: periodOffset(next, now, date, custom ?? weekStart),
+      first: custom,
+    });
   };
   // In a category's preview the plus goes straight to the form.
   const openSheet = (value?: Category) =>
     setSheet({
       open: true,
       category: value ?? sheet.category,
-      direct: !!value,
+      only: !!value,
     });
 
   if (settings.isSuccess && !settings.data.startDone) {
@@ -272,7 +322,7 @@ export const Today = () => {
           heading={heading}
           sub={sub}
           scope={scope}
-          onScope={pickScope}
+          onOpen={() => setCalendar(true)}
           steps={{
             onPrevious: () => go({ offset: offset - 1 }),
             onNext: () => go({ offset: offset + 1 }),
@@ -299,6 +349,7 @@ export const Today = () => {
             const dx = event.clientX - start.x;
             const dy = event.clientY - start.y;
             if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy)) return;
+            if (start.zone === "tape") return;
             start.at = Date.now();
             const step = dx > 0 ? -1 : 1;
             if (start.zone === "view")
@@ -323,71 +374,27 @@ export const Today = () => {
             <div className="relative">
               {/* Same names as the small clock on its card and the back arrow:
                   opening a category morphs one into the other. */}
-              {category ? (
-                <ViewTransition
-                  key={category}
-                  name={`clock-${category}`}
-                  share="morph"
-                  default="none"
-                >
-                  <ClockBig
-                    categories={ids}
-                    minutes={ids.map((value) =>
-                      value === category
-                        ? Math.min(spentOf(value), goalOf(value))
-                        : 0,
-                    )}
-                    cap={goalOf(category)}
-                    total={spentOf(category)}
-                    sub={
-                      planNote(spentOf(category), plannedOf(category)) === "of"
-                        ? t("clock.of", {
-                            cap: formatMinutes(goalOf(category)),
-                          })
-                        : t(
-                            `clock.${planNote(spentOf(category), plannedOf(category))}`,
-                          )
-                    }
-                    label={t("preview.clock", {
-                      name: categories.name(category),
-                      total: formatMinutes(spentOf(category)),
-                      cap: formatMinutes(goalOf(category)),
-                    })}
-                    icon={categories.icon(category)}
-                    full={
-                      goalOf(category) > 0 &&
-                      spentOf(category) >= goalOf(category)
-                    }
-                    tone={category}
+              <ClockTape
+                keyOf={(step) => String(offset + step)}
+                render={(step) => (
+                  <TodayClock
+                    scope={scope}
+                    offset={offset + step}
+                    first={first}
+                    weekStart={weekStart}
+                    now={now}
+                    ids={ids}
+                    plans={plans.data ?? []}
+                    category={category}
+                    iconTap={iconTap}
+                    openCategory={openCategory}
+                    setEditing={setEditing}
+                    centre={step === 0}
                   />
-                </ViewTransition>
-              ) : (
-                <ViewTransition name="clock-all" share="morph" default="none">
-                  <ClockBig
-                    categories={ids}
-                    minutes={clockMinutes}
-                    cap={Math.max(cap, sum)}
-                    total={total}
-                    sub={
-                      sum >= cap
-                        ? t(`clock.whole.${scope}`)
-                        : t("clock.of", { cap: formatMinutes(cap) })
-                    }
-                    full={sum >= cap}
-                    label={t(
-                      live
-                        ? night
-                          ? "clock.labelNight"
-                          : "clock.labelDay"
-                        : "clock.label",
-                      { total: formatMinutes(total), cap: formatMinutes(cap) },
-                    )}
-                    icon={day ? (live && night ? Moon : Sun) : CalendarDays}
-                    sun={day ? sun : undefined}
-                    now={live ? minuteOfDay : undefined}
-                  />
-                </ViewTransition>
-              )}
+                )}
+                onStep={(step) => go({ offset: offset + step })}
+                atEnd={offset >= 0}
+              />
               {/* Swipe changes the category; these are for the keyboard and
                   screen readers only. */}
               {category && (
@@ -574,7 +581,17 @@ export const Today = () => {
         </div>
       </main>
 
-      <BottomNav onAdd={() => openSheet(category)} />
+      <BottomNav onAdd={() => openSheet(category)} historyCategory={category} />
+      <CalendarSheet
+        open={calendar}
+        onClose={() => setCalendar(false)}
+        onPick={pickDate}
+        level={scope}
+        selected={period.from}
+        today={today}
+        weekStart={weekStart}
+        category={category}
+      />
       <CategorySheet
         state={editing ? { open: true, category: editing } : { open: false }}
         onClose={() => setEditing(undefined)}

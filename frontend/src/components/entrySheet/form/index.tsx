@@ -1,5 +1,6 @@
 "use client";
 
+import { Calendar } from "@components/calendar";
 import { CategoryPicker } from "@components/category/picker";
 import {
   Field,
@@ -13,11 +14,14 @@ import { Suggestions } from "@components/common/inputs/suggestions";
 import { Switch } from "@components/common/inputs/switch";
 import { Textarea } from "@components/common/inputs/textarea";
 import { Alert } from "@components/common/ui/alert";
+import { BottomSheetFooter } from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
 import { PlanDays } from "@components/plan/days";
 import { toMinutes, useEntryForm } from "@forms/entries";
+import type { EntryFormValues } from "@forms/entries/types";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
+import { useDayLabel } from "@hooks/time/useDayLabel";
 import { useEntries } from "@services/entries";
 import { useCreateEntry } from "@services/entries/create";
 import type { Category } from "@services/entries/types";
@@ -26,15 +30,16 @@ import { useCreateSaved } from "@services/saved/create";
 import { useDeleteSaved } from "@services/saved/delete";
 import { useUpdateSaved } from "@services/saved/update";
 import { onlineManager } from "@tanstack/react-query";
+import { calm } from "@utils/helpers/calm";
 import { cn } from "@utils/helpers/cn";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import { fromTimeInput, spanMinutes, toTimeInput } from "@utils/helpers/span";
 import { suggestNames } from "@utils/helpers/suggestNames";
-import { CalendarDays, SquarePen } from "lucide-react";
+import { CalendarDays, ChevronRight, SquarePen } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { HOURS, HOURS_FALLBACK } from "./consts";
@@ -53,8 +58,13 @@ export const EntrySheetForm = ({
   onSaved,
   onDelete,
   onRoutine,
+  picking = false,
+  onPicking,
+  draft,
+  onDraft,
 }: EntrySheetFormProps) => {
   const t = useTranslations("entrySheet.form");
+  const formId = useId();
   const { ids } = useCategoryInfo();
   const errorMessage = useErrorMessage();
   const createEntry = useCreateEntry();
@@ -118,19 +128,24 @@ export const EntrySheetForm = ({
           auto: !!edited?.auto,
           autoDays: edited?.auto?.days ?? [1, 2, 3, 4, 5, 6, 7],
         }
-      : {
-          category,
-          name: ideas(category)[0] ?? "",
-          hours: "",
-          minutes: "",
-          date,
-          note: "",
-          from: "",
-          to: "",
-          auto: false,
-          autoDays: [1, 2, 3, 4, 5, 6, 7],
-          ...spanFor(category),
-        },
+      : draft
+        ? (({ noteOpen: _, dayPicked, ...values }) => ({
+            ...values,
+            date: dayPicked ? values.date : date,
+          }))(draft)
+        : {
+            category,
+            name: ideas(category)[0] ?? "",
+            hours: "",
+            minutes: "",
+            date,
+            note: "",
+            from: "",
+            to: "",
+            auto: false,
+            autoDays: [1, 2, 3, 4, 5, 6, 7],
+            ...spanFor(category),
+          },
   );
   const picked = useWatch({ control, name: "category" });
   const day = useWatch({ control, name: "date" });
@@ -140,8 +155,25 @@ export const EntrySheetForm = ({
   const to = useWatch({ control, name: "to" });
   const locale = useLocale();
   const [formError, setFormError] = useState<string | null>(null);
-  const [noteOpen, setNoteOpen] = useState(Boolean(entry?.note));
+  const [noteOpen, setNoteOpen] = useState(
+    Boolean(entry?.note) || !!draft?.noteOpen,
+  );
+  const values = useWatch({ control }) as EntryFormValues;
+  const dirty = Object.keys(dirtyFields).length > 0;
+  const dayPicked = !!dirtyFields.date || !!draft?.dayPicked;
+  useEffect(() => {
+    if (dirty) onDraft?.({ ...values, noteOpen, dayPicked });
+  }, [dirty, values, noteOpen, dayPicked, onDraft]);
   const noteOpenedByTap = useRef(false);
+  const dayLabel = useDayLabel(today);
+  const dayText = `${dayLabel(day)}${day.slice(0, 4) === today.slice(0, 4) ? "" : ` ${day.slice(0, 4)}`}`;
+  // Back from the calendar, focus returns to the day.
+  const dayButton = useRef<HTMLButtonElement>(null);
+  const wasPicking = useRef(picking);
+  useEffect(() => {
+    if (wasPicking.current && !picking) dayButton.current?.focus();
+    wasPicking.current = picking;
+  }, [picking]);
 
   useEffect(() => {
     if (noteOpen && noteOpenedByTap.current) setFocus("note");
@@ -249,238 +281,270 @@ export const EntrySheetForm = ({
   const busy = createEntry.isPending || updateEntry.isPending;
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3.5">
-      <FieldSet>
-        <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
-        <Controller
-          control={control}
-          name="category"
-          render={({ field }) => (
-            <CategoryPicker
-              aria-labelledby="category-label"
-              categories={shown}
-              value={field.value}
-              onValueChange={(next) => {
-                field.onChange(next);
-                // Swap the suggested name, but never one the user typed.
-                if (!dirtyFields.name) setValue("name", ideas(next)[0] ?? "");
-                if (!entry) {
-                  const { span, ...hours } = spanFor(next);
-                  setValue("span", span);
-                  if ("from" in hours) {
-                    setValue("from", hours.from);
-                    setValue("to", hours.to);
-                  }
-                }
-              }}
-            />
-          )}
-        />
-        {errors.category?.message && (
-          <FieldError>{errorMessage(errors.category.message)}</FieldError>
-        )}
-      </FieldSet>
-
-      <Field data-invalid={!!errors.name}>
-        <FieldLabel htmlFor="name">{t("nameLabel")}</FieldLabel>
-        <Input
-          id="name"
-          placeholder={t("noName")}
-          aria-invalid={!!errors.name}
-          {...register("name")}
-        />
-        {errors.name?.message && (
-          <FieldError>{errorMessage(errors.name.message)}</FieldError>
-        )}
-        <Suggestions
-          items={ideas(picked)}
-          onPick={(idea) => setValue("name", idea, { shouldDirty: true })}
-        />
-      </Field>
-
-      {span ? (
-        <FieldSet>
-          <div className="grid grid-cols-2 gap-2.5">
-            {(["from", "to"] as const).map((end) => (
-              <Field key={end} data-invalid={!!errors.to}>
-                <FieldLabel htmlFor={end}>{t(`${end}Label`)}</FieldLabel>
-                <Input
-                  id={end}
-                  type="time"
-                  aria-invalid={!!errors.to}
-                  {...register(end)}
-                />
-              </Field>
-            ))}
-          </div>
-          {errors.to?.message ? (
-            <FieldError>{errorMessage(errors.to.message)}</FieldError>
-          ) : (
-            from &&
-            to &&
-            from !== to && (
-              <div
-                aria-live="polite"
-                className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-tile bg-muted px-4 py-2"
-              >
-                <span className="font-display text-xl leading-6.5 font-semibold">
-                  {formatMinutes(
-                    spanMinutes(day, fromTimeInput(from), fromTimeInput(to)),
-                  )}
-                </span>
-                {from > to && !routine && (
-                  <span className="text-sm leading-5 font-semibold text-muted-foreground">
-                    {splitText(day, fromTimeInput(from), fromTimeInput(to))}
-                  </span>
-                )}
-              </div>
-            )
-          )}
-        </FieldSet>
-      ) : (
-        <FieldSet>
-          <FieldLegend>{t("durationLabel")}</FieldLegend>
-          <div className="grid grid-cols-2 gap-2">
-            {(["hours", "minutes"] as const).map((part) => (
-              // The unit sits inside the box, so a bare input in a styled label.
-              <label
-                key={part}
-                className={cn(
-                  "flex h-15 items-center gap-2 rounded-field border border-line bg-card px-4 text-body font-semibold text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
-                  durationError && "border-2 border-destructive",
-                )}
-              >
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={2}
-                  placeholder="0"
-                  aria-invalid={!!durationError}
-                  className="w-full min-w-0 bg-transparent font-display text-title font-semibold text-foreground outline-none placeholder:text-muted-foreground"
-                  {...register(part)}
-                />
-                {t(part)}
-              </label>
-            ))}
-          </div>
-          {durationError && (
-            <FieldError>{errorMessage(durationError)}</FieldError>
-          )}
-        </FieldSet>
-      )}
-
-      {!routine && (
-        <Field data-invalid={!!errors.date}>
-          <FieldLabel htmlFor="date">
-            {t(span ? "endDateLabel" : "dateLabel")}
-          </FieldLabel>
-          <div className="relative">
-            <Input
-              id="date"
-              type="date"
-              max={toLocalDate()}
-              aria-invalid={!!errors.date}
-              className="pl-12"
-              {...register("date")}
-            />
-            <CalendarDays
-              aria-hidden
-              className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-foreground"
-            />
-          </div>
-          {errors.date?.message && (
-            <FieldError>{errorMessage(errors.date.message)}</FieldError>
-          )}
-        </Field>
-      )}
-
-      {routine && (
-        <div className="rounded-row bg-card px-4 pt-1.5 pb-2.5 shadow-lift">
-          <div className="flex min-h-14.5 items-center gap-3.5">
-            <div className="flex-1">
-              <p id="auto-label" className="text-body leading-5 font-bold">
-                {t("autoLabel")}
-              </p>
-              <p className="text-note leading-4.5 font-medium text-muted-foreground">
-                {t("autoSub")}
-              </p>
-            </div>
-            <Controller
-              control={control}
-              name="auto"
-              render={({ field }) => (
-                <Switch
-                  aria-labelledby="auto-label"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              )}
-            />
-          </div>
-          {auto && (
-            <Controller
-              control={control}
-              name="autoDays"
-              render={({ field }) => (
-                <PlanDays
-                  value={field.value}
-                  weekStart={weekStart}
-                  onChange={(days) =>
-                    days.length ? field.onChange(days) : toast.info(t("oneDay"))
-                  }
-                />
-              )}
-            />
-          )}
-        </div>
-      )}
-
-      {routine ? null : noteOpen ? (
-        <Field>
-          <FieldLabel htmlFor="note">{t("noteLabel")}</FieldLabel>
-          <Textarea id="note" {...register("note")} />
-        </Field>
-      ) : (
-        <button
-          type="button"
-          onClick={() => {
-            noteOpenedByTap.current = true;
-            setNoteOpen(true);
+    <>
+      {picking && (
+        <Calendar
+          level="day"
+          dayOnly
+          selected={day}
+          today={today}
+          weekStart={weekStart}
+          onPick={(pick, final) => {
+            if (!final) return;
+            setValue("date", pick.from, {
+              shouldDirty: true,
+              shouldValidate: true,
+            });
+            window.setTimeout(() => onPicking?.(false), calm() ? 0 : 200);
           }}
-          className="-my-1.5 flex h-11 items-center gap-2 self-start text-sm font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          <SquarePen aria-hidden size={18} />
-          {t("addNote")}
-        </button>
+        />
       )}
+      <form
+        id={formId}
+        onSubmit={submit}
+        hidden={picking}
+        className="flex flex-col gap-3.5"
+      >
+        <FieldSet>
+          <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
+          <Controller
+            control={control}
+            name="category"
+            render={({ field }) => (
+              <CategoryPicker
+                aria-labelledby="category-label"
+                categories={shown}
+                value={field.value}
+                onValueChange={(next) => {
+                  field.onChange(next);
+                  // Swap the suggested name, but never one the user typed.
+                  if (!dirtyFields.name) setValue("name", ideas(next)[0] ?? "");
+                  if (!entry) {
+                    const { span, ...hours } = spanFor(next);
+                    setValue("span", span);
+                    if ("from" in hours) {
+                      setValue("from", hours.from);
+                      setValue("to", hours.to);
+                    }
+                  }
+                }}
+              />
+            )}
+          />
+          {errors.category?.message && (
+            <FieldError>{errorMessage(errors.category.message)}</FieldError>
+          )}
+        </FieldSet>
 
-      <div className="grid auto-cols-fr grid-flow-col gap-2.5">
-        {(entry || edited) && (
-          <Button
-            type="button"
-            variant="destructive"
-            disabled={busy}
-            onClick={() => {
-              if (entry) return onDelete(entry);
-              if (!edited) return;
-              deleteSaved.mutate(edited.id, {
-                onError: () => toast.error(errorMessage("unexpected")),
-              });
-              onRoutine?.(edited.name, "deleted");
-            }}
-          >
-            {t("delete")}
-          </Button>
+        <Field data-invalid={!!errors.name}>
+          <FieldLabel htmlFor="name">{t("nameLabel")}</FieldLabel>
+          <Input
+            id="name"
+            placeholder={t("noName")}
+            aria-invalid={!!errors.name}
+            {...register("name")}
+          />
+          {errors.name?.message && (
+            <FieldError>{errorMessage(errors.name.message)}</FieldError>
+          )}
+          <Suggestions
+            items={ideas(picked)}
+            onPick={(idea) => setValue("name", idea, { shouldDirty: true })}
+          />
+        </Field>
+
+        {span ? (
+          <FieldSet>
+            <div className="grid grid-cols-2 gap-2.5">
+              {(["from", "to"] as const).map((end) => (
+                <Field key={end} data-invalid={!!errors.to}>
+                  <FieldLabel htmlFor={end}>{t(`${end}Label`)}</FieldLabel>
+                  <Input
+                    id={end}
+                    type="time"
+                    aria-invalid={!!errors.to}
+                    {...register(end)}
+                  />
+                </Field>
+              ))}
+            </div>
+            {errors.to?.message ? (
+              <FieldError>{errorMessage(errors.to.message)}</FieldError>
+            ) : (
+              from &&
+              to &&
+              from !== to && (
+                <div
+                  aria-live="polite"
+                  className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-tile bg-muted px-4 py-2"
+                >
+                  <span className="font-display text-xl leading-6.5 font-semibold">
+                    {formatMinutes(
+                      spanMinutes(day, fromTimeInput(from), fromTimeInput(to)),
+                    )}
+                  </span>
+                  {from > to && !routine && (
+                    <span className="text-sm leading-5 font-semibold text-muted-foreground">
+                      {splitText(day, fromTimeInput(from), fromTimeInput(to))}
+                    </span>
+                  )}
+                </div>
+              )
+            )}
+          </FieldSet>
+        ) : (
+          <FieldSet>
+            <FieldLegend>{t("durationLabel")}</FieldLegend>
+            <div className="grid grid-cols-2 gap-2">
+              {(["hours", "minutes"] as const).map((part) => (
+                // The unit sits inside the box, so a bare input in a styled label.
+                <label
+                  key={part}
+                  className={cn(
+                    "flex h-15 items-center gap-2 rounded-field border border-line bg-card px-4 text-body font-semibold text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
+                    durationError && "border-2 border-destructive",
+                  )}
+                >
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
+                    placeholder="0"
+                    aria-invalid={!!durationError}
+                    className="w-full min-w-0 bg-transparent font-display text-title font-semibold text-foreground outline-none placeholder:text-muted-foreground"
+                    {...register(part)}
+                  />
+                  {t(part)}
+                </label>
+              ))}
+            </div>
+            {durationError && (
+              <FieldError>{errorMessage(durationError)}</FieldError>
+            )}
+          </FieldSet>
         )}
-        <Button type="submit" disabled={busy}>
-          {t(entry || edited ? "save" : "add")}
-        </Button>
-      </div>
-      {formError && (
-        <Alert kind="problem" role="alert">
-          {t("saveFailed")}
-        </Alert>
-      )}
-    </form>
+
+        {!routine && (
+          <Field data-invalid={!!errors.date}>
+            <FieldLabel htmlFor="date">
+              {t(span ? "endDateLabel" : "dateLabel")}
+            </FieldLabel>
+            <button
+              ref={dayButton}
+              id="date"
+              type="button"
+              aria-invalid={!!errors.date}
+              aria-label={t("dateOpen", {
+                label: t(span ? "endDateLabel" : "dateLabel"),
+                day: dayText,
+              })}
+              onClick={() => onPicking?.(true)}
+              className="flex h-12.5 w-full items-center gap-3 rounded-field border border-line bg-card px-4 text-left text-base font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive"
+            >
+              <CalendarDays aria-hidden className="size-5 shrink-0" />
+              <span className="flex-1">{dayText}</span>
+              <ChevronRight aria-hidden className="size-4.5 shrink-0" />
+            </button>
+            {errors.date?.message && (
+              <FieldError>{errorMessage(errors.date.message)}</FieldError>
+            )}
+          </Field>
+        )}
+
+        {routine && (
+          <div className="rounded-row bg-card px-4 pt-1.5 pb-2.5 shadow-lift">
+            <div className="flex min-h-14.5 items-center gap-3.5">
+              <div className="flex-1">
+                <p id="auto-label" className="text-body leading-5 font-bold">
+                  {t("autoLabel")}
+                </p>
+                <p className="text-note leading-4.5 font-medium text-muted-foreground">
+                  {t("autoSub")}
+                </p>
+              </div>
+              <Controller
+                control={control}
+                name="auto"
+                render={({ field }) => (
+                  <Switch
+                    aria-labelledby="auto-label"
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                )}
+              />
+            </div>
+            {auto && (
+              <Controller
+                control={control}
+                name="autoDays"
+                render={({ field }) => (
+                  <PlanDays
+                    value={field.value}
+                    weekStart={weekStart}
+                    onChange={(days) =>
+                      days.length
+                        ? field.onChange(days)
+                        : toast.info(t("oneDay"))
+                    }
+                  />
+                )}
+              />
+            )}
+          </div>
+        )}
+
+        {routine ? null : noteOpen ? (
+          <Field>
+            <FieldLabel htmlFor="note">{t("noteLabel")}</FieldLabel>
+            <Textarea id="note" {...register("note")} />
+          </Field>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              noteOpenedByTap.current = true;
+              setNoteOpen(true);
+            }}
+            className="-my-1.5 flex h-11 items-center gap-2 self-start text-sm font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <SquarePen aria-hidden size={18} />
+            {t("addNote")}
+          </button>
+        )}
+
+        {!picking && (
+          <BottomSheetFooter>
+            <div className="grid auto-cols-fr grid-flow-col gap-2.5">
+              {(entry || edited) && (
+                <Button
+                  type="button"
+                  variant="destructive"
+                  disabled={busy}
+                  onClick={() => {
+                    if (entry) return onDelete(entry);
+                    if (!edited) return;
+                    deleteSaved.mutate(edited.id, {
+                      onError: () => toast.error(errorMessage("unexpected")),
+                    });
+                    onRoutine?.(edited.name, "deleted");
+                  }}
+                >
+                  {t("delete")}
+                </Button>
+              )}
+              <Button type="submit" form={formId} disabled={busy}>
+                {t(entry || edited ? "save" : "add")}
+              </Button>
+            </div>
+          </BottomSheetFooter>
+        )}
+        {formError && (
+          <Alert kind="problem" role="alert">
+            {t("saveFailed")}
+          </Alert>
+        )}
+      </form>
+    </>
   );
 };

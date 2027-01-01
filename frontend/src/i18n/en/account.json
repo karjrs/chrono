@@ -104,5 +104,9 @@
   "update": {
     "text": "A new version of Chrono is ready. It turns on by itself the next time you open the app.",
     "refresh": "Refresh now"
+  },
+  "calendarRings": {
+    "label": "Category colours in the calendar",
+    "sub": "Rings show how the day splits."
   }
 }

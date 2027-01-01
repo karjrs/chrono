@@ -39,7 +39,7 @@ test("exports entries as CSV", async ({ page }) => {
   const csv = await readFile((await (await download).path()) ?? "", "utf8");
 
   expect(csv.startsWith("\uFEFF")).toBe(true);
-  expect(csv).toContain('"Work","Raport ""Q4"", część 2","90"');
+  expect(csv).toContain('"Work";"Raport ""Q4"", część 2";"90"');
 });
 
 test("counts the sun times for a city or the phone's place", async ({

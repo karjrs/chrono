@@ -9,26 +9,35 @@
   "clock": {
     "planned": "zaplanowane",
     "whole": "plan na całą dobę",
-    "label": "Zaplanowane {total} z 24 h"
+    "label": "Zaplanowane {total} z 24 h",
+    "today": "Wróć do dziś"
   },
+  "hidden": "Ukryto: {name}",
   "row": {
-    "priority": "priorytet {rank}",
+    "label": "{name}, {hours}, {days}, priorytet {rank}. Ustaw plan",
+    "show": "Pokaż",
+    "showLabel": "Pokaż: {name}"
+  },
+  "sheet": {
+    "sub": "Plan tygodnia",
+    "less": "{name}: 15 minut mniej",
+    "more": "{name}: 15 minut więcej",
+    "days": "W które dni",
+    "priority": "Priorytet",
+    "rank": "{rank} z {of}",
     "up": "{name}: wyższy priorytet",
     "down": "{name}: niższy priorytet",
-    "less": "{name}: 15 minut mniej",
-    "days": "W które dni",
-    "hide": "Ukryj",
-    "show": "Pokaż",
-    "showLabel": "Pokaż: {name}",
-    "toggle": "{name}, {days}: pokaż ustawienia",
-    "more": "{name}: 15 minut więcej",
     "entryType": "Wpisuję",
-    "entryTypeLabel": "{name}: sposób wpisywania",
+    "entryTypeLabel": "Sposób wpisywania",
     "entryTypes": {
       "duration": "Długość",
       "span": "Od–do"
     },
-    "edit": "Edytuj"
+    "edit": "Edytuj kategorię",
+    "hide": "Ukryj kategorię",
+    "past": "Jak było, ostatnie 7 dni",
+    "pastLabel": "Ostatnie 7 dni: {sum}",
+    "today": "dziś"
   },
   "add": "Dodaj kategorię"
 }

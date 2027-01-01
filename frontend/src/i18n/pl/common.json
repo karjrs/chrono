@@ -13,7 +13,7 @@
     "label": "Menu główne",
     "today": "Przegląd",
     "add": "Dodaj wpis",
-    "entries": "Dziennik",
+    "entries": "Historia",
     "plan": "Plan",
     "routines": "Rutyny"
   },
@@ -58,5 +58,8 @@
       "6": "Sobota",
       "7": "Niedziela"
     }
+  },
+  "sheet": {
+    "close": "Zamknij"
   }
 }

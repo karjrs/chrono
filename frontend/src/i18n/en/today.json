@@ -12,7 +12,8 @@
     },
     "done": "done",
     "extra": "extra",
-    "noPlan": "no plan"
+    "noPlan": "no plan",
+    "show": "Show {scope, select, day {day} week {week} month {month} other {year}}"
   },
   "loading": "Loading…",
   "loadError": "Could not load the entries. Is the backend running?",
@@ -41,7 +42,7 @@
       "year": "Last year"
     },
     "wholeYear": "whole year",
-    "change": "{heading}, {sub}. Change the time range",
+    "change": "{heading}, {sub}. Open the calendar",
     "previous": {
       "day": "Previous day",
       "week": "Previous week",
@@ -98,7 +99,16 @@
     "before": "before {time}",
     "daily": "a day",
     "weekFrom": "Week from {date}",
-    "summary": "Summary"
+    "summary": "Summary",
+    "map": {
+      "months": "Day by day",
+      "dial": "The year on a dial",
+      "days": "{count, plural, one {# day with an entry} other {# days with an entry}}",
+      "word": "{count, plural, one {day with an entry} other {days with an entry}}",
+      "label": "{name}, {year}: {days}",
+      "less": "less",
+      "more": "more"
+    }
   },
   "unplanned": "No plan for this day: {names}",
   "views": {

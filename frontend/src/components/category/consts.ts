@@ -1,11 +1,11 @@
 import {
-  Activity,
   Baby,
   BookOpen,
   BriefcaseBusiness,
   Car,
   Clock,
   Coffee,
+  Dumbbell,
   Gamepad2,
   Heart,
   House,
@@ -32,7 +32,8 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   moon: Moon,
   briefcase: BriefcaseBusiness,
   book: BookOpen,
-  activity: Activity,
+  // The stored name stays, so saved categories and backups keep working.
+  activity: Dumbbell,
   leaf: Leaf,
   house: House,
   music: Music,

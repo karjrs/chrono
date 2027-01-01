@@ -9,18 +9,65 @@
     "edit": "Edit",
     "repeat": "Repeat today",
     "delete": "Delete",
-    "close": "Close",
     "keep": "Save as a routine"
   },
   "kept": "Saved as a routine: {name}",
-  "byCategory": "Entries by category",
-  "group": {
-    "edit": "Edit entry: {name}, {time}, category {category}",
-    "more": "Options: {name}"
-  },
   "span": {
     "from": "from {time}",
     "to": "until {time}",
     "auto": "automatically"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search entries",
+    "clear": "Clear"
+  },
+  "calendar": "Pick a day",
+  "filter": {
+    "label": "Categories",
+    "all": "All",
+    "clear": "Clear",
+    "remove": "Remove from the filter: {name}"
+  },
+  "fromDay": "From {day}",
+  "backToToday": "Back to today",
+  "day": {
+    "open": "{title}, {sub}, {sum}. Show the day in the Overview",
+    "edit": "Edit entry: {name}, {time}"
+  },
+  "end": "This is the start of your history.",
+  "none": {
+    "query": "No entries “{query}”{where}",
+    "empty": "No entries yet{where}",
+    "inOne": " in {name}",
+    "inMany": " in the chosen categories",
+    "queryHint": "Check the spelling or turn the filter off.",
+    "hint": "Turn the filter off to see the rest.",
+    "showAll": "Show all"
+  },
+  "card": {
+    "of": {
+      "plan": "of {base} planned",
+      "one": "of {base} in this category",
+      "many": "of {base} in these categories",
+      "all": "of {base} of all time"
+    },
+    "pct": {
+      "done": "of the plan, done",
+      "extra": "of the plan, {time} extra",
+      "left": "of the plan, {time} to go",
+      "one": "of this category's time",
+      "many": "of these categories' time",
+      "all": "of all time"
+    },
+    "note": "{count, plural, one {# entry} other {# entries}}, {when}",
+    "last": "last {day}",
+    "until": "until {day}",
+    "today": "today",
+    "yesterday": "yesterday",
+    "show": {
+      "value": "Show the value",
+      "percent": "Show the percent"
+    }
   }
 }

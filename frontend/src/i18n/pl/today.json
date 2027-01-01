@@ -12,7 +12,8 @@
     },
     "done": "gotowe",
     "extra": "ekstra",
-    "noPlan": "bez planu"
+    "noPlan": "bez planu",
+    "show": "Pokaż {scope, select, day {dzień} week {tydzień} month {miesiąc} other {rok}}"
   },
   "loading": "Ładowanie…",
   "loadError": "Nie udało się pobrać wpisów. Czy backend działa?",
@@ -41,7 +42,7 @@
       "year": "Zeszły rok"
     },
     "wholeYear": "cały rok",
-    "change": "{heading}, {sub}. Zmień zakres czasu",
+    "change": "{heading}, {sub}. Otwórz kalendarz",
     "previous": {
       "day": "Poprzedni dzień",
       "week": "Poprzedni tydzień",
@@ -98,7 +99,16 @@
     "before": "wcześniej {time}",
     "daily": "dziennie",
     "weekFrom": "Tydzień od {date}",
-    "summary": "Podsumowanie"
+    "summary": "Podsumowanie",
+    "map": {
+      "months": "Dzień po dniu",
+      "dial": "Rok na tarczy",
+      "days": "{count, plural, one {# dzień z wpisem} other {# dni z wpisem}}",
+      "word": "{count, plural, one {dzień z wpisem} other {dni z wpisem}}",
+      "label": "{name}, {year}: {days}",
+      "less": "mniej",
+      "more": "więcej"
+    }
   },
   "unplanned": "Bez planu na ten dzień: {names}",
   "views": {
