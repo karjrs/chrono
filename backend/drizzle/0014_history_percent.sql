@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "history_percent" boolean DEFAULT false NOT NULL;

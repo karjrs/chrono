@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "calendar_rings" text DEFAULT 'categories' NOT NULL;

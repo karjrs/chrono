@@ -1,7 +1,9 @@
 import {
   AT_LEAST_ONE_FIELD_REQUIRED,
+  CALENDAR_RINGS_INVALID,
   ENTRY_TYPE_INVALID,
   HIDDEN_INVALID,
+  HISTORY_PERCENT_INVALID,
   ORDER_INVALID,
   SAVED_ASKED_INVALID,
   START_DONE_INVALID,
@@ -31,6 +33,8 @@ const fieldsOf = (categories: string[]) => {
       z.string(SAVED_ASKED_INVALID).max(300, SAVED_ASKED_INVALID),
       SAVED_ASKED_INVALID,
     ),
+    calendarRings: z.enum(["categories", "single"], CALENDAR_RINGS_INVALID),
+    historyPercent: z.boolean(HISTORY_PERCENT_INVALID),
     hidden: z
       .array(category(HIDDEN_INVALID), HIDDEN_INVALID)
       .refine(

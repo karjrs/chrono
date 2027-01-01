@@ -56,7 +56,13 @@ export const backupSchema = (categories: string[]) =>
           BACKUP_INVALID,
         )
         .refine(uniqueIds, BACKUP_INVALID),
-      settings: settingsSchema(categories),
+      // Older backups lack the newer settings.
+      settings: settingsSchema(categories).extend({
+        calendarRings:
+          settingsSchema(categories).shape.calendarRings.default("categories"),
+        historyPercent:
+          settingsSchema(categories).shape.historyPercent.default(false),
+      }),
       // Older backups have no plans: the current ones stay.
       plans: z
         .array(setPlanSchema(categories), BACKUP_INVALID)

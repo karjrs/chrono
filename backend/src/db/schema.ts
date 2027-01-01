@@ -101,6 +101,11 @@ export const settingsTable = pgTable(
       .$type<Settings["savedAsked"]>()
       .notNull()
       .default(sql`'[]'::jsonb`),
+    calendarRings: text("calendar_rings")
+      .$type<Settings["calendarRings"]>()
+      .notNull()
+      .default("categories"),
+    historyPercent: boolean("history_percent").notNull().default(false),
   },
   (table) => [check("settings_single_row", sql`${table.id} = 1`)],
 );

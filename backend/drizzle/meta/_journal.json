@@ -92,6 +92,20 @@
       "when": 1798811140124,
       "tag": "0012_auto_routines",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798817529572,
+      "tag": "0013_calendar_rings",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798818458148,
+      "tag": "0014_history_percent",
+      "breakpoints": true
     }
   ]
 }

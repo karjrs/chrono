@@ -42,6 +42,14 @@ describe("/api/settings", () => {
     await patch({ startDone: "yes" }).expect(400);
   });
 
+  it("keeps the calendar rings in one colour", async () => {
+    const res = await patch({ calendarRings: "single" }).expect(200);
+    expect(res.body.calendarRings).toBe("single");
+    const bad = await patch({ calendarRings: "none" }).expect(400);
+    expect(bad.body.errors.calendarRings).toEqual(["calendarRingsInvalid"]);
+    await patch({ historyPercent: "yes" }).expect(400);
+  });
+
   it("rejects invalid values with field errors", async () => {
     const res = await patch({
       order: ["sleep", "sleep", "work", "growth", "sport", "recovery"],
