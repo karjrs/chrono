@@ -102,6 +102,28 @@ export const AccountLook = () => {
           </NativeSelect>
         </div>
       )}
+      {settings.isSuccess && (
+        <div className="flex min-h-14.5 items-center gap-3.5">
+          <div className="flex-1">
+            <p id="calendar-rings" className="text-body leading-5 font-bold">
+              {t("calendarRings.label")}
+            </p>
+            <p className="text-note leading-4.5 font-medium text-muted-foreground">
+              {t("calendarRings.sub")}
+            </p>
+          </div>
+          <Switch
+            aria-labelledby="calendar-rings"
+            checked={settings.data.calendarRings === "categories"}
+            onCheckedChange={(on) =>
+              updateSettings.mutate(
+                { calendarRings: on ? "categories" : "single" },
+                { onError: () => toast.error(tErrors("unexpected")) },
+              )
+            }
+          />
+        </div>
+      )}
 
       <AccountSection title={t("sun.title")}>
         <div className="flex min-h-14.5 items-center gap-3.5">

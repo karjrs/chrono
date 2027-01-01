@@ -1,0 +1,41 @@
+{
+  "name": {
+    "day": "Pick a day",
+    "week": "Pick a week",
+    "month": "Pick a month",
+    "year": "Pick a year"
+  },
+  "hint": {
+    "day": "Pick a day.",
+    "week": "Pick the first day of the week.",
+    "month": "Pick a month.",
+    "year": "Pick a year."
+  },
+  "closeMonth": "Close to see all of {month}.",
+  "closeYear": "Close to see the whole year {year}.",
+  "now": {
+    "day": "Today",
+    "week": "This week",
+    "month": "This month",
+    "year": "This year"
+  },
+  "previous": {
+    "days": "Previous month",
+    "months": "Previous year",
+    "years": "Earlier years"
+  },
+  "next": {
+    "days": "Next month",
+    "months": "Next year",
+    "years": "Later years"
+  },
+  "up": {
+    "days": "{title}. Pick a month",
+    "months": "{title}. Pick a year"
+  },
+  "weekdays": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+  "today": "today",
+  "empty": "no entries",
+  "year": "Year {year}",
+  "open": "Open the calendar"
+}

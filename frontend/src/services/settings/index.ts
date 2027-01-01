@@ -11,6 +11,8 @@ const withNewFields = (settings: Settings): Settings => ({
   startDone: settings.startDone ?? true,
   entryType: settings.entryType ?? { sleep: "span" },
   savedAsked: settings.savedAsked ?? [],
+  calendarRings: settings.calendarRings ?? "categories",
+  historyPercent: settings.historyPercent ?? false,
 });
 
 export const useSettings = () =>

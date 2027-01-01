@@ -1,5 +1,6 @@
 export const NAMESPACES = [
   "account",
+  "calendar",
   "category",
   "common",
   "entries",

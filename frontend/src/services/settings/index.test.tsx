@@ -26,6 +26,8 @@ describe("useSettings", () => {
         startDone: true,
         entryType: { sleep: "span" },
         savedAsked: [],
+        calendarRings: "categories",
+        historyPercent: false,
       }),
     );
     vi.unstubAllGlobals();

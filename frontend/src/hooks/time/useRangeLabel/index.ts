@@ -9,12 +9,13 @@ export const useRangeLabel = () => {
   const t = useTranslations("today.range");
   const locale = useLocale();
 
-  return (scope: Scope, offset: number, period: Period) => {
+  // `custom`: a week from another weekday, picked in the calendar.
+  return (scope: Scope, offset: number, period: Period, custom = false) => {
     const from = fromLocalDate(period.from);
     const to = fromLocalDate(period.to);
     const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
       capitalize(date.toLocaleDateString(locale, options));
-    const recent = offset >= -1;
+    const recent = !custom && offset >= -1;
     const named = offset === 0 ? t(`now.${scope}`) : t(`prev.${scope}`);
 
     switch (scope) {

@@ -4,6 +4,6 @@ export type TodayHeadingProps = {
   heading: string;
   sub: string;
   scope: Scope;
-  onScope: (scope: Scope) => void;
+  onOpen: () => void;
   steps?: { onPrevious: () => void; onNext: () => void; atEnd: boolean };
 };

@@ -17,6 +17,8 @@ const settings = {
   startDone: true,
   entryType: { sleep: "span" } as Record<string, string>,
   savedAsked: [] as string[],
+  calendarRings: "categories",
+  historyPercent: false,
 };
 
 type Plan = { category: string; from: string; minutes: number; days: number[] };

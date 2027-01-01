@@ -1,0 +1,41 @@
+{
+  "name": {
+    "day": "Wybierz dzień",
+    "week": "Wybierz tydzień",
+    "month": "Wybierz miesiąc",
+    "year": "Wybierz rok"
+  },
+  "hint": {
+    "day": "Wybierz dzień.",
+    "week": "Wybierz pierwszy dzień tygodnia.",
+    "month": "Wybierz miesiąc.",
+    "year": "Wybierz rok."
+  },
+  "closeMonth": "Zamknij, żeby zobaczyć cały {month}.",
+  "closeYear": "Zamknij, żeby zobaczyć cały rok {year}.",
+  "now": {
+    "day": "Dzisiaj",
+    "week": "Ten tydzień",
+    "month": "Ten miesiąc",
+    "year": "Ten rok"
+  },
+  "previous": {
+    "days": "Poprzedni miesiąc",
+    "months": "Poprzedni rok",
+    "years": "Wcześniejsze lata"
+  },
+  "next": {
+    "days": "Następny miesiąc",
+    "months": "Następny rok",
+    "years": "Późniejsze lata"
+  },
+  "up": {
+    "days": "{title}. Wybierz miesiąc",
+    "months": "{title}. Wybierz rok"
+  },
+  "weekdays": ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"],
+  "today": "dzisiaj",
+  "empty": "bez wpisów",
+  "year": "Rok {year}",
+  "open": "Otwórz kalendarz"
+}
