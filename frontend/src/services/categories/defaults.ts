@@ -2,7 +2,6 @@ import type { QueryClient } from "@tanstack/react-query";
 import { api } from "@utils/helpers/api";
 import { SETTINGS_KEY } from "../settings/consts";
 import {
-  CATEGORIES_KEY,
   CREATE_CATEGORY_KEY,
   DELETE_CATEGORY_KEY,
   UPDATE_CATEGORY_KEY,
