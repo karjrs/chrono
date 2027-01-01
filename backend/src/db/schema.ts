@@ -10,6 +10,7 @@ import {
   pgTable,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 
@@ -34,7 +35,13 @@ export const entriesTable = pgTable(
     category: text("category").notNull(),
     name: text("name").notNull(),
     minutes: integer("minutes").notNull(),
+    // Only for from–to entries: minutes of the day. from > to started the day
+    // before; the entry is saved once, on its end day.
+    from: integer("from"),
+    to: integer("to"),
     note: text("note").notNull().default(""),
+    // The routine that added it by itself; a manual plus leaves it empty.
+    savedId: uuid("saved_id"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -42,8 +49,15 @@ export const entriesTable = pgTable(
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
+    // Deleted entries stay, hidden everywhere: undo brings them back, and a
+    // routine will not add one again that was deleted.
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
   },
-  (table) => [index("entries_date_idx").on(table.date)],
+  (table) => [
+    index("entries_date_idx").on(table.date),
+    // Deleted rows count too, so a deleted automatic entry never comes back.
+    uniqueIndex("entries_saved_date_idx").on(table.savedId, table.date),
+  ],
 );
 
 export const savedEntriesTable = pgTable("saved_entries", {
@@ -51,6 +65,17 @@ export const savedEntriesTable = pgTable("saved_entries", {
   category: text("category").notNull(),
   name: text("name").notNull(),
   minutes: integer("minutes").notNull(),
+  from: integer("from"),
+  to: integer("to"),
+  // The Routines tab's order, lowest first.
+  position: integer("position").notNull().default(0),
+  // Added by itself on these weekdays (1 Monday), from `since` on; every day
+  // up to `doneTo` is filled already.
+  auto: jsonb("auto").$type<{
+    days: number[];
+    since: string;
+    doneTo: string;
+  }>(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -62,18 +87,41 @@ export const settingsTable = pgTable(
   {
     id: integer("id").primaryKey().default(1),
     order: jsonb("order").$type<Settings["order"]>().notNull(),
-    planMinutes: jsonb("plan_minutes")
-      .$type<Settings["planMinutes"]>()
-      .notNull(),
-    daysPerWeek: jsonb("days_per_week")
-      .$type<Settings["daysPerWeek"]>()
-      .notNull(),
     weekStart: integer("week_start").$type<Settings["weekStart"]>().notNull(),
     hidden: jsonb("hidden")
       .$type<Settings["hidden"]>()
       .notNull()
       .default(sql`'[]'::jsonb`),
     startDone: boolean("start_done").notNull().default(false),
+    entryType: jsonb("entry_type")
+      .$type<Settings["entryType"]>()
+      .notNull()
+      .default(sql`'{"sleep":"span"}'::jsonb`),
+    savedAsked: jsonb("saved_asked")
+      .$type<Settings["savedAsked"]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
   },
   (table) => [check("settings_single_row", sql`${table.id} = 1`)],
+);
+
+// A week template per category. A change makes a new row from that day on, so
+// past days keep the plan they had; a second change on the same day overwrites.
+export const plansTable = pgTable(
+  "plans",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    category: text("category").notNull(),
+    from: date("from").notNull(),
+    minutes: integer("minutes").notNull(),
+    // Weekdays, 1 is Monday.
+    days: jsonb("days").$type<number[]>().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("plans_category_from_idx").on(table.category, table.from),
+  ],
 );

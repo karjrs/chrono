@@ -1,6 +1,8 @@
-import { createEntrySchema } from "@routes/entries/schemas.js";
+import { createEntrySchema, withSpan } from "@routes/entries/schemas.js";
+import { setPlanSchema } from "@routes/plans/schemas.js";
 import { createSavedSchema } from "@routes/saved/schemas.js";
 import { settingsSchema } from "@routes/settings/schemas.js";
+import { COLORS, ICONS } from "@utils/consts/categories/index.js";
 import { BACKUP_INVALID, INVALID_DATE } from "@utils/consts/errors/index.js";
 import { z } from "zod";
 import { BACKUP_VERSION } from "./consts.js";
@@ -12,27 +14,59 @@ const createdAt = z.iso
   .datetime({ offset: true, error: INVALID_DATE })
   .transform((value) => new Date(value));
 
+// Older backups have no categories: the current ones stay.
+export const backupCategoriesSchema = z.object({
+  categories: z
+    .array(
+      z.object({
+        id: z.string().min(1, BACKUP_INVALID),
+        name: z.string().trim().min(1).max(14).nullable(),
+        icon: z.enum(ICONS, BACKUP_INVALID),
+        color: z.enum(COLORS, BACKUP_INVALID),
+        createdAt,
+      }),
+      BACKUP_INVALID,
+    )
+    .min(1, BACKUP_INVALID)
+    .refine(uniqueIds, BACKUP_INVALID)
+    .optional(),
+});
+
 export const backupSchema = (categories: string[]) =>
   z.object(
     {
       version: z.literal(BACKUP_VERSION, BACKUP_INVALID),
       entries: z
         .array(
-          createEntrySchema(categories)
-            .required({ id: true })
-            .extend({ createdAt, updatedAt: createdAt }),
+          withSpan(
+            createEntrySchema(categories)
+              .required({ id: true })
+              .extend({ createdAt, updatedAt: createdAt }),
+          ),
           BACKUP_INVALID,
         )
         .refine(uniqueIds, BACKUP_INVALID),
       saved: z
         .array(
-          createSavedSchema(categories)
-            .required({ id: true })
-            .extend({ createdAt }),
+          withSpan(
+            createSavedSchema(categories)
+              .required({ id: true })
+              .extend({ createdAt }),
+          ),
           BACKUP_INVALID,
         )
         .refine(uniqueIds, BACKUP_INVALID),
       settings: settingsSchema(categories),
+      // Older backups have no plans: the current ones stay.
+      plans: z
+        .array(setPlanSchema(categories), BACKUP_INVALID)
+        .refine(
+          (plans) =>
+            new Set(plans.map((plan) => `${plan.category} ${plan.from}`))
+              .size === plans.length,
+          BACKUP_INVALID,
+        )
+        .optional(),
     },
     BACKUP_INVALID,
   );

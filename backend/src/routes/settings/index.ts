@@ -24,13 +24,7 @@ settingsRouter.get("/", async (_req, res) => {
 settingsRouter.patch("/", async (req, res) => {
   const changes = updateSettingsSchema(await loadCategoryIds()).parse(req.body);
   const current = await loadSettings();
-  // A parsed partial record has no undefined values, only missing keys.
-  const settings = {
-    ...current,
-    ...changes,
-    planMinutes: { ...current.planMinutes, ...changes.planMinutes },
-    daysPerWeek: { ...current.daysPerWeek, ...changes.daysPerWeek },
-  } as Settings;
+  const settings: Settings = { ...current, ...changes };
   await db
     .insert(settingsTable)
     .values(settings)

@@ -43,15 +43,20 @@ describe("/api/entries", () => {
     expect(day.body).toHaveLength(1);
   });
 
-  it("keeps the createdAt of an undone delete, so the order stays", async () => {
+  it("hides a deleted entry and brings it back in its place on undo", async () => {
     const first = await create(work).expect(201);
     await create({ ...work, name: "Later" }).expect(201);
     await request(app).delete(`/api/entries/${first.body.id}`).expect(204);
+    const hidden = await request(app)
+      .get("/api/entries?from=2026-01-01&to=2026-01-01")
+      .expect(200);
+    expect(hidden.body.map((e: { name: string }) => e.name)).toEqual(["Later"]);
+
     await create({
       ...work,
       id: first.body.id,
       createdAt: first.body.createdAt,
-    }).expect(201);
+    }).expect(200);
 
     const day = await request(app)
       .get("/api/entries?from=2026-01-01&to=2026-01-01")
@@ -60,6 +65,27 @@ describe("/api/entries", () => {
       "Coding",
       "Later",
     ]);
+  });
+
+  it("keeps a from–to entry once, on its end day", async () => {
+    const night = {
+      ...work,
+      category: "sleep",
+      minutes: 480,
+      from: 1380,
+      to: 420,
+    };
+    const { body } = await create(night).expect(201);
+    expect(body).toMatchObject({ from: 1380, to: 420, date: "2026-01-01" });
+    expect((await create(work).expect(201)).body).toMatchObject({
+      from: null,
+      to: null,
+    });
+
+    const same = await create({ ...night, to: 1380 }).expect(400);
+    expect(same.body.errors).toEqual({ to: ["spanInvalid"] });
+    await create({ ...night, to: undefined }).expect(400);
+    await create({ ...night, from: 1440 }).expect(400);
   });
 
   it("rejects invalid input with field errors", async () => {

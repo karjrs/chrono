@@ -17,6 +17,10 @@ describe("/api/backup", () => {
       .send({ category: "sport", name: "Run", minutes: 30 })
       .expect(201);
     await request(app).patch("/api/settings").send({ weekStart: 0 });
+    const plan = { category: "sport", from: "2026-12-30", days: [1] };
+    await request(app)
+      .put("/api/plans")
+      .send({ ...plan, minutes: 30 });
     const backup = (await request(app).get("/api/backup").expect(200)).body;
     expect(backup.version).toBe(1);
 
@@ -26,6 +30,9 @@ describe("/api/backup", () => {
       .send({ ...entry, name: "Other" })
       .expect(201);
     await request(app).patch("/api/settings").send({ weekStart: 1 });
+    await request(app)
+      .put("/api/plans")
+      .send({ ...plan, minutes: 60 });
 
     const res = await request(app).put("/api/backup").send(backup).expect(200);
     expect(res.body).toEqual({ entries: 1 });
@@ -35,6 +42,10 @@ describe("/api/backup", () => {
     expect(entries.body).toEqual(backup.entries);
     expect((await request(app).get("/api/saved")).body).toEqual(backup.saved);
     expect((await request(app).get("/api/settings")).body.weekStart).toBe(0);
+    expect(backup.categories).toHaveLength(6);
+    const plans = (await request(app).get("/api/plans")).body;
+    expect(plans).toHaveLength(7);
+    expect(plans).toContainEqual(expect.objectContaining({ minutes: 30 }));
   });
 
   it("refuses a bad file and keeps the data", async () => {

@@ -1,6 +1,7 @@
 import { backupRouter } from "@routes/backup/index.js";
 import { categoriesRouter } from "@routes/categories/index.js";
 import { entriesRouter } from "@routes/entries/index.js";
+import { plansRouter } from "@routes/plans/index.js";
 import { savedRouter } from "@routes/saved/index.js";
 import { settingsRouter } from "@routes/settings/index.js";
 import { errorHandler } from "@utils/middleware/errorHandler/index.js";
@@ -22,6 +23,7 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/backup", backupRouter);
 app.use("/api/categories", categoriesRouter);
 app.use("/api/entries", entriesRouter);
+app.use("/api/plans", plansRouter);
 app.use("/api/saved", savedRouter);
 app.use("/api/settings", settingsRouter);
 
