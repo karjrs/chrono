@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Dzień historii</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="{{said}}" style="color: var(--ink); font-family: Manrope, sans-serif">
+<h2 style="position: sticky; top: 56px; z-index: 3; margin: 0 -20px; padding: 10px 20px 8px; background: var(--bg)"><button type="button" aria-label="{{openLabel}}" onClick="{{open}}" style="width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: {{ring}}; -webkit-mask: {{hole}}; mask: {{hole}}"></span><span style="flex: 1; min-width: 0"><span style="display: block; font: 600 19px/24px Outfit, sans-serif">{{title}}</span><span style="display: block; font: 600 13px/18px Manrope, sans-serif; color: var(--muted)">{{sub}}</span></span><span style="flex: none; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">{{sum}}</span></button></h2>
+<sc-if value="{{some}}" hint-placeholder-val="{{ true }}"><div style="padding: 4px 0; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><sc-for list="{{entries}}" as="e" hint-placeholder-count="3"><div style="margin-left: 12px; border-top: {{e.line}}; display: flex; align-items: flex-start"><button type="button" aria-label="{{e.say}}" onClick="{{e.edit}}" style="flex: 1; min-width: 0; min-height: 52px; padding: 10px 0; border: 0; background: transparent; color: inherit; font-family: Manrope, sans-serif; text-align: left; display: flex; align-items: flex-start; gap: 12px; cursor: pointer"><span style="flex: none; margin: 2px 0"><dc-import name="ZnakKategorii" cat="{{e.cat}}" icon="{{e.icon}}" size="{{ 28 }}" solid="{{ true }}" hint-size="28px,28px"></dc-import></span><span style="flex: 1; min-width: 0; padding-top: {{e.pad}}"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; line-height: 20px">{{e.name}}</span><sc-if value="{{e.sub}}" hint-placeholder-val="{{ false }}"><span style="display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--muted)">{{e.sub}}</span></sc-if></span><span style="flex: none; padding-top: {{e.pad}}; font-size: 15px; font-weight: 700; line-height: 20px; font-variant-numeric: tabular-nums">{{e.time}}</span></button><span style="flex: none; margin: 4px 2px 0 0"><dc-import name="PrzyciskOkragly" kind="clear" icon="more" glyph="{{ 18 }}" label="{{e.opts}}" on-press="{{e.more}}" hint-size="44px,44px"></dc-import></span></div></sc-for></div></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Jeden dzień w Historii: nagłówek z kółkiem dnia i wpisy od najnowszego. Nagłówek zostaje u góry, dopóki widać jego wpisy.
+    const p = this.props, none = () => {};
+    const d = p.data ?? { title: 'Wczoraj', sub: 'Czwartek, 31 grudnia', sum: '20 h 10 min', parts: [['sen', .33], ['praca', .3], ['sport', .06], ['regen', .12]], entries: [{ cat: 'sport', name: 'Siłownia', time: '1 h' }, { cat: 'regen', name: 'Spacer', sub: 'Bulwary, mróz i słońce', time: '1 h 30 min' }, { cat: 'obow', name: 'Zakupy', time: '50 min' }] };
+    let at = 0; const ring = 'conic-gradient(' + d.parts.map(([c, v]) => { const from = at; at = Math.min(1, at + v); return 'var(--cat-' + c + ') ' + (from * 360).toFixed(1) + 'deg ' + (at * 360).toFixed(1) + 'deg, '; }).join('') + 'var(--track) 0)';
+    return { title: d.title, sub: d.sub, sum: d.sum, ring, hole: 'radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px))', said: d.title + ', ' + d.sub, open: d.open ?? none, openLabel: d.title + ', ' + d.sub + ', ' + d.sum + '. Pokaż dzień w Przeglądzie', some: d.entries.length > 0,
+      entries: d.entries.map((e, k) => ({ cat: e.cat, icon: e.icon ?? e.cat, name: e.name, sub: e.sub ?? '', time: e.time, pad: e.sub ? '0' : '6px', line: k ? '1px solid var(--track)' : '0', edit: e.edit ?? none, more: e.more ?? none, say: 'Edytuj wpis: ' + e.name + ', ' + e.time, opts: 'Opcje: ' + e.name })) };
+  }
+}
+</script>
+</body>
+</html>

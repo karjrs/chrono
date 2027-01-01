@@ -14,13 +14,13 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="padding: 10px 0; color: var(--ink); font-family: Manrope, sans-serif; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="color: var(--muted)"><dc-import name="Ikona" icon="search" size="{{ 28 }}" hint-size="28px,28px"></dc-import></span><div style="margin-top: 6px; font-size: 16px; font-weight: 700; line-height: 22px">{{title}}</div><div style="font-size: 14px; font-weight: 500; line-height: 20px; color: var(--muted)">Sprawdź pisownię albo wyłącz filtr.</div><dc-import name="LinkTekstowy" label="Wyczyść szukanie" on-press="{{clear}}" hint-size="140px,44px"></dc-import></div>
+<div style="padding: 10px 0; color: var(--ink); font-family: Manrope, sans-serif; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="color: var(--muted)"><dc-import name="Ikona" icon="search" size="{{ 28 }}" hint-size="28px,28px"></dc-import></span><div style="margin-top: 6px; font-size: 16px; font-weight: 700; line-height: 22px">{{title}}</div><div style="font-size: 14px; font-weight: 500; line-height: 20px; color: var(--muted)">{{text}}</div><dc-import name="LinkTekstowy" label="Pokaż wszystko" on-press="{{clear}}" hint-size="140px,44px"></dc-import></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":160}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    return { title: 'Nie ma wpisów „' + (p.query ?? 'basen') + '”', clear: p.onClear ?? none };
+    return { text: p.text ?? 'Sprawdź pisownię albo wyłącz filtr.', title: p.heading ?? 'Nie ma wpisów „' + (p.query ?? 'basen') + '”', clear: p.onClear ?? none };
   }
 }
 </script>

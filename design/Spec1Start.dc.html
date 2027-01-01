@@ -29,7 +29,7 @@ body{margin:0}
 .spec th{font-weight:700}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 1600px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 2324px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; max-width: 820px">
 <h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Zacznij tutaj</h1>
 <p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Ta strona pokazuje treść pliku CHRONO.md. Agent powinien czytać sam plik, a tablice traktować jako wzór wyglądu.</p>
@@ -61,11 +61,39 @@ Technologia jest ustalona w CHRONO.md. Najpierw pokaż mi plan i poczekaj na zgo
 <td>Kolory, fonty, zaokrąglenia, jasny i ciemny motyw. Skopiuj bez zmian</td>
 </tr>
 <tr>
-<td><code>DuzyZegar</code>, <code>MalyZegar</code></td>
-<td>Geometria łuków: funkcje <code>pt</code> i <code>arc</code>, stałe <code>BIG</code>, <code>SKY</code>, <code>SMALL</code></td>
+<td><code>BottomSheet</code>, <code>UchwytArkusza</code> (strona „Bottom sheet&quot;)</td>
+<td>Jedyny arkusz od dołu: ruch, gesty, wysokość, zamykanie. Zasady w części „Bottom sheet&quot;</td>
 </tr>
 <tr>
-<td>Pozostałe komponenty (strona „Komponenty")</td>
+<td><code>PoraDnia</code></td>
+<td>Kropka godziny na łuku doby; animacje <code>chrono-blask</code>, <code>chrono-polysk</code> i kolory w <code>chrono-tokens.css</code></td>
+</tr>
+<tr>
+<td>Strona „Duży zegar&quot; (pliki <code>Zeg…</code>), komponent <code>DuzyZegar</code></td>
+<td>Geometria łuków (<code>pt</code>, <code>arc</code>, <code>BIG</code>, <code>SKY</code>), gesty i stany. Zasady w części „Duży zegar&quot;</td>
+</tr>
+<tr>
+<td><code>MalyZegar</code></td>
+<td>Mały zegar kategorii, stała <code>SMALL</code></td>
+</tr>
+<tr>
+<td>Strona „Kalendarz&quot; (pliki <code>Kal…</code>), komponenty <code>Kalendarz</code>, <code>StopkaKalendarza</code>, <code>KomorkaDnia</code></td>
+<td>Wzór wyboru daty: poziomy, stany, przepływ. Zasady w części „Kalendarz: wybór daty&quot;</td>
+</tr>
+<tr>
+<td>Strona „Historia&quot; (pliki <code>Hist…</code>), komponenty <code>DzienHistorii</code>, <code>KartaHistorii</code></td>
+<td>Lista wszystkich wpisów, szukanie, wybór kategorii i karta z sumą. Zasady w części „Historia&quot;</td>
+</tr>
+<tr>
+<td>Strona „Plan&quot; (pliki <code>Plan…</code>), komponenty <code>WierszPlanu</code>, <code>UstawieniaPlanu</code>, <code>PasekDni</code></td>
+<td>Lista kategorii z tygodniem i arkusz ustawiania. Zasady w części „Plan: lista i ustawianie&quot;</td>
+</tr>
+<tr>
+<td>Strona „Mapa roku&quot; (pliki <code>Mapa…</code>), komponenty <code>MapaMiesiecy</code>, <code>TarczaRoku</code></td>
+<td>Dni całego roku w podglądzie kategorii. Zasady w części „Mapa roku&quot;. Starszy <code>MapaRoku</code> z <code>DS10</code> to inny, niewdrażany wzór</td>
+</tr>
+<tr>
+<td>Pozostałe komponenty (strona „Komponenty&quot;)</td>
 <td>Jeden plik <code>.dc.html</code> to jeden komponent Reacta o tej samej nazwie i podobnych propsach</td>
 </tr>
 <tr>
@@ -74,14 +102,22 @@ Technologia jest ustalona w CHRONO.md. Najpierw pokaż mi plan i poczekaj na zgo
 </tr>
 <tr>
 <td><code>DS09</code>–<code>DS11</code></td>
-<td>Komponenty przyszłych ekranów: raporty, kalendarz, historia, cele, plan płatny, znajomi. Nie buduj ich w etapie 1, oprócz <code>KomorkaDnia</code> z <code>DS09</code> oraz <code>WyborIkony</code> i <code>WyborKoloru</code> z <code>DS10</code></td>
+<td>Komponenty przyszłych ekranów: raporty, siatka miesiąca, zaznaczanie kilku wpisów, cele, plan płatny, znajomi. Nie buduj ich w etapie 1, oprócz <code>PoleSzukania</code>, <code>PastylkaFiltra</code> i <code>BrakWynikow</code> z <code>DS10</code>, <code>KomorkaDnia</code> i <code>WykresSlupkowy</code> z <code>DS09</code>, <code>WyborDni</code>, <code>PrzelacznikSegmentowy</code> i <code>PasekPostepu</code> z <code>DS11</code> oraz <code>WyborIkony</code> i <code>WyborKoloru</code> z <code>DS10</code></td>
 </tr>
 <tr>
-<td>Strona „Dokumentacja" (pliki <code>Dok…</code>)</td>
+<td>Własna strona komponentu („Duży zegar&quot;, „Kalendarz&quot;, „Bottom sheet&quot;, „Historia&quot;, „Plan&quot;, „Mapa roku&quot;)</td>
+<td>Ma ją każdy komponent, który wymaga większej uwagi: ekrany, budowa, stany i zasady w jednym miejscu. Najpierw przeczytaj ją, potem buduj. Nowy złożony komponent też dostaje własną stronę i własną część w tym pliku</td>
+</tr>
+<tr>
+<td>Strona „Demo&quot; (<code>PoraDniaPodglad</code>)</td>
+<td>Ruchome pokazy do oglądania. Nie są częścią aplikacji</td>
+</tr>
+<tr>
+<td>Strona „Dokumentacja&quot; (pliki <code>Dok…</code>)</td>
 <td>Założenia, zasady i decyzje opisane dla ludzi. Nie jest częścią aplikacji. Przy różnicy obowiązuje ten plik</td>
 </tr>
 <tr>
-<td>Strona „Specyfikacja dla agenta" (pliki <code>Spec…</code>)</td>
+<td>Strona „Specyfikacja dla agenta&quot; (pliki <code>Spec…</code>)</td>
 <td>Ten plik w wersji do czytania na ekranie. Czytaj plik, nie tablice</td>
 </tr>
 <tr>
@@ -94,7 +130,8 @@ Technologia jest ustalona w CHRONO.md. Najpierw pokaż mi plan i poczekaj na zgo
 </tr>
 </tbody>
 </table>
-<p>Pliki <code>.dc.html</code> to wzór, a nie kod do importu. <code>{&#8288;{nazwa}&#8288;}</code> pochodzi z <code>renderVals()</code>, <code>&lt;sc-if&gt;</code> to warunek, <code>&lt;sc-for&gt;</code> to pętla, <code>&lt;dc-import name="X"&gt;</code> to komponent X, <code>on-press</code> to prop <code>onPress</code>. Nie przenoś <code>support.js</code>, danych przykładowych (<code>TODAY</code>, <code>sample</code>), stanów pokazowych (<code>SHOWN</code>, <code>stan</code>) ani propsów <code>pora</code>, <code>drag</code> i <code>przewin</code>.</p>
+<p>Ten projekt jest tylko do czytania. Kod aplikacji powstaje w osobnym repozytorium, a plików projektu nie zmieniaj. Gdy wzór i ten plik się różnią, obowiązuje ten plik, a o różnicy powiedz właścicielowi.</p>
+<p>Pliki <code>.dc.html</code> to wzór, a nie kod do importu. <code>{&#8288;{nazwa}&#8288;}</code> pochodzi z <code>renderVals()</code>, <code>&lt;sc-if&gt;</code> to warunek, <code>&lt;sc-for&gt;</code> to pętla, <code>&lt;dc-import name=&quot;X&quot;&gt;</code> to komponent X, <code>on-press</code> to prop <code>onPress</code>. Nie przenoś <code>support.js</code>, danych przykładowych (<code>TODAY</code>, <code>sample</code>), stanów pokazowych (<code>SHOWN</code>, <code>stan</code>) ani propsów, które tylko ustawiają tablicę: <code>pora</code>, <code>drag</code>, <code>przewin</code>, <code>szer</code>, <code>widok</code>, <code>siatka</code>.</p>
 <h2>Marka</h2>
 <p>Nazwa: Chrono. Znak: <code>ZnakChrono</code>, ikona aplikacji: <code>icon.svg</code>. PNG 192, 512, maskable i 180 px wygeneruj z <code>icon.svg</code>. Nagłówki, liczby i nazwa: Outfit, reszta: Manrope.</p>
 <h2>Technologia</h2>
@@ -102,7 +139,7 @@ Technologia jest ustalona w CHRONO.md. Najpierw pokaż mi plan i poczekaj na zgo
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":2324}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

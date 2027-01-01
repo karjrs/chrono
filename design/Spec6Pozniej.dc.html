@@ -29,12 +29,19 @@ body{margin:0}
 .spec th{font-weight:700}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 1285px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 1570px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; max-width: 820px">
 <h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Etapy 2 i 3</h1>
 <p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Nie buduj tego w etapie 1. Miej na uwadze przy budowie bazy danych.</p>
 </header>
 <div class="spec dwie">
+<h2>Otwarte decyzje i rzeczy na później</h2>
+<p>Nie rozstrzygaj ich samodzielnie. Gdy któraś blokuje pracę, zapytaj.</p>
+<ul>
+<li><strong>Miejsce wersji testowej:</strong> adres z HTTPS, potrzebny dopiero w kroku 7.</li>
+<li><strong>Dzień nowego wpisu w Historii:</strong> na razie zawsze dzisiaj. Do rozważenia: dzień wybrany w kalendarzu, gdy lista od niego się zaczyna.</li>
+<li><strong>Własny wybór godziny:</strong> dopiero gdy pozostałe ustalenia będą jasne. Opis w części „Bottom sheet&quot;.</li>
+</ul>
 <h2>Etap 2: konto</h2>
 <p>Nadal PWA. Potrzebne: projekt Supabase (propozycja), domena z HTTPS i konta deweloperskie, które zakłada właściciel aplikacji.</p>
 <p><strong>Ekrany:</strong> <code>Powitanie</code>, <code>Rejestracja</code>, <code>Skrzynka</code>, <code>LinkWygasl</code>, <code>Logowanie</code>, <code>ZleHaslo</code>, <code>NoweHaslo</code>, <code>UstawHaslo</code>, <code>Profil</code>. W prototypie niczego nie wysyłają, a przycisk „Mam link, idę dalej&quot; udaje kliknięcie linku z e-maila. W aplikacji go nie ma: przenosi sam link.</p>
@@ -76,7 +83,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1285}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1570}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

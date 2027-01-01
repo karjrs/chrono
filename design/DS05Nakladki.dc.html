@@ -24,18 +24,18 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Arkusz od dołu</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pierwszy wybór dla większości akcji. Dotknięcie tła zamyka arkusz.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Wzór dla każdego okna z wyborem albo formularzem. Pełny opis jest na stronie „Bottom sheet”.</div>
 </div>
-<div style="height: 420px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: linear-gradient(rgba(33, 30, 54, .5), rgba(33, 30, 54, .5)), var(--track); display: flex; flex-direction: column; justify-content: flex-end"><dc-import name="MenuWpisu" hint-size="100%,298px"></dc-import></div>
+<div style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: var(--track); display: flex; flex-direction: column; justify-content: flex-end"><dc-import name="BottomSheet" heading="Bieganie" sub="Sport, 45 min" grab="all" hint-size="100%,100%"><div style="margin: 0 -12px"><dc-import name="AkcjeWpisu" hint-size="100%,192px"></dc-import></div></dc-import></div>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Potwierdzenie</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Tylko gdy czegoś nie da się cofnąć: wszystkie dane, konto, kopia. Wpis usuwa się od razu.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Też arkusz. Tylko gdy czegoś nie da się cofnąć: wszystkie dane, konto, kopia, kategoria. Wpis usuwa się od razu.</div>
 </div>
-<div style="height: 420px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: linear-gradient(rgba(33, 30, 54, .5), rgba(33, 30, 54, .5)), var(--track); display: flex; flex-direction: column; justify-content: center"><div style="margin: 0 24px"><dc-import name="Potwierdzenie" heading="Usunąć wszystkie wpisy?" text="Tej zmiany nie da się cofnąć. Najpierw zapisz kopię." hint-size="100%,176px"></dc-import></div></div>
+<div style="position: relative; height: 420px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: var(--track); display: flex; flex-direction: column; justify-content: flex-end"><dc-import name="BottomSheet" heading="Usunąć wszystkie wpisy?" alert="{{ true }}" grab="all" hint-size="100%,100%"><dc-import name="Potwierdzenie" text="Tej zmiany nie da się cofnąć. Najpierw zapisz kopię." hint-size="100%,122px"></dc-import></dc-import></div>
 </section>
 </div>
 <div style="display: flex; flex-direction: column; gap: 44px">
@@ -44,12 +44,12 @@ body{margin:0}
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Informacja</h2>
 <div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Jeden przycisk, bez decyzji do podjęcia. Używaj rzadko.</div>
 </div>
-<div style="height: 250px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: linear-gradient(rgba(33, 30, 54, .5), rgba(33, 30, 54, .5)), var(--track); display: flex; flex-direction: column; justify-content: center"><div style="margin: 0 24px"><dc-import name="Potwierdzenie" heading="To już ostatni dzień" text="Przyszłe dni pojawią się, gdy nadejdą." no="" yes="Rozumiem" kind="primary" hint-size="100%,176px"></dc-import></div></div>
+<div style="position: relative; height: 250px; box-sizing: border-box; border-radius: 28px; overflow: hidden; background: var(--track); display: flex; flex-direction: column; justify-content: flex-end"><dc-import name="BottomSheet" heading="To już ostatni dzień" alert="{{ true }}" grab="all" hint-size="100%,100%"><dc-import name="Potwierdzenie" text="Przyszłe dni pojawią się, gdy nadejdą." no="" yes="Rozumiem" kind="primary" hint-size="100%,122px"></dc-import></dc-import></div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Menu kontekstowe</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Po przytrzymaniu wpisu albo z ikony trzech kropek.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Tylko na szerokim ekranie z myszą. Na telefonie to arkusz, po lewej.</div>
 </div>
 <dc-import name="MenuKontekstowe" hint-size="220px,204px"></dc-import>
 </section>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Uchwyt arkusza</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="color: var(--ink); text-align: center; font-family: Manrope, sans-serif">
+<div style="height: 32px; display: flex; justify-content: center"><button type="button" aria-label="{{label}}" onClick="{{close}}" style="width: 88px; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: grab"><span style="width: 40px; height: 5px; border-radius: 3px; background: var(--line); opacity: .6"></span></button></div>
+<sc-if value="{{title}}" hint-placeholder-val="{{ true }}"><h2 style="margin: 0; padding: 6px 0 4px; font: 600 20px/26px Outfit, sans-serif">{{title}}</h2></sc-if>
+<sc-if value="{{sub}}" hint-placeholder-val="{{ true }}"><div style="margin-top: -2px; font: 500 14px/20px Manrope, sans-serif; color: var(--muted)">{{sub}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":88}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    return { title: p.heading ?? 'Nowy wpis', sub: p.sub ?? '', label: p.label ?? 'Zamknij', close: p.onClose ?? none };
+  }
+}
+</script>
+</body>
+</html>

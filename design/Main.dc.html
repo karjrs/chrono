@@ -52,15 +52,17 @@ body{margin:0}
 <sc-if value="{{p.unplanned}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 8px; font: 500 14px/21px Manrope, sans-serif; color: var(--muted); text-align: center; text-wrap: pretty">{{p.unplanned}}</div></sc-if>
 </sc-if>
 <sc-if value="{{p.detail}}" hint-placeholder-val="{{ false }}">
-<div data-late="1" data-rest="1"><dc-import name="NazwaKategorii" cat="{{p.title.id}}" count="{{p.title.dots.n}}" active="{{p.title.dots.at}}" label="{{p.title.name}}" about="{{p.title.about}}" on-edit="{{p.title.edit}}" tab="{{p.tab}}" status="{{p.title.status}}" prio="{{p.title.prio}}" hint-size="100%,170px"></dc-import></div>
+<div data-late="1" data-rest="1"><dc-import name="NazwaKategorii" cat="{{p.title.id}}" icon="{{p.title.icon}}" count="{{p.title.dots.n}}" active="{{p.title.dots.at}}" label="{{p.title.name}}" about="{{p.title.about}}" on-edit="{{p.title.edit}}" tab="{{p.tab}}" status="{{p.title.status}}" prio="{{p.title.prio}}" hint-size="100%,170px"></dc-import></div>
 <div data-late="1" data-zone="dane" style="display: flex; flex-direction: column; gap: 12px">
-<dc-import name="NaglowekWidoku" heading="{{p.detail.viewTitle}}" active="{{p.detail.view}}" cat="{{p.detail.id}}" tab="{{p.tab}}" on-next="{{p.detail.nextView}}" hint-size="100%,32px"></dc-import>
+<dc-import name="NaglowekWidoku" heading="{{p.detail.viewTitle}}" active="{{p.detail.view}}" count="{{p.detail.views}}" cat="{{p.detail.id}}" tab="{{p.tab}}" on-next="{{p.detail.nextView}}" hint-size="100%,32px"></dc-import>
 <div data-views="1" data-fade="1" style="margin: 0 -20px -24px; padding: 0 20px 24px; overflow: clip"><div data-views-track="1" style="position: relative">
 <div data-list="1" style="{{p.detail.v0}}">
 <sc-if value="{{p.detail.day}}" hint-placeholder-val="{{ true }}"><sc-for list="{{p.detail.entries}}" as="e" hint-placeholder-count="2"><dc-import name="WierszWpisu" data="{{e}}" on-press="{{e.edit}}" on-more="{{e.more}}" hint-size="100%,68px"></dc-import></sc-for></sc-if>
 <sc-if value="{{p.detail.top}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 16px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); display: flex; flex-direction: column; gap: 14px"><sc-for list="{{p.detail.top}}" as="t" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 7px"><div style="font-size: 15px; font-weight: 700; line-height: 20px; display: flex; justify-content: space-between"><span>{{t.name}}</span><span style="font-weight: 600">{{t.time}}</span></div><dc-import name="PasekPostepu" cat="{{p.detail.id}}" value="{{t.part}}" label="{{t.name}}" hint-size="100%,10px"></dc-import></div></sc-for></div></sc-if>
 <sc-if value="{{p.detail.none}}" hint-placeholder-val="{{ false }}"><div style="padding: 2px 10px 4px; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; color: var(--muted)">Nic tu jeszcze nie ma.</div></sc-if>
 </div>
+<sc-if value="{{p.detail.map}}" hint-placeholder-val="{{ false }}"><div style="{{p.detail.vm}}"><dc-import name="MapaMiesiecy" data="{{p.detail.map}}" hint-size="100%,264px"></dc-import></div></sc-if>
+<sc-if value="{{p.detail.map}}" hint-placeholder-val="{{ false }}"><div style="{{p.detail.vd}}"><dc-import name="TarczaRoku" data="{{p.detail.map}}" hint-size="100%,378px"></dc-import></div></sc-if>
 <div style="{{p.detail.v1}}">
 <dc-import name="WykresSlupkowy" data="{{p.detail.chart}}" hint-size="100%,262px"></dc-import>
 </div>
@@ -91,10 +93,17 @@ body{margin:0}
 </div>
 </sc-if>
 <sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
-<div data-log="1" style="position: relative; padding: 0 20px; display: flex; flex-direction: column; gap: 10px">
-<sc-if value="{{hasEntries}}" hint-placeholder-val="{{ true }}"><h3 style="margin: 0; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Wpisy według kategorii</h3></sc-if>
-<sc-for list="{{groups}}" as="g" hint-placeholder-count="5"><div data-group="{{g.cat}}"><dc-import name="GrupaWpisow" data="{{g}}" hint-size="100%,96px"></dc-import></div></sc-for>
-<sc-if value="{{noEntries}}" hint-placeholder-val="{{ false }}"><div data-empty="1"><dc-import name="PustyDzien" text="{{emptyText}}" on-add="{{openNew}}" on-fill="{{fillSaved}}" fillable="{{hasSaved}}" hint-size="100%,216px"></dc-import></div></sc-if>
+<div style="padding: 0 20px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 50px; gap: 8px"><dc-import name="PoleSzukania" value="{{logText}}" on-text="{{typeLog}}" hint-size="100%,50px"></dc-import><button type="button" aria-label="Wybierz dzień" onClick="{{openCal}}" style="width: 50px; height: 50px; padding: 0; border: 0; border-radius: 25px; background: var(--card); box-shadow: var(--lift); color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer"><dc-import name="Ikona" icon="cal" size="{{ 20 }}" hint-size="20px,20px"></dc-import></button></div>
+<div role="group" aria-label="Kategorie" style="margin-right: -20px; display: flex; align-items: center"><dc-import name="PastylkaFiltra" text="{{logAllText}}" on="{{logAllOn}}" button="{{ true }}" on-toggle="{{clearCats}}" hint-size="94px,44px"></dc-import><div data-pills="1" class="chrono-row" style="flex: 1; min-width: 0; padding: 6px 20px 6px 8px; overflow-x: auto; display: flex; gap: 8px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px); mask-image: linear-gradient(90deg, transparent, #000 8px)"><sc-for list="{{logCats}}" as="c" hint-placeholder-count="4"><span data-pill="{{c.id}}" style="flex: none"><dc-import name="PastylkaFiltra" cat="{{c.id}}" icon="{{c.icon}}" text="{{c.name}}" on="{{c.on}}" removable="{{ true }}" short="{{c.short}}" on-toggle="{{c.pick}}" hint-size="130px,44px"></dc-import></span></sc-for></div></div>
+<sc-if value="{{logCard}}" hint-placeholder-val="{{ false }}"><div style="margin: 6px 0 4px"><dc-import name="KartaHistorii" data="{{logCard}}" percent="{{logPct}}" on-percent="{{setPct}}" hint-size="100%,132px"></dc-import></div></sc-if>
+<sc-if value="{{logNote}}" hint-placeholder-val="{{ false }}"><div style="min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span role="status" style="font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">{{logNote}}</span><sc-if value="{{logMoved}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{logToday}}" style="flex: none; height: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: transparent; color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">Wróć do dziś</button></sc-if></div></sc-if>
+<sc-for list="{{history}}" as="d" hint-placeholder-count="3"><dc-import name="DzienHistorii" data="{{d}}" hint-size="100%,250px"></dc-import></sc-for>
+<sc-if value="{{logEmpty}}" hint-placeholder-val="{{ false }}"><dc-import name="PustyDzien" text="{{emptyText}}" on-add="{{openNew}}" on-fill="{{fillSaved}}" fillable="{{hasSaved}}" hint-size="100%,216px"></dc-import></sc-if>
+<sc-for list="{{historyOld}}" as="d" hint-placeholder-count="0"><dc-import name="DzienHistorii" data="{{d}}" hint-size="100%,250px"></dc-import></sc-for>
+<sc-if value="{{logNone}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 24px"><dc-import name="BrakWynikow" heading="{{logNoneText}}" text="{{logNoneHint}}" on-clear="{{clearLog}}" hint-size="100%,160px"></dc-import></div></sc-if>
+<sc-if value="{{logMore}}" hint-placeholder-val="{{ false }}"><div ref="{{moreRef}}" aria-hidden="true" style="height: 60px"></div></sc-if>
+<sc-if value="{{logEnd}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 0 6px; font: 500 14px/21px Manrope, sans-serif; color: var(--muted); text-align: center">To początek Twojej historii.</div></sc-if>
 </div>
 </sc-if>
 
@@ -140,7 +149,7 @@ body{margin:0}
 <sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px">
 <h3 style="margin: 0; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Kategorie</h3>
-<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><dc-import name="WierszPlanu" data="{{c}}" hint-size="100%,92px"></dc-import></sc-for>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><dc-import name="WierszPlanu" data="{{c}}" hint-size="100%,94px"></dc-import></sc-for>
 <sc-if value="{{anyHidden}}" hint-placeholder-val="{{ false }}"><h3 style="margin: 10px 0 0; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Ukryte kategorie</h3><sc-for list="{{hiddenCats}}" as="c" hint-placeholder-count="1"><dc-import name="WierszUkryty" data="{{c}}" hint-size="100%,60px"></dc-import></sc-for></sc-if>
 <div style="margin-top: 6px"><dc-import name="Przycisk" kind="secondary" icon="plus" label="Dodaj kategorię" on-press="{{newCat}}" hint-size="100%,56px"></dc-import></div>
 <div style="padding: 4px 12px; font: 500 14px/21px Manrope, sans-serif; color: var(--muted); text-align: center; text-wrap: pretty">Zmiany działają od dzisiaj. Wcześniejsze dni zostają bez zmian.</div>
@@ -158,38 +167,23 @@ body{margin:0}
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -4px; height: 124px; pointer-events: none; background: linear-gradient(to bottom, var(--fade), var(--bg) 70%)"></div>
 <div style="position: absolute; left: {{sideGap}}; right: {{sideGap}}; bottom: 18px"><dc-import name="MenuDolne" active="{{tab}}" on-tab="{{goTab}}" on-add="{{openNew}}" hint-size="100%,70px"></dc-import></div>
 
-<sc-if value="{{savedCatOpen}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end">
-<button type="button" aria-label="Zamknij" tabindex="-1" onClick="{{closeSavedCat}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button>
-<div role="dialog" aria-label="{{savedCatTitle}}" style="position: relative; box-sizing: border-box; padding: 20px 20px 20px; border-radius: 32px 32px 0 0; background: var(--bg); display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; justify-content: space-between"><div><h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">{{savedCatTitle}}</h2><div style="font: 500 14px/20px Manrope, sans-serif; color: var(--muted)">{{savedCatName}}</div></div><dc-import name="PrzyciskOkragly" kind="soft" icon="x" label="Zamknij" on-press="{{closeSavedCat}}" hint-size="44px,44px"></dc-import></div>
+<dc-import name="BottomSheet" open="{{savedCatOpen}}" heading="{{savedCatTitle}}" sub="{{savedCatName}}" grab="all" on-close="{{closeSavedCat}}" hint-size="100%,100%">
 <dc-import name="WyborKategorii" items="{{savedCats}}" active="{{savedCatId}}" on-pick="{{setSavedCat}}" hint-size="100%,152px"></dc-import>
-<sc-if value="{{savedCatPick}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="Przycisk" kind="secondary" icon="edit" label="Edytuj" on-press="{{savedCatEdit}}" hint-size="100%,56px"></dc-import><dc-import name="Przycisk" kind="secondary" icon="plus" label="Dodaj nową" on-press="{{newCat}}" hint-size="100%,56px"></dc-import></div></sc-if>
-<sc-if value="{{savedCatEdits}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" kind="secondary" label="Wróć do wyboru" on-press="{{savedCatBack}}" hint-size="100%,56px"></dc-import></sc-if>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{calOpen}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden">
-<button ref="{{veilRef}}" type="button" aria-label="Zamknij kalendarz" tabindex="-1" onClick="{{closeCal}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button>
-<div ref="{{sheetRef}}" role="dialog" aria-modal="true" aria-label="{{calName}}" onPointerDown="{{sheetDown}}" onPointerMove="{{sheetMove}}" onPointerUp="{{sheetUp}}" onPointerCancel="{{sheetUp}}" style="position: relative; box-sizing: border-box; padding: 0 20px 16px; border-radius: 32px 32px 0 0; background: var(--card); touch-action: none; user-select: none">
-<div style="height: 32px; display: flex; justify-content: center"><button type="button" aria-label="Zamknij kalendarz" onClick="{{closeCal}}" style="width: 88px; height: 28px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: grab"><span style="width: 40px; height: 5px; border-radius: 3px; background: var(--line); opacity: .6"></span></button></div>
-<dc-import name="Kalendarz" data="{{calData}}" hint-size="100%,412px"></dc-import>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; ">
-<button type="button" aria-label="Zamknij" tabindex="-1" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button>
-<div style="position: relative">
-<div role="dialog" aria-label="{{sheetTitle}}" ref="{{sheetRef}}" class="czas-scroll" style="max-height: {{sheetMax}}; box-sizing: border-box; padding: 20px 20px 0; overflow-y: auto; border-radius: 32px 32px 0 0; background: var(--bg); display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<h2 style="margin: 0; font: 600 24px/32px Outfit, sans-serif">{{sheetTitle}}</h2>
-<dc-import name="PrzyciskOkragly" kind="soft" icon="x" label="Zamknij" on-press="{{closeSheet}}" hint-size="44px,44px"></dc-import>
-</div>
-<sc-if value="{{switchable}}" hint-placeholder-val="{{ true }}"><dc-import name="PrzelacznikSegmentowy" label="Sposób dodawania" items="{{modeNames}}" active="{{mode}}" on-pick="{{pickMode}}" hint-size="100%,52px"></dc-import></sc-if>
-<sc-if value="{{quick}}" hint-placeholder-val="{{ false }}"><div style="padding-bottom: 20px"><dc-import name="SkrotyStale" items="{{quickItems}}" day="{{quickDay}}" on-new="{{quickNew}}" hint-size="100%,248px"></dc-import></div></sc-if>
+<div data-slot="footer"><sc-if value="{{savedCatPick}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="Przycisk" kind="secondary" icon="edit" label="Edytuj" on-press="{{savedCatEdit}}" hint-size="100%,56px"></dc-import><dc-import name="Przycisk" kind="secondary" icon="plus" label="Dodaj nową" on-press="{{newCat}}" hint-size="100%,56px"></dc-import></div></sc-if><sc-if value="{{savedCatEdits}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" kind="secondary" label="Wróć do wyboru" on-press="{{savedCatBack}}" hint-size="100%,56px"></dc-import></sc-if></div>
+</dc-import>
+<dc-import name="BottomSheet" open="{{planSheet}}" heading="{{planName}}" sub="Plan tygodnia" on-close="{{closePlan}}" hint-size="100%,100%">
+<dc-import name="UstawieniaPlanu" data="{{planData}}" hint-size="100%,520px"></dc-import>
+</dc-import>
+<dc-import name="BottomSheet" open="{{calOpen}}" label="{{calName}}" tone="card" grab="all" on-close="{{closeCal}}" hint-size="100%,100%">
+<dc-import name="Kalendarz" data="{{calData}}" hint-size="100%,344px"></dc-import>
+<div data-slot="footer"><dc-import name="StopkaKalendarza" data="{{calData}}" hint-size="100%,44px"></dc-import></div>
+</dc-import>
+<dc-import name="BottomSheet" open="{{sheetOpen}}" heading="{{sheetTitle}}" page="{{formPage}}" has-footer="{{manual}}" has-under="{{keys}}" max="{{sheetMax}}" scroll="{{sheetScroll}}" on-close="{{closeSheet}}" hint-size="100%,100%">
+<sc-if value="{{formDay}}" hint-placeholder-val="{{ false }}"><dc-import name="Kalendarz" data="{{formDay}}" hint-size="100%,344px"></dc-import></sc-if>
+<sc-if value="{{formOn}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{switchable}}" hint-placeholder-val="{{ true }}"><dc-import name="PrzelacznikSegmentowy" label="Sposób dodawania" items="{{modeNames}}" cat="{{modeCat}}" active="{{mode}}" on-pick="{{pickMode}}" hint-size="100%,52px"></dc-import></sc-if>
+<sc-if value="{{quick}}" hint-placeholder-val="{{ false }}"><div><dc-import name="SkrotyStale" items="{{quickItems}}" day="{{quickDay}}" on-new="{{quickNew}}" hint-size="100%,248px"></dc-import></div></sc-if>
+<sc-if value="{{unfinished}}" hint-placeholder-val="{{ false }}"><div style="margin: -4px 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px"><span role="status" style="font-weight: 600; color: var(--muted)">Niedokończony wpis</span><button type="button" onClick="{{clearDraft}}" style="height: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: transparent; color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">Wyczyść</button></div></sc-if>
 <sc-if value="{{manual}}" hint-placeholder-val="{{ true }}"><div><div style="margin-bottom: 6px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">Kategoria</div><dc-import name="WyborKategorii" items="{{formCats}}" active="{{cat}}" on-pick="{{pickCat}}" hint-size="100%,152px"></dc-import></div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <dc-import name="PoleTekstowe" label="Nazwa wpisu" value="{{act}}" on-text="{{typeAct}}" hint-size="100%,78px"></dc-import>
@@ -197,29 +191,20 @@ body{margin:0}
 </div>
 <sc-if value="{{spanOn}}" hint-placeholder-val="{{ false }}"><dc-import name="PoleOdDo" data="{{span}}" error="{{error}}" hint-size="100%,140px"></dc-import></sc-if>
 <sc-if value="{{spanOff}}" hint-placeholder-val="{{ true }}"><dc-import name="PoleCzasu" hours="{{hours}}" minutes="{{minutes}}" error="{{error}}" on-hours="{{typeHours}}" on-minutes="{{typeMinutes}}" hint-size="100%,88px"></dc-import></sc-if>
-<sc-if value="{{entryMode}}" hint-placeholder-val="{{ true }}"><dc-import name="PoleDaty" label="{{dayField}}" value="{{dayValue}}" max="{{dayMax}}" on-pick="{{pickDay}}" hint-size="100%,78px"></dc-import></sc-if>
+<sc-if value="{{entryMode}}" hint-placeholder-val="{{ true }}"><dc-import name="PoleDaty" label="{{dayField}}" text="{{dayText}}" on-open="{{openDay}}" hint-size="100%,78px"></dc-import></sc-if>
 <sc-if value="{{savedMode}}" hint-placeholder-val="{{ false }}"><div style="padding: 6px 16px 10px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Przelacznik" label="Dodawaj automatycznie" sub="Od jutra, w wybrane dni." on="{{auto}}" on-toggle="{{setAuto}}" hint-size="100%,58px"></dc-import><sc-if value="{{auto}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 4px"><dc-import name="WyborDni" active="{{autoDays}}" first="{{weekFirst}}" on-pick="{{pickAutoDays}}" hint-size="100%,44px"></dc-import></div></sc-if></div></sc-if>
 <sc-if value="{{noteOpen}}" hint-placeholder-val="{{ false }}"><dc-import name="PoleNotatki" value="{{note}}" on-text="{{typeNote}}" hint-size="100%,124px"></dc-import></sc-if>
 <sc-if value="{{noteShut}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{openNote}}" style="align-self: flex-start; height: 44px; margin: -6px 0; padding: 0; border: 0; background: transparent; color: var(--ink); font: 700 14px Manrope, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer"><dc-import name="Ikona" icon="edit" size="{{ 18 }}" hint-size="18px,18px"></dc-import>Dodaj notatkę</button></sc-if>
 <sc-if value="{{saveFail}}" hint-placeholder-val="{{ false }}"><dc-import name="Komunikat" kind="problem" text="Nie udało się zapisać. Sprawdź wolne miejsce w telefonie i spróbuj jeszcze raz." hint-size="100%,88px"></dc-import></sc-if>
-<div style="position: sticky; bottom: 0; flex: none; margin: 0 -20px; padding: 8px 20px 24px; background: var(--bg); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px">
-<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" kind="danger" label="Usuń" on-press="{{askEdited}}" hint-size="100%,56px"></dc-import></sc-if>
-<dc-import name="Przycisk" label="{{saveLabel}}" on-press="{{save}}" hint-size="100%,56px"></dc-import>
-</div>
 </sc-if>
-</div>
-</div>
-<sc-if value="{{keys}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: relative; flex: none; height: 290px; box-sizing: border-box; padding: 10px 6px 34px; background: var(--track); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px"><sc-for list="{{digits}}" as="k" hint-placeholder-count="12"><div style="border-radius: 10px; background: {{k.bg}}; font: 500 24px Manrope, sans-serif; display: flex; align-items: center; justify-content: center">{{k.t}}</div></sc-for></div></sc-if>
-</div>
-</sc-if>
-<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; ">
-<button type="button" aria-label="Zamknij" tabindex="-1" onClick="{{closeMenu}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button>
-<div style="position: relative">
-<dc-import name="MenuWpisu" heading="{{menuTitle}}" sub="{{menuSub}}" on-edit="{{menuEdit}}" on-repeat="{{menuRepeat}}" on-keep="{{menuKeep}}" on-remove="{{menuRemove}}" on-close="{{closeMenu}}" hint-size="100%,298px"></dc-import>
-</div>
-</div>
-</sc-if>
+</div></sc-if>
+<div data-slot="footer"><sc-if value="{{formDay}}" hint-placeholder-val="{{ false }}"><dc-import name="StopkaKalendarza" data="{{formDay}}" hint-size="100%,44px"></dc-import></sc-if><sc-if value="{{formOn}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px"><sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" kind="danger" label="Usuń" on-press="{{askEdited}}" hint-size="100%,56px"></dc-import></sc-if>
+<dc-import name="Przycisk" label="{{saveLabel}}" on-press="{{save}}" hint-size="100%,56px"></dc-import></div></sc-if></div>
+<div data-slot="under" aria-hidden="true" style="height: 290px; box-sizing: border-box; padding: 10px 6px 34px; background: var(--track); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px"><sc-for list="{{digits}}" as="k" hint-placeholder-count="12"><div style="border-radius: 10px; background: {{k.bg}}; font: 500 24px Manrope, sans-serif; display: flex; align-items: center; justify-content: center">{{k.t}}</div></sc-for></div>
+</dc-import>
+<dc-import name="BottomSheet" open="{{menuOpen}}" heading="{{menuTitle}}" sub="{{menuSub}}" grab="all" on-close="{{closeMenu}}" hint-size="100%,100%">
+<div style="margin: 0 -12px"><dc-import name="AkcjeWpisu" on-edit="{{menuEdit}}" on-repeat="{{menuRepeat}}" on-keep="{{menuKeep}}" on-remove="{{menuRemove}}" hint-size="100%,192px"></dc-import></div>
+</dc-import>
 <sc-if value="{{startCats1}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="Pierwsze uruchomienie" class="czas-scroll" style="position: absolute; inset: 0 0 -4px 0; box-sizing: border-box; padding: 28px 20px 0; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; gap: 20px">
 <div><div style="margin-bottom: 10px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted); text-align: center">Krok 1 z {{startOf}}</div><h1 style="margin: 0 0 8px; font: 600 28px/34px Outfit, sans-serif; text-align: center; text-wrap: balance">Co chcesz mierzyć?</h1><div style="font: 500 15px/23px Manrope, sans-serif; color: var(--muted); text-align: center; text-wrap: pretty">Dotknij kategorii, żeby ją wyłączyć. Godziny ustaw mniej więcej, zmienisz je w Planie.</div></div>
@@ -270,6 +255,7 @@ body{margin:0}
 <div class="chrono-gora" style="flex: none; height: 48px; margin: 0 -8px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><dc-import name="PrzyciskOkragly" kind="clear" icon="left" label="Wróć" on-press="{{backToAccount}}" hint-size="44px,44px"></dc-import><h2 style="margin: 0; text-align: center; font: 600 20px/28px Outfit, sans-serif">Wygląd i kalendarz</h2></div>
 <section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Motyw</h3><div style="padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="WyborPojedynczy" label="Motyw" items="{{themeItems}}" tips="{{themeTips}}" tip="{{themeTip}}" active="{{motyw}}" on-pick="{{pickMotyw}}" hint-size="100%,132px"></dc-import></div></section>
 <dc-import name="PoleListy" label="Pierwszy dzień tygodnia" value="{{weekStart}}" on-pick="{{setWeekStart}}" hint-size="100%,78px"></dc-import>
+<div style="flex: none; padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Przelacznik" label="Kolory kategorii w kalendarzu" sub="Kółka pokazują podział dnia." on="{{ringSplit}}" on-toggle="{{setRingSplit}}" hint-size="100%,58px"></dc-import></div>
 <section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Wschód i zachód słońca</h3><div style="padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Przelacznik" label="Używaj mojej lokalizacji" sub="Zostaje na telefonie." on="{{geo}}" on-toggle="{{setGeo}}" hint-size="100%,58px"></dc-import></div></section>
 <sc-if value="{{geoOff}}" hint-placeholder-val="{{ false }}"><dc-import name="Komunikat" kind="problem" text="Telefon nie udostępnił lokalizacji. Wybierz miasto z listy albo włącz zgodę w ustawieniach telefonu." hint-size="100%,88px"></dc-import></sc-if>
 <sc-if value="{{pickCity}}" hint-placeholder-val="{{ true }}"><dc-import name="PoleListy" label="Miasto" items="{{cities}}" value="{{city}}" on-pick="{{setCity}}" hint-size="100%,78px"></dc-import></sc-if>
@@ -299,7 +285,7 @@ body{margin:0}
 <sc-if value="{{isHelp}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="Pomoc" class="czas-scroll" style="position: absolute; inset: 0 0 -4px 0; box-sizing: border-box; padding: 8px 20px 36px; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; gap: 16px">
 <div class="chrono-gora" style="flex: none; height: 48px; margin: 0 -8px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><dc-import name="PrzyciskOkragly" kind="clear" icon="left" label="Wróć" on-press="{{backToAccount}}" hint-size="44px,44px"></dc-import><h2 style="margin: 0; text-align: center; font: 600 20px/28px Outfit, sans-serif">Pomoc</h2></div>
-<section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Najczęstsze pytania</h3><div style="padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Pytanie" ask="Jak dodać wpis za wczoraj?" answer="Przesuń duży zegar w prawo i dotknij plusa. Możesz też zmienić dzień w samym formularzu." open="{{ true }}" hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Co oznacza cienki pasek w zegarze?" answer="To tarcza doby: północ na dole, południe na górze. Ciemna część to noc, jasna to dzień, a kropka to teraz. Kolorowy łuk na zewnątrz pokazuje sumę godzin, a nie porę." hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Jak zmienić kolejność kategorii?" answer="W Planie, strzałkami przy kategorii. Najważniejsze są w Przeglądzie na górze." hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Co, jeśli wyjdzie więcej niż 24 godziny?" answer="Nic. Kilka rzeczy można robić naraz i każda liczy się w całości, więc zegar jest po prostu pełny." hint-size="100%,52px"></dc-import><sc-if value="{{accounts}}" hint-placeholder-val="{{ true }}"><dc-import name="Pytanie" ask="Czy działa bez internetu?" answer="Tak. Z kontem wpisy zsynchronizują się, gdy wróci połączenie." hint-size="100%,52px"></dc-import></sc-if><sc-if value="{{noAccounts}}" hint-placeholder-val="{{ false }}"><dc-import name="Pytanie" ask="Czy działa bez internetu?" answer="Tak, wszystko jest na Twoim telefonie." hint-size="100%,52px"></dc-import></sc-if></div></section>
+<section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Najczęstsze pytania</h3><div style="padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Pytanie" ask="Jak dodać wpis za wczoraj?" answer="Przesuń duży zegar w prawo i dotknij plusa. Możesz też zmienić dzień w samym formularzu." open="{{ true }}" hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Co oznacza cienki pasek w zegarze?" answer="To tarcza doby: północ na dole, południe na górze. Ciemna część to noc, jasna to dzień, a kropka to teraz. Kolorowy łuk na zewnątrz pokazuje sumę godzin, a nie porę." hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Jak zobaczyć tydzień, miesiąc albo rok?" answer="Dotknij ikony na dole dużego zegara. Konkretny dzień albo okres wybierzesz w kalendarzu, po dotknięciu daty." hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Ile czasu zajęła jedna kategoria?" answer="Przytrzymaj jej łuk na dużym zegarze. Krótkie dotknięcie otwiera podgląd kategorii." hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Jak zmienić kolejność kategorii?" answer="W Planie dotknij kategorii i użyj strzałek przy priorytecie. Najważniejsze są w Przeglądzie na górze." hint-size="100%,52px"></dc-import><dc-import name="Pytanie" ask="Co, jeśli wyjdzie więcej niż 24 godziny?" answer="Nic. Kilka rzeczy można robić naraz i każda liczy się w całości, więc zegar jest po prostu pełny." hint-size="100%,52px"></dc-import><sc-if value="{{accounts}}" hint-placeholder-val="{{ true }}"><dc-import name="Pytanie" ask="Czy działa bez internetu?" answer="Tak. Z kontem wpisy zsynchronizują się, gdy wróci połączenie." hint-size="100%,52px"></dc-import></sc-if><sc-if value="{{noAccounts}}" hint-placeholder-val="{{ false }}"><dc-import name="Pytanie" ask="Czy działa bez internetu?" answer="Tak, wszystko jest na Twoim telefonie." hint-size="100%,52px"></dc-import></sc-if></div></section>
 <div style="flex: none; padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="WierszUstawien" icon="phone" label="Zainstaluj na telefonie" on-press="{{openInstall}}" hint-size="100%,52px"></dc-import><sc-if value="{{accounts}}" hint-placeholder-val="{{ true }}"><dc-import name="WierszUstawien" icon="mail" label="Napisz: [ADRES E-MAIL]" on-press="{{later}}" hint-size="100%,52px"></dc-import></sc-if></div>
 <div style="font: 500 13px/18px Manrope, sans-serif; color: var(--muted); text-align: center">Chrono 0.1</div>
 </div>
@@ -371,14 +357,6 @@ body{margin:0}
 <dc-import name="Przycisk" kind="primary" label="Zapisz hasło" on-press="{{submit}}" hint-size="100%,56px"></dc-import>
 </div>
 </sc-if>
-<sc-if value="{{asking}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 34px">
-<button type="button" aria-label="Zamknij" tabindex="-1" onClick="{{cancelAsk}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button>
-<div style="position: relative">
-<dc-import name="Potwierdzenie" heading="{{askTitle}}" text="{{askText}}" yes="{{askYes}}" on-cancel="{{cancelAsk}}" on-confirm="{{confirmAsk}}" hint-size="100%,176px"></dc-import>
-</div>
-</div>
-</sc-if>
 <sc-if value="{{catOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="{{catTitle}}" class="czas-scroll" style="{{catLook}}position: absolute; inset: 0 0 -4px 0; box-sizing: border-box; padding: 8px 20px 0; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; gap: 18px">
 <div class="chrono-gora" style="flex: none; height: 48px; margin: 0 -8px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><dc-import name="PrzyciskOkragly" kind="clear" icon="left" label="Wróć" on-press="{{closeCatForm}}" hint-size="44px,44px"></dc-import><h2 style="margin: 0; text-align: center; font: 600 20px/28px Outfit, sans-serif">{{catTitle}}</h2></div>
@@ -392,7 +370,12 @@ body{margin:0}
 <div style="position: sticky; bottom: 0; flex: none; margin: 0 -20px; padding: 8px 20px 24px; background: var(--bg)"><dc-import name="Przycisk" label="{{catSave}}" on-press="{{saveCat}}" hint-size="100%,56px"></dc-import></div>
 </div>
 </sc-if>
-<sc-if value="{{catDropOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; padding: 0 20px; display: flex; flex-direction: column; justify-content: center"><button type="button" aria-label="Zamknij" tabindex="-1" onClick="{{cancelDrop}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button><div style="position: relative"><dc-import name="UsunKategorie" label="{{dropName}}" count="{{dropCount}}" others="{{dropOthers}}" on-hide="{{dropHide}}" on-move="{{dropMove}}" on-drop="{{dropAll}}" on-cancel="{{cancelDrop}}" hint-size="100%,420px"></dc-import></div></div></sc-if>
+<dc-import name="BottomSheet" open="{{asking}}" heading="{{askTitle}}" alert="{{ true }}" grab="all" on-close="{{cancelAsk}}" hint-size="100%,100%">
+<dc-import name="Potwierdzenie" text="{{askText}}" yes="{{askDo}}" on-cancel="{{cancelAsk}}" on-confirm="{{confirmAsk}}" hint-size="100%,122px"></dc-import>
+</dc-import>
+<dc-import name="BottomSheet" open="{{catDropOpen}}" heading="{{dropTitle}}" alert="{{ true }}" grab="all" on-close="{{cancelDrop}}" hint-size="100%,100%">
+<dc-import name="UsunKategorie" count="{{dropCount}}" others="{{dropOthers}}" on-hide="{{dropHide}}" on-move="{{dropMove}}" on-drop="{{dropAll}}" hint-size="100%,350px"></dc-import>
+</dc-import>
 <sc-if value="{{toastText}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 6; left: 20px; right: 20px; bottom: 114px; pointer-events: {{toastTouch}}; display: flex; justify-content: center"><dc-import name="Toast" kind="{{toastKind}}" text="{{toastText}}" action="{{toastAction}}" on-press="{{toastPress}}" hint-size="260px,44px"></dc-import></div></sc-if>
 </div>
 </x-dc>
@@ -452,6 +435,9 @@ SHOWN.startkat = { ...MORE, panel: 'start', saved: [], days: {}, hidden: { obow:
 SHOWN.startsen = { panel: 'start', step: 2, days: { 0: [] }, saved: [] };
 SHOWN.stalynowy = { tab: 'stale', auto: true, autoDays: [2, 4, 6], sheet: true, tpl: 'nowy', cat: 'sport', act: 'Bieganie', h: '0', m: '45' };
 SHOWN.stalyedycja = { tab: 'stale', auto: true, autoDays: ALL, sheet: true, tpl: 0, cat: 'sen', act: 'Sen nocny', span: true };
+SHOWN.luk = { luk: 'praca' };
+SHOWN.rutynykat = { sheet: true, mode: 'stale', only: 'sport', cat: 'sport', saved: [{ cat: 'sport', name: 'Bieganie', min: 45 }, { cat: 'sport', name: 'Siłownia', min: 60 }, { cat: 'sport', name: 'Rozciąganie', min: 30 }] };
+SHOWN.kaljeden = { cal: {}, ringSplit: false };
 SHOWN.stalepuste = { tab: 'stale', saved: [] };
 SHOWN.staletoast = { toast: { kind: 'ok', text: 'Dodano. Zapisać jako rutynę?', keep: { cat: 'sport', name: 'Bieganie', min: 45 } } };
 SHOWN.formpusty = { sheet: true, mode: 'stale', saved: [] };
@@ -464,7 +450,22 @@ SHOWN.kalmiesiace = { cal: { view: 'months' } };
 SHOWN.kallata = { cal: { view: 'years' } };
 SHOWN.kalwybrany = { cal: { view: 'days', mo: -10, pick: { scope: 'month', pos: -10 } } };
 SHOWN.kalwybranyrok = { cal: { view: 'months', yr: -1, pick: { scope: 'year', pos: -1 } } };
+SHOWN.kalformularz = { sheet: true, fcal: {} };
 SHOWN.kaltydzien = { cal: {}, wk: -2, wkFirst: 3 };
+SHOWN.planarkusz = { planOpen: 'sport' };
+SHOWN.miesiacwstecz = { mo: -1 };
+SHOWN.rokwstecz = { yr: -1 };
+SHOWN.luktydzien = { luk: 'sen' };
+SHOWN.niedokonczony = { sheet: true, mode: 'inny', cat: 'praca', act: 'Projekt Chrono', h: '1', m: '', note: 'Szkic Historii', noteOpen: true, touched: true, resumed: true };
+SHOWN.usundane = { panel: 'dane', ask: 'dane' };
+SHOWN.histsport = { logPick: ['sport'] };
+SHOWN.histprocent = { logPick: ['sport'], logPct: true };
+SHOWN.histdwie = { logPick: ['sport', 'praca'] };
+SHOWN.histpiec = { logPick: ['sport', 'regen', 'rozwoj', 'sen', 'praca'] };
+SHOWN.histwiele = { logPick: ['sport', 'regen', 'rozwoj'] };
+SHOWN.histszukaj = { logQ: 'spacer' };
+SHOWN.histod = { off: -20 };
+SHOWN.histbrak = { logQ: 'basen' };
 SHOWN.plandni = { planOpen: 'praca' };
 SHOWN.planukryte = { hidden: { obow: true } };
 // Ekrany na później: znajomi wymagają kont.
@@ -485,14 +486,17 @@ Object.assign(SHOWN, {
   kopia: { panel: 'dane', ask: 'kopia' }, zlakopia: { panel: 'dane', badBackup: true },
   zapis: { sheet: true, h: '0', m: '45', saveFail: true }, klawiatura: { sheet: true, h: '', m: '4', keys: true }
 });
-const VIEWS = 3; // widoki danych: trzy na ekranie głównym i trzy w podglądzie kategorii
+// Widoki danych: trzy na ekranie głównym i w podglądzie. W roku podgląd ma pięć: po liście są mapa miesięcy i tarcza roku.
+const VIEWS = 3, YEAR_VIEWS = 5;
+// Ten sam widok po zmianie zakresu. Mapy są tylko w roku, więc poza nim zastępuje je wykres.
+const viewTo = (view, from, to) => from === to || (from !== 'year' && to !== 'year') ? view : to === 'year' ? [0, 3, 4][view] : [0, 1, 1, 1, 2][view];
 const RING = 5; // grubość pierścienia wokół strzałki, taka jak w HeaderAplikacji
 const SLIDE = 300;
 const MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 const SHORT = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
 const MONTH = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
 // Zakresy czasu: klucz pozycji w stanie, nazwa, nagłówek bieżącego i poprzedniego okresu.
-const TAB_NAMES = { day: 'Przegląd', log: 'Dziennik', plan: 'Plan', stale: 'Rutyny', people: 'Znajomi' };
+const TAB_NAMES = { day: 'Przegląd', log: 'Historia', plan: 'Plan', stale: 'Rutyny', people: 'Znajomi' };
 const SCOPES = {
   day: { key: 'off', name: 'Dzień', now: 'Dziś', prev: 'Wczoraj' },
   week: { key: 'wk', name: 'Tydzień', now: 'Ten tydzień', prev: 'Zeszły tydzień' },
@@ -531,7 +535,8 @@ const sample = (off) => {
   const d = dateAt(off), seed = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate(), free = d.getDay() % 6 === 0;
   const pick = (k, lo, hi) => { const x = Math.sin(seed * 12.9898 + k * 78.233) * 43758.5453; return Math.round((lo + (x - Math.floor(x)) * (hi - lo)) / 5) * 5; };
   const rows = [['sen', pick(1, 400, 510)], ['praca', free ? 0 : pick(2, 380, 500)], ['rozwoj', pick(3, 20, 100)], ['sport', pick(4, 0, 100) > 45 ? pick(5, 30, 75) : 0], ['regen', pick(6, 40, free ? 180 : 110)], ['obow', pick(7, 30, free ? 180 : 100)]];
-  return rows.map(([cat, min], i) => ({ id: i + 1, cat, min, name: CATS.find((c) => c.id === cat).ideas[0] })).filter((e) => e.min > 0);
+  const notes = { Skupienie: 'Projekt Chrono, ekrany i kolory.', Kurs: 'TypeScript, kolejne dwa moduły.', Czytanie: 'Ostatnie rozdziały, warto wrócić do notatek.', Bieganie: 'Lekki trening, trasa przez park.', 'Siłownia': 'Nogi i plecy, trochę więcej niż ostatnio.', Spacer: 'Bulwary, mróz i słońce.', Zakupy: 'Na cały tydzień.' };
+  return rows.map(([cat, min], i) => { const ideas = CATS.find((c) => c.id === cat).ideas, x = pick(20 + i, 0, 100), name = i && x > 62 ? ideas[x > 84 ? 2 : 1] : ideas[0]; return { id: i + 1, cat, min, name, ...(notes[name] && pick(30 + i, 0, 100) > 68 ? { note: notes[name] } : {}) }; }).filter((e) => e.min > 0);
 };
 const CITIES = [
   ['Warszawa', 52.23, 21.01], ['Białystok', 53.13, 23.16], ['Bydgoszcz', 53.12, 18.01], ['Gdańsk', 54.35, 18.65], ['Katowice', 50.26, 19.02], ['Kielce', 50.87, 20.63],
@@ -567,14 +572,14 @@ class Component extends DCLogic {
     days: {}, off: 0, wk: 0, mo: 0, yr: 0, target: 0,
     cats: CATS, order: CATS.map((c) => c.id), plan: PLAN, catForm: null, catDrop: null,
     next: 100, editId: null, cat: 'sport', act: 'Bieganie', h: '0', m: '45',
-    note: '', noteOpen: false, from: 0, planDays: WEEK, auto: false, autoDays: ALL, sleepAuto: true, firstDay: false, old: '', loginFail: false, linkOld: false,
-    panel: null, user: null, motyw: null, reminder: false, weekStart: 1, wkFirst: null, person: '', mail: '', pass: '', again: '', bad: {}, loading: false,
+    note: '', noteOpen: false, draft: null, touched: false, dayPicked: false, resumed: false, from: 0, planDays: WEEK, auto: false, autoDays: ALL, sleepAuto: true, firstDay: false, old: '', loginFail: false, linkOld: false,
+    panel: null, user: null, motyw: null, reminder: false, weekStart: 1, ringSplit: true, only: null, luk: null, wkFirst: null, fcal: null, person: '', mail: '', pass: '', again: '', bad: {}, loading: false,
     linked: {}, inbox: 'konto', hidden: {}, weekly: false, hour: '21', wiped: false, ask: null,
     detail: this.props.kategoria || null, city: 'Warszawa', geo: false, geoOff: false, badBackup: false, saveFail: false, updated: false, keys: false,
     mode: 'inny', tpl: null, tplBack: false, asked: {}, step: 1,
     types: { sen: 'od-do' }, span: false, sf: '23:00', st: '07:00',
     saved: this.props.wersja === 1 ? [] : [{ cat: 'sen', name: 'Sen nocny', min: 480, from: 1380, to: 420, auto: true, days: ALL }, { cat: 'praca', name: 'Skupienie', min: 240 }, { cat: 'regen', name: 'Spacer', min: 45 }],
-    error: false, menuId: null, askId: null, toast: null, slide: 0, turn: 0, axis: 'date', view: this.props.widok ?? 0, grid: this.props.siatka ?? 0,
+    error: false, menuId: null, menuAt: null, logQ: '', logPick: [], logPct: false, logN: 7, askId: null, toast: null, slide: 0, turn: 0, axis: 'date', view: this.props.widok ?? 0, grid: this.props.siatka ?? 0,
     ...SHOWN[this.props.stan]
   };
   trackRef = (el) => { if (el) this.track = el; };
@@ -582,11 +587,12 @@ class Component extends DCLogic {
   boxRef = (el) => { this.box = el; };
   componentDidMount() {
     let n = 0; const down = () => { if (this.box && this.props.przewin) this.box.scrollTop = this.props.przewin; if (this.props.przewin && ++n < 12) this.downTimer = setTimeout(down, 150); }; down(); this.clock = setInterval(() => this.forceUpdate(), 60000); }
-  componentWillUnmount() { clearInterval(this.clock); clearTimeout(this.slideTimer); clearTimeout(this.fitTimer); clearTimeout(this.downTimer); clearTimeout(this.toastTimer); }
+  componentWillUnmount() { this.eye?.disconnect(); clearInterval(this.clock); clearTimeout(this.slideTimer); clearTimeout(this.fitTimer); clearTimeout(this.downTimer); clearTimeout(this.toastTimer); }
   componentDidUpdate() {
     if (this.flip) this.playFlip();
     if (this.oldH != null) this.swapData();
-    if (this.oldLog) this.swapLog();
+    const log = this.tab() === 'log' ? [this.state.off, this.state.logQ, this.state.logPick].join('|') : null; if (log !== this.logWas) { if (log && this.logWas) { const box = this.logBox(); if (box) box.scrollTop = 0; } this.logWas = log; }
+    if (this.pills) this.movePills();
     if (this.fade) { this.fade = false; if (!this.calm()) for (const el of this.track?.querySelectorAll('section[aria-hidden="false"] [data-fade]') ?? []) el.animate?.([{ opacity: 0.25 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); }
     if (!this.landed) return;
     this.landed = false;
@@ -599,7 +605,6 @@ class Component extends DCLogic {
     this.toastTimer = setTimeout(() => this.setState({ toast: null }), 3000);
   }
   // Po otwarciu klawiatury pole czasu ma być widoczne nad przyciskiem.
-  sheetRef = (el) => { if (el && this.state.keys) requestAnimationFrame(() => { el.scrollTop = 220; }); };
   // Kolor kategorii od góry ekranu, gaśnie pod nazwą. Po powrocie znika, zachowując ostatnią barwę.
   accent(on) {
     if (on) this.tone = on;
@@ -629,7 +634,7 @@ class Component extends DCLogic {
   hours = { sen: ['23:00', '07:00'] };
   ask(cat, s) { const [sf, st] = this.hours[cat] ?? ['09:00', '10:00']; return { span: s.types[cat] === 'od-do', sf, st }; }
   // Pełny wpis i jego dzień, także gdy dotknięto tylko jednej części.
-  whole(e) { return e.part ? { off: e.home, e: this.rawOf(this.state, e.home).find((x) => x.id === e.src) } : { off: this.state.off, e }; }
+  whole(x) { const { at, ...e } = x; return e.part ? { off: e.home, e: this.rawOf(this.state, e.home).find((x) => x.id === e.src) } : { off: at ?? this.state.off, e }; }
   cat(id) { return this.state.cats.find((c) => c.id === id) ?? { id, name: '', icon: 'star', color: 'grafit' }; }
   // Podpowiedzi: najpierw nazwy używane w ostatnich 30 dniach, potem przykładowe.
   ideas(id) {
@@ -668,7 +673,7 @@ class Component extends DCLogic {
       const days = { ...p.days }, fix = (list) => to ? list.map((e) => e.cat === id ? { ...e, cat: to } : e) : list.filter((e) => e.cat !== id);
       for (let o = 0; o > -365; o--) { const list = this.rawOf(p, o); if (list.some((e) => e.cat === id)) days[o] = fix(list); }
       const order = p.order.filter((x) => x !== id);
-      return { days, savedCat: to ? p.savedCat : null, saved: fix(p.saved), cats: p.cats.filter((c) => c.id !== id), order, cat: p.cat === id ? order[0] : p.cat, detail: p.detail === id ? null : p.detail, catForm: null, catDrop: null, planOpen: null };
+      return { days, savedCat: to ? p.savedCat : null, saved: fix(p.saved), cats: p.cats.filter((c) => c.id !== id), order, cat: p.cat === id ? order[0] : p.cat, detail: p.detail === id ? null : p.detail, catForm: null, catDrop: null, planOpen: null, draft: p.draft?.cat === id ? null : p.draft };
     });
     this.say('Usunięto kategorię: ' + name, 'info');
   }
@@ -718,20 +723,72 @@ class Component extends DCLogic {
     const s = this.state, list = s.order.filter((x) => !s.hidden[x] || x === id), n = list.length;
     return list[(list.indexOf(id) + d + n) % n];
   }
-  // Dziennik i Plan przesuwają dzień, tak jak Przegląd.
+  // Plan przesuwa dzień, tak jak Przegląd.
   // Historia zakładek do strzałki w headerze. Przegląd pamięta też okres i otwartą kategorię.
   trail = [];
   stop() { clearTimeout(this.slideTimer); this.busy = false; this.landed = false; this.drag = null; }
+  // Historia: dni jeden pod drugim, od dzisiaj albo od dnia wybranego w kalendarzu, w dół coraz starsze. Kolejne dni dochodzą przy przewijaniu.
+  // Prototyp zna rok wstecz. Bez szukania liczy tylko to, co widać, a przy szukaniu cały rok.
+  logBox() { return this.more?.closest('.czas-scroll') ?? this.box; }
+  moreRef = (el) => {
+    this.eye?.disconnect(); this.more = el; if (!el || typeof IntersectionObserver === 'undefined') return;
+    this.eye = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { this.setState((s) => ({ logN: s.logN + 7 })); setTimeout(() => { if (this.more) { this.eye.unobserve(this.more); this.eye.observe(this.more); } }, 60); } }, { root: el.closest('.czas-scroll'), rootMargin: '0px 0px 500px 0px' }); this.eye.observe(el);
+  };
+  historyOf(s) {
+    const plain = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l'), q = plain(s.logQ.trim()), pick = s.logPick, find = !!(q || pick.length), last = s.off - 365, days = [], by = {}, time = {}, seen = new Set(); let count = 0, total = 0, first = s.off, off = s.off;
+    for (; off > last && (find || days.length < s.logN); off--) {
+      const all = [...this.entriesOf(s, off)].reverse(), hit = find ? all.filter((e) => (!pick.length || pick.includes(e.cat)) && (!q || plain([e.name, e.note ?? '', this.cat(e.cat).name].join(' ')).includes(q))) : all; if (all.length) first = off; for (const e of all) time[e.cat] = (time[e.cat] ?? 0) + e.min; if (!hit.length) continue; for (const e of hit) by[e.cat] = (by[e.cat] ?? 0) + e.min;
+      for (const e of hit) seen.add((e.home ?? off) + '/' + (e.src ?? e.id)); count += hit.length; const min = hit.reduce((n, e) => n + e.min, 0); total += min; if (days.length < s.logN) days.push({ off, all, hit, min }); else if (!this.logCut) this.logCut = true;
+    }
+    const shown = new Set(days.map((d) => d.off)).size; return { days, count, entries: seen.size, total, find, by, time, first, more: find ? days.length >= s.logN && count > days.reduce((n, d) => n + d.hit.length, 0) : off > last && shown > 0 };
+  }
+  // Karta nad listą: łączny czas wyników na tle planu, a przy szukaniu na tle czasu kategorii, w których szukasz.
+  historyCard(s, h, word) {
+    if (!h.find || !h.count) return null;
+    const ids = Object.keys(h.by).sort((a, b) => h.by[b] - h.by[a]), from = s.logPick.length ? s.logPick : ids.length === 1 ? ids : null, q = s.logQ.trim(), all = Object.values(h.time).reduce((n, x) => n + x, 0);
+    const big = (n) => n >= 6000 ? Math.round(n / 60) + ' h' : fmt(n), plan = q ? 0 : s.logPick.reduce((n, id) => n + this.goalFor(s, id, h.first, s.off - h.first + 1), 0), base = plan || (q && from ? from.reduce((n, id) => n + (h.time[id] ?? 0), 0) : all), pct = Math.round(h.total / base * 100) || '<1', those = from?.length === 1 ? 'tej kategorii' : 'tych kategorii', last = h.days[0].off, day = (off) => off === 0 ? 'dziś' : off === -1 ? 'wczoraj' : dayMonth(dateAt(off));
+    return { parts: ids.map((id) => [id, h.by[id] / Math.max(base, h.total)]), icons: ids.map((id) => this.cat(id).icon), names: ids.map((id) => this.cat(id).name).join(', '), min: h.total, pct: h.total / base * 100, value: fmt(h.total), percent: pct + '%',
+      valueText: 'z ' + big(base) + ' ' + (plan ? 'planu' : q && from ? those : 'całego czasu'), percentText: plan ? 'planu, ' + (h.total === plan ? 'gotowe' : h.total > plan ? big(h.total - plan) + ' ekstra' : 'brakuje ' + big(plan - h.total)) : q && from ? 'czasu ' + those : 'całego czasu',
+      note: h.entries + ' ' + word(h.entries) + ', ' + (s.off < 0 ? 'do ' + dayMonth(dateAt(s.off)) : 'ostatnio ' + day(last)) };
+  }
+  // Wybrane kategorie stają na początku rzędu, a pastylki przesuwają się na nowe miejsca.
+  pickCats(logPick) {
+    const row = this.logBox()?.querySelector('[data-pills]'); this.pills = row ? Object.fromEntries([...row.children].map((x) => [x.dataset.pill, x.getBoundingClientRect().left])) : {};
+    this.setState({ logPick, logN: 7 });
+  }
+  movePills() {
+    const was = this.pills, row = this.logBox()?.querySelector('[data-pills]'); this.pills = null; if (!row) return; row.scrollLeft = 0; if (this.calm()) return;
+    const k = row.getBoundingClientRect().width / row.offsetWidth || 1;
+    for (const x of row.children) { const d = (was[x.dataset.pill] - x.getBoundingClientRect().left) / k; if (d) x.animate?.([{ transform: 'translateX(' + d + 'px)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  }
+  historyVals(s) {
+    if (this.tab() !== 'log') return { history: [], historyOld: [], logCats: [] };
+    const h = this.historyOf(s), word = (n) => n === 1 ? 'wpis' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 'wpisy' : 'wpisów', set = (x) => this.setState({ logN: 7, ...x }), pick = s.logPick, name = pick.length === 1 ? 'w kategorii ' + this.cat(pick[0]).name : pick.length ? 'w wybranych kategoriach' : '';
+    const days = h.days.map(({ off, all, hit, min }) => {
+      const d = dateAt(off), sum = all.reduce((n, e) => n + e.min, 0), cap = Math.max(1440, sum), full = DAYS[d.getDay()] + ', ' + dayMonth(d) + (d.getFullYear() === dateAt(0).getFullYear() || (off > -60 && off < 1) ? '' : ' ' + d.getFullYear()), near = off === 0 ? 'Dziś' : off === -1 ? 'Wczoraj' : null;
+      return { title: near ?? DAYS[d.getDay()], sub: near ? full : full.split(', ')[1], sum: fmt(min), open: () => { this.goTab('day'); this.setState({ off }); },
+        parts: s.cats.map((c) => [c.id, hit.reduce((n, e) => n + (e.cat === c.id ? e.min : 0), 0) / cap]).filter((x) => x[1]),
+        entries: hit.map((e) => ({ cat: e.cat, icon: this.cat(e.cat).icon, name: e.name, sub: [this.extra(e), e.note].filter(Boolean).join(', '), time: fmt(e.min), edit: () => this.edit({ ...e, at: off }), more: () => this.setState({ menuId: e.id, menuAt: off }) })) };
+    });
+    const empty = !h.find && s.off === 0 && h.days[0]?.off !== 0, moved = s.off < 0;
+    const today = { title: 'Dziś', sub: DAYS[dateAt(0).getDay()] + ', ' + dayMonth(dateAt(0)), sum: '0 min', open: () => this.goTab('day'), parts: [], entries: [] };
+    return { history: empty ? [today] : days, historyOld: empty ? days : [], logEmpty: empty, logNone: h.find && !days.length, logNoneText: s.logQ.trim() ? 'Nie ma wpisów „' + s.logQ.trim() + '”' + (name ? ' ' + name : '') : 'Nie ma jeszcze wpisów ' + name, logNoneHint: s.logQ.trim() ? 'Sprawdź pisownię albo wyłącz filtr.' : 'Wyłącz filtr, żeby zobaczyć pozostałe.', clearLog: () => set({ logQ: '', logPick: [] }),
+      logMore: h.more, logEnd: !h.more && days.length > 0, moreRef: this.moreRef, logMoved: moved, logToday: () => set({ off: 0 }),
+      logNote: moved ? 'Od ' + dayMonth(dateAt(s.off)) : '', logCard: this.historyCard(s, h, word), logPct: s.logPct, setPct: (logPct) => this.setState({ logPct }), logAllText: pick.length ? 'Wyczyść' : 'Wszystko', logAllOn: !pick.length, clearCats: () => { if (pick.length) this.pickCats([]); },
+      logText: s.logQ, typeLog: (v) => set({ logQ: v }), logCats: [...pick, ...[...s.order.filter((id) => !s.hidden[id]), ...s.order.filter((id) => s.hidden[id])].filter((id) => !pick.includes(id))].map((id) => ({ id, icon: this.cat(id).icon, name: this.cat(id).name, on: pick.includes(id), short: pick.length > 2, pick: () => this.pickCats(pick.includes(id) ? pick.filter((x) => x !== id) : [...pick, id]) })) };
+  }
   goTab(id) {
     this.stop();
     const s = this.state, tab = this.tab(), from = tab in SCOPES ? 'day' : tab;
-    if (from !== id) this.trail = [...this.trail, { tab: from, view: from === 'day' ? { tab, off: s.off, wk: s.wk, mo: s.mo, yr: s.yr, wkFirst: s.wkFirst, detail: s.detail } : { tab } }].slice(-20);
-    this.setState({ tab: id, slide: 0, turn: 0, off: id === 'plan' ? s.off : Math.min(0, s.off), cal: null, detail: null, zn: null, planOpen: null, ...(id === 'day' ? { off: 0, wk: 0, mo: 0, yr: 0, wkFirst: null } : {}) });
+    if (from !== id) this.trail = [...this.trail, { tab: from, view: from === 'day' ? { tab, off: s.off, wk: s.wk, mo: s.mo, yr: s.yr, wkFirst: s.wkFirst, detail: s.detail } : tab === 'log' ? { tab, off: s.off, logQ: s.logQ, logPick: s.logPick, logN: s.logN, logTop: this.logBox()?.scrollTop ?? 0 } : { tab } }].slice(-20);
+    this.setState({ tab: id, slide: 0, turn: 0, off: id === 'plan' && from !== 'log' ? s.off : id === 'log' || from === 'log' ? 0 : Math.min(0, s.off), cal: null, detail: null, zn: null, planOpen: null, ...(id === 'log' ? { logQ: '', logPick: from === 'day' && s.detail ? [s.detail] : [], logN: 7 } : {}), ...(id === 'day' ? { off: 0, wk: 0, mo: 0, yr: 0, wkFirst: null } : {}) });
   }
   backTab() {
     this.stop();
     const last = this.trail[this.trail.length - 1] ?? { view: { tab: 'day', off: 0, wk: 0, mo: 0, yr: 0 } }; this.trail = this.trail.slice(0, -1);
     this.setState((s) => ({ slide: 0, turn: 0, detail: null, zn: null, planOpen: null, cal: null, off: last.view.tab === 'plan' ? s.off : Math.min(0, s.off), ...last.view }));
+    // Historia wraca w to samo miejsce listy.
+    if (last.view.logTop) requestAnimationFrame(() => requestAnimationFrame(() => { const box = this.logBox(); if (box && this.tab() === 'log') box.scrollTop = last.view.logTop; }));
   }
   // Zegar w Planie: zaplanowane godziny z obecnego szablonu, zmienia się od razu przy plusie i minusie.
   planGauge(g, off) {
@@ -750,7 +807,7 @@ class Component extends DCLogic {
     // Liczby i wypełnienia same dojeżdżają do nowych wartości (glide w komponentach). Przenika tylko wymiana pustego dnia na karty i odwrotnie.
     const t = this.tab(); this.fade = !cat && t in SCOPES && this.panel(t, this.state[key], 0).empty !== this.panel(t, this.state[key] + dir, 0).empty && !this.state.detail;
     const views = this.views(), list = cat && !this.state.view && views?.querySelector('[data-list]'); this.oldH = views?.offsetHeight; this.oldList = list && !this.calm() ? list.cloneNode(true) : null;
-    if (!cat) { const at = this.state[key], from = this.gaugeAt(at); this.lift = this.calm() ? null : { key: this.gaugeAt(at + dir).key, total: from.total, mins: from.mins, cap: from.cap, sun: from.sun, t0: performance.now() }; if (t === 'log') this.oldLog = this.readLog(); }
+    if (!cat) { const at = this.state[key], from = this.gaugeAt(at); this.lift = this.calm() ? null : { key: this.gaugeAt(at + dir).key, total: from.total, mins: from.mins, cap: from.cap, sun: from.sun, t0: performance.now() }; }
     this.setState({ axis, slide: cat ? 0 : dir, turn: cat ? dir : 0 });
     // Przy zmianie kategorii zegar i dane stoją. Po puszczeniu palca wartości przechodzą do następnej, a stara lista wpisów gaśnie nad nową.
     this.place(-dir * this.wide(), true, axis);
@@ -760,38 +817,17 @@ class Component extends DCLogic {
     }, this.calm() ? 0 : SLIDE);
   }
   // Zegar oglądanego dnia albo okresu. lift: od czego ma zacząć liczyć zegar, który wjeżdża.
-  gaugeAt(off) { const t = this.tab(), nav = t === 'log' || t === 'plan', p = this.panel(nav ? 'day' : t, off, 0, this.state.detail || undefined); return t === 'plan' ? this.planGauge(p.gauge, off) : nav ? p.gauge : p.shown; }
+  gaugeAt(off) { const t = this.tab(), nav = t === 'plan', p = this.panel(nav ? 'day' : t, off, 0, this.state.detail || undefined); return nav ? this.planGauge(p.gauge, off) : p.shown; }
   lifted(g) { return this.lift && g.key === this.lift.key ? { ...g, lift: this.lift } : g; }
-  // Dziennik po zmianie dnia: wspólne wpisy przeliczają czas, nowe się pojawiają, a stare gasną. Wysokość grup przechodzi płynnie.
-  readLog() {
-    const box = this.track?.closest('.czas-scroll')?.querySelector('[data-log]'); if (!box || this.calm()) return null;
-    return new Map([...box.querySelectorAll('[data-group]')].map((el) => [el.dataset.group, { top: el.offsetTop, h: el.offsetHeight, copy: el.cloneNode(true), rows: new Map([...el.querySelectorAll('[data-row]')].map((x) => [x.dataset.row, { top: x.offsetTop - (x.offsetParent === el ? 0 : el.offsetTop), copy: x.cloneNode(true) }])) }]));
-  }
-  swapLog() {
-    const old = this.oldLog, box = this.track?.closest('.czas-scroll')?.querySelector('[data-log]'); this.oldLog = null; if (!box) return;
-    const ease = 'cubic-bezier(.22,.8,.3,1)', show = (el) => el?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
-    const leave = (copy, home, top) => { copy.setAttribute('aria-hidden', 'true'); copy.inert = true; for (const a of ['data-group', 'data-row']) copy.removeAttribute(a); copy.style.cssText += ';position:absolute;left:' + (home === box ? 20 : 0) + 'px;right:' + (home === box ? 20 : 0) + 'px;top:' + top + 'px;pointer-events:none'; home.appendChild(copy); const run = copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out', fill: 'forwards' }); run.onfinish = run.oncancel = () => copy.remove(); };
-    const groups = [...box.querySelectorAll('[data-group]')], size = new Map(groups.map((el) => [el, el.offsetHeight]));
-    for (const el of groups) { const was = old.get(el.dataset.group); if (was) el.style.height = was.h + 'px'; }
-    const tops = new Map(groups.map((el) => [el, el.offsetTop]));
-    for (const el of groups) {
-      const was = old.get(el.dataset.group); el.style.height = ''; if (!was) { show(el); continue; }
-      const dy = was.top - tops.get(el); if (dy) el.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 300, easing: ease });
-      if (was.h !== size.get(el)) { const card = el.firstElementChild?.matches('section') ? el.firstElementChild : el.querySelector('section'); for (const x of [el, card]) x?.animate([{ height: was.h + 'px', boxSizing: 'border-box', overflow: x === card ? 'hidden' : 'visible' }, { height: size.get(el) + 'px', boxSizing: 'border-box', overflow: x === card ? 'hidden' : 'visible' }], { duration: 300, easing: ease }); }
-      const rows = [...el.querySelectorAll('[data-row]')], names = rows.map((x) => x.dataset.row);
-      for (const x of rows) if (!was.rows.has(x.dataset.row)) show(x);
-      el.style.position = 'relative'; for (const [name, x] of was.rows) if (!names.includes(name)) leave(x.copy, el, x.top);
-    }
-    const now = groups.map((el) => el.dataset.group); for (const [id, x] of old) if (!now.includes(id)) leave(x.copy, box, x.top);
-    if (!groups.length || !old.size) show(box.querySelector('[data-empty]'));
-  }
   goView(dir) {
     const key = this.viewKey(), to = this.state[key] + dir;
-    if (to < 0 || to >= VIEWS) { this.place(0, true, 'view'); return; }
+    if (to < 0 || to >= this.viewCount()) { this.place(0, true, 'view'); return; }
     this.busy = true; clearTimeout(this.fitTimer); this.setState({ axis: 'view' });
     this.place(-dir * this.wide(), true, 'view');
     this.slideTimer = setTimeout(() => { this.landed = true; this.setState({ [key]: to, axis: 'view' }); }, this.calm() ? 0 : SLIDE);
   }
+  // Przytrzymany łuk na dużym zegarze przejmuje palec, więc dzień się wtedy nie przesuwa, a puszczenie nic nie klika.
+  holdArc = (on) => { if (on) this.drag = null; this.draggedAt = Date.now(); };
   dragStart = (e) => {
     if (this.busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
     // Podgląd ma trzy strefy: data i zegar zmieniają czas, nazwa z opisem kategorię, a dane pod nimi swój widok.
@@ -812,7 +848,7 @@ class Component extends DCLogic {
       if (this.state.axis !== d.axis) this.setState({ axis: d.axis });
       e.currentTarget.setPointerCapture(e.pointerId);
     }
-    const view = this.state[this.viewKey()], stuck = d.axis === 'view' ? (dx > 0 ? view === 0 : view === VIEWS - 1) : dx < 0 && this.atEnd(d.axis);
+    const view = this.state[this.viewKey()], stuck = d.axis === 'view' ? (dx > 0 ? view === 0 : view === this.viewCount() - 1) : dx < 0 && this.atEnd(d.axis);
     d.dx = Math.max(-this.wide(), Math.min(this.wide(), stuck ? dx * 0.2 : dx));
     this.place(d.dx, false, d.axis);
   };
@@ -833,7 +869,7 @@ class Component extends DCLogic {
       const from = this.tab(), pos = s[SCOPES[from].key], [start, len] = range(from, pos, firstOf(s)), at = from === 'day' ? s.off : this.anchor ?? s.off;
       const day = at >= start && at < start + len ? at : pos === 0 ? 0 : Math.min(0, start);
       this.anchor = day;
-      return { tab: scope, wkFirst: null, [SCOPES[scope].key]: posOf(scope, day, s.weekStart) };
+      return { tab: scope, view: viewTo(s.view, from, scope), wkFirst: null, [SCOPES[scope].key]: posOf(scope, day, s.weekStart) };
     });
   }
   // --- Kalendarz ---
@@ -843,97 +879,93 @@ class Component extends DCLogic {
     return { level, view: { day: 'days', week: 'days', month: 'months', year: 'years' }[level], at, mo: posOf('month', at), yr: posOf('year', at), pg: pageOf(posOf('year', at)), pick: null };
   }
   calNow() { return { ...this.calStart(), ...this.state.cal }; }
-  calSet(patch) { if (Date.now() - (this.sheetAt || 0) > 300 && !this.calEnd) this.setState({ cal: { ...this.calNow(), ...patch } }); }
+  calSet(patch) { if (!this.calEnd) this.setState({ cal: { ...this.calNow(), ...patch } }); }
   // Ostatni krok: widok zmienia się od razu, a arkusz zjeżdża chwilę później, żeby było widać zaznaczenie.
   calPick(pos, now) {
-    if (Date.now() - (this.sheetAt || 0) < 300 || this.calEnd) return;
+    if (this.calEnd) return;
     const c = this.calNow(), s = this.state; this.stop(); this.anchor = null; let to;
     if (c.level === 'week') { const first = now ? s.weekStart : dateAt(pos).getDay(); this.anchor = pos; to = { wk: now ? 0 : posOf('week', pos, first), wkFirst: first === s.weekStart ? null : first }; }
-    else to = { [c.level === 'day' ? 'off' : SCOPES[c.level].key]: pos };
+    else to = { logN: 7, [c.level === 'day' ? 'off' : SCOPES[c.level].key]: pos };
     this.calEnd = true; this.setState({ ...to, slide: 0, turn: 0, cal: { ...c, pick: null, done: true } });
-    setTimeout(() => this.calOut(), this.calm() ? 0 : 200);
+    setTimeout(() => { this.calEnd = false; this.setState({ cal: null }); }, this.calm() ? 0 : 200);
   }
-  // Zamknięcie bez ostatniego kroku: wybrany miesiąc albo rok otwiera się w swoim widoku. Dziennik i Plan znają tylko dni, więc zostają bez zmian.
+  // Zamknięcie bez ostatniego kroku: wybrany miesiąc albo rok otwiera się w swoim widoku. Historia i Plan znają tylko dni, więc zostają bez zmian.
   closeCal() {
-    if (this.calEnd || Date.now() - (this.sheetAt || 0) < 300) return;
-    const { pick } = this.calNow(); this.calEnd = true;
-    if (pick && this.tab() in SCOPES) { this.stop(); this.anchor = null; this.setState({ tab: pick.scope, [SCOPES[pick.scope].key]: pick.pos, slide: 0, turn: 0, cal: { ...this.calNow(), done: true } }); }
-    this.calOut();
+    if (this.calEnd) return;
+    const { pick } = this.calNow(); if (pick && this.tab() in SCOPES) { this.stop(); this.anchor = null; }
+    this.setState({ cal: null, ...(pick && this.tab() in SCOPES ? { tab: pick.scope, view: viewTo(this.state.view, this.tab(), pick.scope), [SCOPES[pick.scope].key]: pick.pos, slide: 0, turn: 0 } : {}) });
   }
-  calOut() {
-    const done = () => { this.calEnd = false; this.setState({ cal: null }); }, el = this.sheet; if (!el?.animate || this.calm()) return done();
-    const from = el.style.transform || 'none', ms = 240; this.veil?.animate([{ opacity: this.veil.style.opacity || 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
-    el.animate([{ transform: from }, { transform: 'translateY(100%)' }], { duration: ms, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }); setTimeout(done, ms);
-  }
-  veilRef = (el) => { this.veil = el; if (el && !this.calm()) el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); };
-  sheetRef = (el) => { this.sheet = el; if (el && !this.calm()) el.animate?.([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,.8,.3,1)' }); };
-  // Arkusz można ściągnąć palcem w dół z każdego miejsca. Od 110 px albo przy szybkim ruchu zamyka się, inaczej wraca.
-  sheetDown = (e) => { this.pull = { y: e.clientY, x: e.clientX, t: performance.now(), dy: 0, on: false }; };
-  sheetMove = (e) => {
-    const p = this.pull; if (!p || this.calEnd) return; const z = this.sheet.getBoundingClientRect().height / this.sheet.offsetHeight || 1, dy = (e.clientY - p.y) / z;
-    const dx = (e.clientX - p.x) / z;
-    if (!p.on) { if (Math.max(dy, Math.abs(dx)) < 8) return; p.on = true; p.side = Math.abs(dx) > dy; try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} }
-    // W bok: poprzedni albo następny miesiąc, rok albo dwanaście lat, tak jak strzałki.
-    if (p.side) { p.dx = dx; const b = this.sheet.querySelector('[data-cal]'); b.style.transform = 'translateX(' + dx * 0.6 + 'px)'; b.style.opacity = String(Math.max(0.3, 1 - Math.abs(dx) / 260)); return; }
-    p.dy = Math.max(0, dy); this.sheet.style.transform = 'translateY(' + p.dy + 'px)'; this.veil.style.opacity = String(Math.max(0.2, 1 - p.dy / 500));
-  };
-  sheetUp = () => {
-    const p = this.pull; this.pull = null; if (!p?.on) return;
-    if (p.side) {
-      const b = this.sheet.querySelector('[data-cal]'), from = b.style.transform, c = this.calendar(); b.style.transform = b.style.opacity = ''; this.sheetAt = 0;
-      if (Math.abs(p.dx) > 50 && !(p.dx < 0 && c.end)) p.dx < 0 ? c.next() : c.back(); else if (!this.calm()) b.animate?.([{ transform: from }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
-      this.sheetAt = Date.now(); return;
-    }
-    if (p.dy > 110 || p.dy / (performance.now() - p.t) > 0.6) { this.closeCal(); this.sheetAt = Date.now(); return; }
-    this.sheetAt = Date.now(); const el = this.sheet, from = el.style.transform; el.style.transform = ''; this.veil.style.opacity = '';
-    el.animate?.([{ transform: from }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)' });
-  };
   // Treść kalendarza. Kółko pokazuje, jaka część dnia, miesiąca albo roku jest wpisana. W Planie kółka są puste, a przyszłość jest dostępna.
-  calendar() {
-    const s = this.state, c = this.calNow(), { level, view, at, pick } = c, ahead = this.tab() === 'plan', over = (x) => !ahead && x > 0;
-    if (this.sumOf !== s.days || this.sumWiped !== s.wiped) { this.sumOf = s.days; this.sumWiped = s.wiped; this.sums = {}; }
-    const part = (scope, pos) => scope === 'year' ? this.sums[ahead + ':' + pos] ??= share(scope, pos) : share(scope, pos), share = (scope, pos) => { const [a, n] = range(scope, pos, 1); let m = 0; if (!ahead) for (let i = 0; i < n && a + i <= 0; i++) for (const e of this.entriesOf(s, a + i)) m += e.min; return m / n / 1440; };
-    const todayText = { day: 'Dzisiaj', week: 'Ten tydzień', month: 'Ten miesiąc', year: 'Ten rok' }[level], base = { todayText, today: () => this.calPick(0, true) };
-    const hint = !pick ? '' : ahead || this.tab() === 'log' ? 'Wybierz dzień.' : pick.scope === 'month' ? ((d) => 'Zamknij, żeby zobaczyć cały ' + MONTH[d.getMonth()].toLowerCase() + ' ' + d.getFullYear() + '.')(dateAt(range('month', pick.pos, 1)[0])) : 'Zamknij, żeby zobaczyć cały rok ' + dateAt(range('year', pick.pos, 1)[0]).getFullYear() + '.';
+  // form: kalendarz w formularzu wpisu. Zaczyna od dnia wpisu, kończy na dniu, przyszłość jest niedostępna.
+  calendar(form) {
+    const s = this.state, at0 = s.target ?? 0, c = form ? { level: 'day', view: 'days', at: at0, mo: posOf('month', at0), yr: posOf('year', at0), pg: pageOf(posOf('year', at0)), pick: null, ...s.fcal } : this.calNow();
+    const { level, view, at, pick } = c, ahead = !form && this.tab() === 'plan', dayOnly = form || ahead || this.tab() === 'log', over = (x) => !ahead && x > 0, here = form ? at0 : s.off;
+    const set = form ? (patch) => this.setState({ fcal: { ...c, ...patch } }) : (patch) => this.calSet(patch);
+    const end = form ? (pos) => { this.setState({ target: Math.min(0, pos), dayPicked: true, touched: true, fcal: { ...c, pick: null } }); setTimeout(() => this.setState({ fcal: null }), this.calm() ? 0 : 200); } : (pos, now) => this.calPick(pos, now);
+    // W podglądzie kategorii i w Historii z jedną wybraną kółka pokazują tylko ją: w jej kolorze i względem planu, tak jak jej zegar.
+    const cat = form ? null : this.tab() in SCOPES ? s.detail : this.tab() === 'log' && s.logPick.length === 1 ? s.logPick[0] : null, tone = cat ? 'cat-' + cat : 'done', mark = [cat, ahead].join();
+    if (this.sumOf !== s.days || this.sumCats !== s.cats || this.sumWiped !== s.wiped || this.sumPlan !== s.plan) { this.sumOf = s.days; this.sumCats = s.cats; this.sumWiped = s.wiped; this.sumPlan = s.plan; this.sums = {}; }
+    const sum = (scope, pos) => this.sums[mark + scope + pos] ??= (() => { const [a, n] = range(scope, pos, 1); let m = 0; const by = {}; if (!ahead) for (let i = 0; i < n && a + i <= 0; i++) for (const e of cat ? this.credit(s, a + i) : this.entriesOf(s, a + i)) if (!cat || e.cat === cat) { m += e.min; by[e.cat] = (by[e.cat] ?? 0) + e.min; } return { m, parts: s.cats.filter((x) => by[x.id]).map((x) => ['cat-' + x.id, by[x.id] / Math.max(m, n * 1440)]), part: Math.min(1, m / (cat ? this.goalFor(s, cat, a, n) || s.plan[cat] : n * 1440)) }; })();
+    // Podział na kategorie, chyba że w ustawieniach wybrany jest jeden kolor. W podglądzie kategorii zawsze tylko ona.
+    const many = s.ringSplit && !cat && !ahead, part = (scope, pos) => many ? { part: sum(scope, pos).part, split: true, parts: sum(scope, pos).parts } : { part: sum(scope, pos).part }, said = (scope, pos) => ahead || over(pos) ? '' : ', ' + (cat ? this.cat(cat).name + ' ' : '') + (sum(scope, pos).m ? timeIn(scope, sum(scope, pos).m) : 'bez wpisów');
+    const todayText = { day: 'Dzisiaj', week: 'Ten tydzień', month: 'Ten miesiąc', year: 'Ten rok' }[level], base = { todayText, today: () => end(0, true) };
+    const hint = !pick || (view === 'years' && pick.scope !== 'year') ? { days: 'Wybierz dzień.', months: 'Wybierz miesiąc.', years: 'Wybierz rok.' }[view] : dayOnly ? { days: 'Wybierz dzień.', months: 'Wybierz miesiąc.', years: 'Wybierz rok.' }[view] : pick.scope === 'month' ? ((d) => 'Zamknij, żeby zobaczyć cały ' + MONTH[d.getMonth()].toLowerCase() + ' ' + d.getFullYear() + '.')(dateAt(range('month', pick.pos, 1)[0])) : 'Zamknij, żeby zobaczyć cały rok ' + dateAt(range('year', pick.pos, 1)[0]).getFullYear() + '.';
     const year0 = dateAt(0).getFullYear(), month0 = dateAt(0).getMonth(), seen = (scope) => pick ? pick.scope === scope ? pick.pos : pick.scope === 'month' ? Math.floor((pick.pos + month0) / 12) : null : posOf(scope, at);
     if (view === 'years') {
-      const from = c.pg * 12 - 11, on = seen('year'), turn = (d) => this.calSet({ pg: c.pg + d });
-      return { ...base, hint, key: 'y' + c.pg, level: 0, at: c.pg, title: (year0 + from) + '–' + (year0 + from + 11), backLabel: 'Wcześniejsze lata', nextLabel: 'Późniejsze lata', end: over(from + 12), back: () => turn(-1), next: () => turn(1), tiles: Array.from({ length: 12 }, (_, i) => from + i).map((y) => ({ day: year0 + y, part: part('year', y), bare: ahead, tone: 'done', on: y === on, today: y === 0, off: over(y), label: 'Rok ' + (year0 + y), pick: () => level === 'year' ? this.calPick(y) : this.calSet({ view: 'months', yr: y, pick: { scope: 'year', pos: y } }) })) };
+      const from = c.pg * 12 - 11, on = seen('year'), turn = (d) => set({ pg: c.pg + d });
+      return { ...base, hint, key: 'y' + c.pg, level: 0, at: c.pg, title: (year0 + from) + '–' + (year0 + from + 11), backLabel: 'Wcześniejsze lata', nextLabel: 'Późniejsze lata', end: over(from + 12), back: () => turn(-1), next: () => turn(1), tiles: Array.from({ length: 12 }, (_, i) => from + i).map((y) => ({ day: year0 + y, ...part('year', y), bare: ahead, tone, on: y === on, today: y === 0, off: over(y), at: y, label: 'Rok ' + (year0 + y) + said('year', y), pick: () => level === 'year' ? end(y) : set({ view: 'months', yr: y, pick: { scope: 'year', pos: y } }) })) };
     }
     if (view === 'months') {
-      const go = (d) => this.calSet({ yr: c.yr + d, pick: pick && { scope: 'year', pos: c.yr + d } }), on = seen('month');
-      return { ...base, hint, key: 'm' + c.yr, level: 1, at: c.yr, title: String(year0 + c.yr), up: () => this.calSet({ view: 'years', pg: pageOf(c.yr) }), upText: 'Wybierz rok', backLabel: 'Poprzedni rok', nextLabel: 'Następny rok', end: over(c.yr + 1), back: () => go(-1), next: () => go(1),
-        tiles: SHORT.map((n, i) => { const p = c.yr * 12 + i - month0; return { day: n, part: part('month', p), bare: ahead, tone: 'done', on: p === on, today: p === 0, off: over(p), label: MONTH[i] + ' ' + (year0 + c.yr), pick: () => level === 'month' ? this.calPick(p) : this.calSet({ view: 'days', mo: p, yr: c.yr, pick: { scope: 'month', pos: p } }) }; }) };
+      const go = (d) => set({ yr: c.yr + d, pick: pick && { scope: 'year', pos: c.yr + d } }), on = seen('month');
+      return { ...base, hint, key: 'm' + c.yr, level: 1, at: c.yr, title: String(year0 + c.yr), up: () => set({ view: 'years', pg: pageOf(c.yr) }), upText: 'Wybierz rok', backLabel: 'Poprzedni rok', nextLabel: 'Następny rok', end: over(c.yr + 1), back: () => go(-1), next: () => go(1),
+        tiles: SHORT.map((n, i) => { const p = c.yr * 12 + i - month0; return { day: n, ...part('month', p), bare: ahead, tone, on: p === on, today: p === 0, off: over(p), at: p, label: MONTH[i] + ' ' + (year0 + c.yr) + said('month', p), pick: () => level === 'month' ? end(p) : set({ view: 'days', mo: p, yr: c.yr, pick: { scope: 'month', pos: p } }) }; }) };
     }
-    const [start, len] = range('month', c.mo, 1), first = dateAt(start), go = (d) => this.calSet({ mo: c.mo + d, yr: posOf('year', range('month', c.mo + d, 1)[0]), pick: pick && { scope: 'month', pos: c.mo + d } });
+    const [start, len] = range('month', c.mo, 1), first = dateAt(start), go = (d) => set({ mo: c.mo + d, yr: posOf('year', range('month', c.mo + d, 1)[0]), pick: pick && { scope: 'month', pos: c.mo + d } });
     const [wa] = range('week', s.wk, firstOf(s)), week = level === 'week' && !pick, lead = (first.getDay() - s.weekStart + 7) % 7;
-    return { ...base, hint: hint || (level === 'week' ? 'Tydzień zacznie się od dnia, który wybierzesz.' : ''), key: 'd' + c.mo, level: 2, at: c.mo, title: MONTH[first.getMonth()] + ' ' + first.getFullYear(), first: s.weekStart, end: over(c.mo + 1), up: () => this.calSet({ view: 'months', yr: posOf('year', start) }), back: () => go(-1), next: () => go(1),
+    return { ...base, hint: !pick && level === 'week' ? 'Wybierz pierwszy dzień tygodnia.' : hint, key: 'd' + c.mo, level: 2, at: c.mo, title: MONTH[first.getMonth()] + ' ' + first.getFullYear(), first: s.weekStart, end: over(c.mo + 1), up: () => set({ view: 'months', yr: posOf('year', start) }), back: () => go(-1), next: () => go(1),
       // Zawsze sześć tygodni, z końcówką poprzedniego i początkiem następnego miesiąca.
-      days: Array.from({ length: 42 }, (_, i) => { const off = start - lead + i, d = dateAt(off); return { day: d.getDate(), out: off < start || off >= start + len, part: over(off) ? 0 : part('day', off), bare: ahead, tone: 'done', on: level === 'day' && !pick && off === s.off, band: week && off >= wa && off < wa + 7, today: off === 0, off: over(off), label: DAYS[d.getDay()] + ', ' + dayMonth(d) + (off === 0 ? ', dzisiaj' : ''), pick: () => this.calPick(off) }; }) };
+      days: Array.from({ length: 42 }, (_, i) => { const off = start - lead + i, d = dateAt(off); return { day: d.getDate(), out: off < start || off >= start + len, ...(over(off) ? { part: 0, split: many } : part('day', off)), bare: ahead, tone, on: level === 'day' && !pick && off === here, band: week && off >= wa && off < wa + 7, today: off === 0, off: over(off), label: DAYS[d.getDay()] + ', ' + dayMonth(d) + (off === 0 ? ', dzisiaj' : '') + said('day', off), at: off, pick: () => end(off) }; }) };
   }
-  // Dotknięcie ikony na dużym zegarze: w Przeglądzie następny zakres, w Dzienniku i Planie powrót do dziś.
+  // Co pojawia się pierwszy raz (start aplikacji, dzień po pustym, nowa karta), zapełnia się od zera. Przez 0,9 s, potem wartości przeliczają się zwykle.
+  growing(live, panels) {
+    const t = Date.now(), c = panels[1]; this.born ??= t; this.growAt ??= {};
+    if (live) { const ids = c.blank || (c.detail && this.had == null) ? [] : c.cats.map((x) => x.id); for (const id of ids) if (!this.had?.has(id)) this.growAt[id] = t; this.had = new Set(ids); }
+    const g = (id) => t - (this.growAt[id] ?? 0) < 900, first = t - this.born < 900;
+    return panels.map((p) => ({ ...p, shown: { ...p.shown, grow: first }, cats: p.cats.map((x) => ({ ...x, grow: g(x.id), row: { ...x.row, grow: g(x.id) }, week: { ...x.week, grow: g(x.id) } })) }));
+  }
+  // Dotknięcie ikony na dużym zegarze: w Przeglądzie następny zakres, w Planie powrót do dziś.
   tapOf(scope) {
     const t = this.tab(), ok = (f) => () => { if (!this.busy && Date.now() - (this.draggedAt || 0) > 300) f(); };
     if (t in SCOPES) { const ids = Object.keys(SCOPES), to = ids[(ids.indexOf(scope) + 1) % ids.length]; return { tap: ok(() => this.setScope(to)), tapLabel: 'Pokaż ' + { day: 'dzień', week: 'tydzień', month: 'miesiąc', year: 'rok' }[to] }; }
     return this.state.off ? { tap: ok(() => { this.stop(); this.setState({ off: 0 }); }), tapLabel: 'Wróć do dziś' } : {};
   }
-  // Dzień nowego wpisu: oglądany dzień, a w dłuższym okresie dzisiaj albo ostatni dzień tego okresu.
+  // Dzień nowego wpisu: oglądany dzień, w Historii zawsze dzisiaj, a w dłuższym okresie dzisiaj albo ostatni dzień tego okresu.
   addDay(s) {
-    const tab = this.tab(); if (tab === 'day' || tab === 'log') return s.off;
+    const tab = this.tab(); if (tab === 'day') return s.off;
     if (!(tab in SCOPES)) return 0;
     const [start, len] = range(tab, s[SCOPES[tab].key], firstOf(s)); return Math.min(0, start + len - 1);
   }
-  // Domyślnie rutyny. Bez nich albo z podglądu kategorii od razu pełny formularz.
-  openFor(cat, mode = this.state.saved.length ? 'stale' : 'inny') {
+  // Domyślnie rutyny, a bez nich od razu pełny formularz. W podglądzie kategorii widać tylko jej rutyny, a gdy nie ma żadnej, otwiera się formularz.
+  // Kategoria, którą użytkownik ma przed sobą: otwarty podgląd albo jedyna wybrana w Historii.
+  here(s = this.state) { const one = s.logPick.length === 1 ? s.logPick[0] : null; return this.tab() in SCOPES ? s.detail : this.tab() === 'log' && one && !s.hidden[one] ? one : null; }
+  ownSaved(cat) { const s = this.state; return this.here(s) === cat && s.saved.some((t) => t.cat === cat) ? cat : null; }
+  // Niedokończony wpis zostaje po zamknięciu arkusza i wraca przy następnym otwarciu. Znika po dodaniu, po „Wyczyść" i po otwarciu z podglądu innej kategorii.
+  draftOf(s) { return s.editId === null && s.tpl === null && s.touched ? { cat: s.cat, act: s.act, h: s.h, m: s.m, span: s.span, sf: s.sf, st: s.st, note: s.note, noteOpen: s.noteOpen, target: s.dayPicked ? s.target : null } : s.draft; }
+  keepDraft(s, cat) { const d = s.draft, here = this.here(s); return d && s.cats.some((c) => c.id === d.cat) && !s.hidden[d.cat] && (!here || here === d.cat) ? d : null; }
+  clearDraft() { const cat = this.state.cat; this.setState({ draft: null, touched: false }); this.openFor(cat, 'inny'); }
+  openFor(cat, mode = this.state.saved.length ? 'stale' : 'inny', back = false) {
     if (Date.now() - (this.draggedAt || 0) < 300) return;
-    this.setState((s) => ({ sheet: true, mode, tpl: null, editId: null, ...this.ask(cat, s), cat, act: this.ideas(cat)[0] ?? '', h: '', m: '', note: '', noteOpen: false, error: false, target: this.addDay(s) }));
+    const d = this.keepDraft(this.state, cat);
+    if (d) { this.setState((s) => ({ sheet: true, mode: back ? 'stale' : 'inny', only: this.ownSaved(d.cat), tpl: null, editId: null, error: false, ...d, target: d.target ?? this.addDay(s), dayPicked: d.target !== null, touched: true, resumed: true })); return; }
+    this.setState((s) => ({ sheet: true, mode, only: this.ownSaved(cat), tpl: null, editId: null, ...this.ask(cat, s), cat, act: this.ideas(cat)[0] ?? '', h: '', m: '', note: '', noteOpen: false, error: false, target: this.addDay(s), draft: null, touched: false, dayPicked: false, resumed: false }));
   }
   // Ten sam arkusz służy do rutyn: tpl to 'nowy' albo numer edytowanego.
   openSavedForm(tpl, back = false) {
     const s = this.state, t = tpl === 'nowy' ? null : s.saved[tpl], cat = t?.cat ?? (back ? s.cat : s.order.find((id) => !s.hidden[id])), span = t ? t.from !== undefined : null;
-    this.setState({ sheet: true, tpl, tplBack: back, auto: !!t?.auto, autoDays: t?.days ?? ALL, editId: null, error: false, note: '', noteOpen: false, cat, act: t?.name ?? this.ideas(cat)[0] ?? '', h: t && !span ? String(Math.floor(t.min / 60)) : '', m: t && !span ? String(t.min % 60) : '', ...(t ? { span, ...(span ? { sf: clock5(t.from), st: clock5(t.to) } : {}) } : this.ask(cat, s)) });
+    this.setState({ draft: this.draftOf(s), touched: false, resumed: false, sheet: true, tpl, tplBack: back, auto: !!t?.auto, autoDays: t?.days ?? ALL, editId: null, error: false, note: '', noteOpen: false, cat, act: t?.name ?? this.ideas(cat)[0] ?? '', h: t && !span ? String(Math.floor(t.min / 60)) : '', m: t && !span ? String(t.min % 60) : '', ...(t ? { span, ...(span ? { sf: clock5(t.from), st: clock5(t.to) } : {}) } : this.ask(cat, s)) });
   }
-  closeSheet() { const s = this.state; if (s.tpl !== null && s.tplBack) this.openFor(s.cat, 'stale'); else this.setState({ sheet: false, tpl: null }); }
+  // Z kalendarza w formularzu zamknięcie wraca do formularza, a dzień zostaje.
+  closeSheet() { const s = this.state; if (s.fcal) this.setState({ fcal: null }); else if (s.tpl !== null && s.tplBack) this.openFor(s.cat, 'stale', true); else this.setState({ sheet: false, tpl: null, draft: this.draftOf(s), touched: false }); }
   keepSaved(t) { this.setState((p) => ({ saved: [...p.saved, t], toast: null })); this.say('Zapisano rutynę: ' + t.name); }
   dropSaved(i) { const t = this.state.saved[i]; this.setState((p) => ({ saved: p.saved.filter((_, k) => k !== i), sheet: false, tpl: null })); this.say('Usunięto rutynę: ' + t.name); }
   moveSaved(i, d) { this.setState((p) => { const list = [...p.saved]; if (!list[i + d]) return {}; [list[i], list[i + d]] = [list[i + d], list[i]]; return { saved: list }; }); }
@@ -945,7 +977,7 @@ class Component extends DCLogic {
     if (s.tpl !== null) {
       const t = { cat: e.cat, name: e.name, min, ...(s.span ? { from, to } : {}), ...(s.auto ? { auto: true, days: s.autoDays } : {}) };
       this.setState((p) => ({ saved: s.tpl === 'nowy' ? [...p.saved, t] : p.saved.map((x, k) => k === s.tpl ? t : x) }));
-      if (s.tplBack) this.openFor(s.cat, 'stale'); else this.setState({ sheet: false, tpl: null });
+      if (s.tplBack) this.openFor(s.cat, 'stale', true); else this.setState({ sheet: false, tpl: null });
       this.say('Zapisano rutynę: ' + e.name); return;
     }
     const add = s.editId === null, moved = !add && s.from !== s.target;
@@ -953,7 +985,7 @@ class Component extends DCLogic {
       const list = this.rawOf(p, p.target), days = { ...p.days };
       if (moved) days[s.from] = this.rawOf(p, s.from).filter((x) => x.id !== e.id);
       days[p.target] = add || moved ? [...list, { ...e, id: p.next }] : list.map((x) => x.id === e.id ? e : x);
-      return { days, next: p.next + 1, firstDay: false, sheet: false, saveFail: false };
+      return { days, next: p.next + 1, firstDay: false, sheet: false, saveFail: false, touched: false, draft: add ? null : p.draft };
     });
     // Za trzecim razem jedna propozycja, żeby zapisać to jako rutynę. Potem już nie pyta.
     const same = (x) => x.cat === e.cat && x.name.toLowerCase() === e.name.toLowerCase(), key = e.cat + '/' + e.name.toLowerCase();
@@ -966,7 +998,7 @@ class Component extends DCLogic {
   }
   edit(part) {
     const { off, e } = this.whole(part), span = e.from !== undefined;
-    this.setState((s) => ({ sheet: true, tpl: null, menuId: null, error: false, target: off, from: off, span, ...(span ? { sf: clock5(e.from), st: clock5(e.to) } : {}), note: e.note ?? '', noteOpen: !!e.note, editId: e.id, cat: e.cat, act: e.name, h: String(Math.floor(e.min / 60)), m: String(e.min % 60) }));
+    this.setState((s) => ({ sheet: true, tpl: null, touched: false, resumed: false, menuId: null, error: false, target: off, from: off, span, ...(span ? { sf: clock5(e.from), st: clock5(e.to) } : {}), note: e.note ?? '', noteOpen: !!e.note, editId: e.id, cat: e.cat, act: e.name, h: String(Math.floor(e.min / 60)), m: String(e.min % 60) }));
   }
   repeat(part) {
     const { e } = this.whole(part);
@@ -1048,7 +1080,7 @@ class Component extends DCLogic {
       heading, sub, hidden: side !== 0, tab: side === 0 ? 0 : -1, last: off >= 0,
       empty: day && !list.length, filled: !day || list.length > 0,
       gauge: {
-        key: scope + off, scope, ids: s.cats.map((x) => x.id), mins, cap: Math.max(cap, total), total: whole(total), full: total >= cap, sub: total >= cap ? { day: 'cała doba', week: 'cały tydzień', month: 'cały miesiąc', year: 'cały rok' }[scope] : 'z ' + timeOf(scope, cap), icon: !day ? scope : dark ? 'sen' : 'sun',
+        key: scope + off, scope, ids: s.cats.map((x) => x.id), names: s.cats.map((x) => x.name), icons: s.cats.map((x) => x.icon), hold: this.holdArc, pick: side !== 0 ? null : this.tab() in SCOPES ? (id) => this.openCat(id) : this.tab() === 'plan' ? (id) => { if (Date.now() - (this.draggedAt || 0) > 300) this.setState({ planOpen: id }); } : null, held: side === 0 && s.luk ? s.cats.findIndex((x) => x.id === s.luk) : null, mins, cap: Math.max(cap, total), total: whole(total), full: total >= cap, sub: total >= cap ? { day: 'cała doba', week: 'cały tydzień', month: 'cały miesiąc', year: 'cały rok' }[scope] : 'z ' + timeOf(scope, cap), icon: !day ? scope : dark ? 'sen' : 'sun',
         unit: scope === 'year' ? 'days' : 'time', side: side !== 0, ...(side === 0 ? this.tapOf(scope) : {}),
         sun: day ? [rise, set] : null, now: live ? now : null,
         label: 'Wpisane ' + timeIn(scope, whole(total)) + (total > cap ? '' : ' z ' + timeOf(scope, cap)) + (live ? dark ? ', teraz noc' : ', teraz dzień' : '')
@@ -1064,12 +1096,15 @@ class Component extends DCLogic {
       })
     };
     const one = cat && this.about(cat, { scope, off, side, list: full, whole, len, start, cats: base.cats });
+    // W podglądzie ikona też pokazuje zakres: słońce albo księżyc, tydzień, miesiąc, rok. Kategorię mówi kolor.
+    if (one) one.gauge.icon = base.gauge.icon;
     return { ...base, gridView: s.grid, gridTitle: ['Kategorie', 'Postęp', { day: 'Ostatnie 7 dni', week: 'Dzień po dniu', month: 'Tydzień po tygodniu', year: 'Miesiąc po miesiącu' }[scope]][s.grid], ...this.viewStyles('g', s.grid), detail: one || null, title: one || null, backText: day ? 'Cały dzień' : 'Wszystko', shown: one ? one.gauge : base.gauge, steps: !!one, ringOn: one ? '--track: color-mix(in srgb, var(--cat-' + cat + ') 12%, var(--card)); ' : '', blank: base.empty && !one, grid: base.filled && !one };
   }
   // Otwarty widok jest w układzie, pozostałe czekają po bokach. Tak samo na ekranie głównym (grid) i w podglądzie (view).
-  viewStyles(p, at) { return Object.fromEntries([0, 1, 2].map((k) => [p + k, 'display: flex; flex-direction: column; gap: 12px; width: 100%; top: 0; left: ' + (k - at) * this.wide() + 'px; ' + (k === at ? 'position: relative; visibility: visible' : 'position: absolute; visibility: hidden')])); }
+  viewStyles(p, at, n = VIEWS) { return Object.fromEntries(Array.from({ length: n }, (_, k) => k).map((k) => [p + k, 'display: flex; flex-direction: column; gap: 12px; width: 100%; top: 0; left: ' + (k - at) * this.wide() + 'px; ' + (k === at ? 'position: relative; visibility: visible' : 'position: absolute; visibility: hidden')])); }
   // Podpis pod czasem kategorii. Mówi, co już jest, nigdy że czegoś brakuje albo że jest czegoś za dużo.
   planNote(min, goal, planned, scope) { return !planned ? (min ? 'ekstra' : 'bez planu') : min > goal ? 'ekstra' : min === goal ? 'gotowe' : 'z ' + timeOf(scope, goal); }
+  viewCount() { return this.state.detail && this.tab() === 'year' ? YEAR_VIEWS : VIEWS; }
   viewKey() { return this.state.detail ? 'view' : 'grid'; }
   // Słupki kategorii: dni, tygodnie albo miesiące wybranego okresu, a dla jednego dnia ostatnie 7 dni.
   barsOf(id, scope, start, len, live) {
@@ -1086,6 +1121,12 @@ class Component extends DCLogic {
     }
     return { bars, plan, title, on };
   }
+  // Mapa roku: każdy dzień względem planu z tego dnia, a w dniu bez planu względem zwykłego planu.
+  yearMap(id, start, len) {
+    const s = this.state; if (this.mapDays !== s.days || this.mapPlan !== s.plan || this.mapWiped !== s.wiped || this.mapWeek !== s.planDays) { this.mapDays = s.days; this.mapPlan = s.plan; this.mapWiped = s.wiped; this.mapWeek = s.planDays; this.maps = {}; }
+    const levels = this.maps[id + start] ??= Array.from({ length: len }, (_, i) => { const off = start + i; if (off > 0) return -1; let min = 0; for (const e of this.credit(s, off)) if (e.cat === id) min += e.min; if (!min) return 0; const v = min / (this.goalAt(s, id, off) || s.plan[id]); return v >= 1 ? 3 : v >= 0.5 ? 2 : 1; });
+    return { cat: id, name: this.cat(id).name, year: dateAt(start).getFullYear(), first: s.weekStart, levels };
+  }
   // Wszystko o jednej kategorii w wybranym okresie.
   about(id, { scope, off, side, list, whole, len, start, cats }) {
     const s = this.state, c = this.cat(id), day = scope === 'day', mine = list.filter((e) => e.cat === id);
@@ -1100,15 +1141,16 @@ class Component extends DCLogic {
     const n30 = Math.min(30, oldest + 1), a30 = Math.round(sum(end - n30 + 1, n30) / n30 / 5) * 5, b30 = Math.round(sum(end - 59, 30) / 30 / 5) * 5, d30 = oldest > 58 ? a30 - b30 : null;
     const wkPos = posOf('week', end, s.weekStart), wk = range('week', wkPos, s.weekStart)[0], wkGoal = this.goalFor(s, id, wk, 7), wkName = wkPos === 0 ? 'Ten tydzień' : 'Tydzień od ' + dateAt(wk).getDate() + ' ' + SHORT[dateAt(wk).getMonth()];
     return {
-      id, name: c.name, about: c.about ?? '', edit: () => { if (Date.now() - (this.draggedAt || 0) > 300) this.editCat(id); }, prio: 'priorytet ' + rank, day, rank,
+      id, icon: c.icon, name: c.name, about: c.about ?? '', edit: () => { if (Date.now() - (this.draggedAt || 0) > 300) this.editCat(id); }, prio: 'priorytet ' + rank, day, rank,
       status: !planned ? (min ? 'Czas ekstra' : 'Bez planu na ten ' + { day: 'dzień', week: 'tydzień', month: 'miesiąc', year: 'rok' }[scope]) : diff > 0 ? (live ? 'Jeszcze ' + timeIn(scope, diff) + ' do planu' : min ? Math.min(99, Math.max(1, Math.round(min / goal * 100))) + '% planu' : 'Bez wpisów') : diff === 0 ? 'Gotowe' : 'Gotowe i ' + timeIn(scope, -diff) + ' ekstra',
-      gauge: { key: 'kat' + scope + off, scope, side: side !== 0, ids: s.cats.map((x) => x.id), mins: s.cats.map((x) => x.id === id ? Math.min(min, goal) : 0), cap: goal, total: min, full: goal > 0 && min >= goal, sub: this.planNote(min, goal, planned, scope), unit: scope === 'year' ? 'days' : 'time', press: () => { if (Date.now() - (this.draggedAt || 0) > 300) this.editCat(id); }, pressLabel: 'Edytuj kategorię ' + c.name, tab: side === 0 ? 0 : -1, icon: c.icon, tone: id, sun: null, now: null, label: c.name + ', ' + timeIn(scope, min) + ' z ' + timeOf(scope, goal) },
+      gauge: { key: 'kat' + scope + off, scope, side: side !== 0, ids: s.cats.map((x) => x.id), mins: s.cats.map((x) => x.id === id ? Math.min(min, goal) : 0), cap: goal, total: min, full: goal > 0 && min >= goal, sub: this.planNote(min, goal, planned, scope), unit: scope === 'year' ? 'days' : 'time', press: () => { if (Date.now() - (this.draggedAt || 0) > 300) this.editCat(id); }, pressLabel: 'Edytuj kategorię ' + c.name, tab: side === 0 ? 0 : -1, ...(side === 0 ? this.tapOf(scope) : {}), icon: c.icon, tone: id, sun: null, now: null, label: c.name + ', ' + timeIn(scope, min) + ' z ' + timeOf(scope, goal) },
       dots: ((l) => ({ n: l.length, at: l.indexOf(id) }))(s.order.filter((x) => !s.hidden[x] || x === id)),
       // Trzy widoki tych samych danych: lista, wykres, podsumowanie. Otwarty jest w układzie, pozostałe czekają po bokach.
-      view: s.view, viewTitle: [day ? 'Wpisy' : 'Na co poszło najwięcej', chartTitle, 'Podsumowanie'][s.view], nextView: () => { if (Date.now() - (this.draggedAt || 0) > 300) this.go(s.view === VIEWS - 1 ? 1 - VIEWS : 1, 'view'); },
-      ...this.viewStyles('v', s.view),
+      view: s.view, views: scope === 'year' ? YEAR_VIEWS : VIEWS, viewTitle: [day ? 'Wpisy' : 'Na co poszło najwięcej', ...(scope === 'year' ? ['Dzień po dniu', 'Rok na tarczy'] : []), chartTitle, 'Podsumowanie'][s.view], nextView: () => { const n = this.viewCount(); if (Date.now() - (this.draggedAt || 0) > 300) this.go(s.view === n - 1 ? 1 - n : 1, 'view'); },
+      map: scope === 'year' ? this.yearMap(id, start, len) : null,
+      ...((v) => scope === 'year' ? { v0: v.v0, vm: v.v1, vd: v.v2, v1: v.v3, v2: v.v4 } : v)(this.viewStyles('v', s.view, scope === 'year' ? YEAR_VIEWS : VIEWS)),
       none: !mine.length,
-      entries: day ? mine.map((e) => ({ cat: id, icon: c.icon, name: e.name, catName: [this.extra(e), e.note].filter(Boolean).join(', '), time: fmt(e.min), edit: () => this.edit(e), more: () => this.setState({ menuId: e.id }) })) : [],
+      entries: day ? mine.map((e) => ({ cat: id, icon: c.icon, name: e.name, catName: [this.extra(e), e.note].filter(Boolean).join(', '), time: fmt(e.min), edit: () => this.edit(e), more: () => this.setState({ menuId: e.id, menuAt: null }) })) : [],
       top: !day && top.length ? top.map(([name, m]) => ({ name, time: timeIn(scope, whole(m)), part: Math.round(m / most * 100) })) : null,
       chart: { id: 'wykres', title: c.name, cat: id, plan, planWord, bars, on, unit: scope === 'year' ? 'days' : 'time' },
       mean: { id: 'srednio', label: 'Średnio, ' + n30 + (n30 === 1 ? ' dzień' : ' dni'), value: fmt(a30), delta: d30 === null ? 'dziennie' : d30 ? 'wcześniej ' + fmt(b30) : 'tyle samo co wcześniej', dir: '' },
@@ -1184,16 +1226,18 @@ class Component extends DCLogic {
       const pickDays = (v) => { if (v.length) this.setState((p) => ({ planDays: { ...p.planDays, [id]: v } })); else this.say('Zostaw co najmniej jeden dzień', 'info'); };
       const setPlan = (d) => () => this.setState((p) => ({ plan: { ...p.plan, [id]: Math.max(15, Math.min(1440, p.plan[id] + d)) } }));
       return {
-        id, icon: c.icon, name: c.name, rank: n + 1, edit: () => this.editCat(id), days: daysText(s.planDays[id]), planDays: s.planDays[id], pickDays, first: s.weekStart, plan: fmt(s.plan[id]),
+        id, icon: c.icon, name: c.name, rank: n + 1, edit: () => { this.setState({ planOpen: null }); this.editCat(id); }, days: daysText(s.planDays[id]), planDays: s.planDays[id], pickDays, first: s.weekStart, plan: fmt(s.plan[id]), of: shown.length,
+        // Stały tydzień: jaką część doby zajmuje kategoria w każdym dniu planu.
+        week: ((l) => s.weekStart === 0 ? [l[6], ...l.slice(0, 6)] : l)(D7.map((text, i) => ({ text, part: s.planDays[id].includes(i + 1) ? s.plan[id] / 1440 : 0 }))),
         type: s.types[id] ?? 'czas', setType: (v) => this.setState((p) => ({ types: { ...p.types, [id]: v } })),
-        open: s.planOpen === id, toggle: () => this.setState((p) => ({ planOpen: p.planOpen === id ? null : id })),
+        open: s.planOpen === id, toggle: () => this.setState({ planOpen: id }),
         up: move(n, -1), down: move(n, 1), less: setPlan(-15), more: setPlan(15), top: n === 0, last: n === last,
-        hidden: !!s.hidden[id], flip: () => { if (s.hidden[id] || shown.length > 1) this.setState((p) => ({ planOpen: null, hidden: { ...p.hidden, [id]: !p.hidden[id] } })); else this.say('Zostaw co najmniej jedną kategorię', 'info'); }
+        hidden: !!s.hidden[id], flip: () => { if (s.hidden[id] || shown.length > 1) { this.setState((p) => ({ planOpen: null, hidden: { ...p.hidden, [id]: !p.hidden[id] } })); if (!s.hidden[id]) this.say('Ukryto: ' + c.name); } else this.say('Zostaw co najmniej jedną kategorię', 'info'); }
       };
     };
     const cats = shown.map(row);
-    const list = this.entriesOf(s, s.off + (tab === 'log' ? s.slide : 0)), menu = list.find((e) => e.id === s.menuId), ask = list.find((e) => e.id === s.askId);
-    const navPanels = tab === 'log' || tab === 'plan' ? [-1, 0, 1].map((k) => { const p = this.panel('day', s.off + k, k); return { ...p, gauge: this.lifted(tab === 'plan' ? this.planGauge(p.gauge, s.off + k) : p.gauge) }; }) : [];
+    const list = this.entriesOf(s, s.off), menu = (s.menuAt == null ? list : this.entriesOf(s, s.menuAt).map((e) => ({ ...e, at: s.menuAt }))).find((e) => e.id === s.menuId), ask = list.find((e) => e.id === s.askId);
+    const navPanels = tab === 'plan' ? [-1, 0, 1].map((k) => { const p = this.panel('day', s.off + k, k); return { ...p, gauge: ((x) => ({ ...x, grow: Date.now() - (this.born ??= Date.now()) < 900 }))(this.lifted(tab === 'plan' ? this.planGauge(p.gauge, s.off + k) : p.gauge)) }; }) : [];
     const calData = s.cal && this.calendar();
     const inside = (gauges && s.detail) || (tab === 'people' && s.zn), prevTab = this.trail.length ? this.trail[this.trail.length - 1].tab : gauges ? '' : 'day';
     const editing = s.editId !== null;
@@ -1208,7 +1252,7 @@ class Component extends DCLogic {
       theme: dark ? 'czas-dark' : 'czas-light',
       letter: s.user ? s.user.name[0].toUpperCase() : '', user: s.user, motyw, pickMotyw: (v) => this.setState({ motyw: v }), themeTip: s.themeTip ?? '', themeTips: { Dynamiczny: 'Jasny w dzień, ciemny po zachodzie słońca. Dziś jasny od ' + clock(sunNow[0]) + ' do ' + clock(sunNow[1]) + '. Godziny zmieniają się codziennie i zależą od miejsca ustawionego niżej.' }, themeItems: ['Systemowy', 'Jasny', 'Ciemny', 'Dynamiczny'],
       reminder: s.reminder, setReminder: (v) => this.setState({ reminder: v }),
-      weekStart: String(s.weekStart), setWeekStart: (v) => this.setState({ weekStart: Number(v), wk: 0, wkFirst: null }),
+      weekStart: String(s.weekStart), ringSplit: s.ringSplit, setRingSplit: (v) => this.setState({ ringSplit: v }), setWeekStart: (v) => this.setState({ weekStart: Number(v), wk: 0, wkFirst: null }),
       isAccount: s.panel === 'konto', isProfile: s.panel === 'profil', isSaved: tab === 'stale', isAlerts: s.panel === 'powiadomienia', isLook: s.panel === 'wyglad',
       isData: s.panel === 'dane', isPrivacy: s.panel === 'prywatnosc', isHelp: s.panel === 'pomoc', isInstall: s.panel === 'instalacja',
       isWelcome: s.panel === 'powitanie', isLogin: s.panel === 'logowanie', isRegister: s.panel === 'rejestracja', isInbox: s.panel === 'skrzynka', isReset: s.panel === 'haslo', isNewPass: s.panel === 'nowehaslo',
@@ -1227,7 +1271,7 @@ class Component extends DCLogic {
       formCats: s.hidden[s.cat] ? [...cats, row(s.cat, 0)] : cats,
       saved: s.saved.map((t, i) => ({ cat: t.cat, icon: this.cat(t.cat).icon, name: t.name, catName: this.cat(t.cat).name, pickCat: () => this.setState({ savedCat: i }), time: fmt(t.min) + (t.from === undefined ? '' : ', ' + clock(t.from) + '–' + clock(t.to)), auto: t.auto ? 'Automatycznie, ' + daysText(t.days) : '', first: i === 0, last: i === s.saved.length - 1, up: () => this.moveSaved(i, -1), down: () => this.moveSaved(i, 1), edit: () => this.openSavedForm(i), add: () => { this.insert([t], 0); this.say('Dodano do dzisiaj: ' + t.name); } })), newSaved: () => this.openSavedForm('nowy'), quickNew: () => this.openSavedForm('nowy', true),
       switchable: !editing && s.tpl === null, quick: !editing && s.tpl === null && s.mode === 'stale', manual: editing || s.tpl !== null || s.mode !== 'stale', modeNames: ['Rutyny', 'Inny wpis'], mode: s.mode === 'stale' ? 'Rutyny' : 'Inny wpis', pickMode: (v) => this.setState({ mode: v === 'Rutyny' ? 'stale' : 'inny' }), quickDay: s.target === 0 ? '' : this.dayName(s.target).toLowerCase(),
-      quickItems: s.saved.map((t) => ({ cat: t.cat, icon: this.cat(t.cat).icon, name: t.name, catName: this.cat(t.cat).name, time: fmt(t.min), add: () => { this.insert([t], s.target); this.setState({ sheet: false }); this.say('Dodano: ' + t.name + ', ' + fmt(t.min) + (s.target === 0 ? '' : ' (' + this.dayName(s.target).toLowerCase() + ')')); } })),
+      modeCat: s.only ?? '', quickItems: s.saved.filter((t) => !s.only || t.cat === s.only).map((t) => ({ cat: t.cat, icon: this.cat(t.cat).icon, name: t.name, catName: s.only ? '' : this.cat(t.cat).name, time: fmt(t.min), add: () => { this.insert([t], s.target); this.setState({ sheet: false, draft: this.draftOf(s), touched: false }); this.say('Dodano: ' + t.name + ', ' + fmt(t.min) + (s.target === 0 ? '' : ' (' + this.dayName(s.target).toLowerCase() + ')')); } })),
       looks: s.cats.map((c) => this.look(c.id, c.color)).join(''), newCat: () => this.newCat(),
       ...((f) => !f ? { catOpen: false } : {
         catOpen: true, catOld: !!f.id, catTitle: f.id ? 'Edytuj kategorię' : 'Nowa kategoria', catSave: f.id ? 'Zapisz' : 'Dodaj kategorię', catLook: this.look('nowa', f.color), closeCatForm: () => this.setState({ catForm: null }),
@@ -1238,7 +1282,7 @@ class Component extends DCLogic {
         askDropCat: () => s.cats.length < 2 || (shown.length < 2 && !s.hidden[f.id]) ? this.say('Zostaw co najmniej jedną kategorię', 'info') : this.setState({ catDrop: f.id })
       })(s.catForm),
       ...((id) => !id ? { catDropOpen: false } : {
-        catDropOpen: true, dropName: this.cat(id).name, dropCount: this.countCat(id), dropOthers: s.order.filter((x) => x !== id).map((x) => ({ id: x, name: this.cat(x).name })), cancelDrop: () => this.setState({ catDrop: null }),
+        catDropOpen: true, dropTitle: 'Usunąć kategorię ' + this.cat(id).name + '?', dropCount: this.countCat(id), dropOthers: s.order.filter((x) => x !== id).map((x) => ({ id: x, name: this.cat(x).name })), cancelDrop: () => this.setState({ catDrop: null }),
         dropHide: () => { this.setState((p) => ({ detail: p.detail === id ? null : p.detail, hidden: { ...p.hidden, [id]: true }, catDrop: null, catForm: null, planOpen: null })); this.say('Ukryto: ' + this.cat(id).name); }, dropMove: (to) => this.dropCat(id, to), dropAll: () => this.dropCat(id)
       })(s.catDrop),
       savedCount: String(s.saved.length), hasSaved: s.saved.length > 0, fillSaved: () => { this.insert(s.saved, s.off); this.say('Wstawiono rutyny'); },
@@ -1259,64 +1303,66 @@ class Component extends DCLogic {
       plannedText: 'Razem ' + fmt(planned), plannedNote: planned >= 1440 ? 'Cała doba rozplanowana.' : 'Zostaje ' + fmt(1440 - planned) + ' na resztę dnia.', plannedInk: 'var(--muted)',
       geo: s.geo, geoOff: s.geoOff, pickCity: !s.geo, setGeo: (v) => this.setState({ geo: v, geoOff: false }), city: s.city, cities: CITIES, setCity: (v) => this.setState({ city: v, geoOff: false }), riseAt: clock(sunNow[0]), setAt: clock(sunNow[1]),
       badBackup: s.badBackup, pickBackup: () => this.setState({ ask: 'kopia', badBackup: false }), updated: s.updated, refresh: () => { this.setState({ updated: false }); this.say('Masz najnowszą wersję'); },
-      saveFail: s.saveFail, keys: s.keys, sheetRef: this.sheetRef, sheetMax: s.keys ? '534px' : '824px', digits: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', ''].map((t) => ({ t, bg: t ? 'var(--card)' : 'transparent' })),
+      saveFail: s.saveFail, keys: s.keys, sheetScroll: s.keys ? 220 : 0, sheetMax: s.keys ? '534px' : '', digits: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', ''].map((t) => ({ t, bg: t ? 'var(--card)' : 'transparent' })),
       isLoading: s.loading, four: [1, 2, 3, 4], todayName: today[0], todayDate: today[1],
-      // Górna sekcja Dziennika i Planu to jeden wspólny blok: ma być zawsze taka sama w obu zakładkach.
+      // Górna sekcja Planu jest ułożona jak w Przeglądzie.
       // Zmiana kategorii rutyny. Edycja i nowa kategoria otwierają ten sam formularz co w Planie, a po nim wracamy tutaj.
       ...((t) => !t || s.catForm ? { savedCatOpen: false } : { savedCatOpen: true, savedCatPick: !s.savedEdit, savedCatEdits: !!s.savedEdit, savedCatTitle: s.savedEdit ? 'Edytuj kategorię' : 'Zmień kategorię', savedCatName: s.savedEdit ? 'Wybierz, którą chcesz edytować' : t.name, savedCatId: s.savedEdit ? '' : t.cat, savedCats: s.hidden[t.cat] ? [...cats, row(t.cat, 0)] : cats,
         closeSavedCat: () => this.setState({ savedCat: null, savedEdit: false }), savedCatEdit: () => this.setState({ savedEdit: true }), savedCatBack: () => this.setState({ savedEdit: false }),
         setSavedCat: (id) => { if (s.savedEdit) { this.setState({ savedEdit: false }); this.editCat(id); return; } this.useCat(id); if (id !== t.cat) this.say(t.name + ': teraz ' + this.cat(id).name); }
       })(s.savedCat == null ? null : s.saved[s.savedCat]),
-      calOpen: !!calData, calData, openCal: () => { if (Date.now() - (this.draggedAt || 0) > 300 && !this.busy) this.setState({ cal: this.calStart() }); }, closeCal: () => this.closeCal(), calName: calData ? { days: this.calNow().level === 'week' ? 'Wybierz tydzień' : 'Wybierz dzień', months: 'Wybierz miesiąc', years: 'Wybierz rok' }[this.calNow().view] : '', sheetRef: this.sheetRef, veilRef: this.veilRef, sheetDown: this.sheetDown, sheetMove: this.sheetMove, sheetUp: this.sheetUp,
+      calOpen: !!calData, calData, openCal: () => { if (Date.now() - (this.draggedAt || 0) > 300 && !this.busy) this.setState({ cal: this.calStart() }); }, closeCal: () => this.closeCal(), calName: calData ? { days: this.calNow().level === 'week' ? 'Wybierz tydzień' : 'Wybierz dzień', months: 'Wybierz miesiąc', years: 'Wybierz rok' }[this.calNow().view] : '',
       // Data stoi poza taśmą, więc nie jedzie z nią przy swipe. Po puszczeniu palca od razu pokazuje nowy dzień (slide).
-      dateHead: ((p) => ({ heading: p.heading, sub: p.sub, last: tab !== 'plan' && p.last }))(tab === 'log' || tab === 'plan' ? navPanels[1 + s.slide] : this.panel(scope, pos + s.slide, 0)),
+      dateHead: ((p) => ({ heading: p.heading, sub: p.sub, last: tab !== 'plan' && p.last }))(tab === 'plan' ? navPanels[1 + s.slide] : this.panel(scope, pos + s.slide, 0)),
       nextGrid: () => { if (Date.now() - (this.draggedAt || 0) > 300) this.go(s.grid === VIEWS - 1 ? 1 - VIEWS : 1, 'view'); },
-      dayNav: tab === 'log' || tab === 'plan', navPanels,
+      dayNav: tab === 'plan', navPanels, ...this.historyVals(s),
       weekFirst: s.weekStart, hiddenCats: s.order.filter((id) => s.hidden[id]).map((id) => row(id, 0)), anyHidden: s.order.some((id) => s.hidden[id]),
-      note: s.note, entryMode: s.tpl === null, savedMode: s.tpl !== null, auto: s.auto, setAuto: (v) => this.setState({ auto: v }), autoDays: s.autoDays, pickAutoDays: (v) => v.length ? this.setState({ autoDays: v }) : this.say('Zostaw co najmniej jeden dzień', 'info'), noteOpen: s.noteOpen && s.tpl === null, noteShut: !s.noteOpen && s.tpl === null, openNote: () => this.setState({ noteOpen: true }), typeNote: (v) => this.setState({ note: v }),
-      dayValue: isoOf(dateAt(s.target)), dayMax: isoOf(dateAt(0)),
-      pickDay: (v) => { if (v) { const [y, m, d] = v.split('-').map(Number); this.setState({ target: Math.min(0, offOf(new Date(y, m - 1, d))) }); } },
-      panels: [-1, 0, 1].map((k) => s.detail && s.axis === 'cat' ? this.panel(scope, pos, k, this.near(s.detail, k)) : this.panel(scope, pos + k, k, s.detail || undefined)).map((p, n) => { if (n !== 1) return p; if (s.slide) return { ...this.panel(scope, pos + s.slide, 0, s.detail || undefined), shown: p.shown, ringOn: p.ringOn }; if (!s.detail || !s.turn) return p; const q = this.panel(scope, pos, 0, this.near(s.detail, s.turn)); return { ...p, shown: q.shown, ringOn: q.ringOn, detail: q.detail }; }).map((p) => ({ ...p, shown: this.lifted(p.shown) })),
+      note: s.note, entryMode: s.tpl === null, savedMode: s.tpl !== null, auto: s.auto, setAuto: (v) => this.setState({ auto: v }), autoDays: s.autoDays, pickAutoDays: (v) => v.length ? this.setState({ autoDays: v }) : this.say('Zostaw co najmniej jeden dzień', 'info'), noteOpen: s.noteOpen && s.tpl === null, noteShut: !s.noteOpen && s.tpl === null, openNote: () => this.setState({ noteOpen: true }), typeNote: (v) => this.setState({ note: v, touched: true }),
+      unfinished: !!s.resumed && s.tpl === null && s.editId === null && s.mode !== 'stale', clearDraft: () => this.clearDraft(),
+      dayText: this.dayName(s.target) + (dateAt(s.target).getFullYear() !== dateAt(0).getFullYear() ? ' ' + dateAt(s.target).getFullYear() : ''), formDay: s.fcal ? this.calendar(true) : null, formOn: !s.fcal, formPage: s.fcal ? 'day' : 'form',
+      openDay: () => this.setState({ fcal: {}, keys: false }),
+      panels: this.growing(gauges, [-1, 0, 1].map((k) => s.detail && s.axis === 'cat' ? this.panel(scope, pos, k, this.near(s.detail, k)) : this.panel(scope, pos + k, k, s.detail || undefined)).map((p, n) => { if (n !== 1) return p; if (s.slide) return { ...this.panel(scope, pos + s.slide, 0, s.detail || undefined), shown: p.shown, ringOn: p.ringOn }; if (!s.detail || !s.turn) return p; const q = this.panel(scope, pos, 0, this.near(s.detail, s.turn)); return { ...p, shown: q.shown, ringOn: q.ringOn, detail: q.detail }; }).map((p) => ({ ...p, shown: this.lifted(p.shown) }))),
       dateBack: () => this.go(-1), dateNext: () => this.go(1), dateEnd: pos >= 0,
       dateBackLabel: 'Poprzedni ' + SCOPES[scope].name.toLowerCase(), dateNextLabel: 'Następny ' + SCOPES[scope].name.toLowerCase(),
       shift: 'translateX(' + -this.wide() + 'px)', gaugeShift: this.props.drag ? 'translateX(' + this.props.drag + 'px)' : 'none', trackRef: this.trackRef, boxRef: this.boxRef,
       dragStart: this.dragStart, dragMove: this.dragMove, dragEnd: this.dragEnd,
       scope, setScope: (id) => this.setScope(id),
-      isGauges: gauges && !s.loading, isLog: tab === 'log', isPlan: tab === 'plan',
+      isGauges: gauges && !s.loading, isLog: tab === 'log', isPlan: tab === 'plan', closePlan: () => this.setState({ planOpen: null }),
+      // Arkusz planu. „Jak było" to ostatnie 7 dni względem planu, osobno od tygodnia planu.
+      ...((id) => { if (!id) return { planSheet: false }; const c = this.cat(id), min = (off) => this.credit(s, off).reduce((a, e) => a + (e.cat === id ? e.min : 0), 0), past = Array.from({ length: 7 }, (_, i) => i - 6).map((off) => { const d = dateAt(off), m = min(off); return { m, text: String(d.getDate()), under: off ? D7[(d.getDay() + 6) % 7] : 'dziś', today: !off, part: Math.min(1, m / (this.goalAt(s, id, off) || s.plan[id])) }; }); return { planSheet: true, planName: c.name, planData: { ...row(id, shown.indexOf(id)), past, sum: fmt(past.reduce((a, d) => a + d.m, 0)) } }; })(tab === 'plan' && s.planOpen && !s.hidden[s.planOpen] ? s.planOpen : null),
       peopleSoon: tab === 'people' && !s.friends, peopleList: tab === 'people' && !!s.friends && !s.zn, peopleOne: tab === 'people' && !!friend, peopleShow: tab === 'people' && s.zn === 'pokazuje', peopleInvite: tab === 'people' && s.zn === 'zapros',
       invited: !!s.invited, askYes: () => { this.setState((p) => ({ invited: false, friends: [...p.friends, { name: 'Marta', cats: [] }] })); this.say('Marta jest w znajomych'); }, askNo: () => this.setState({ invited: false }),
       friends: (s.friends ?? []).map((f) => ({ ...f, open: () => this.setState({ zn: f.name }) })), goInvite: () => this.setState({ zn: 'zapros' }), goShow: () => this.setState({ zn: 'pokazuje' }), copyLink: () => this.say('Link skopiowany'),
       friendNote: friend?.cats.length ? 'Ten tydzień. Widzisz tylko to, co ' + friend.name + ' pokazuje.' : (friend?.name ?? '') + ' na razie nic nie pokazuje.', friendCats: (friend?.cats ?? []).map((id, i) => ({ id, name: this.cat(id).name, min: [150, 260, 400][i], goal: [240, 450, 630][i], sub: 'z ' + fmt([240, 450, 630][i]) })), dropFriend: () => { this.setState((p) => ({ zn: null, friends: p.friends.filter((f) => f.name !== p.zn) })); this.say('Usunięto ze znajomych'); },
       showCats: s.order.map((id) => ({ name: this.cat(id).name, sub: s.shares?.[id] ? 'Znajomi widzą sumę tygodnia' : 'Tylko dla Ciebie', on: !!s.shares?.[id], set: (v) => this.setState((p) => ({ shares: { ...p.shares, [id]: v } })) })), showCount: String(Object.values(s.shares ?? {}).filter(Boolean).length) + ' z ' + s.cats.length,
-      photo: s.user?.photo ?? '', barTitle: tab === 'people' && s.zn ? friend?.name ?? { zapros: 'Zaproś', pokazuje: 'Co pokazuję' }[s.zn] : { log: 'Dziennik', plan: 'Plan', stale: 'Rutyny', people: 'Znajomi' }[tab] ?? '',
+      photo: s.user?.photo ?? '', barTitle: tab === 'people' && s.zn ? friend?.name ?? { zapros: 'Zaproś', pokazuje: 'Co pokazuję' }[s.zn] : { log: 'Historia', plan: 'Plan', stale: 'Rutyny', people: 'Znajomi' }[tab] ?? '',
       accent: this.accent(gauges && s.detail && (s.turn ? this.near(s.detail, s.turn) : s.detail)), accentTop: this.accent(gauges && s.detail && (s.turn ? this.near(s.detail, s.turn) : s.detail)).replace('height: 470px', 'height: 12px').replace(/-webkit-mask-image.*?; mask-image.*?; /, ''), mutedOn: gauges && s.detail ? '--muted: var(--muted-on); ' : '',
       barRing: gauges && s.detail ? ((g) => ({ ids: g.ids, mins: g.mins, cap: g.cap }))(this.panel(scope, pos, 0, s.detail).gauge) : null,
       barBack: inside || prevTab ? 'left' : '', barBackText: inside ? (tab === 'people' ? 'Znajomi' : seen?.backText) : TAB_NAMES[prevTab], barGo: () => !inside ? this.backTab() : tab === 'people' ? this.setState({ zn: null }) : this.closeCat(),
       sideGap: this.wide() < 360 ? '8px' : '16px',
       tab: gauges ? 'day' : tab,
       goTab: (id) => this.goTab(id),
-      cats, cat: s.cat, pickCat: (id) => this.setState((p) => ({ cat: id, act: this.ideas(id)[0] ?? '', error: false, ...this.ask(id, p) })),
-      noEntries: !list.length, emptyText: s.firstDay ? 'Dotknij plusa i dodaj pierwszy wpis. Zegary zapełnią się same.' : 'Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.',
+      cats, cat: s.cat, pickCat: (id) => this.setState((p) => ({ cat: id, act: this.ideas(id)[0] ?? '', error: false, touched: true, ...this.ask(id, p) })),
+      emptyText: s.firstDay ? 'Dotknij plusa i dodaj pierwszy wpis. Zegary zapełnią się same.' : 'Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.',
       // Kategoria jest nagłówkiem, wpisy leżą pod nią. Kolejność kategorii jak w Planie.
-      hasEntries: list.length > 0, groups: s.order.map((id) => [id, list.filter((e) => e.cat === id)]).filter((x) => x[1].length).map(([id, own]) => ({ cat: id, icon: this.cat(id).icon, name: this.cat(id).name, sum: own.length > 1 ? fmt(own.reduce((n, e) => n + e.min, 0)) : '', entries: own.map((e) => ({ name: e.name, sub: [this.extra(e), e.note].filter(Boolean).join(', '), time: fmt(e.min), edit: () => this.edit(e), more: () => this.setState({ menuId: e.id }) })) })),
       menuOpen: !!menu, menuTitle: menu?.name, menuSub: menu && this.kind(menu) + ', ' + fmt(menu.min),
       menuEdit: () => this.edit(menu), menuRepeat: () => this.repeat(menu), menuKeep: () => { this.setState((p) => ({ menuId: null, saved: [...p.saved, (({ cat, name, min, from, to }) => ({ cat, name, min, ...(from === undefined ? {} : { from, to }) }))(this.whole(menu).e)] })); this.say('Zapisano jako rutynę: ' + menu.name); }, menuRemove: () => this.remove(menu), closeMenu: () => this.setState({ menuId: null }),
-      asking: !!ask || !!s.ask, askYes: !ask && s.ask === 'kopia' ? 'Zastąp' : 'Usuń', askTitle: ask ? 'Usunąć ten wpis?' : s.ask === 'kopia' ? 'Zastąpić obecne dane?' : s.ask === 'dane' ? 'Usunąć wszystkie wpisy?' : 'Usunąć konto?',
+      asking: !!ask || !!s.ask, askDo: !ask && s.ask === 'kopia' ? 'Zastąp' : 'Usuń', askTitle: ask ? 'Usunąć ten wpis?' : s.ask === 'kopia' ? 'Zastąpić obecne dane?' : s.ask === 'dane' ? 'Usunąć wszystkie wpisy?' : 'Usunąć konto?',
       askText: ask ? ask.name + ', ' + fmt(ask.min) + '. Tej zmiany nie da się cofnąć.' : s.ask === 'kopia' ? 'Kopia z 28 grudnia ma 214 wpisów. Obecne wpisy, plan i ustawienia znikną.' : s.ask === 'dane' ? 'Tej zmiany nie da się cofnąć. Najpierw zapisz kopię, jeśli chcesz do nich wrócić.' : 'Konto i kopia danych na serwerze znikną na zawsze. Wpisy na telefonie zostaną.',
       askEdited: () => { if (typeof s.tpl === 'number') { this.dropSaved(s.tpl); return; } const e = this.rawOf(s, s.from).find((x) => x.id === s.editId); this.remove({ ...e, src: e.id, home: s.from, part: 'cały' }); }, confirmAsk: () => { if (ask) this.remove(ask); else if (s.ask === 'kopia') { this.setState({ ask: null, wiped: false, days: {} }); this.say('Wczytano kopię: 214 wpisów'); } else if (s.ask === 'dane') { this.setState({ wiped: true, days: {}, ask: null }); this.say('Usunięto wszystkie wpisy'); } else this.leave('Konto usunięte'); }, cancelAsk: () => this.setState({ askId: null, ask: null }),
       toastText: s.toast?.text ?? '', toastAction: s.toast?.back ? 'Cofnij' : s.toast?.keep ? 'Zapisz' : '', toastTouch: s.toast?.back || s.toast?.keep ? 'auto' : 'none', toastPress: () => s.toast?.back ? this.restore(s.toast.back) : s.toast?.keep && this.keepSaved(s.toast.keep), toastKind: s.toast?.kind ?? 'ok', error: s.error ? 'Wpisz, ile to trwało.' : '',
       sheetOpen: s.sheet ?? this.props.sheet ?? false, editing: editing || typeof s.tpl === 'number',
-      sheetTitle: s.tpl === 'nowy' ? 'Nowa rutyna' : s.tpl !== null ? 'Rutyna' : editing ? 'Edycja wpisu' : 'Nowy wpis', saveLabel: editing || s.tpl !== null ? 'Zapisz' : 'Dodaj',
-      openNew: () => gauges && s.detail ? this.openFor(s.detail, 'inny') : this.openFor(s.hidden[s.cat] ? shown[0] : s.cat), closeCat: () => this.closeCat(), goPlan: () => { const id = s.detail; this.goTab('plan'); this.setState({ planOpen: id }); }, closeSheet: () => this.closeSheet(),
-      act: s.act, typeAct: (v) => this.setState({ act: v }), ideas: this.ideas(s.cat),
+      sheetTitle: s.fcal ? 'Wybierz dzień' : s.tpl === 'nowy' ? 'Nowa rutyna' : s.tpl !== null ? 'Rutyna' : editing ? 'Edycja wpisu' : 'Nowy wpis', saveLabel: editing || s.tpl !== null ? 'Zapisz' : 'Dodaj',
+      openNew: () => this.here() ? this.openFor(this.here(), this.ownSaved(this.here()) ? 'stale' : 'inny') : this.openFor(s.hidden[s.cat] ? shown[0] : s.cat), closeCat: () => this.closeCat(), goPlan: () => { const id = s.detail; this.goTab('plan'); this.setState({ planOpen: id }); }, closeSheet: () => this.closeSheet(),
+      act: s.act, typeAct: (v) => this.setState({ act: v, touched: true }), ideas: this.ideas(s.cat),
       spanOn: s.span, spanOff: !s.span, dayField: s.span ? 'Dzień zakończenia' : 'Dzień',
       span: ((a, b, d) => ({
         from: s.sf, to: s.st, total: fmt((b - a + 1440) % 1440),
         parts: s.tpl === null && a > b ? [[d - 1, 1440 - a], [d, b]].filter((x) => x[1]).map(([o, m]) => ({ day: DAYS[dateAt(o).getDay()], time: fmt(m) })) : [],
-        onFrom: (v) => this.setState({ sf: v, error: false }), onTo: (v) => this.setState({ st: v, error: false })
+        onFrom: (v) => this.setState({ sf: v, error: false, touched: true }), onTo: (v) => this.setState({ st: v, error: false, touched: true })
       }))(minOf(s.sf), minOf(s.st), s.target),
-      hours: s.h, typeHours: (t) => { const v = digits(t); this.setState({ error: false, h: Number(v) > 24 ? '24' : v }); },
-      minutes: s.m, typeMinutes: (t) => { const v = digits(t); this.setState({ error: false, m: Number(v) > 59 ? '59' : v }); },
+      hours: s.h, typeHours: (t) => { const v = digits(t); this.setState({ error: false, touched: true, h: Number(v) > 24 ? '24' : v }); },
+      minutes: s.m, typeMinutes: (t) => { const v = digits(t); this.setState({ error: false, touched: true, m: Number(v) > 59 ? '59' : v }); },
       save: () => this.save()
     };
   }

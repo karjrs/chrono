@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Stopka kalendarza</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 16px"><div aria-live="polite" style="flex: 1; min-width: 0; font-size: 13px; font-weight: 600; line-height: 18px; color: var(--muted); text-wrap: balance">{{hint}}</div><button type="button" onClick="{{today}}" style="flex: none; height: 44px; box-sizing: border-box; padding: 0 22px; border: 2px solid var(--ink); border-radius: 22px; background: transparent; color: inherit; font: 700 15px Manrope, sans-serif; white-space: nowrap; cursor: pointer">{{todayText}}</button></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.data ?? {}, none = () => {};
+    return { hint: c.hint ?? 'Wybierz dzień.', today: c.today ?? none, todayText: c.todayText ?? 'Dzisiaj' };
+  }
+}
+</script>
+</body>
+</html>

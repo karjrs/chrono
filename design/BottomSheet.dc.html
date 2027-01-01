@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Bottom sheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<sc-if value="{{show}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; z-index: 7; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; color: var(--ink); font-family: Manrope, sans-serif">
+<button ref="{{veilRef}}" type="button" aria-label="{{closeLabel}}" tabindex="-1" onClick="{{close}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button>
+<div ref="{{sheetRef}}" class="czas-scroll" tabindex="-1" role="{{role}}" aria-modal="true" aria-label="{{label}}" onPointerDown="{{allDown}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position: relative; flex: none; max-height: {{max}}; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; border-radius: 32px 32px 0 0; outline: none; background: {{tone}}; touch-action: {{touch}}; user-select: {{select}}">
+<div ref="{{innerRef}}">
+<div onPointerDown="{{headDown}}" style="position: sticky; top: 0; z-index: 2; padding: 0 20px {{gap}}; background: {{tone}}; touch-action: none; user-select: none"><dc-import name="UchwytArkusza" heading="{{title}}" sub="{{sub}}" label="{{closeLabel}}" on-close="{{close}}" hint-size="100%,68px"></dc-import></div>
+<div style="padding: 0 20px {{under}}">{{content}}</div>
+<sc-if value="{{foot}}" hint-placeholder-val="{{ false }}"><div style="position: sticky; bottom: 0; z-index: 2; padding: 12px 20px 14px; border-top: 1px solid var(--track); background: {{tone}}">{{foot}}</div></sc-if>
+</div>
+</div>
+<sc-if value="{{below}}" hint-placeholder-val="{{ false }}"><div style="position: relative; flex: none">{{below}}</div></sc-if>
+</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// Jedyny arkusz od dołu w aplikacji. Treść wkłada się do środka, dolną część w elemencie z data-slot="footer", a to, co ma stać pod arkuszem (klawiatura), z data-slot="under".
+// open: otwarty. heading, sub: tytuł i podpis. label: nazwa dla czytnika, gdy nie ma tytułu. tone: 'bg' pod białe karty i pola, 'card' dla samej treści.
+// grab: 'head' ciągnie się za uchwyt i tytuł (treść się przewija), 'all' za dowolne miejsce (krótka treść). max: największa wysokość. onClose: prośba o zamknięcie.
+const IN = 320, OUT = 240, SIZE = 260, BACK = 220, FAR = 110, FAST = 0.6, START = 8;
+const SOFT = 'cubic-bezier(.22,.8,.3,1)', DROP = 'cubic-bezier(.4,0,1,1)';
+// Dzieli treść po znaczniku data-slot na bezpośrednich dzieciach.
+const slots = (kids) => { const out = { body: [], footer: null, under: null }; for (const k of [kids].flat(9)) { const s = k?.props?.['data-slot'] ?? k?.props?.children?.props?.['data-slot']; if (s) out[s] = k; else out.body.push(k); } return out; };
+const calm = () => typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+class Component extends DCLogic {
+  // Po zamknięciu arkusz jeszcze zjeżdża, więc ostatnia treść zostaje w środku do końca ruchu.
+  renderVals() {
+    const p = this.props, open = p.open ?? true, none = null;
+    if (open) { this.last = p; this.leaving = false; } else if (this.wasOpen) this.leaving = true;
+    const v = this.last ?? p, all = v.grab === 'all', part = slots(v.children), foot = v.hasFooter === false ? null : part.footer;
+    return {
+      role: v.alert ? 'alertdialog' : 'dialog', show: open || !!this.leaving, title: v.heading ?? '', sub: v.sub ?? '', label: v.heading || v.label || 'Okno', closeLabel: 'Zamknij', tone: v.tone === 'card' ? 'var(--card)' : 'var(--bg)', max: v.max || 'calc(100% - 20px)',
+      content: part.body, foot, below: v.hasUnder === false ? null : part.under, gap: v.heading ? '6px' : '0', under: foot ? '14px' : '16px', touch: all ? 'none' : 'pan-y', select: all ? 'none' : 'auto',
+      allDown: all ? this.down : none, headDown: all ? none : this.down, move: this.move, up: this.up, close: this.ask, veilRef: this.veilRef, sheetRef: this.sheetRef, innerRef: this.innerRef
+    };
+  }
+  componentDidMount() { this.page = this.props.page; this.wasOpen = this.props.open ?? true; }
+  componentDidUpdate() {
+    const open = this.props.open ?? true, was = this.wasOpen; this.wasOpen = open;
+    if (was && !open) this.leave();
+    else if (!was && open) { clearTimeout(this.timer); this.back = document.activeElement; this.live = true; this.enter(); document.addEventListener('keydown', this.key); this.aim(); }
+    else if (open) { this.settle(); const fresh = this.turn(); if (this.live) setTimeout(() => { if (this.live && (fresh || !document.activeElement || document.activeElement === document.body)) this.aim(fresh === 'back'); }, 60); }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.key); clearTimeout(this.timer); this.eye?.disconnect(); }
+  // Fokus po otwarciu idzie na wybrany dzień albo na sam arkusz, nigdy na pole, żeby nie wyskakiwała klawiatura telefonu.
+  aim(back) { const el = this.sheet; (el?.querySelector('[data-focus="1"]') ?? (back ? el?.querySelector('[data-return="1"]') : null) ?? el)?.focus({ preventScroll: true }); }
+  // Escape prosi o zamknięcie, Tab krąży w środku.
+  key = (e) => {
+    const el = this.sheet; if (!el || this.leaving) return;
+    if (e.key === 'Escape') { e.preventDefault(); this.ask(); return; }
+    if (e.key !== 'Tab') return; const all = [...el.querySelectorAll('button, input, textarea, select, [tabindex]')].filter((x) => !x.disabled && x.tabIndex >= 0), at = all.indexOf(document.activeElement);
+    if (!all.length) return; if (e.shiftKey ? at <= 0 : at === all.length - 1 || at < 0) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); }
+  };
+  // page: która treść jest w środku. Każda pamięta swoje przewinięcie.
+  turn() { const el = this.sheet, now = this.props.page; if (!el || now === this.page) return false; const known = this.tops && now in this.tops; (this.tops ??= {})[this.page] = this.top ?? 0; this.page = now; this.top = el.scrollTop = this.tops[now] ?? 0; return known ? 'back' : 'new'; }
+  ask = () => { this.props.onClose?.(); };
+  veilRef = (el) => { this.veil = el; };
+  sheetRef = (el) => {
+    this.sheet = el; if (!el) return;
+    // Puszczenie palca po przeciągnięciu nie jest dotknięciem.
+    el.addEventListener('click', (e) => { if (Date.now() - (this.draggedAt || 0) < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
+    el.addEventListener('scroll', () => { if (this.props.page === this.page) this.top = el.scrollTop; }); this.top = 0; this.page = this.props.page; this.tops = {};
+    this.enter(); const top = this.props.scroll; if (top) requestAnimationFrame(() => { el.scrollTop = top; });
+  };
+  // Wysokość idzie za treścią: każda jej zmiana jest płynna, dolna krawędź stoi.
+  innerRef = (el) => {
+    this.eye?.disconnect(); this.eye = null; if (!el || typeof ResizeObserver === 'undefined') return;
+    this.tall = null; this.eye = new ResizeObserver(() => this.resize()); this.eye.observe(el);
+  };
+  resize() {
+    const el = this.sheet; if (!el || this.leaving) return;
+    // W trakcie wjazdu treść dopiero się układa, więc wysokość ustawia się od razu.
+    if (performance.now() - (this.bornAt ?? 0) < IN) { this.tall = el.offsetHeight; return; }
+    const from = this.tall == null ? null : el.offsetHeight === this.tall ? this.tall : this.grow?.playState === 'running' ? el.offsetHeight : this.tall; this.grow?.cancel(); const to = this.tall = el.offsetHeight;
+    if (from != null && from !== to && !calm()) this.grow = el.animate?.([{ height: from + 'px' }, { height: to + 'px' }], { duration: SIZE, easing: SOFT });
+  }
+  enter() {
+    const el = this.sheet; if (!el) return; this.bornAt = performance.now(); el.style.transform = ''; this.veil.style.opacity = ''; for (const a of [...(el.getAnimations?.() ?? []), ...(this.veil.getAnimations?.() ?? [])]) a.cancel(); if (calm()) return;
+    el.animate?.([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: IN, easing: SOFT }); this.veil.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+  }
+  leave() {
+    document.removeEventListener('keydown', this.key); const back = this.back, here = document.activeElement; if (this.live && back?.isConnected && back !== document.body && (!here || here === document.body || this.sheet?.contains(here))) back.focus({ preventScroll: true }); this.back = null; this.live = false;
+    const end = () => { this.leaving = false; this.last = null; this.forceUpdate(); }, el = this.sheet; if (!el?.animate || calm()) return end();
+    el.animate([{ transform: el.style.transform || 'none' }, { transform: 'translateY(100%)' }], { duration: OUT, easing: DROP, fill: 'forwards' }); this.veil.animate([{ opacity: this.veil.style.opacity || 1 }, { opacity: 0 }], { duration: OUT, fill: 'forwards' });
+    this.timer = setTimeout(end, OUT);
+  }
+  // Zamknięcie mogło tylko cofnąć treść (Nowa rutyna wraca do listy). Wtedy arkusz podjeżdża na miejsce.
+  settle() { if (this.pull || !this.sheet?.style.transform) return; this.rise(); }
+  rise() { const el = this.sheet, from = el.style.transform; el.style.transform = ''; this.veil.style.opacity = ''; if (!calm()) el.animate?.([{ transform: from }, { transform: 'none' }], { duration: BACK, easing: SOFT }); }
+  down = (e) => { if (!this.leaving) this.pull = { y: e.clientY, x: e.clientX, t: performance.now(), dy: 0, on: false }; };
+  move = (e) => {
+    const p = this.pull; if (!p) return; const el = this.sheet, z = el.getBoundingClientRect().height / el.offsetHeight || 1, dy = (e.clientY - p.y) / z, dx = Math.abs(e.clientX - p.x) / z;
+    // Ruch w bok albo w górę oddaje treści, np. kalendarz zmienia nim miesiąc.
+    if (!p.on) { if (Math.max(Math.abs(dy), dx) < START) return; if (dx > dy) { this.pull = null; return; } p.on = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} }
+    p.dy = Math.max(0, dy); el.style.transform = 'translateY(' + p.dy + 'px)'; this.veil.style.opacity = String(Math.max(0.2, 1 - p.dy / 500));
+  };
+  up = () => {
+    const p = this.pull; this.pull = null; if (!p?.on) return; this.draggedAt = Date.now();
+    if (p.dy > FAR || p.dy / (performance.now() - p.t) > FAST) { this.ask(); setTimeout(() => { if (!this.leaving && this.wasOpen) this.settle(); }, 0); } else this.rise();
+  };
+}
+</script>
+</body>
+</html>

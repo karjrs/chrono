@@ -29,7 +29,7 @@ body{margin:0}
 .spec th{font-weight:700}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 1325px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 1420px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; max-width: 820px">
 <h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Etap 1: co zbudować</h1>
 <p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Wersja do testów na telefonie.</p>
@@ -41,8 +41,8 @@ body{margin:0}
 <p><strong>Pierwsze uruchomienie</strong> (<code>Start</code>, <code>StartKategorie</code>, <code>StartSen</code>): dwa kroki, pokazują się raz. Krok 1: wybór kategorii i godzin, można dodać własną. Wyłączona kategoria jest ukryta, a nie usunięta. Krok 2: godziny snu, z których powstaje rutyna „Sen nocny&quot; i plan Snu. Przełącznik „Dodawaj sen automatycznie&quot; jest włączony na start. Gdy Sen jest wyłączony, kroku 2 nie ma. „Pomiń&quot; w kroku 1 zostawia wartości domyślne i kończy, „Pomiń ten krok&quot; w kroku 2 zachowuje wybór z kroku 1. Potem pusty dzień (<code>PierwszyDzien</code>) z podpowiedzią „Dotknij plusa i dodaj pierwszy wpis&quot;. Znika po pierwszym wpisie, osobnego samouczka nie ma.</p>
 </li>
 <li>
-<p><strong>Przegląd:</strong> duży zegar, pasek doby, kategorie w kolejności priorytetów. Kategorie mają trzy widoki, z tytułem i kropkami jak w podglądzie (<code>NaglowekWidoku</code>): <strong>Kategorie</strong> to małe zegary (<code>KartaKategorii</code>), <strong>Postęp</strong> to paski do planu (<code>WierszPostepu</code>, <code>PrzegladPostep</code>), a <strong>Ostatnie 7 dni</strong> to wykresy z sumą i podpisami dni (<code>KartaWykresu</code>, <code>PrzegladWykresy</code>). W tych dwóch widokach każda kategoria ma osobny kafelek na całą szerokość, jeden pod drugim, co 10 px. W dłuższym okresie trzeci widok pokazuje dni, tygodnie albo miesiące. Zmienia je swipe po kategoriach albo dotknięcie kropek. Ostatnio wybrany widok zapamiętaj na urządzeniu. Z każdego widoku dotknięcie kategorii otwiera podgląd, a zegar wyrasta z jej ikony albo małego zegara.
-<strong>Podgląd kategorii</strong> (<code>KategoriaDzien</code>, <code>KategoriaWykres</code>, <code>KategoriaLiczby</code>, <code>KategoriaTydzien</code>, <code>KategoriaRok</code>): dotknięty mały zegar rośnie do dużego, a duży zmniejsza się, wlatuje w strzałkę cofania po lewej stronie headera i zostaje wokół niej jako pierścień. Strzałka wraca do wszystkich kategorii. Pod spodem: nazwa, opis, ile zostało do planu i priorytet (<code>NazwaKategorii</code>), dane w trzech widokach i plan. <strong>Widoki danych</strong> (<code>NaglowekWidoku</code>): lista (wpisy dnia albo najczęstsze czynności), wykres i podsumowanie (średnia, tydzień oglądanego dnia). Zmienia je swipe po danych albo dotknięcie trzech kropek obok tytułu. Podgląd otwiera się zawsze na liście, a wybrany widok zostaje przy zmianie dnia i kategorii. Edycję kategorii otwiera wiersz „Edytuj kategorię&quot; na dole, pod planem, a także dotknięcie środka zegara albo nazwy. Przy nazwie nie ma ikony. Działa dla dnia, tygodnia, miesiąca i roku. Swipe na dacie i zegarze zmienia dzień, tydzień, miesiąc albo rok, tak jak w Przeglądzie, a kategoria zostaje. Swipe na nazwie i opisie przechodzi do następnej kategorii w kolejności z Planu (<code>order</code>), w pętli, z pominięciem ukrytych, a okres zostaje. Escape wraca.</p>
+<p><strong>Przegląd:</strong> duży zegar z łukiem doby, kategorie w kolejności priorytetów. Kategorie mają trzy widoki, z tytułem i kropkami jak w podglądzie (<code>NaglowekWidoku</code>): <strong>Kategorie</strong> to małe zegary (<code>KartaKategorii</code>), <strong>Postęp</strong> to paski do planu (<code>WierszPostepu</code>, <code>PrzegladPostep</code>), a <strong>Ostatnie 7 dni</strong> to wykresy z sumą i podpisami dni (<code>KartaWykresu</code>, <code>PrzegladWykresy</code>). W tych dwóch widokach każda kategoria ma osobny kafelek na całą szerokość, jeden pod drugim, co 10 px. W dłuższym okresie trzeci widok pokazuje dni, tygodnie albo miesiące. Zmienia je swipe po kategoriach albo dotknięcie kropek. Ostatnio wybrany widok zapamiętaj na urządzeniu. Z każdego widoku dotknięcie kategorii otwiera podgląd, a zegar wyrasta z jej ikony albo małego zegara.
+<strong>Podgląd kategorii</strong> (<code>KategoriaDzien</code>, <code>KategoriaWykres</code>, <code>KategoriaLiczby</code>, <code>KategoriaTydzien</code>, <code>KategoriaRok</code>): dotknięty mały zegar rośnie do dużego, a duży zmniejsza się, wlatuje w strzałkę cofania po lewej stronie headera i zostaje wokół niej jako pierścień. Strzałka wraca do wszystkich kategorii. Pod spodem: nazwa, opis, ile zostało do planu i priorytet (<code>NazwaKategorii</code>), dane w trzech widokach (w roku w pięciu) i plan. <strong>Widoki danych</strong> (<code>NaglowekWidoku</code>): lista (wpisy dnia albo najczęstsze czynności), wykres i podsumowanie (średnia, tydzień oglądanego dnia). W roku za listą są jeszcze mapa miesięcy i tarcza roku, patrz „Mapa roku&quot;. Zmienia je swipe po danych albo dotknięcie kropek obok tytułu. Podgląd otwiera się zawsze na liście, a wybrany widok zostaje przy zmianie dnia i kategorii. Edycję kategorii otwiera wiersz „Edytuj kategorię&quot; na dole, pod planem, a także dotknięcie środka zegara albo nazwy. Przy samej nazwie nie ma ikony, jest w rzędzie kropek pod nią. Działa dla dnia, tygodnia, miesiąca i roku. Swipe na dacie i zegarze zmienia dzień, tydzień, miesiąc albo rok, tak jak w Przeglądzie, a kategoria zostaje. Swipe na nazwie i opisie przechodzi do następnej kategorii w kolejności z Planu (<code>order</code>), w pętli, z pominięciem ukrytych, a okres zostaje. Escape wraca.</p>
 </li>
 <li>
 <p><strong>Zmiana dnia:</strong> swipe i strzałki przy dacie. Nie da się wejść w przyszłość.</p>
@@ -51,20 +51,20 @@ body{margin:0}
 <p><strong>Zakres z ikony na dużym zegarze:</strong> dzień, tydzień, miesiąc, rok. <strong>Kalendarz z daty nad zegarem</strong> (<code>Kalendarz</code>): konkretny dzień, tydzień, miesiąc albo rok. „Przegląd&quot; w menu wraca do dzisiejszego dnia.</p>
 </li>
 <li>
-<p><strong>Okno dodawania</strong> (<code>DodawanieStale</code>, <code>Dodawanie</code>): na górze przełącznik „Rutyny&quot; i „Inny wpis&quot;. Rutyny to krótka lista, „Inny wpis&quot; to formularz: kategoria, nazwa, podpowiedzi, długość albo godziny od–do (zależnie od typu kategorii), dzień, notatka. Dodawanie i edycja, także przeniesienie wpisu na inny dzień.</p>
+<p><strong>Okno dodawania</strong> (<code>DodawanieStale</code>, <code>Dodawanie</code>): na górze przełącznik „Rutyny&quot; i „Inny wpis&quot;. Rutyny to krótka lista, a w podglądzie kategorii tylko jej rutyny (<code>RutynyKategorii</code>), „Inny wpis&quot; to formularz: kategoria, nazwa, podpowiedzi, długość albo godziny od–do (zależnie od typu kategorii), dzień, notatka. Dodawanie i edycja, także przeniesienie wpisu na inny dzień.</p>
 </li>
 <li>
-<p><strong>Dziennik</strong> (<code>Wpisy</code>, <code>DziennikPusty</code>): na górze data i duży zegar dnia, takie same jak w Przeglądzie, ze strzałkami przy dacie i swipe, dotknięcie daty otwiera <code>Kalendarz</code>, niżej wpisy pogrupowane według kategorii (<code>GrupaWpisow</code>), menu wpisu (edytuj, powtórz dzisiaj, usuń z możliwością cofnięcia).</p>
+<p><strong>Historia</strong> (<code>Wpisy</code>, strona „Historia&quot;): wszystkie wpisy od najnowszego, podzielone na dni, z szukaniem i wyborem jednej albo kilku kategorii. Przy włączonym filtrze u góry stoi karta z sumą. Starsze dni dochodzą przy przewijaniu. Zasady w części „Historia&quot;.</p>
 </li>
 <li>
-<p><strong>Plan</strong> (<code>Plan</code>, <code>PlanDni</code>, <code>PlanUkryte</code>): na górze ta sama nawigacja i ten sam duży zegar co w Dzienniku, tu z zaplanowanymi godzinami, niżej godziny i priorytet każdej kategorii. Dotknięcie nazwy rozwija dni planu (<code>WyborDni</code>), typ kategorii i ukrywanie oraz „Edytuj&quot;, naraz otwarta jest jedna. Ukryte kategorie są na dole, pod nimi przycisk „Dodaj kategorię&quot;.
+<p><strong>Plan</strong> (<code>Plan</code>, <code>PlanDni</code>, <code>PlanUkryte</code>): na górze data i duży zegar jak w Przeglądzie, tu z zaplanowanymi godzinami, niżej kategorie w kolejności priorytetów: godziny i stały tydzień. Dotknięcie kategorii otwiera arkusz z ustawieniami. Zasady w części „Plan: lista i ustawianie&quot;. Ukryte kategorie są na dole, pod nimi przycisk „Dodaj kategorię&quot;.
 <strong>Własne kategorie</strong> (<code>NowaKategoria</code>, <code>UsuwanieKategorii</code>, <code>PlanWlasne</code>, <code>WlasneKategorie</code>, <code>KategoriaWlasna</code>, <code>FormularzWlasne</code>): dodawanie, edycja i usuwanie, szczegóły w Regułach.</p>
 </li>
 <li>
 <p><strong>Rutyny</strong> (<code>StaleWpisy</code>, <code>StalePuste</code>, <code>StalyNowy</code>, <code>StalyEdycja</code>): czwarta zakładka. Lista rutyn, kolejność, dodawanie do dzisiaj i automatyczne dodawanie w wybrane dni.</p>
 </li>
 <li>
-<p><strong>Ustawienia (koło zębate po prawej stronie headera):</strong> Wygląd i kalendarz, Twoje dane (CSV, kopia zapasowa, wczytanie kopii, usunięcie wpisów), Pomoc, Zainstaluj na telefonie.</p>
+<p><strong>Ustawienia (koło zębate po prawej stronie headera):</strong> Wygląd i kalendarz (motyw, pierwszy dzień tygodnia, kolory kategorii w kalendarzu, miejsce), Twoje dane (CSV, kopia zapasowa, wczytanie kopii, usunięcie wpisów), Pomoc, Zainstaluj na telefonie.</p>
 </li>
 <li>
 <p><strong>Stany:</strong> pusty dzień, ładowanie, błąd formularza, dzień ponad 24 h (<code>Ponad24</code>), toasty, nieudany zapis (<code>BladZapisu</code>), zły plik kopii (<code>ZlaKopia</code>), brak zgody na lokalizację (<code>BezLokalizacji</code>), nowa wersja (<code>Aktualizacja</code>).</p>
@@ -78,7 +78,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1325}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1420}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

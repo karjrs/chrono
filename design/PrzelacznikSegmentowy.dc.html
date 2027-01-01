@@ -21,7 +21,7 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
     const items = p.items ?? ['Co najmniej', 'Najwyżej'], active = this.state?.v ?? p.active ?? items[0];
-    return { label: p.label ?? 'Rodzaj celu', items: items.map((text) => ({ text, on: text === active, bg: text === active ? 'var(--sel)' : 'transparent', ink: text === active ? 'var(--selink)' : 'var(--ink)', pick: () => { this.setState({ v: text }); (p.onPick ?? none)(text); } })) };
+    return { label: p.label ?? 'Rodzaj celu', items: items.map((text) => ({ text, on: text === active, bg: text === active ? p.cat ? 'var(--cat-' + p.cat + ')' : 'var(--sel)' : 'transparent', ink: text === active ? p.cat ? 'var(--ink-' + p.cat + ', var(--action-ink))' : 'var(--selink)' : 'var(--ink)', pick: () => { this.setState({ v: text }); (p.onPick ?? none)(text); } })) };
   }
 }
 </script>

@@ -14,15 +14,15 @@
 body{margin:0}
 </style>
 </helmet>
-<div role="dialog" aria-label="{{title}}" style="box-sizing: border-box; padding: 24px 20px 20px; border-radius: 32px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font: 600 24px/30px Outfit, sans-serif; text-align: center">{{title}}</h2><p style="margin: 0 0 6px; font-size: 15px; font-weight: 500; line-height: 23px; text-align: center; color: var(--muted)">{{text}}</p><sc-if value="{{used}}" hint-placeholder-val="{{ true }}"><dc-import name="Przycisk" icon="eyeoff" label="Ukryj, zostaw wpisy" on-press="{{hide}}" hint-size="100%,56px"></dc-import><div style="margin-top: 6px; display: flex; flex-direction: column; gap: 10px"><dc-import name="PoleListy" label="Albo przenieś wpisy do" items="{{others}}" value="{{to}}" on-pick="{{pick}}" hint-size="100%,78px"></dc-import><dc-import name="Przycisk" kind="secondary" label="Przenieś i usuń kategorię" on-press="{{move}}" hint-size="100%,56px"></dc-import></div></sc-if><dc-import name="Przycisk" kind="danger" label="{{dropText}}" on-press="{{drop}}" hint-size="100%,56px"></dc-import><dc-import name="Przycisk" kind="ghost" label="Anuluj" on-press="{{cancel}}" hint-size="100%,56px"></dc-import></div>
+<div style="color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0 0 6px; font-size: 15px; font-weight: 500; line-height: 23px; text-align: center; color: var(--muted); text-wrap: pretty">{{text}}</p><sc-if value="{{used}}" hint-placeholder-val="{{ true }}"><dc-import name="Przycisk" icon="eyeoff" label="Ukryj, zostaw wpisy" on-press="{{hide}}" hint-size="100%,56px"></dc-import><div style="margin-top: 6px; display: flex; flex-direction: column; gap: 10px"><dc-import name="PoleListy" label="Albo przenieś wpisy do" items="{{others}}" value="{{to}}" on-pick="{{pick}}" hint-size="100%,78px"></dc-import><dc-import name="Przycisk" kind="secondary" label="Przenieś i usuń kategorię" on-press="{{move}}" hint-size="100%,56px"></dc-import></div></sc-if><dc-import name="Przycisk" kind="danger" label="{{dropText}}" on-press="{{drop}}" hint-size="100%,56px"></dc-import></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":350}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const name = p.label ?? 'Gitara', count = p.count ?? 14, w = count === 1 ? 'wpis' : count % 10 > 1 && count % 10 < 5 && (count % 100 < 10 || count % 100 > 20) ? 'wpisy' : 'wpisów';
+    const count = p.count ?? 14, w = count === 1 ? 'wpis' : count % 10 > 1 && count % 10 < 5 && (count % 100 < 10 || count % 100 > 20) ? 'wpisy' : 'wpisów';
     const others = p.others ?? [{ id: 'rozwoj', name: 'Rozwój' }, { id: 'regen', name: 'Regeneracja' }], to = this.state?.to ?? others[0]?.id;
-    return { title: 'Usunąć kategorię ' + name + '?', used: count > 0, text: count > 0 ? 'Ma ' + count + ' ' + w + '. Wybierz, co z ' + (count === 1 ? 'nim' : 'nimi') + ' zrobić.' : 'Nie ma żadnych wpisów.', others, to, pick: (v) => this.setState({ to: v }), dropText: count > 0 ? 'Usuń razem z wpisami' : 'Usuń kategorię', hide: p.onHide ?? none, move: () => (p.onMove ?? none)(to), drop: p.onDrop ?? none, cancel: p.onCancel ?? none };
+    return { used: count > 0, text: count > 0 ? 'Ma ' + count + ' ' + w + '. Wybierz, co z ' + (count === 1 ? 'nim' : 'nimi') + ' zrobić.' : 'Nie ma żadnych wpisów.', others, to, pick: (v) => this.setState({ to: v }), dropText: count > 0 ? 'Usuń razem z wpisami' : 'Usuń kategorię', hide: p.onHide ?? none, move: () => (p.onMove ?? none)(to), drop: p.onDrop ?? none };
   }
 }
 </script>

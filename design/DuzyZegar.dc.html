@@ -14,20 +14,21 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="position: relative; margin: 0 calc(50% - 175px); width: 350px; height: 246px; color: var(--ink); font-family: Manrope, sans-serif">
+<div ref="{{holdRef}}" onPointerDown="{{holdStart}}" style="position: relative; margin: 0 calc(50% - 175px); width: 350px; height: 246px; -webkit-touch-callout: none; color: var(--ink); font-family: Manrope, sans-serif">
 <div aria-hidden="true" style="position: absolute; left: {{dialX}}; top: {{dialY}}; width: {{dialW}}; height: {{dialW}}; border-radius: 50%; background: {{dial}}; opacity: {{full}}; transition: opacity var(--move) ease"></div>
 <svg role="img" aria-label="{{label}}" width="350" height="246" viewBox="0 0 350 246" fill="none" style="position: relative; display: block">
 <path d="{{track}}" style="stroke: var(--track)" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s9}}" style="stroke: {{c9}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s8}}" style="stroke: {{c8}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s7}}" style="stroke: {{c7}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s6}}" style="stroke: {{c6}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s5}}" style="stroke: {{c5}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s4}}" style="stroke: {{c4}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s3}}" style="stroke: {{c3}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s2}}" style="stroke: {{c2}}" stroke-width="16" stroke-linecap="round"></path>
-<path d="{{s1}}" style="stroke: {{c1}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s9}}" style="stroke: {{c9}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s8}}" style="stroke: {{c8}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s7}}" style="stroke: {{c7}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s6}}" style="stroke: {{c6}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s5}}" style="stroke: {{c5}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s4}}" style="stroke: {{c4}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s3}}" style="stroke: {{c3}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s2}}" style="stroke: {{c2}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{s1}}" style="stroke: {{c1}}; transition: {{tintHold}}" stroke-width="16" stroke-linecap="round"></path>
 <path d="{{s0}}" style="stroke: {{c0}}; transition: {{tint}}" stroke-width="16" stroke-linecap="round"></path>
+<path d="{{hot}}" style="stroke: {{hotInk}}" stroke-width="16" stroke-linecap="round"></path>
 <g ref="{{skyRef}}" style="opacity: {{skyOn}}"><path d="{{light}}" style="stroke: var(--day)" stroke-width="4" stroke-linecap="round"></path>
 <path d="{{night1}}" style="stroke: var(--night)" stroke-width="4" stroke-linecap="round"></path>
 <path d="{{night2}}" style="stroke: var(--night)" stroke-width="4" stroke-linecap="round"></path></g>
@@ -36,7 +37,7 @@ body{margin:0}
 <div ref="{{badgeRef}}" style="position: absolute; left: 155px; top: 206px; width: 40px; height: 40px; border-radius: 20px; background: {{badge}}; transition: {{tintBg}}; color: {{badgeInk}}; overflow: hidden"><div ref="{{oldRef}}" style="position: absolute; left: 8px; top: 8px; opacity: 0"><dc-import name="Ikona" icon="{{oldIcon}}" size="{{ 24 }}" hint-size="24px,24px"></dc-import></div><div ref="{{iconRef}}" style="position: absolute; left: 8px; top: 8px"><dc-import name="Ikona" icon="{{icon}}" size="{{ 24 }}" hint-size="24px,24px"></dc-import></div></div>
 <div style="position: absolute; left: 75px; top: 82px; width: 200px; text-align: center; color: {{mainInk}}">
 <div ref="{{rowRef}}" style="font: 600 40px/50px Outfit, sans-serif; font-variant-numeric: tabular-nums; display: flex; justify-content: center; align-items: baseline; gap: 6px; white-space: nowrap"><sc-if value="{{hasH}}" hint-placeholder-val="{{ true }}"><span data-part="h">{{h}}<span style="font-size: 19px"> {{uh}}</span></span></sc-if><sc-if value="{{hasM}}" hint-placeholder-val="{{ true }}"><span data-part="m">{{m}}<span style="font-size: 19px"> {{um}}</span></span></sc-if></div>
-<div style="font-size: 15px; font-weight: 600; line-height: 22px; color: {{subInk}}">{{sub}}</div>
+<div ref="{{subRef}}" aria-live="polite" style="font-size: 15px; font-weight: {{subWeight}}; line-height: 22px; color: {{subInk}}">{{sub}}</div>
 </div>
 <sc-if value="{{tap}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{tapLabel}}" onClick="{{tap}}" style="position: absolute; left: 151px; top: 202px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer"></button></sc-if>
 <sc-if value="{{press}}" hint-placeholder-val="{{ false }}"><button type="button" tabindex="{{tab}}" aria-label="{{pressLabel}}" onClick="{{press}}" style="position: absolute; left: 91px; top: 36px; width: 168px; height: 168px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer"></button></sc-if>
@@ -72,6 +73,8 @@ class Component extends DCLogic {
       const e = 1 - (1 - (performance.now() - t0) / 500) ** 2.5; this.g = { id, from, to, t0, moved: true, now: to.map((v, k) => from[k] + (v - from[k]) * e) };
       if (!this.raf) this.raf = requestAnimationFrame(this.step); return this.g.now;
     }
+    // Pierwsze pokazanie: zapełnia się od zera. Długość dnia i nocy jest od razu gotowa.
+    if (!g && this.props.data?.grow && !still) { const zero = to.map((v, k) => k < to.length - 2 ? 0 : v); this.g = { id, from: zero, to, now: zero, moved: true, t0: performance.now() }; this.raf = requestAnimationFrame(this.step); return zero; }
     if (g && this.ranged) g.id = id;
     if (!g || still || g.id !== id || g.to.length !== to.length) { this.g = { id, to, now: to, moved: false }; return to; }
     if (to.some((v, k) => v !== g.to[k])) { const from = g.now; Object.assign(g, { from, to, moved: true, t0: performance.now() }); if (!this.raf) this.raf = requestAnimationFrame(this.step); }
@@ -87,7 +90,7 @@ class Component extends DCLogic {
   // Ikona przechodzi w następną, gdy słońce zachodzi albo wschodzi, gdy zmienia się zakres i gdy zmienia się kategoria. Przy zmianie dnia wjeżdża gotowy zegar, więc nic się nie przekształca.
   // Przy zmianie zakresu łagodnie znika albo pojawia się też łuk doby z kropką. Ostatnia pora zostaje zapamiętana, żeby miało co gasnąć.
   els = {};
-  refs = Object.fromEntries(['sky', 'old', 'icon', 'dot', 'badge'].map((k) => [k, (el) => { this.els[k] = el; }]));
+  refs = Object.fromEntries(['sky', 'old', 'icon', 'dot', 'badge', 'sub'].map((k) => [k, (el) => { this.els[k] = el; }]));
   watch(d) {
     const was = this.was; if (was === d) return;
     // ranged: inny zakres albo dzień wybrany w kalendarzu, bez przesuwania. Zegar stoi w miejscu i przelicza się z tego, co pokazywał. landing: zegar po przesunięciu, już policzony.
@@ -102,6 +105,39 @@ class Component extends DCLogic {
     if (d.sun) this.lastSun = d.sun; if (d.now != null) this.lastNow = d.now;
     this.was = d;
   }
+  // Krótkie dotknięcie łuku otwiera jego kategorię (pick).
+  // Przytrzymany łuk (250 ms): reszta przygasa, a w środku widać czas i nazwę kategorii. Palec można przesuwać po zegarze. Puszczenie wraca do sumy.
+  holdRef = (el) => { this.box?.removeEventListener('touchmove', this.noScroll); this.box?.removeEventListener('contextmenu', this.noMenu); this.box = el; el?.addEventListener('touchmove', this.noScroll, { passive: false }); el?.addEventListener('contextmenu', this.noMenu); };
+  noScroll = (e) => { if (this.held != null && e.cancelable) e.preventDefault(); };
+  noMenu = (e) => { if (this.held != null || this.wait) e.preventDefault(); };
+  // Pozycja palca: część łuku i odległość od środka w jednostkach zegara.
+  spot(e) { const r = this.box.getBoundingClientRect(), z = r.width / 350 || 1, x = (e.clientX - r.left) / z - BIG[0], y = (e.clientY - r.top) / z - BIG[1]; return { f: ((Math.atan2(y, x) * 180 / Math.PI - BIG[3] + 720) % 360) / BIG[4], r: Math.hypot(x, y) }; }
+  // Małe łuki mają większe pole: co najmniej 14 stopni, a wygrywa najbliższy.
+  hit(f) { const min = 7 / BIG[4]; let from = 0, best = null, near = Infinity; (this.parts ?? []).forEach((v, k) => { if (v > 0.0001) { const half = v / 2, far = Math.abs(f - from - half) / Math.max(half, min); if (far < near) { near = far; best = k; } } from += v; }); return near <= 1 ? best : null; }
+// Wartość przelicza się od tego, co widać, do czasu kategorii i z powrotem. Ikona, kolor i nazwa przechodzą razem z nią.
+  hold(k) {
+    if (k === this.held) return; if (this.held == null && k != null) navigator.vibrate?.(10);
+    this.cnt = { from: this.seen ?? 0, t0: performance.now() }; this.oldIcon = this.iconNow; this.swap = this.iconNow; this.held = k; this.forceUpdate(); cancelAnimationFrame(this.hraf); if (!still()) this.hraf = requestAnimationFrame(this.hstep);
+  }
+  hstep = () => { const c = this.cnt; if (!c) return; if (performance.now() - c.t0 >= 500) this.cnt = null; else this.hraf = requestAnimationFrame(this.hstep); this.forceUpdate(); };
+  morph() {
+    const e = this.els, from = this.swap; this.swap = null; if (from == null || still()) return;
+    const go = (el, a, b, ms) => el?.animate?.([a, b], { duration: ms, easing: 'cubic-bezier(.4,0,.2,1)' }), on = { opacity: 1, transform: 'none' }, off = (r) => ({ opacity: 0, transform: 'rotate(' + r + 'deg) scale(.4)' });
+    if (from !== this.iconNow) { go(e.old, on, off(70), 320); go(e.icon, off(-70), on, 320); }
+    go(e.sub, { opacity: 0, transform: 'translateY(6px)' }, on, 260);
+  }
+  // Ruch i puszczenie słuchane są na oknie, bo w trakcie palec może zejść z zegara.
+  listen(on) { const f = on ? 'addEventListener' : 'removeEventListener'; window[f]('pointermove', this.holdMove, true); window[f]('pointerup', this.holdEnd, true); window[f]('pointercancel', this.holdEnd, true); }
+  holdStart = (e) => {
+    const d = this.props.data; if (!d?.names || d.tone || (e.pointerType === 'mouse' && e.button !== 0)) return; const p = this.spot(e), k = Math.abs(p.r - BIG[2]) <= 22 ? this.hit(p.f) : null; if (k == null) return;
+    this.from = [e.clientX, e.clientY]; this.tapped = k; const el = e.currentTarget, id = e.pointerId; this.listen(false); this.listen(true); clearTimeout(this.wait);
+    this.wait = setTimeout(() => { this.wait = null; d.hold?.(true); try { el.setPointerCapture(id); } catch {} this.hold(k); }, 250);
+  };
+  holdMove = (e) => {
+    if (this.wait && Math.hypot(e.clientX - this.from[0], e.clientY - this.from[1]) > 8) { clearTimeout(this.wait); this.wait = null; }
+    if (this.held == null) return; const p = this.spot(e); if (p.r < 50) return; const k = this.hit(p.f); if (k != null) this.hold(k);
+  };
+  holdEnd = (e) => { const tap = this.wait && e?.type === 'pointerup' ? this.tapped : null; this.listen(false); clearTimeout(this.wait); this.wait = null; if (tap != null) { const d = this.props.data, id = (d.ids ?? [])[tap]; if (id) d.pick?.(id); return; } if (this.held == null) return; this.props.data?.hold?.(false); this.hold(null); };
   // Dotknięta ikona lekko się ugina.
   nudge() { if (!still()) this.els.badge?.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(.86)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' }); }
   play() {
@@ -120,7 +156,7 @@ class Component extends DCLogic {
   // Godziny i minuty stoją w miejscu. Gdy przybywa albo ubywa znak, przesuwają się łagodnie zamiast skakać.
   rowRef = (el) => { this.row = el; };
   componentDidUpdate() {
-    this.play();
+    this.play(); this.morph();
     if (!this.row) return;
     const was = this.spots ?? {}, now = {}, same = this.rowId === this.g?.id; this.rowId = this.g?.id;
     for (const el of this.row.children) {
@@ -131,7 +167,7 @@ class Component extends DCLogic {
     this.spots = now;
   }
   componentDidMount() { this.rowId = this.g?.id; if (this.row) this.spots = Object.fromEntries([...this.row.children].map((el) => [el.dataset.part, el.offsetLeft])); }
-  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { clearTimeout(this.wait); cancelAnimationFrame(this.hraf); this.listen(false); this.holdRef(null); if (this.raf) cancelAnimationFrame(this.raf); }
   renderVals() {
     const p = this.props, none = () => {};
     const d = p.data ?? { mins: [450, 340, 70, 45, 50, 60], cap: 1440, total: 1015, sub: 'z 24 h', sun: [466, 933], now: 1066, icon: 'sen' };
@@ -140,13 +176,20 @@ class Component extends DCLogic {
     this.watch(d);
     const ids = d.ids ?? ['sen', 'praca', 'rozwoj', 'sport', 'regen', 'obow'];
     const own = d.tone ? [d.mins.reduce((a, b) => a + b, 0) / d.cap] : d.mins.map((m) => m / d.cap), day = d.sun ?? this.lastSun ?? [0, 0], live = this.glide(d.key ?? d.label, [d.total, ...own, ...day], d.lift && [d.lift.total, ...(d.tone ? [d.lift.mins.reduce((a, b) => a + b, 0) / d.lift.cap] : d.lift.mins.map((m) => m / d.lift.cap)), ...(d.lift.sun ?? day)], d.lift?.t0), total = live[0];
-    const tint = this.g.moved ? 'stroke .42s ease' : 'none', tintBg = this.g.moved ? 'background-color .42s ease' : 'none';
+    this.parts0 = d.names && !d.tone;
+    const tint = this.g.moved ? 'stroke .42s ease' : 'none', tintBg = this.parts0 ? 'background-color .3s ease, color .3s ease' : this.g.moved ? 'background-color .42s ease' : 'none';
     let sum = 0;
     const s = live.slice(1, -2).map((m) => { const from = sum; sum += m; return m > 0.0001 ? arc(BIG, sum, from) : NONE; });
+    // Przygaszone łuki mają zwykły, kryjący kolor. Przezroczystość dawałaby ciemniejsze plamy tam, gdzie zaokrąglone końce się nakładają.
+    this.parts = d.names && !d.tone ? own : null; if (this.heldKey !== d.key) { this.heldKey = d.key; this.held = null; this.cnt = null; }
+    const held = this.parts ? this.held ?? d.held ?? null : null, on = held != null && own[held] > 0, hid = on ? ids[held] : null, span = live.slice(1, -2), at0 = on ? span.slice(0, held).reduce((a, b) => a + b, 0) : 0;
+    const raw = on ? d.mins[held] : 0, mine = (d.scope === 'month' || d.scope === 'year') && raw >= 60 ? Math.round(raw / 60) * 60 : raw, goalNow = on ? mine : total, ct = this.cnt && !still() ? Math.min(1, (performance.now() - this.cnt.t0) / 500) : 1, seen = ct < 1 ? this.cnt.from + (goalNow - this.cnt.from) * (1 - (1 - ct) ** 2.5) : goalNow, turning = ct < 1 && seen !== goalNow, dim = (c) => on ? 'color-mix(in srgb, ' + c + ' 20%, var(--track))' : c;
+    this.seen = seen; this.iconNow = on ? d.icons[held] : d.icon;
     const sun = d.sun ?? this.lastSun, now = d.now ?? this.lastNow, [rise, set] = live.slice(-2), [x, y] = now == null ? [0, 0] : pt(SKY, now / 1440).split(' ').map(Number), sky = now != null, r = d.sun ? 78 : 84;
-    return { press: d.press ?? null, pressLabel: d.pressLabel ?? '', tab: d.tab ?? 0, badge: (p.data ?? {}).tone ? 'var(--cat-' + p.data.tone + ')' : 'var(--ink)', badgeInk: !(p.data ?? {}).tone ? 'var(--bg)' : 'var(--ink-' + p.data.tone + ', var(--action-ink))',
-      ...split(total, total !== d.total, d.total, d.unit), rowRef: this.rowRef, tint, tintBg, full: d.full ? '1' : '0', dial: d.tone ? 'color-mix(in srgb, var(--cat-' + d.tone + ') var(--goal-on-' + d.tone + ', var(--goal-on)), var(--card))' : 'var(--done)', subInk: d.full ? 'inherit' : 'var(--muted)', mainInk: d.full && !d.tone ? 'var(--done-ink)' : 'var(--ink)', sub: d.sub, icon: d.icon, label: d.label ?? 'Wpisany czas', track: arc(BIG, 1),
-      ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((k) => [['s' + k, s[k] ?? NONE], ['c' + k, 'var(--cat-' + (d.tone ?? ids[k] ?? 'sen') + ')']])), sky, night: sky && !!sun && (now < sun[0] || now >= sun[1]), tap: d.tap ? () => { this.nudge(); d.tap(); } : null, tapLabel: d.tapLabel ?? '', badgeRef: this.refs.badge, dotOn: d.now != null ? '1' : '0', skyOn: d.sun ? '1' : '0', skyRef: this.refs.sky, dotRef: this.refs.dot, oldRef: this.refs.old, iconRef: this.refs.icon, oldIcon: this.oldIcon ?? d.icon, nowX: x - 16 + 'px', nowY: y - 16 + 'px', dialX: 175 - r + 'px', dialY: 120 - r + 'px', dialW: 2 * r + 'px',
+    return { press: d.press ?? null, pressLabel: d.pressLabel ?? '', tab: d.tab ?? 0, badge: d.tone || hid ? 'var(--cat-' + (d.tone ?? hid) + ')' : 'var(--ink)', badgeInk: !(d.tone || hid) ? 'var(--bg)' : 'var(--ink-' + (d.tone ?? hid) + ', var(--action-ink))',
+      holdRef: this.holdRef, holdStart: this.holdStart, hot: on ? arc(BIG, at0 + span[held], at0) : NONE, hotInk: 'var(--cat-' + (hid ?? 'sen') + ')', tintHold: this.parts ? 'stroke .3s ease' : 'none', subWeight: on ? 700 : 600,
+      ...(turning ? split(seen, true, d.unit === 'days' && seen >= 1440 ? seen : goalNow, d.unit) : on ? split(mine, false, mine, d.unit) : split(total, total !== d.total, d.total, d.unit)), subRef: this.refs.sub, rowRef: this.rowRef, tint, tintBg, full: d.full ? '1' : '0', dial: d.tone ? 'color-mix(in srgb, var(--cat-' + d.tone + ') var(--goal-on-' + d.tone + ', var(--goal-on)), var(--card))' : 'var(--done)', subInk: d.full ? 'inherit' : on ? 'color-mix(in srgb, var(--cat-' + hid + ') 55%, var(--ink))' : 'var(--muted)', mainInk: d.full && !d.tone ? 'var(--done-ink)' : 'var(--ink)', sub: on ? d.names[held] : d.sub, icon: on ? d.icons[held] : d.icon, label: d.label ?? 'Wpisany czas', track: arc(BIG, 1),
+      ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((k) => [['s' + k, s[k] ?? NONE], ['c' + k, dim('var(--cat-' + (d.tone ?? ids[k] ?? 'sen') + ')')]])), sky, night: sky && !!sun && (now < sun[0] || now >= sun[1]), tap: d.tap ? () => { this.nudge(); d.tap(); } : null, tapLabel: d.tapLabel ?? '', badgeRef: this.refs.badge, dotOn: d.now != null ? '1' : '0', skyOn: d.sun ? '1' : '0', skyRef: this.refs.sky, dotRef: this.refs.dot, oldRef: this.refs.old, iconRef: this.refs.icon, oldIcon: this.oldIcon ?? d.icon, nowX: x - 16 + 'px', nowY: y - 16 + 'px', dialX: 175 - r + 'px', dialY: 120 - r + 'px', dialW: 2 * r + 'px',
       light: sun ? arc(SKY, set / 1440 - 0.013, rise / 1440 + 0.013) : NONE,
       night1: sun ? arc(SKY, rise / 1440 - 0.004) : NONE, night2: sun ? arc(SKY, 1, set / 1440 + 0.004) : NONE
     };

@@ -14,17 +14,17 @@
 body{margin:0}
 </style>
 </helmet>
-<div role="alertdialog" aria-label="{{title}}" style="box-sizing: border-box; padding: 24px 20px 20px; border-radius: 28px; background: var(--bg); color: var(--ink); box-shadow: var(--shadow); text-align: center; font-family: Manrope, sans-serif">
-<div style="font: 600 20px/26px Outfit, sans-serif">{{title}}</div>
-<div style="margin: 6px 0 20px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--muted)">{{text}}</div>
+<div style="color: var(--ink); text-align: center; font-family: Manrope, sans-serif">
+<p style="margin: 0 auto 20px; max-width: 300px; font-size: 15px; font-weight: 500; line-height: 23px; color: var(--muted); text-wrap: pretty">{{text}}</p>
 <div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px"><sc-if value="{{no}}" hint-placeholder-val="{{ true }}"><dc-import name="Przycisk" kind="secondary" label="{{no}}" on-press="{{cancel}}" hint-size="100%,56px"></dc-import></sc-if><dc-import name="Przycisk" kind="{{kind}}" label="{{yes}}" on-press="{{confirm}}" hint-size="100%,56px"></dc-import></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":302,"height":176}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":122}}'>
 class Component extends DCLogic {
   renderVals() {
+    // Treść arkusza z pytaniem. Tytuł daje BottomSheet.
     const p = this.props, none = () => {};
-    return { title: p.heading ?? 'Usunąć ten wpis?', text: p.text ?? 'Tej zmiany nie da się cofnąć.', no: p.no ?? 'Anuluj', yes: p.yes ?? 'Usuń', kind: p.kind ?? 'danger', cancel: p.onCancel ?? none, confirm: p.onConfirm ?? none };
+    return { text: p.text ?? 'Tej zmiany nie da się cofnąć.', no: p.no ?? 'Anuluj', yes: p.yes ?? 'Usuń', kind: p.kind ?? 'danger', cancel: p.onCancel ?? none, confirm: p.onConfirm ?? none };
   }
 }
 </script>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Historia: zasady</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./chrono-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec h3{margin:28px 0 10px;font:600 19px/26px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="czas-light" style="width: 1226px; min-height: 2324px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Historia: zasady</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Ten sam tekst jest w CHRONO.md, w części „Historia”.</p>
+</header>
+<div class="spec dwie">
+<p>Trzecia zakładka, dawniej Dziennik. Przegląd mówi, ile czasu poszło na co. Historia mówi, co i kiedy. Pokazuje wszystkie wpisy, od najnowszego.</p>
+<h3>Budowa</h3>
+<ul>
+<li>W headerze tytuł „Historia&quot;. Nie ma tu daty ze strzałkami, dużego zegara ani swipe zmieniającego dzień.</li>
+<li>Na górze szukanie (<code>PoleSzukania</code>), obok przycisk kalendarza, pod nimi rząd kategorii (<code>PastylkaFiltra</code>) przewijany w bok, a przy włączonym filtrze karta z sumą (<code>KartaHistorii</code>). Ta część przewija się razem z listą.</li>
+<li>Niżej dni jeden pod drugim (<code>DzienHistorii</code>), dzisiejszy pierwszy. Dni bez wpisów są pominięte, oprócz dzisiejszego.</li>
+</ul>
+<h3>Dzień</h3>
+<ul>
+<li><strong>Nagłówek:</strong> kółko z podziałem dnia na kategorie, „Dziś&quot;, „Wczoraj&quot; albo dzień tygodnia, data i suma czasu. Rok tylko przy datach z innego roku, starszych niż 60 dni.</li>
+<li>Nagłówek jest przyklejony pod headerem, dopóki widać wpisy jego dnia.</li>
+<li>Dotknięcie nagłówka otwiera ten dzień w Przeglądzie. Strzałka w headerze wraca do Historii, w to samo miejsce.</li>
+<li><strong>Wpisy</strong> w jednej karcie, od dodanego najpóźniej: ikona kategorii, nazwa, notatka w najwyżej dwóch liniach, czas i trzy kropki. Dopiski „do 7:00&quot; i „automatycznie&quot; stoją przed notatką.</li>
+<li>Dotknięcie wpisu otwiera edycję, trzy kropki menu: edytuj, powtórz dzisiaj, zapisz jako rutynę, usuń. Działa dla każdego dnia, także po „Cofnij&quot;.</li>
+<li>Wpis przez północ widać w obu dniach, tak jak wszędzie.</li>
+</ul>
+<h3>Przewijanie</h3>
+<ul>
+<li>Najpierw 7 dni z wpisami, a następne 7 dochodzi, gdy do końca listy zostaje 500 px. Bez przycisku i bez skoku.</li>
+<li>Na końcu stoi „To początek Twojej historii.&quot;</li>
+<li>Przy długiej historii trzymaj w drzewie tylko widoczne dni, a wpisy czytaj z bazy partiami po indeksie <code>date</code>. Wzór zna tylko rok wstecz.</li>
+</ul>
+<h3>Szukanie i kategorie</h3>
+<ul>
+<li>Szuka w nazwie, notatce i nazwie kategorii, bez różnicy między wielkimi i małymi literami i bez polskich znaków: „spor&quot; znajduje Sport, a „ksiazka&quot; książkę.</li>
+<li>Można wybrać kilka kategorii. Dotknięta przechodzi na początek rzędu, ciemnieje i dostaje krzyżyk, a rząd wraca do początku. Ponowne dotknięcie usuwa ją z filtra i odkłada na miejsce. Pastylki przesuwają się w 0,3 s.</li>
+<li>Od trzech wybranych pastylki pokazują samą ikonę i krzyżyk, żeby zmieściły się obok siebie. Nazwa zostaje dla czytnika ekranu.</li>
+<li>Pierwsza pastylka stoi w miejscu, gdy reszta się przewija. Bez wyboru to włączone „Wszystko&quot;, po wyborze jasne „Wyczyść&quot;, które usuwa wszystkie kategorie, ale zostawia szukany tekst.</li>
+<li>Niewybrane stoją w kolejności z Planu, ukryte na końcu.</li>
+<li>Szukanie i kategoria działają razem. Zostają tylko dni z pasującymi wpisami, a kółko i suma dnia liczą tylko te wpisy.</li>
+<li>Nad listą stoi wtedy karta z sumą z całej historii, patrz niżej. Bez filtra karty nie ma.</li>
+<li>Bez wyników (<code>BrakWynikow</code>): „Nie ma wpisów „basen”&quot; i przycisk „Pokaż wszystko&quot;, który czyści szukanie i kategorie.</li>
+<li>Zmiana filtra wraca na górę listy. Wejście z menu zaczyna od pełnej listy, a powrót strzałką w headerze oddaje filtr i miejsce na liście.</li>
+<li>Historia otwarta z podglądu kategorii ma od razu włączoną tę kategorię.</li>
+</ul>
+<h3>Karta z sumą</h3>
+<p>Komponent <code>KartaHistorii</code>. Widać ją, gdy wybrana jest kategoria albo coś jest wpisane w szukanie i są wyniki.</p>
+<ul>
+<li><strong>Zegar</strong> ma łuk 300° jak duży zegar i 104 px. Łuk dzieli się na kolory kategorii z wyników, od tej z największą sumą.</li>
+<li><strong>Ikony</strong> w środku są na kołach w kolorze kategorii (<code>ZnakKategorii</code>, <code>solid</code>), więc przy kilku kategoriach służą za legendę łuku. Jedna: koło 52 px ze znakiem 32 px. Dwie: po 32 px obok siebie. Trzy: po 26 px, dwie u góry i jedna pod nimi. Od czterech: u góry dwie z największą sumą, a na dole szare koło z liczbą pozostałych, na przykład „+3&quot;. Odstęp 4 px.</li>
+<li><strong>Dwie strony:</strong> wartość i procent. Przełącza je swipe po karcie albo dotknięcie. Przesuwa się tylko liczba z opisem, zegar i dolny wiersz stoją. Kropki pokazują stronę. Aplikacja pamięta ostatni wybór w ustawieniach (<code>historyPercent</code>).</li>
+<li><strong>Dolny wiersz:</strong> liczba wpisów i dzień ostatniego: „201 wpisów, ostatnio dziś&quot;. Lista od wybranego dnia ma „do 12 grudnia&quot;. Noc podzielona o północy to jeden wpis.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Co włączone</th>
+<th>Cały łuk to</th>
+<th>Wartość</th>
+<th>Procent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jedna albo kilka kategorii</td>
+<td>suma ich planów, każda od swojego początku</td>
+<td>„z 208 h planu&quot;</td>
+<td>„planu, brakuje 35 h 25 min&quot;</td>
+</tr>
+<tr>
+<td>Szukanie, wyniki z jednej kategorii</td>
+<td>czas tej kategorii</td>
+<td>„z 510 h tej kategorii&quot;</td>
+<td>„czasu tej kategorii&quot;</td>
+</tr>
+<tr>
+<td>Szukanie i wybrane kategorie</td>
+<td>czas wybranych kategorii</td>
+<td>„z 1050 h tych kategorii&quot;</td>
+<td>„czasu tych kategorii&quot;</td>
+</tr>
+<tr>
+<td>Szukanie, wyniki z kilku kategorii</td>
+<td>cały zapisany czas</td>
+<td>„z 7200 h całego czasu&quot;</td>
+<td>„całego czasu&quot;</td>
+</tr>
+<tr>
+<td>Kategorie bez planu</td>
+<td>cały zapisany czas</td>
+<td>„z 7200 h całego czasu&quot;</td>
+<td>„całego czasu&quot;</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Początek kategorii to pierwszy dzień z wpisem w aplikacji, a dla kategorii dodanej później dzień jej dodania albo jej pierwszego wpisu, jeśli jest wcześniejszy. Dzięki temu nowa kategoria nie ma planu za miesiące, w których jej nie było. Wzór pokazuje tylko kategorie od początku.</li>
+<li>Równo z planem: „planu, gotowe&quot;. Ponad plan: łuk jest pełny, a opis brzmi „planu, 25 h ekstra&quot;.</li>
+<li>Czas porównania od 100 h pokazuj w pełnych godzinach. Poniżej 1% pisz „&lt;1%&quot;.</li>
+<li>Gdy karta się pojawia, łuk i liczba rosną od zera w 0,5 s. Po zmianie filtra liczba przelicza się od poprzedniej. Przy ograniczonym ruchu od razu.</li>
+<li>Na wąskim ekranie zegar maleje do 88 px, liczba do 21 px, a opis może zająć dwie linie.</li>
+</ul>
+<h3>Kalendarz w Historii</h3>
+<ul>
+<li>Przycisk obok szukania otwiera <code>Kalendarz</code> na poziomie dnia. Lista zaczyna się wtedy od wybranego dnia, z podpisem „Od 12 grudnia&quot; i przyciskiem „Wróć do dziś&quot;.</li>
+<li>Plus zawsze dodaje do dzisiaj, także wtedy. Dzień można zmienić w formularzu.</li>
+</ul>
+<h3>Pusto</h3>
+<ul>
+<li>Dzisiaj bez wpisów: nagłówek „Dziś&quot; jest zawsze, z pustym kółkiem i „0 min&quot;. Pod nim informacja, że dzień jest pusty, z tymi samymi przyciskami co w Przeglądzie, a niżej wcześniejsze dni.</li>
+<li>Dotyczy to tylko dzisiaj i listy bez filtra. Inne dni bez wpisów są pominięte.</li>
+</ul>
+<h3>Testy historii</h3>
+<ul>
+<li>Wpis dodany przed chwilą jest pierwszy na liście.</li>
+<li>Usunięcie ostatniego dzisiejszego wpisu zostawia nagłówek „Dziś&quot; z informacją o pustym dniu.</li>
+<li>Przewijanie do końca pokazuje każdy dzień raz i kończy się zdaniem o początku historii.</li>
+<li>Kategoria Sport: suma na karcie równa się sumie dni. „Wyczyść&quot; przywraca pełną listę od góry.</li>
+<li>Sport i Praca razem: suma, plan i liczba wpisów równają się sumie obu osobno. Usunięcie Pracy zostawia sam Sport.</li>
+<li>Strona z procentem zostaje włączona po zmianie filtra i po ponownym otwarciu aplikacji.</li>
+<li>Edycja, usunięcie i cofnięcie wpisu sprzed tygodnia zmieniają właściwy dzień.</li>
+<li>Dotknięty nagłówek „Wczoraj&quot; otwiera wczoraj w Przeglądzie, a strzałka wraca do Historii z tym samym filtrem i od tego samego dnia.</li>
+<li>Wybrana sama Praca, plus: tylko rutyny Pracy, a bez nich formularz z Pracą, oba z dzisiejszą datą. Lista od 12 grudnia, plus: też dzisiaj. Dwie kategorie, plus: zwykłe okno.</li>
+<li>Noc 23:00–7:00 zwiększa liczbę wpisów o jeden, choć widać ją w dwóch dniach.</li>
+</ul>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":2324}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

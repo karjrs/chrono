@@ -20,7 +20,7 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    const value = this.state?.v ?? p.value ?? '', set = (v) => { this.setState({ v }); (p.onText ?? none)(v); };
+    const value = (p.onText ? p.value : this.state?.v ?? p.value) ?? '', set = (v) => { this.setState({ v }); (p.onText ?? none)(v); };
     return { value, change: (e) => set(e.target.value), clear: () => set('') };
   }
 }

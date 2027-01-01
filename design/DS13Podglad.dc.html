@@ -14,7 +14,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div class="{{theme}}" style="width: 1226px; min-height: 1265px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="{{theme}}" style="width: 1226px; min-height: 1315px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
 <h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Podgląd kategorii i ruch</h1>
 <button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
@@ -58,14 +58,14 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Kropki kategorii</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Jedna na widoczną kategorię, w kolorze tej, którą oglądasz. Podpowiadają swipe na nazwie.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Jedna na widoczną kategorię, w kolorze tej, którą oglądasz. Oglądana ma zamiast kropki swoją ikonę. Podpowiadają swipe na nazwie.</div>
 </div>
 <dc-import name="KropkiKategorii" hint-size="350px,26px"></dc-import>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Widoki danych</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Lista, wykres, podsumowanie. Kropki można też dotknąć.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Lista, wykres, podsumowanie, a w roku też mapa miesięcy i rok na tarczy. Kropki można też dotknąć.</div>
 </div>
 <dc-import name="NaglowekWidoku" hint-size="100%,32px"></dc-import>
 <dc-import name="NaglowekWidoku" heading="Ostatnie 7 dni" active="{{dotAt1}}" hint-size="100%,32px"></dc-import>
@@ -98,7 +98,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":1265}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":1315}}'>
 class Component extends DCLogic {
   state = {  };
   renderVals() {

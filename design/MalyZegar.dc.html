@@ -43,8 +43,10 @@ const split = (min, run, to = min, unit) => {
 const still = () => typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 class Component extends DCLogic {
   // Liczby i wypełnienie płynnie przechodzą do nowej wartości (500 ms, zwalnia pod koniec), bez migania. Gdy zmienia się to, co pokazujemy (id), wartość jest od razu nowa.
-  glide(id, to) {
+  // grow: wartość pojawia się pierwszy raz, więc zapełnia się od zera.
+  glide(id, to, grow) {
     const g = this.g, still = typeof requestAnimationFrame === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!g && grow && !still) { const zero = to.map(() => 0); this.g = { id, from: zero, to, now: zero, moved: true, t0: performance.now() }; this.raf = requestAnimationFrame(this.step); return zero; }
     if (!g || still || g.id !== id || g.to.length !== to.length) { this.g = { id, to, now: to, moved: false }; return to; }
     if (to.some((v, k) => v !== g.to[k])) { const from = g.now; Object.assign(g, { from, to, moved: true, t0: performance.now() }); if (!this.raf) this.raf = requestAnimationFrame(this.step); }
     return g.now;
@@ -72,7 +74,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
   renderVals() {
     const p = this.props, none = () => {};
-    const cat = p.cat ?? 'praca', end = p.min ?? 340, [raw, ratio] = this.glide(cat, [end, end / (p.goal ?? 480)]), min = raw;
+    const cat = p.cat ?? 'praca', end = p.min ?? 340, [raw, ratio] = this.glide(cat, [end, end / (p.goal ?? 480)], p.grow), min = raw;
     const reached = (p.goal ?? 0) > 0 && (p.min ?? 0) >= p.goal, tone = p.cat ?? 'sen';
     return { full: reached ? '1' : '0', subInk: reached ? 'var(--ink)' : 'var(--muted)', dial: 'color-mix(in srgb, var(--cat-' + tone + ') var(--goal-' + tone + ', var(--goal)), var(--card))', ...split(min, raw !== end, end, p.unit), rowRef: this.rowRef, cat, icon: p.icon ?? cat, sub: p.sub ?? 'z 8 h', color: 'var(--cat-' + cat + ')', ink: 'var(--ink-' + cat + ', var(--action-ink))', track: arc(SMALL, 1), fill: ratio > 0 ? arc(SMALL, ratio) : NONE };
   }

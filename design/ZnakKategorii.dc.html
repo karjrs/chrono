@@ -21,7 +21,7 @@ class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
     const cat = p.cat ?? 'sport', size = p.size ?? 44, solid = !!p.solid, color = 'var(--cat-' + cat + ')';
-    return { icon: p.icon ?? cat, box: size + 'px', radius: solid ? '50%' : '16px', glyph: solid ? Math.round(size * (size > 40 ? 0.46 : 0.65)) : 20, bg: solid ? color : 'var(--soft)', ink: !solid ? color : 'var(--ink-' + cat + ', var(--action-ink))' };
+    return { icon: p.icon ?? cat, box: size + 'px', radius: solid ? '50%' : '16px', glyph: p.glyph ? p.glyph : solid ? Math.round(size * (size > 40 ? 0.46 : 0.65)) : 20, bg: solid ? color : 'var(--soft)', ink: !solid ? color : 'var(--ink-' + cat + ', var(--action-ink))' };
   }
 }
 </script>

@@ -48,10 +48,17 @@ body{margin:0}
 <div style="display: flex; flex-direction: column; gap: 44px">
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
-<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Grupa wpisów</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">W Dzienniku. Kategoria jest nagłówkiem z pełnym, kolorowym kółkiem, a wpisy leżą pod nią. Suma pojawia się od dwóch wpisów.</div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Dzień w Historii</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Nagłówek z kółkiem dnia zostaje u góry, dopóki widać jego wpisy. Dotknięty otwiera ten dzień w Przeglądzie.</div>
 </div>
-<dc-import name="GrupaWpisow" hint-size="100%,146px"></dc-import>
+<dc-import name="DzienHistorii" hint-size="100%,250px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Suma w Historii</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Widać ją przy włączonym filtrze. Swipe albo dotknięcie przełącza wartość i procent.</div>
+</div>
+<dc-import name="KartaHistorii" hint-size="100%,132px"></dc-import>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
@@ -81,10 +88,10 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>
 <h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Wiersz planu</h2>
-<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Strzałki zmieniają priorytet, plus i minus liczbę godzin. Dotknięcie nazwy pokazuje dni planu, sposób wpisywania i ukrywanie.</div>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Kółka pokazują, jaką część doby zajmuje kategoria. Dotknięcie otwiera arkusz z ustawieniami planu.</div>
 </div>
-<dc-import name="WierszPlanu" hint-size="100%,92px"></dc-import>
-<dc-import name="WierszPlanu" data="{{v30}}" hint-size="100%,195px"></dc-import>
+<dc-import name="WierszPlanu" hint-size="100%,94px"></dc-import>
+<dc-import name="UstawieniaPlanu" hint-size="100%,520px"></dc-import>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
 <div>

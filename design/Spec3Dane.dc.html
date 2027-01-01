@@ -85,7 +85,11 @@ interface Settings {
   order: CategoryId[];                       // priorytety
   entryType: Record&lt;CategoryId, 'czas' | 'od-do'&gt;;
   theme: 'system' | 'light' | 'dark' | 'dynamic';   // dynamic: ciemny od zachodu do wschodu
+  historyPercent: boolean;                   // karta w Historii: wartość albo procent
   weekStart: 0 | 1;
+  gridView: 0 | 1 | 2;                       // widok kategorii w Przeglądzie: zegary, postęp, wykresy
+  calendarRings: 'categories' | 'single';    // kółka w kalendarzu, domyślnie 'categories'
+  draft?: Partial&lt;Entry&gt; &amp; { noteOpen: boolean };   // niedokończony nowy wpis, najwyżej jeden
   startDone: boolean;                        // ekran startowy już był
   savedAsked: string[];                      // o te nazwy już zapytaliśmy: kategoria/nazwa
   place: { mode: 'city'; city: string }      // domyślnie Warszawa
@@ -148,7 +152,8 @@ interface SavedEntry {   // rutyna
 </tr>
 </tbody>
 </table>
-<p>Ustawienia domyślne: motyw systemowy, tydzień od poniedziałku.</p>
+<p>Ustawienia domyślne: motyw systemowy, tydzień od poniedziałku, kolory kategorii w kalendarzu włączone, małe zegary w Przeglądzie, wartość na karcie w Historii.</p>
+<p>Tylko w pamięci, bez zapisu: wybrany widok w podglądzie kategorii, historia zakładek razem z filtrem Historii i przełącznik w oknie dodawania.</p>
 </div>
 </div>
 </x-dc>
