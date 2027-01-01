@@ -16,7 +16,7 @@ body{margin:0}
 </helmet>
 <div style="font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">Ile czasu?</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><label style="height: 60px; box-sizing: border-box; padding: 0 16px; border: {{border}}; border-radius: 18px; background: var(--card); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--muted)"><input type="text" inputmode="numeric" maxlength="2" value="{{h}}" onChange="{{setH}}" style="width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--ink); font: 600 28px Outfit, sans-serif">godz.</label><label style="height: 60px; box-sizing: border-box; padding: 0 16px; border: {{border}}; border-radius: 18px; background: var(--card); display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--muted)"><input type="text" inputmode="numeric" maxlength="2" value="{{m}}" onChange="{{setM}}" style="width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--ink); font: 600 28px Outfit, sans-serif">min</label></div>
+<button type="button" data-return="{{back}}" aria-label="{{said}}" onClick="{{open}}" style="height: 50px; box-sizing: border-box; width: 100%; padding: 0 16px; border: {{border}}; border-radius: 18px; background: var(--card); color: var(--ink); font: 600 16px Manrope, sans-serif; text-align: left; display: flex; align-items: center; gap: 12px; cursor: pointer"><dc-import name="Ikona" icon="clock" size="{{ 20 }}" hint-size="20px,20px"></dc-import><span style="flex: 1; color: {{ink}}">{{text}}</span><dc-import name="Ikona" icon="right" size="{{ 18 }}" hint-size="18px,18px"></dc-import></button>
 <sc-if value="{{error}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; line-height: 18px; color: var(--danger)"><dc-import name="Ikona" icon="alert" size="{{ 16 }}" hint-size="16px,16px"></dc-import>{{error}}</div></sc-if>
 </div>
 </x-dc>
@@ -24,7 +24,9 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
-    return { h: p.hours ?? '0', m: p.minutes ?? '45', error: p.error ?? '', border: p.error ? '2px solid var(--danger)' : '1px solid var(--line)', setH: (e) => (p.onHours ?? none)(e.target.value), setM: (e) => (p.onMinutes ?? none)(e.target.value) };
+    // Otwiera wybór jednej wartości w arkuszu: czas od zera na tarczy i kółkach.
+    const text = p.text ?? '45 min';
+    return { text: text || 'Wybierz czas', ink: text ? 'var(--ink)' : 'var(--muted)', said: 'Ile czasu: ' + (text || 'nie wybrano') + '. Zmień', back: p.back ? '1' : '0', open: p.onOpen ?? none, error: p.error ?? '', border: p.error ? '2px solid var(--danger)' : '1px solid var(--line)' };
   }
 }
 </script>

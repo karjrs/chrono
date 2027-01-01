@@ -165,7 +165,7 @@ body{margin:0}
 </div>
 
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -4px; height: 124px; pointer-events: none; background: linear-gradient(to bottom, var(--fade), var(--bg) 70%)"></div>
-<div style="position: absolute; left: {{sideGap}}; right: {{sideGap}}; bottom: 18px"><dc-import name="MenuDolne" active="{{tab}}" on-tab="{{goTab}}" on-add="{{openNew}}" hint-size="100%,70px"></dc-import></div>
+<div style="position: absolute; left: {{sideGap}}; right: {{sideGap}}; bottom: 18px"><dc-import name="MenuDolne" active="{{tab}}" cat="{{plusCat}}" on-tab="{{goTab}}" on-add="{{openNew}}" hint-size="100%,70px"></dc-import></div>
 
 <dc-import name="BottomSheet" open="{{savedCatOpen}}" heading="{{savedCatTitle}}" sub="{{savedCatName}}" grab="all" on-close="{{closeSavedCat}}" hint-size="100%,100%">
 <dc-import name="WyborKategorii" items="{{savedCats}}" active="{{savedCatId}}" on-pick="{{setSavedCat}}" hint-size="100%,152px"></dc-import>
@@ -180,27 +180,29 @@ body{margin:0}
 </dc-import>
 <dc-import name="BottomSheet" open="{{sheetOpen}}" heading="{{sheetTitle}}" page="{{formPage}}" has-footer="{{manual}}" has-under="{{keys}}" max="{{sheetMax}}" scroll="{{sheetScroll}}" on-close="{{closeSheet}}" hint-size="100%,100%">
 <sc-if value="{{formDay}}" hint-placeholder-val="{{ false }}"><dc-import name="Kalendarz" data="{{formDay}}" hint-size="100%,344px"></dc-import></sc-if>
+<sc-if value="{{formLength}}" hint-placeholder-val="{{ false }}"><dc-import name="WyborGodzin" min="{{lengthMin}}" cat="{{timeCat}}" on-change="{{setLength}}" hint-size="100%,420px"></dc-import></sc-if>
+<sc-if value="{{formTime}}" hint-placeholder-val="{{ false }}"><dc-import name="WyborGodzin" from="{{timeFrom}}" to="{{timeTo}}" cat="{{timeCat}}" hold="{{timeHold}}" day-from="{{timeDayFrom}}" day-to="{{timeDayTo}}" on-change="{{setTime}}" hint-size="100%,480px"></dc-import></sc-if>
 <sc-if value="{{formOn}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 14px">
 <sc-if value="{{switchable}}" hint-placeholder-val="{{ true }}"><dc-import name="PrzelacznikSegmentowy" label="Sposób dodawania" items="{{modeNames}}" cat="{{modeCat}}" active="{{mode}}" on-pick="{{pickMode}}" hint-size="100%,52px"></dc-import></sc-if>
 <sc-if value="{{quick}}" hint-placeholder-val="{{ false }}"><div><dc-import name="SkrotyStale" items="{{quickItems}}" day="{{quickDay}}" on-new="{{quickNew}}" hint-size="100%,248px"></dc-import></div></sc-if>
 <sc-if value="{{unfinished}}" hint-placeholder-val="{{ false }}"><div style="margin: -4px 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px"><span role="status" style="font-weight: 600; color: var(--muted)">Niedokończony wpis</span><button type="button" onClick="{{clearDraft}}" style="height: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: transparent; color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">Wyczyść</button></div></sc-if>
-<sc-if value="{{manual}}" hint-placeholder-val="{{ true }}"><div><div style="margin-bottom: 6px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">Kategoria</div><dc-import name="WyborKategorii" items="{{formCats}}" active="{{cat}}" on-pick="{{pickCat}}" hint-size="100%,152px"></dc-import></div>
-<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{manual}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 8px">
 <dc-import name="PoleTekstowe" label="Nazwa wpisu" value="{{act}}" on-text="{{typeAct}}" hint-size="100%,78px"></dc-import>
 <dc-import name="Podpowiedzi" items="{{ideas}}" on-pick="{{typeAct}}" hint-size="100%,44px"></dc-import>
 </div>
-<sc-if value="{{spanOn}}" hint-placeholder-val="{{ false }}"><dc-import name="PoleOdDo" data="{{span}}" error="{{error}}" hint-size="100%,140px"></dc-import></sc-if>
-<sc-if value="{{spanOff}}" hint-placeholder-val="{{ true }}"><dc-import name="PoleCzasu" hours="{{hours}}" minutes="{{minutes}}" error="{{error}}" on-hours="{{typeHours}}" on-minutes="{{typeMinutes}}" hint-size="100%,88px"></dc-import></sc-if>
+<div><div style="margin-bottom: 6px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">Kategoria</div><dc-import name="WyborKategorii" items="{{formCats}}" active="{{cat}}" on-pick="{{pickCat}}" hint-size="100%,152px"></dc-import></div>
 <sc-if value="{{entryMode}}" hint-placeholder-val="{{ true }}"><dc-import name="PoleDaty" label="{{dayField}}" text="{{dayText}}" on-open="{{openDay}}" hint-size="100%,78px"></dc-import></sc-if>
-<sc-if value="{{savedMode}}" hint-placeholder-val="{{ false }}"><div style="padding: 6px 16px 10px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Przelacznik" label="Dodawaj automatycznie" sub="Od jutra, w wybrane dni." on="{{auto}}" on-toggle="{{setAuto}}" hint-size="100%,58px"></dc-import><sc-if value="{{auto}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 4px"><dc-import name="WyborDni" active="{{autoDays}}" first="{{weekFirst}}" on-pick="{{pickAutoDays}}" hint-size="100%,44px"></dc-import></div></sc-if></div></sc-if>
+<sc-if value="{{spanOn}}" hint-placeholder-val="{{ false }}"><dc-import name="PoleOdDo" data="{{span}}" hint-size="100%,106px"></dc-import></sc-if>
+<sc-if value="{{spanOff}}" hint-placeholder-val="{{ true }}"><dc-import name="PoleCzasu" text="{{lengthText}}" error="{{error}}" back="{{lengthBack}}" on-open="{{openLength}}" hint-size="100%,88px"></dc-import></sc-if>
+<sc-if value="{{savedMode}}" hint-placeholder-val="{{ false }}"><div style="padding: 6px 16px 10px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Przelacznik" cat="{{cat}}" label="Dodawaj automatycznie" sub="Od jutra, w wybrane dni." on="{{auto}}" on-toggle="{{setAuto}}" hint-size="100%,58px"></dc-import><sc-if value="{{auto}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 4px"><dc-import name="WyborDni" cat="{{cat}}" active="{{autoDays}}" first="{{weekFirst}}" on-pick="{{pickAutoDays}}" hint-size="100%,44px"></dc-import></div></sc-if></div></sc-if>
 <sc-if value="{{noteOpen}}" hint-placeholder-val="{{ false }}"><dc-import name="PoleNotatki" value="{{note}}" on-text="{{typeNote}}" hint-size="100%,124px"></dc-import></sc-if>
 <sc-if value="{{noteShut}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{openNote}}" style="align-self: flex-start; height: 44px; margin: -6px 0; padding: 0; border: 0; background: transparent; color: var(--ink); font: 700 14px Manrope, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer"><dc-import name="Ikona" icon="edit" size="{{ 18 }}" hint-size="18px,18px"></dc-import>Dodaj notatkę</button></sc-if>
 <sc-if value="{{saveFail}}" hint-placeholder-val="{{ false }}"><dc-import name="Komunikat" kind="problem" text="Nie udało się zapisać. Sprawdź wolne miejsce w telefonie i spróbuj jeszcze raz." hint-size="100%,88px"></dc-import></sc-if>
 </sc-if>
 </div></sc-if>
-<div data-slot="footer"><sc-if value="{{formDay}}" hint-placeholder-val="{{ false }}"><dc-import name="StopkaKalendarza" data="{{formDay}}" hint-size="100%,44px"></dc-import></sc-if><sc-if value="{{formOn}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px"><sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" kind="danger" label="Usuń" on-press="{{askEdited}}" hint-size="100%,56px"></dc-import></sc-if>
+<div data-slot="footer"><sc-if value="{{formLength}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" label="Gotowe" disabled="{{lengthNone}}" on-press="{{keepTime}}" hint-size="100%,56px"></dc-import></sc-if><sc-if value="{{formTime}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" label="Gotowe" on-press="{{keepTime}}" hint-size="100%,56px"></dc-import></sc-if><sc-if value="{{formDay}}" hint-placeholder-val="{{ false }}"><dc-import name="StopkaKalendarza" data="{{formDay}}" hint-size="100%,44px"></dc-import></sc-if><sc-if value="{{formOn}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px"><sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" kind="danger" label="Usuń" on-press="{{askEdited}}" hint-size="100%,56px"></dc-import></sc-if>
 <dc-import name="Przycisk" label="{{saveLabel}}" on-press="{{save}}" hint-size="100%,56px"></dc-import></div></sc-if></div>
-<div data-slot="under" aria-hidden="true" style="height: 290px; box-sizing: border-box; padding: 10px 6px 34px; background: var(--track); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px"><sc-for list="{{digits}}" as="k" hint-placeholder-count="12"><div style="border-radius: 10px; background: {{k.bg}}; font: 500 24px Manrope, sans-serif; display: flex; align-items: center; justify-content: center">{{k.t}}</div></sc-for></div>
+<div data-slot="under" aria-hidden="true" style="height: 290px; box-sizing: border-box; padding: 12px 4px 34px; background: var(--track); display: flex; flex-direction: column; gap: 11px"><sc-for list="{{letters}}" as="l" hint-placeholder-count="4"><div style="flex: 1; padding: 0 {{l.pad}}; display: flex; gap: 6px"><sc-for list="{{l.keys}}" as="k" hint-placeholder-count="10"><div style="flex: 1; border-radius: 6px; background: var(--card); font: 500 20px Manrope, sans-serif; display: flex; align-items: center; justify-content: center">{{k}}</div></sc-for></div></sc-for></div>
 </dc-import>
 <dc-import name="BottomSheet" open="{{menuOpen}}" heading="{{menuTitle}}" sub="{{menuSub}}" grab="all" on-close="{{closeMenu}}" hint-size="100%,100%">
 <div style="margin: 0 -12px"><dc-import name="AkcjeWpisu" on-edit="{{menuEdit}}" on-repeat="{{menuRepeat}}" on-keep="{{menuKeep}}" on-remove="{{menuRemove}}" hint-size="100%,192px"></dc-import></div>
@@ -217,11 +219,15 @@ body{margin:0}
 <div role="dialog" aria-label="Pierwsze uruchomienie" class="czas-scroll" style="position: absolute; inset: 0 0 -4px 0; box-sizing: border-box; padding: 28px 20px 0; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; gap: 20px">
 <div><div style="margin-bottom: 10px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted); text-align: center">Krok 2 z {{startOf}}</div><h1 style="margin: 0 0 8px; font: 600 28px/34px Outfit, sans-serif; text-align: center; text-wrap: balance">O której zwykle śpisz?</h1><div style="font: 500 15px/23px Manrope, sans-serif; color: var(--muted); text-align: center; text-wrap: pretty">Zapiszemy to jako rutynę. Godziny jednej nocy zawsze możesz poprawić.</div></div>
 <div style="padding: 8px 0; display: flex; justify-content: center"><span style="width: 88px; height: 88px; border-radius: 44px; background: var(--soft); color: var(--cat-sen); display: flex; align-items: center; justify-content: center"><dc-import name="Ikona" icon="sen" size="{{ 40 }}" hint-size="40px,40px"></dc-import></span></div>
-<dc-import name="PoleOdDo" data="{{nightSpan}}" error="{{error}}" hint-size="100%,140px"></dc-import>
-<div style="flex: none; padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Przelacznik" label="Dodawaj sen automatycznie" sub="Codziennie, od jutra." on="{{sleepAuto}}" on-toggle="{{setSleepAuto}}" hint-size="100%,58px"></dc-import></div>
+<dc-import name="PoleOdDo" data="{{nightSpan}}" hint-size="100%,78px"></dc-import>
+<div style="flex: none; padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><dc-import name="Przelacznik" cat="sen" label="Dodawaj sen automatycznie" sub="Codziennie, od jutra." on="{{sleepAuto}}" on-toggle="{{setSleepAuto}}" hint-size="100%,58px"></dc-import></div>
 <div style="position: sticky; bottom: 0; flex: none; margin: auto -20px 0; padding: 8px 20px 20px; background: var(--bg); display: flex; flex-direction: column; gap: 4px"><dc-import name="Przycisk" kind="primary" label="Gotowe" on-press="{{finishStart}}" hint-size="100%,56px"></dc-import><div style="text-align: center"><dc-import name="LinkTekstowy" label="Pomiń ten krok" on-press="{{endStart}}" hint-size="180px,44px"></dc-import></div></div>
 </div>
 </sc-if>
+<dc-import name="BottomSheet" open="{{startTime}}" heading="Wybierz godziny" on-close="{{dropTime}}" hint-size="100%,100%">
+<dc-import name="WyborGodzin" from="{{timeFrom}}" to="{{timeTo}}" cat="sen" on-change="{{setTime}}" hint-size="100%,480px"></dc-import>
+<div data-slot="footer"><dc-import name="Przycisk" label="Gotowe" on-press="{{keepTime}}" hint-size="100%,56px"></dc-import></div>
+</dc-import>
 <sc-if value="{{isAccount}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="{{accountTitle}}" class="czas-scroll" style="position: absolute; inset: 0 0 -4px 0; box-sizing: border-box; padding: 8px 20px 36px; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; gap: 16px">
 <div class="chrono-gora" style="flex: none; height: 48px; margin: 0 -8px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><dc-import name="PrzyciskOkragly" kind="clear" icon="left" label="Wróć" on-press="{{closePanel}}" hint-size="44px,44px"></dc-import><h2 style="margin: 0; text-align: center; font: 600 20px/28px Outfit, sans-serif">{{accountTitle}}</h2></div>
@@ -363,9 +369,9 @@ body{margin:0}
 <div inert="" style="flex: none; width: 170px; align-self: center"><dc-import name="KartaKategorii" data="{{catPreview}}" hint-size="100%,148px"></dc-import></div>
 <dc-import name="PoleTekstowe" label="Nazwa" value="{{catName}}" error="{{catBad}}" on-text="{{typeCatName}}" hint-size="100%,78px"></dc-import>
 <section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Kolor</h3><dc-import name="WyborKoloru" active="{{catColor}}" taken="{{takenColors}}" on-pick="{{pickColor}}" hint-size="100%,108px"></dc-import></section>
-<section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Ikona</h3><dc-import name="WyborIkony" active="{{catIcon}}" taken="{{takenIcons}}" on-pick="{{pickIcon}}" hint-size="100%,224px"></dc-import></section>
-<section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Wpisuję</h3><dc-import name="PrzelacznikSegmentowy" label="Sposób wpisywania" items="{{typeNames}}" active="{{catType}}" on-pick="{{pickType}}" hint-size="100%,48px"></dc-import></section>
-<div style="flex: none; padding: 8px 8px 8px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); font: 600 15px/22px Manrope, sans-serif"><div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px"><span>Plan dnia</span><dc-import name="LicznikGodzin" label="Plan" value="{{catPlan}}" on-less="{{planLess}}" on-more="{{planMore}}" hint-size="170px,44px"></dc-import></div><div style="padding: 8px 0 10px"><div style="margin-bottom: 6px">W które dni</div><dc-import name="WyborDni" active="{{catWeek}}" first="{{weekFirst}}" on-pick="{{pickWeek}}" hint-size="100%,44px"></dc-import></div></div>
+<section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Ikona</h3><dc-import name="WyborIkony" cat="nowa" active="{{catIcon}}" taken="{{takenIcons}}" on-pick="{{pickIcon}}" hint-size="100%,224px"></dc-import></section>
+<section style="flex: none"><h3 style="margin: 0 0 8px; font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">Wpisuję</h3><dc-import name="PrzelacznikSegmentowy" label="Sposób wpisywania" cat="nowa" items="{{typeNames}}" active="{{catType}}" on-pick="{{pickType}}" hint-size="100%,48px"></dc-import></section>
+<div style="flex: none; padding: 8px 8px 8px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); font: 600 15px/22px Manrope, sans-serif"><div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px"><span>Plan dnia</span><dc-import name="LicznikGodzin" label="Plan" value="{{catPlan}}" on-less="{{planLess}}" on-more="{{planMore}}" hint-size="170px,44px"></dc-import></div><div style="padding: 8px 0 10px"><div style="margin-bottom: 6px">W które dni</div><dc-import name="WyborDni" cat="nowa" active="{{catWeek}}" first="{{weekFirst}}" on-pick="{{pickWeek}}" hint-size="100%,44px"></dc-import></div></div>
 <sc-if value="{{catOld}}" hint-placeholder-val="{{ false }}"><dc-import name="Przycisk" kind="danger" label="Usuń kategorię" on-press="{{askDropCat}}" hint-size="100%,56px"></dc-import></sc-if>
 <div style="position: sticky; bottom: 0; flex: none; margin: 0 -20px; padding: 8px 20px 24px; background: var(--bg)"><dc-import name="Przycisk" label="{{catSave}}" on-press="{{saveCat}}" hint-size="100%,56px"></dc-import></div>
 </div>
@@ -450,6 +456,14 @@ SHOWN.kalmiesiace = { cal: { view: 'months' } };
 SHOWN.kallata = { cal: { view: 'years' } };
 SHOWN.kalwybrany = { cal: { view: 'days', mo: -10, pick: { scope: 'month', pos: -10 } } };
 SHOWN.kalwybranyrok = { cal: { view: 'months', yr: -1, pick: { scope: 'year', pos: -1 } } };
+SHOWN.godzsen = { ...SHOWN.oddo, tpick: { from: '23:00', to: '07:00' } };
+SHOWN.godzpraca = { ...SHOWN.oddo, cat: 'praca', act: 'Skupienie', tpick: { from: '09:20', to: '16:45' } };
+SHOWN.godzdlugo = { ...SHOWN.oddo, cat: 'praca', act: 'Dyżur', tpick: { from: '08:00', to: '22:30' } };
+SHOWN.godzjedna = { sheet: true, cat: 'sport', act: 'Bieganie', h: '', m: '', tpick: { min: 75 } };
+SHOWN.godzjednadlugo = { sheet: true, cat: 'regen', act: 'Wycieczka', h: '', m: '', tpick: { min: 870 } };
+SHOWN.godzpoczatek = { ...SHOWN.oddo, tpick: { from: '23:00', to: '07:00', hold: true } };
+SHOWN.godzrowne = { ...SHOWN.oddo, cat: 'praca', act: 'Dyżur', tpick: { from: '08:00', to: '08:00' } };
+SHOWN.godzstart = { ...SHOWN.startsen, tpick: { from: '22:30', to: '06:45' } };
 SHOWN.kalformularz = { sheet: true, fcal: {} };
 SHOWN.kaltydzien = { cal: {}, wk: -2, wkFirst: 3 };
 SHOWN.planarkusz = { planOpen: 'sport' };
@@ -484,7 +498,7 @@ Object.assign(SHOWN, {
   start: { panel: 'start', days: { 0: [] }, saved: [] }, pierwszy: { days: { 0: [] }, saved: [], firstDay: true }, zlehaslo: { panel: 'logowanie', mail: DEMO.email, pass: 'haslo123', loginFail: true }, starylink: { panel: 'skrzynka', mail: DEMO.email, linkOld: true }, zmianahasla: { panel: 'nowehaslo', user: DEMO }, aktualizacja: { panel: 'konto', updated: true, saved: [] },
   lokalizacja: { panel: 'wyglad', geo: true }, bezlokalizacji: { panel: 'wyglad', geoOff: true },
   kopia: { panel: 'dane', ask: 'kopia' }, zlakopia: { panel: 'dane', badBackup: true },
-  zapis: { sheet: true, h: '0', m: '45', saveFail: true }, klawiatura: { sheet: true, h: '', m: '4', keys: true }
+  zapis: { sheet: true, h: '0', m: '45', saveFail: true }, klawiatura: { sheet: true, h: '', m: '', cat: 'sport', act: 'Biega', keys: true }
 });
 // Widoki danych: trzy na ekranie głównym i w podglądzie. W roku podgląd ma pięć: po liście są mapa miesięcy i tarcza roku.
 const VIEWS = 3, YEAR_VIEWS = 5;
@@ -545,6 +559,13 @@ const CITIES = [
 ].map(([name, lat, lon]) => ({ id: name, name, lat, lon }));
 // Prototyp nie pyta o prawdziwą lokalizację, podstawia przykładowy punkt.
 const MINE = { lat: 54.5, lon: 18.5 };
+// Kolory kategorii. W ciemnym motywie inna jest tylko śliwka.
+const PALETTE = { sliwka: '#5B5487', bursztyn: '#E8A24C', lawenda: '#9086AE', koral: '#EF7F63', szalwia: '#5BA39B', piasek: '#C9B48C', roz: '#C9798F', blekit: '#6A9CC4', oliwka: '#95A35E', grafit: '#8A8F9C' }, PALETTE_DARK = { sliwka: '#E6DFF2' };
+// Tekst na kolorze: ciemny albo biały, zależnie od tego, który ma większy kontrast z tłem (wzór WCAG).
+const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }, inkOn = (bg) => contrast(bg, '#211E36') >= contrast(bg, '#FFFFFF') ? '#211E36' : '#FFFFFF';
+// Długość od–do w minutach. Dwie takie same godziny to pełna doba.
+const spanOf = (from, to) => (to - from + 1440) % 1440 || 1440;
 const clock5 = (min) => String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0'), minOf = (t) => { const [h, m] = (t || '0:0').split(':').map(Number); return h * 60 + m; };
 const clock = (min) => { const m = Math.round(min); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
 // Wschód i zachód słońca w minutach doby dla podanego miejsca.
@@ -573,7 +594,7 @@ class Component extends DCLogic {
     cats: CATS, order: CATS.map((c) => c.id), plan: PLAN, catForm: null, catDrop: null,
     next: 100, editId: null, cat: 'sport', act: 'Bieganie', h: '0', m: '45',
     note: '', noteOpen: false, draft: null, touched: false, dayPicked: false, resumed: false, from: 0, planDays: WEEK, auto: false, autoDays: ALL, sleepAuto: true, firstDay: false, old: '', loginFail: false, linkOld: false,
-    panel: null, user: null, motyw: null, reminder: false, weekStart: 1, ringSplit: true, only: null, luk: null, wkFirst: null, fcal: null, person: '', mail: '', pass: '', again: '', bad: {}, loading: false,
+    panel: null, user: null, motyw: null, reminder: false, weekStart: 1, ringSplit: true, only: null, luk: null, wkFirst: null, fcal: null, tpick: null, timeBack: null, person: '', mail: '', pass: '', again: '', bad: {}, loading: false,
     linked: {}, inbox: 'konto', hidden: {}, weekly: false, hour: '21', wiped: false, ask: null,
     detail: this.props.kategoria || null, city: 'Warszawa', geo: false, geoOff: false, badBackup: false, saveFail: false, updated: false, keys: false,
     mode: 'inny', tpl: null, tplBack: false, asked: {}, step: 1,
@@ -615,9 +636,9 @@ class Component extends DCLogic {
   place_() { const s = this.state; return s.geo ? MINE : CITIES.find((c) => c.id === s.city) ?? CITIES[0]; }
   tab() { return this.state.tab ?? this.props.tab ?? 'day'; }
   rawOf(s, off) { return s.days[off] ?? (s.wiped || off > 0 ? [] : cache[dateAt(off)] ??= sample(off)); }
-  // Wpis od–do zapisany jest raz, w dniu zakończenia. Gdy from > to, zaczął się dzień wcześniej. Dzieli się dopiero tutaj, przy wyświetlaniu.
+  // Wpis od–do zapisany jest raz, w dniu zakończenia. Gdy from >= to, zaczął się dzień wcześniej, a równe godziny to pełna doba. Dzieli się dopiero tutaj, przy wyświetlaniu.
   entriesOf(s, off) {
-    const night = (e) => e.from > e.to, cut = (e, home, part, min) => ({ ...e, src: e.id, home, part, id: part === 'od' ? 'od' + e.id : e.id, min });
+    const night = (e) => e.from >= e.to, cut = (e, home, part, min) => ({ ...e, src: e.id, home, part, id: part === 'od' ? 'od' + e.id : e.id, min });
     const own = this.rawOf(s, off).map((e) => night(e) ? cut(e, off, 'do', e.to) : e), next = off >= 0 ? [] : this.rawOf(s, off + 1).filter(night).map((e) => cut(e, off + 1, 'od', 1440 - e.from));
     return [...own, ...next].filter((e) => e.min > 0);
   }
@@ -642,7 +663,7 @@ class Component extends DCLogic {
     return [...new Set([...seen, ...(this.cat(id).ideas ?? [])])].slice(0, 3);
   }
   // Kolor i ikona należą do kategorii. Komponenty czytają je ze zmiennych --cat-<id>, --ink-<id>, --goal-<id> i --accent-<id>.
-  look(id, color) { const dark = color === 'sliwka', to = (v, k) => '--' + v + '-' + id + ': var(--' + k + '); '; return to('cat', 'c-' + color) + to('ink', dark ? 'senink' : 'action-ink') + to('goal', dark ? 'goal-sliwka' : 'goal') + to('goal-on', dark ? 'goal-on-sliwka' : 'goal-on') + to('accent', dark ? 'accent-sliwka' : 'accent'); }
+  look(id, color, night) { const own = color === 'sliwka', hex = night && PALETTE_DARK[color] || PALETTE[color], to = (v, k) => '--' + v + '-' + id + ': var(--' + k + '); '; return to('cat', 'c-' + color) + '--ink-' + id + ': ' + inkOn(hex) + '; ' + to('goal', own ? 'goal-sliwka' : 'goal') + to('goal-on', own ? 'goal-on-sliwka' : 'goal-on') + to('accent', own ? 'accent-sliwka' : 'accent'); }
   taken(key) { const f = this.state.catForm; return Object.fromEntries(this.state.cats.filter((c) => c.id !== f?.id).map((c) => [c[key], c.name])); }
   newCat() {
     const s = this.state, free = (key, list) => { const t = Object.fromEntries(s.cats.map((c) => [c[key], 1])); return list.find((x) => !t[x]) ?? list[0]; };
@@ -965,12 +986,14 @@ class Component extends DCLogic {
     this.setState({ draft: this.draftOf(s), touched: false, resumed: false, sheet: true, tpl, tplBack: back, auto: !!t?.auto, autoDays: t?.days ?? ALL, editId: null, error: false, note: '', noteOpen: false, cat, act: t?.name ?? this.ideas(cat)[0] ?? '', h: t && !span ? String(Math.floor(t.min / 60)) : '', m: t && !span ? String(t.min % 60) : '', ...(t ? { span, ...(span ? { sf: clock5(t.from), st: clock5(t.to) } : {}) } : this.ask(cat, s)) });
   }
   // Z kalendarza w formularzu zamknięcie wraca do formularza, a dzień zostaje.
-  closeSheet() { const s = this.state; if (s.fcal) this.setState({ fcal: null }); else if (s.tpl !== null && s.tplBack) this.openFor(s.cat, 'stale', true); else this.setState({ sheet: false, tpl: null, draft: this.draftOf(s), touched: false }); }
+  // Wybór godzin: w formularzu zastępuje jego treść, na ekranie startowym ma własny arkusz. Zamknięcie bez „Gotowe” niczego nie zmienia.
+  openTime() { this.setState((s) => ({ tpick: { from: s.sf, to: s.st }, timeBack: 'oddo', keys: false })); }
+  closeSheet() { const s = this.state; if (s.tpick) this.setState({ tpick: null }); else if (s.fcal) this.setState({ fcal: null }); else if (s.tpl !== null && s.tplBack) this.openFor(s.cat, 'stale', true); else this.setState({ sheet: false, tpl: null, draft: this.draftOf(s), touched: false }); }
   keepSaved(t) { this.setState((p) => ({ saved: [...p.saved, t], toast: null })); this.say('Zapisano rutynę: ' + t.name); }
   dropSaved(i) { const t = this.state.saved[i]; this.setState((p) => ({ saved: p.saved.filter((_, k) => k !== i), sheet: false, tpl: null })); this.say('Usunięto rutynę: ' + t.name); }
   moveSaved(i, d) { this.setState((p) => { const list = [...p.saved]; if (!list[i + d]) return {}; [list[i], list[i + d]] = [list[i + d], list[i]]; return { saved: list }; }); }
   save() {
-    const s = this.state, from = minOf(s.sf), to = minOf(s.st), min = s.span ? (to - from + 1440) % 1440 : Number(s.h || 0) * 60 + Number(s.m || 0);
+    const s = this.state, from = minOf(s.sf), to = minOf(s.st), min = s.span ? spanOf(from, to) : Number(s.h || 0) * 60 + Number(s.m || 0);
     if (!min) { this.setState({ error: true }); return; }
     const e = { id: s.editId ?? s.next, cat: s.cat, name: s.act.trim() || 'Bez nazwy', min, note: s.note.trim(), ...(s.span ? { from, to } : {}) };
     if (s.span) this.hours = { ...this.hours, [s.cat]: [s.sf, s.st] };
@@ -1272,9 +1295,9 @@ class Component extends DCLogic {
       saved: s.saved.map((t, i) => ({ cat: t.cat, icon: this.cat(t.cat).icon, name: t.name, catName: this.cat(t.cat).name, pickCat: () => this.setState({ savedCat: i }), time: fmt(t.min) + (t.from === undefined ? '' : ', ' + clock(t.from) + '–' + clock(t.to)), auto: t.auto ? 'Automatycznie, ' + daysText(t.days) : '', first: i === 0, last: i === s.saved.length - 1, up: () => this.moveSaved(i, -1), down: () => this.moveSaved(i, 1), edit: () => this.openSavedForm(i), add: () => { this.insert([t], 0); this.say('Dodano do dzisiaj: ' + t.name); } })), newSaved: () => this.openSavedForm('nowy'), quickNew: () => this.openSavedForm('nowy', true),
       switchable: !editing && s.tpl === null, quick: !editing && s.tpl === null && s.mode === 'stale', manual: editing || s.tpl !== null || s.mode !== 'stale', modeNames: ['Rutyny', 'Inny wpis'], mode: s.mode === 'stale' ? 'Rutyny' : 'Inny wpis', pickMode: (v) => this.setState({ mode: v === 'Rutyny' ? 'stale' : 'inny' }), quickDay: s.target === 0 ? '' : this.dayName(s.target).toLowerCase(),
       modeCat: s.only ?? '', quickItems: s.saved.filter((t) => !s.only || t.cat === s.only).map((t) => ({ cat: t.cat, icon: this.cat(t.cat).icon, name: t.name, catName: s.only ? '' : this.cat(t.cat).name, time: fmt(t.min), add: () => { this.insert([t], s.target); this.setState({ sheet: false, draft: this.draftOf(s), touched: false }); this.say('Dodano: ' + t.name + ', ' + fmt(t.min) + (s.target === 0 ? '' : ' (' + this.dayName(s.target).toLowerCase() + ')')); } })),
-      looks: s.cats.map((c) => this.look(c.id, c.color)).join(''), newCat: () => this.newCat(),
+      looks: s.cats.map((c) => this.look(c.id, c.color, dark)).join(''), newCat: () => this.newCat(),
       ...((f) => !f ? { catOpen: false } : {
-        catOpen: true, catOld: !!f.id, catTitle: f.id ? 'Edytuj kategorię' : 'Nowa kategoria', catSave: f.id ? 'Zapisz' : 'Dodaj kategorię', catLook: this.look('nowa', f.color), closeCatForm: () => this.setState({ catForm: null }),
+        catOpen: true, catOld: !!f.id, catTitle: f.id ? 'Edytuj kategorię' : 'Nowa kategoria', catSave: f.id ? 'Zapisz' : 'Dodaj kategorię', catLook: this.look('nowa', f.color, dark), closeCatForm: () => this.setState({ catForm: null }),
         catPreview: { id: 'nowa', icon: f.icon, name: f.name.trim() || 'Nazwa', min: Math.round(f.plan * .7 / 5) * 5, goal: f.plan, sub: 'z ' + fmt(f.plan), rank: f.id ? s.order.indexOf(f.id) + 1 : s.order.length + 1 },
         catName: f.name, catBad: f.bad, typeCatName: (v) => this.setCat({ name: v.slice(0, 14) }), catColor: f.color, pickColor: (v) => this.setCat({ color: v }), takenColors: this.taken('color'), catIcon: f.icon, pickIcon: (v) => this.setCat({ icon: v }), takenIcons: this.taken('icon'),
         typeNames: ['Długość', 'Od–do'], catType: f.type === 'od-do' ? 'Od–do' : 'Długość', pickType: (v) => this.setCat({ type: v === 'Od–do' ? 'od-do' : 'czas' }),
@@ -1293,17 +1316,17 @@ class Component extends DCLogic {
       accounts: this.props.wersja !== 1, noAccounts: this.props.wersja === 1, accountTitle: this.props.wersja === 1 ? 'Ustawienia' : 'Konto',
       startCats1: s.panel === 'start' && s.step !== 2, startSleep: s.panel === 'start' && s.step === 2, startCats: s.order.map((id) => row(id, shown.indexOf(id))), startNext: s.hidden.sen ? 'Gotowe' : 'Dalej', startOf: s.hidden.sen ? 1 : 2,
       goStart2: () => s.hidden.sen ? (this.setState({ firstDay: true }), this.open(null)) : this.setState({ step: 2, sf: '23:00', st: '07:00' }), endStart: () => { this.setState({ firstDay: true }); this.open(null); }, skipStart: () => { this.setState({ plan: PLAN, hidden: {}, firstDay: true }); this.open(null); },
-      nightSpan: { from: s.sf, to: s.st, total: fmt((minOf(s.st) - minOf(s.sf) + 1440) % 1440), parts: [], onFrom: (v) => this.setState({ sf: v, error: false }), onTo: (v) => this.setState({ st: v, error: false }) },
+      nightSpan: { from: s.sf, to: s.st, total: fmt(spanOf(minOf(s.sf), minOf(s.st))), parts: [], back: s.timeBack === 'oddo', onOpen: () => this.openTime() },
       sleepAuto: s.sleepAuto, setSleepAuto: (v) => this.setState({ sleepAuto: v }),
       finishStart: () => {
-        const from = minOf(s.sf), to = minOf(s.st), min = (to - from + 1440) % 1440; if (!min) { this.setState({ error: true }); return; }
+        const from = minOf(s.sf), to = minOf(s.st), min = spanOf(from, to);
         this.hours = { ...this.hours, sen: [s.sf, s.st] };
         this.setState((p) => ({ plan: { ...p.plan, sen: min }, saved: [{ cat: 'sen', name: 'Sen nocny', min, from, to, ...(p.sleepAuto ? { auto: true, days: ALL } : {}) }, ...p.saved], firstDay: true })); this.open(null);
       },
       plannedText: 'Razem ' + fmt(planned), plannedNote: planned >= 1440 ? 'Cała doba rozplanowana.' : 'Zostaje ' + fmt(1440 - planned) + ' na resztę dnia.', plannedInk: 'var(--muted)',
       geo: s.geo, geoOff: s.geoOff, pickCity: !s.geo, setGeo: (v) => this.setState({ geo: v, geoOff: false }), city: s.city, cities: CITIES, setCity: (v) => this.setState({ city: v, geoOff: false }), riseAt: clock(sunNow[0]), setAt: clock(sunNow[1]),
       badBackup: s.badBackup, pickBackup: () => this.setState({ ask: 'kopia', badBackup: false }), updated: s.updated, refresh: () => { this.setState({ updated: false }); this.say('Masz najnowszą wersję'); },
-      saveFail: s.saveFail, keys: s.keys, sheetScroll: s.keys ? 220 : 0, sheetMax: s.keys ? '534px' : '', digits: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', ''].map((t) => ({ t, bg: t ? 'var(--card)' : 'transparent' })),
+      saveFail: s.saveFail, keys: s.keys, sheetScroll: 0, sheetMax: s.keys ? '534px' : '', letters: [['qwertyuiop', '0'], ['asdfghjkl', '5%'], ['zxcvbnm', '15%'], [' ', '24%']].map(([t, pad]) => ({ pad, keys: [...t] })),
       isLoading: s.loading, four: [1, 2, 3, 4], todayName: today[0], todayDate: today[1],
       // Górna sekcja Planu jest ułożona jak w Przeglądzie.
       // Zmiana kategorii rutyny. Edycja i nowa kategoria otwierają ten sam formularz co w Planie, a po nim wracamy tutaj.
@@ -1319,8 +1342,13 @@ class Component extends DCLogic {
       weekFirst: s.weekStart, hiddenCats: s.order.filter((id) => s.hidden[id]).map((id) => row(id, 0)), anyHidden: s.order.some((id) => s.hidden[id]),
       note: s.note, entryMode: s.tpl === null, savedMode: s.tpl !== null, auto: s.auto, setAuto: (v) => this.setState({ auto: v }), autoDays: s.autoDays, pickAutoDays: (v) => v.length ? this.setState({ autoDays: v }) : this.say('Zostaw co najmniej jeden dzień', 'info'), noteOpen: s.noteOpen && s.tpl === null, noteShut: !s.noteOpen && s.tpl === null, openNote: () => this.setState({ noteOpen: true }), typeNote: (v) => this.setState({ note: v, touched: true }),
       unfinished: !!s.resumed && s.tpl === null && s.editId === null && s.mode !== 'stale', clearDraft: () => this.clearDraft(),
-      dayText: this.dayName(s.target) + (dateAt(s.target).getFullYear() !== dateAt(0).getFullYear() ? ' ' + dateAt(s.target).getFullYear() : ''), formDay: s.fcal ? this.calendar(true) : null, formOn: !s.fcal, formPage: s.fcal ? 'day' : 'form',
-      openDay: () => this.setState({ fcal: {}, keys: false }),
+      dayText: this.dayName(s.target) + (dateAt(s.target).getFullYear() !== dateAt(0).getFullYear() ? ' ' + dateAt(s.target).getFullYear() : ''), formDay: s.fcal ? this.calendar(true) : null, formOn: !s.fcal && !s.tpick, formPage: s.tpick ? 'time' : s.fcal ? 'day' : 'form',
+      formLength: s.tpick?.min != null, lengthMin: s.tpick?.min ?? 0, lengthNone: !s.tpick?.min, setLength: (min) => this.setState((q) => q.tpick ? { tpick: { min } } : null),
+      formTime: !!s.tpick && s.tpick.min == null && s.panel !== 'start', startTime: !!s.tpick && s.panel === 'start', timeFrom: s.tpick?.from ?? s.sf, timeTo: s.tpick?.to ?? s.st, timeCat: s.cat, timeHold: !!s.tpick?.hold,
+      ...((t) => ({ timeDayTo: t ? DAYS[dateAt(s.target).getDay()].toLowerCase() : '', timeDayFrom: t ? DAYS[dateAt(s.target - (minOf(s.tpick.from) >= minOf(s.tpick.to) ? 1 : 0)).getDay()].toLowerCase() : '' }))(s.tpick?.from && s.tpl === null && s.panel !== 'start'),
+      setTime: (from, to) => this.setState((q) => q.tpick ? { tpick: { ...q.tpick, from, to } } : null), dropTime: () => this.setState({ tpick: null }),
+      keepTime: () => { const t = this.state.tpick; if (t?.min != null) { if (t.min) this.setState({ h: String(Math.floor(t.min / 60)), m: String(t.min % 60), tpick: null, error: false, touched: true }); } else if (t) this.setState({ sf: t.from, st: t.to, tpick: null, error: false, touched: true }); },
+      openDay: () => this.setState({ fcal: {}, timeBack: null, keys: false }),
       panels: this.growing(gauges, [-1, 0, 1].map((k) => s.detail && s.axis === 'cat' ? this.panel(scope, pos, k, this.near(s.detail, k)) : this.panel(scope, pos + k, k, s.detail || undefined)).map((p, n) => { if (n !== 1) return p; if (s.slide) return { ...this.panel(scope, pos + s.slide, 0, s.detail || undefined), shown: p.shown, ringOn: p.ringOn }; if (!s.detail || !s.turn) return p; const q = this.panel(scope, pos, 0, this.near(s.detail, s.turn)); return { ...p, shown: q.shown, ringOn: q.ringOn, detail: q.detail }; }).map((p) => ({ ...p, shown: this.lifted(p.shown) }))),
       dateBack: () => this.go(-1), dateNext: () => this.go(1), dateEnd: pos >= 0,
       dateBackLabel: 'Poprzedni ' + SCOPES[scope].name.toLowerCase(), dateNextLabel: 'Następny ' + SCOPES[scope].name.toLowerCase(),
@@ -1342,7 +1370,7 @@ class Component extends DCLogic {
       sideGap: this.wide() < 360 ? '8px' : '16px',
       tab: gauges ? 'day' : tab,
       goTab: (id) => this.goTab(id),
-      cats, cat: s.cat, pickCat: (id) => this.setState((p) => ({ cat: id, act: this.ideas(id)[0] ?? '', error: false, touched: true, ...this.ask(id, p) })),
+      cats, cat: s.cat, pickCat: (id) => this.setState((p) => ({ cat: id, act: !p.act.trim() || this.ideas(p.cat).includes(p.act) ? this.ideas(id)[0] ?? '' : p.act, error: false, touched: true, ...this.ask(id, p) })),
       emptyText: s.firstDay ? 'Dotknij plusa i dodaj pierwszy wpis. Zegary zapełnią się same.' : 'Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.',
       // Kategoria jest nagłówkiem, wpisy leżą pod nią. Kolejność kategorii jak w Planie.
       menuOpen: !!menu, menuTitle: menu?.name, menuSub: menu && this.kind(menu) + ', ' + fmt(menu.min),
@@ -1350,19 +1378,18 @@ class Component extends DCLogic {
       asking: !!ask || !!s.ask, askDo: !ask && s.ask === 'kopia' ? 'Zastąp' : 'Usuń', askTitle: ask ? 'Usunąć ten wpis?' : s.ask === 'kopia' ? 'Zastąpić obecne dane?' : s.ask === 'dane' ? 'Usunąć wszystkie wpisy?' : 'Usunąć konto?',
       askText: ask ? ask.name + ', ' + fmt(ask.min) + '. Tej zmiany nie da się cofnąć.' : s.ask === 'kopia' ? 'Kopia z 28 grudnia ma 214 wpisów. Obecne wpisy, plan i ustawienia znikną.' : s.ask === 'dane' ? 'Tej zmiany nie da się cofnąć. Najpierw zapisz kopię, jeśli chcesz do nich wrócić.' : 'Konto i kopia danych na serwerze znikną na zawsze. Wpisy na telefonie zostaną.',
       askEdited: () => { if (typeof s.tpl === 'number') { this.dropSaved(s.tpl); return; } const e = this.rawOf(s, s.from).find((x) => x.id === s.editId); this.remove({ ...e, src: e.id, home: s.from, part: 'cały' }); }, confirmAsk: () => { if (ask) this.remove(ask); else if (s.ask === 'kopia') { this.setState({ ask: null, wiped: false, days: {} }); this.say('Wczytano kopię: 214 wpisów'); } else if (s.ask === 'dane') { this.setState({ wiped: true, days: {}, ask: null }); this.say('Usunięto wszystkie wpisy'); } else this.leave('Konto usunięte'); }, cancelAsk: () => this.setState({ askId: null, ask: null }),
-      toastText: s.toast?.text ?? '', toastAction: s.toast?.back ? 'Cofnij' : s.toast?.keep ? 'Zapisz' : '', toastTouch: s.toast?.back || s.toast?.keep ? 'auto' : 'none', toastPress: () => s.toast?.back ? this.restore(s.toast.back) : s.toast?.keep && this.keepSaved(s.toast.keep), toastKind: s.toast?.kind ?? 'ok', error: s.error ? 'Wpisz, ile to trwało.' : '',
+      toastText: s.toast?.text ?? '', toastAction: s.toast?.back ? 'Cofnij' : s.toast?.keep ? 'Zapisz' : '', toastTouch: s.toast?.back || s.toast?.keep ? 'auto' : 'none', toastPress: () => s.toast?.back ? this.restore(s.toast.back) : s.toast?.keep && this.keepSaved(s.toast.keep), toastKind: s.toast?.kind ?? 'ok', error: s.error ? 'Wybierz, ile to trwało.' : '',
       sheetOpen: s.sheet ?? this.props.sheet ?? false, editing: editing || typeof s.tpl === 'number',
-      sheetTitle: s.fcal ? 'Wybierz dzień' : s.tpl === 'nowy' ? 'Nowa rutyna' : s.tpl !== null ? 'Rutyna' : editing ? 'Edycja wpisu' : 'Nowy wpis', saveLabel: editing || s.tpl !== null ? 'Zapisz' : 'Dodaj',
-      openNew: () => this.here() ? this.openFor(this.here(), this.ownSaved(this.here()) ? 'stale' : 'inny') : this.openFor(s.hidden[s.cat] ? shown[0] : s.cat), closeCat: () => this.closeCat(), goPlan: () => { const id = s.detail; this.goTab('plan'); this.setState({ planOpen: id }); }, closeSheet: () => this.closeSheet(),
+      sheetTitle: s.tpick ? s.tpick.min != null ? 'Ile czasu?' : 'Wybierz godziny' : s.fcal ? 'Wybierz dzień' : s.tpl === 'nowy' ? 'Nowa rutyna' : s.tpl !== null ? 'Rutyna' : editing ? 'Edycja wpisu' : 'Nowy wpis', saveLabel: editing || s.tpl !== null ? 'Zapisz' : 'Dodaj',
+      plusCat: this.here() ?? '', openNew: () => this.here() ? this.openFor(this.here(), this.ownSaved(this.here()) ? 'stale' : 'inny') : this.openFor(s.hidden[s.cat] ? shown[0] : s.cat), closeCat: () => this.closeCat(), goPlan: () => { const id = s.detail; this.goTab('plan'); this.setState({ planOpen: id }); }, closeSheet: () => this.closeSheet(),
       act: s.act, typeAct: (v) => this.setState({ act: v, touched: true }), ideas: this.ideas(s.cat),
       spanOn: s.span, spanOff: !s.span, dayField: s.span ? 'Dzień zakończenia' : 'Dzień',
       span: ((a, b, d) => ({
-        from: s.sf, to: s.st, total: fmt((b - a + 1440) % 1440),
-        parts: s.tpl === null && a > b ? [[d - 1, 1440 - a], [d, b]].filter((x) => x[1]).map(([o, m]) => ({ day: DAYS[dateAt(o).getDay()], time: fmt(m) })) : [],
-        onFrom: (v) => this.setState({ sf: v, error: false, touched: true }), onTo: (v) => this.setState({ st: v, error: false, touched: true })
+        from: s.sf, to: s.st, total: fmt(spanOf(a, b)),
+        parts: s.tpl === null && a >= b ? [[d - 1, 1440 - a], [d, b]].filter((x) => x[1]).map(([o, m]) => ({ day: DAYS[dateAt(o).getDay()], time: fmt(m) })) : [],
+        back: s.timeBack === 'oddo', onOpen: () => this.openTime()
       }))(minOf(s.sf), minOf(s.st), s.target),
-      hours: s.h, typeHours: (t) => { const v = digits(t); this.setState({ error: false, touched: true, h: Number(v) > 24 ? '24' : v }); },
-      minutes: s.m, typeMinutes: (t) => { const v = digits(t); this.setState({ error: false, touched: true, m: Number(v) > 59 ? '59' : v }); },
+      lengthText: ((n) => n ? fmt(n) : '')(Number(s.h || 0) * 60 + Number(s.m || 0)), lengthBack: s.timeBack === 'ile', openLength: () => this.setState({ tpick: { min: Number(s.h || 0) * 60 + Number(s.m || 0) }, timeBack: 'ile', keys: false }),
       save: () => this.save()
     };
   }

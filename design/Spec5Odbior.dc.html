@@ -29,7 +29,7 @@ body{margin:0}
 .spec th{font-weight:700}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 1516px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 1595px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; max-width: 820px">
 <h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Dostępność, kolejność i odbiór</h1>
 <p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Jak pracować i kiedy etap 1 jest skończony.</p>
@@ -40,9 +40,9 @@ body{margin:0}
 <h2>Kolejność pracy</h2>
 <ol>
 <li>Szkielet projektu, tokeny, fonty.</li>
-<li>Czyste funkcje z testami: <code>fmt</code>, zakresy dat, plan okresu, podział nocy, łuki, <code>sunTimes</code>.</li>
+<li>Czyste funkcje z testami: <code>fmt</code>, zakresy dat, plan okresu, podział nocy, długość i przesuwanie zakresu godzin, cyfry na tarczy wyboru, <code>inkOn</code>, łuki, <code>sunTimes</code>.</li>
 <li>Baza i ustawienia.</li>
-<li>Komponenty: najpierw <code>BottomSheet</code>, <code>DuzyZegar</code> i <code>Kalendarz</code>, bo korzysta z nich reszta.</li>
+<li>Komponenty: najpierw <code>BottomSheet</code>, <code>DuzyZegar</code>, <code>Kalendarz</code> i <code>WyborGodzin</code>, bo korzysta z nich reszta.</li>
 <li>Ekrany: pierwsze uruchomienie, Przegląd, podgląd kategorii z mapą roku, formularz, Historia, Plan, Rutyny, edytor kategorii, ustawienia.</li>
 <li>Swipe, zakresy, stany, automatyczne rutyny.</li>
 <li>PWA i test na telefonie. Instalacja i praca offline wymagają adresu z HTTPS. Przed tym krokiem zapytaj właściciela, gdzie opublikować wersję testową. Własna domena nie jest potrzebna.</li>
@@ -60,7 +60,9 @@ body{margin:0}
 <li>Usunięty automatyczny wpis nie wraca po ponownym otwarciu.</li>
 <li>Zmiana planu nie zmienia zegarów z wczoraj.</li>
 <li>Każde okno z wyborem albo formularzem używa <code>BottomSheet</code> i przechodzi testy z części „Bottom sheet&quot;.</li>
-<li>Kalendarz przechodzi wszystkie testy z części „Kalendarz: wybór daty&quot;.</li>
+<li>Test <code>inkOn</code> dla całej palety w obu motywach: kontrast tekstu z tłem co najmniej 4,5.</li>
+<li>Kalendarz przechodzi wszystkie testy z części „Kalendarz: wybór daty&quot;, a wybór godzin testy ze swojej.</li>
+<li>Formularz wpisu: własna nazwa zostaje po zmianie kategorii, a podpowiedź „Sen nocny&quot; zmienia się na „Skupienie&quot; po wybraniu Pracy.</li>
 <li>Sobota nie pokazuje karty Pracy, gdy Praca jest zaplanowana pn–pt.</li>
 <li>Wpis dodany o 23:30 trafia na właściwy dzień.</li>
 <li>Zmiana czasu w marcu i październiku nie przesuwa dni.</li>
@@ -90,7 +92,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1516}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":1595}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

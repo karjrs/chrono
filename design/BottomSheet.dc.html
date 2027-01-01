@@ -20,7 +20,7 @@ body{margin:0}
 <div ref="{{innerRef}}">
 <div onPointerDown="{{headDown}}" style="position: sticky; top: 0; z-index: 2; padding: 0 20px {{gap}}; background: {{tone}}; touch-action: none; user-select: none"><dc-import name="UchwytArkusza" heading="{{title}}" sub="{{sub}}" label="{{closeLabel}}" on-close="{{close}}" hint-size="100%,68px"></dc-import></div>
 <div style="padding: 0 20px {{under}}">{{content}}</div>
-<sc-if value="{{foot}}" hint-placeholder-val="{{ false }}"><div style="position: sticky; bottom: 0; z-index: 2; padding: 12px 20px 14px; border-top: 1px solid var(--track); background: {{tone}}">{{foot}}</div></sc-if>
+<sc-if value="{{foot}}" hint-placeholder-val="{{ false }}"><div ref="{{footRef}}" style="position: sticky; bottom: 0; z-index: 2; padding: 12px 20px 14px; border-top: 1px solid transparent; transition: border-color .2s ease; background: {{tone}}">{{foot}}</div></sc-if>
 </div>
 </div>
 <sc-if value="{{below}}" hint-placeholder-val="{{ false }}"><div style="position: relative; flex: none">{{below}}</div></sc-if>
@@ -44,7 +44,7 @@ class Component extends DCLogic {
     return {
       role: v.alert ? 'alertdialog' : 'dialog', show: open || !!this.leaving, title: v.heading ?? '', sub: v.sub ?? '', label: v.heading || v.label || 'Okno', closeLabel: 'Zamknij', tone: v.tone === 'card' ? 'var(--card)' : 'var(--bg)', max: v.max || 'calc(100% - 20px)',
       content: part.body, foot, below: v.hasUnder === false ? null : part.under, gap: v.heading ? '6px' : '0', under: foot ? '14px' : '16px', touch: all ? 'none' : 'pan-y', select: all ? 'none' : 'auto',
-      allDown: all ? this.down : none, headDown: all ? none : this.down, move: this.move, up: this.up, close: this.ask, veilRef: this.veilRef, sheetRef: this.sheetRef, innerRef: this.innerRef
+      allDown: all ? this.down : none, headDown: all ? none : this.down, move: this.move, up: this.up, close: this.ask, veilRef: this.veilRef, sheetRef: this.sheetRef, innerRef: this.innerRef, footRef: this.footRef
     };
   }
   componentDidMount() { this.page = this.props.page; this.wasOpen = this.props.open ?? true; }
@@ -67,12 +67,16 @@ class Component extends DCLogic {
   // page: która treść jest w środku. Każda pamięta swoje przewinięcie.
   turn() { const el = this.sheet, now = this.props.page; if (!el || now === this.page) return false; const known = this.tops && now in this.tops; (this.tops ??= {})[this.page] = this.top ?? 0; this.page = now; this.top = el.scrollTop = this.tops[now] ?? 0; return known ? 'back' : 'new'; }
   ask = () => { this.props.onClose?.(); };
+  // Linia nad dolną częścią jest tylko wtedy, gdy chowa się pod nią treść.
+  footRef = (el) => { this.footer = el; this.edge(); };
+  edge() { if (this.footer) this.footer.style.borderTopColor = (this.room ?? 0) - (this.sheet?.scrollTop ?? 0) > 2 ? 'var(--track)' : 'transparent'; }
+  measure() { const el = this.sheet; this.room = el.firstElementChild.offsetHeight - el.offsetHeight; this.edge(); }
   veilRef = (el) => { this.veil = el; };
   sheetRef = (el) => {
     this.sheet = el; if (!el) return;
     // Puszczenie palca po przeciągnięciu nie jest dotknięciem.
     el.addEventListener('click', (e) => { if (Date.now() - (this.draggedAt || 0) < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
-    el.addEventListener('scroll', () => { if (this.props.page === this.page) this.top = el.scrollTop; }); this.top = 0; this.page = this.props.page; this.tops = {};
+    el.addEventListener('scroll', () => { this.edge(); if (this.props.page === this.page) this.top = el.scrollTop; }); this.top = 0; this.page = this.props.page; this.tops = {};
     this.enter(); const top = this.props.scroll; if (top) requestAnimationFrame(() => { el.scrollTop = top; });
   };
   // Wysokość idzie za treścią: każda jej zmiana jest płynna, dolna krawędź stoi.
@@ -83,8 +87,8 @@ class Component extends DCLogic {
   resize() {
     const el = this.sheet; if (!el || this.leaving) return;
     // W trakcie wjazdu treść dopiero się układa, więc wysokość ustawia się od razu.
-    if (performance.now() - (this.bornAt ?? 0) < IN) { this.tall = el.offsetHeight; return; }
-    const from = this.tall == null ? null : el.offsetHeight === this.tall ? this.tall : this.grow?.playState === 'running' ? el.offsetHeight : this.tall; this.grow?.cancel(); const to = this.tall = el.offsetHeight;
+    if (performance.now() - (this.bornAt ?? 0) < IN) { this.tall = el.offsetHeight; this.measure(); return; }
+    const from = this.tall == null ? null : el.offsetHeight === this.tall ? this.tall : this.grow?.playState === 'running' ? el.offsetHeight : this.tall; this.grow?.cancel(); const to = this.tall = el.offsetHeight; this.measure();
     if (from != null && from !== to && !calm()) this.grow = el.animate?.([{ height: from + 'px' }, { height: to + 'px' }], { duration: SIZE, easing: SOFT });
   }
   enter() {

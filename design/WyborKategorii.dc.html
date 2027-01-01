@@ -22,7 +22,7 @@ class Component extends DCLogic {
     const p = this.props, none = () => {};
     const active = p.active ?? 'sport';
     const list = p.items ?? [['sen', 'Sen'], ['praca', 'Praca'], ['rozwoj', 'Rozwój'], ['sport', 'Sport'], ['regen', 'Regeneracja'], ['obow', 'Obowiązki']].map(([id, name]) => ({ id, name }));
-    return { items: list.map(({ id, name, icon = id }) => { const on = id === active; return { id, icon, name, on, bg: on ? 'var(--sel)' : 'var(--card)', ink: on ? 'var(--selink)' : 'var(--ink)', glyph: on ? 'var(--selink)' : 'var(--cat-' + id + ')', pick: () => (p.onPick ?? none)(id) }; }) };
+    return { items: list.map(({ id, name, icon = id }) => { const on = id === active; return { id, icon, name, on, bg: on ? 'var(--cat-' + id + ')' : 'var(--card)', ink: on ? 'var(--ink-' + id + ', var(--action-ink))' : 'var(--ink)', glyph: on ? 'var(--ink-' + id + ', var(--action-ink))' : 'var(--cat-' + id + ')', pick: () => (p.onPick ?? none)(id) }; }) };
   }
 }
 </script>

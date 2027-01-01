@@ -14,14 +14,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="min-height: 58px; color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center; gap: 14px"><div style="flex: 1"><div style="font-size: 15px; font-weight: 700; line-height: 20px">{{label}}</div><div style="font-size: 13px; font-weight: 500; line-height: 18px; color: var(--muted)">{{sub}}</div></div><button type="button" role="switch" aria-checked="{{on}}" aria-label="{{label}}" onClick="{{flip}}" style="flex: none; width: 52px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer"><span style="width: 52px; height: 32px; box-sizing: border-box; padding: 4px; border-radius: 16px; background: {{bg}}; display: flex; justify-content: {{side}}"><span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(33, 30, 54, .3)"></span></span></button></div>
+<div style="min-height: 58px; color: var(--ink); font-family: Manrope, sans-serif; display: flex; align-items: center; gap: 14px"><div style="flex: 1"><div style="font-size: 15px; font-weight: 700; line-height: 20px">{{label}}</div><div style="font-size: 13px; font-weight: 500; line-height: 18px; color: var(--muted)">{{sub}}</div></div><button type="button" role="switch" aria-checked="{{on}}" aria-label="{{label}}" onClick="{{flip}}" style="flex: none; width: 52px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer"><span style="width: 52px; height: 32px; box-sizing: border-box; padding: 4px; border-radius: 16px; background: {{bg}}; display: flex; justify-content: {{side}}"><span style="width: 24px; height: 24px; border-radius: 12px; background: {{knob}}; box-shadow: 0 1px 3px rgba(33, 30, 54, .3)"></span></span></button></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":58}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props, none = () => {};
     const on = p.on ?? true;
-    return { on, label: p.label ?? 'Wieczorne przypomnienie', sub: p.sub ?? 'Jedno dziennie, o 21:00.', bg: on ? 'var(--action)' : 'var(--line)', side: on ? 'flex-end' : 'flex-start', flip: () => (p.onToggle ?? none)(!on) };
+    return { on, label: p.label ?? 'Wieczorne przypomnienie', sub: p.sub ?? 'Jedno dziennie, o 21:00.', knob: on && p.cat ? 'var(--card)' : '#FFFFFF', bg: on ? p.cat ? 'var(--cat-' + p.cat + ')' : 'var(--action)' : 'var(--line)', side: on ? 'flex-end' : 'flex-start', flip: () => (p.onToggle ?? none)(!on) };
   }
 }
 </script>

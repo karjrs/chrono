@@ -13,13 +13,14 @@ Aplikacja do ręcznego wpisywania, na co poszedł czas w ciągu dnia. Działa ja
 | Strona „Duży zegar" (pliki `Zeg…`), komponent `DuzyZegar` | Geometria łuków (`pt`, `arc`, `BIG`, `SKY`), gesty i stany. Zasady w części „Duży zegar" |
 | `MalyZegar` | Mały zegar kategorii, stała `SMALL` |
 | Strona „Kalendarz" (pliki `Kal…`), komponenty `Kalendarz`, `StopkaKalendarza`, `KomorkaDnia` | Wzór wyboru daty: poziomy, stany, przepływ. Zasady w części „Kalendarz: wybór daty" |
+| Strona „Wybór godzin" (pliki `Godz…`), komponent `WyborGodzin` | Czas trwania albo godziny początku i końca, na tarczy zegara i na kółkach. Zasady w części „Wybór godzin: od–do" |
 | Strona „Historia" (pliki `Hist…`), komponenty `DzienHistorii`, `KartaHistorii` | Lista wszystkich wpisów, szukanie, wybór kategorii i karta z sumą. Zasady w części „Historia" |
 | Strona „Plan" (pliki `Plan…`), komponenty `WierszPlanu`, `UstawieniaPlanu`, `PasekDni` | Lista kategorii z tygodniem i arkusz ustawiania. Zasady w części „Plan: lista i ustawianie" |
 | Strona „Mapa roku" (pliki `Mapa…`), komponenty `MapaMiesiecy`, `TarczaRoku` | Dni całego roku w podglądzie kategorii. Zasady w części „Mapa roku". Starszy `MapaRoku` z `DS10` to inny, niewdrażany wzór |
 | Pozostałe komponenty (strona „Komponenty") | Jeden plik `.dc.html` to jeden komponent Reacta o tej samej nazwie i podobnych propsach |
 | `DS01`–`DS08`, `DS12`, `DS13` | Design system pierwszej wersji: opisy, stany, ikony, podgląd kategorii i ruch |
 | `DS09`–`DS11` | Komponenty przyszłych ekranów: raporty, siatka miesiąca, zaznaczanie kilku wpisów, cele, plan płatny, znajomi. Nie buduj ich w etapie 1, oprócz `PoleSzukania`, `PastylkaFiltra` i `BrakWynikow` z `DS10`, `KomorkaDnia` i `WykresSlupkowy` z `DS09`, `WyborDni`, `PrzelacznikSegmentowy` i `PasekPostepu` z `DS11` oraz `WyborIkony` i `WyborKoloru` z `DS10` |
-| Własna strona komponentu („Duży zegar", „Kalendarz", „Bottom sheet", „Historia", „Plan", „Mapa roku") | Ma ją każdy komponent, który wymaga większej uwagi: ekrany, budowa, stany i zasady w jednym miejscu. Najpierw przeczytaj ją, potem buduj. Nowy złożony komponent też dostaje własną stronę i własną część w tym pliku |
+| Własna strona komponentu („Duży zegar", „Kalendarz", „Wybór godzin", „Bottom sheet", „Historia", „Plan", „Mapa roku") | Ma ją każdy komponent, który wymaga większej uwagi: ekrany, budowa, stany i zasady w jednym miejscu. Najpierw przeczytaj ją, potem buduj. Nowy złożony komponent też dostaje własną stronę i własną część w tym pliku |
 | Strona „Demo" (`PoraDniaPodglad`) | Ruchome pokazy do oglądania. Nie są częścią aplikacji |
 | Strona „Dokumentacja" (pliki `Dok…`) | Założenia, zasady i decyzje opisane dla ludzi. Nie jest częścią aplikacji. Przy różnicy obowiązuje ten plik |
 | Strona „Specyfikacja dla agenta" (pliki `Spec…`) | Ten plik w wersji do czytania na ekranie. Czytaj plik, nie tablice |
@@ -28,7 +29,7 @@ Aplikacja do ręcznego wpisywania, na co poszedł czas w ciągu dnia. Działa ja
 
 Ten projekt jest tylko do czytania. Kod aplikacji powstaje w osobnym repozytorium, a plików projektu nie zmieniaj. Gdy wzór i ten plik się różnią, obowiązuje ten plik, a o różnicy powiedz właścicielowi.
 
-Pliki `.dc.html` to wzór, a nie kod do importu. `{{nazwa}}` pochodzi z `renderVals()`, `<sc-if>` to warunek, `<sc-for>` to pętla, `<dc-import name="X">` to komponent X, `on-press` to prop `onPress`. Nie przenoś `support.js`, danych przykładowych (`TODAY`, `sample`), stanów pokazowych (`SHOWN`, `stan`) ani propsów, które tylko ustawiają tablicę: `pora`, `drag`, `przewin`, `szer`, `widok`, `siatka`.
+Pliki `.dc.html` to wzór, a nie kod do importu. `{{nazwa}}` pochodzi z `renderVals()`, `<sc-if>` to warunek, `<sc-for>` to pętla, `<dc-import name="X">` to komponent X, `on-press` to prop `onPress`. Nie przenoś `support.js`, danych przykładowych (`TODAY`, `sample`), stanów pokazowych (`SHOWN`, `stan`) ani propsów, które tylko ustawiają tablicę: `pora`, `drag`, `przewin`, `szer`, `widok`, `siatka`, a w `WyborGodzin` `hold`.
 
 ## Marka
 
@@ -42,13 +43,13 @@ Ustalona: Vite, React, TypeScript, PWA (`vite-plugin-pwa`), Dexie (IndexedDB), `
 
 Wszystko lokalnie, bez serwera i bez konta. Wzorem są tablice ze strony „Aplikacja", poza grupami „Na później", oraz `Main` z propsem `wersja="{{ 1 }}"`.
 
-0. **Pierwsze uruchomienie** (`Start`, `StartKategorie`, `StartSen`): dwa kroki, pokazują się raz. Krok 1: wybór kategorii i godzin, można dodać własną. Wyłączona kategoria jest ukryta, a nie usunięta. Krok 2: godziny snu, z których powstaje rutyna „Sen nocny" i plan Snu. Przełącznik „Dodawaj sen automatycznie" jest włączony na start. Gdy Sen jest wyłączony, kroku 2 nie ma. „Pomiń" w kroku 1 zostawia wartości domyślne i kończy, „Pomiń ten krok" w kroku 2 zachowuje wybór z kroku 1. Potem pusty dzień (`PierwszyDzien`) z podpowiedzią „Dotknij plusa i dodaj pierwszy wpis". Znika po pierwszym wpisie, osobnego samouczka nie ma.
+0. **Pierwsze uruchomienie** (`Start`, `StartKategorie`, `StartSen`): dwa kroki, pokazują się raz. Krok 1: wybór kategorii i godzin, można dodać własną. Wyłączona kategoria jest ukryta, a nie usunięta. Krok 2: godziny snu (`WyborGodzin`), z których powstaje rutyna „Sen nocny" i plan Snu. Przełącznik „Dodawaj sen automatycznie" jest włączony na start. Gdy Sen jest wyłączony, kroku 2 nie ma. „Pomiń" w kroku 1 zostawia wartości domyślne i kończy, „Pomiń ten krok" w kroku 2 zachowuje wybór z kroku 1. Potem pusty dzień (`PierwszyDzien`) z podpowiedzią „Dotknij plusa i dodaj pierwszy wpis". Znika po pierwszym wpisie, osobnego samouczka nie ma.
 
 1. **Przegląd:** duży zegar z łukiem doby, kategorie w kolejności priorytetów. Kategorie mają trzy widoki, z tytułem i kropkami jak w podglądzie (`NaglowekWidoku`): **Kategorie** to małe zegary (`KartaKategorii`), **Postęp** to paski do planu (`WierszPostepu`, `PrzegladPostep`), a **Ostatnie 7 dni** to wykresy z sumą i podpisami dni (`KartaWykresu`, `PrzegladWykresy`). W tych dwóch widokach każda kategoria ma osobny kafelek na całą szerokość, jeden pod drugim, co 10 px. W dłuższym okresie trzeci widok pokazuje dni, tygodnie albo miesiące. Zmienia je swipe po kategoriach albo dotknięcie kropek. Ostatnio wybrany widok zapamiętaj na urządzeniu. Z każdego widoku dotknięcie kategorii otwiera podgląd, a zegar wyrasta z jej ikony albo małego zegara.
    **Podgląd kategorii** (`KategoriaDzien`, `KategoriaWykres`, `KategoriaLiczby`, `KategoriaTydzien`, `KategoriaRok`): dotknięty mały zegar rośnie do dużego, a duży zmniejsza się, wlatuje w strzałkę cofania po lewej stronie headera i zostaje wokół niej jako pierścień. Strzałka wraca do wszystkich kategorii. Pod spodem: nazwa, opis, ile zostało do planu i priorytet (`NazwaKategorii`), dane w trzech widokach (w roku w pięciu) i plan. **Widoki danych** (`NaglowekWidoku`): lista (wpisy dnia albo najczęstsze czynności), wykres i podsumowanie (średnia, tydzień oglądanego dnia). W roku za listą są jeszcze mapa miesięcy i tarcza roku, patrz „Mapa roku". Zmienia je swipe po danych albo dotknięcie kropek obok tytułu. Podgląd otwiera się zawsze na liście, a wybrany widok zostaje przy zmianie dnia i kategorii. Edycję kategorii otwiera wiersz „Edytuj kategorię" na dole, pod planem, a także dotknięcie środka zegara albo nazwy. Przy samej nazwie nie ma ikony, jest w rzędzie kropek pod nią. Działa dla dnia, tygodnia, miesiąca i roku. Swipe na dacie i zegarze zmienia dzień, tydzień, miesiąc albo rok, tak jak w Przeglądzie, a kategoria zostaje. Swipe na nazwie i opisie przechodzi do następnej kategorii w kolejności z Planu (`order`), w pętli, z pominięciem ukrytych, a okres zostaje. Escape wraca.
 2. **Zmiana dnia:** swipe i strzałki przy dacie. Nie da się wejść w przyszłość.
 3. **Zakres z ikony na dużym zegarze:** dzień, tydzień, miesiąc, rok. **Kalendarz z daty nad zegarem** (`Kalendarz`): konkretny dzień, tydzień, miesiąc albo rok. „Przegląd" w menu wraca do dzisiejszego dnia.
-4. **Okno dodawania** (`DodawanieStale`, `Dodawanie`): na górze przełącznik „Rutyny" i „Inny wpis". Rutyny to krótka lista, a w podglądzie kategorii tylko jej rutyny (`RutynyKategorii`), „Inny wpis" to formularz: kategoria, nazwa, podpowiedzi, długość albo godziny od–do (zależnie od typu kategorii), dzień, notatka. Dodawanie i edycja, także przeniesienie wpisu na inny dzień.
+4. **Okno dodawania** (`DodawanieStale`, `Dodawanie`): na górze przełącznik „Rutyny" i „Inny wpis". Rutyny to krótka lista, a w podglądzie kategorii tylko jej rutyny (`RutynyKategorii`), „Inny wpis" to formularz: nazwa, podpowiedzi, kategoria, dzień, długość albo godziny od–do (zależnie od typu kategorii), notatka. Dodawanie i edycja, także przeniesienie wpisu na inny dzień.
 5. **Historia** (`Wpisy`, strona „Historia"): wszystkie wpisy od najnowszego, podzielone na dni, z szukaniem i wyborem jednej albo kilku kategorii. Przy włączonym filtrze u góry stoi karta z sumą. Starsze dni dochodzą przy przewijaniu. Zasady w części „Historia".
 6. **Plan** (`Plan`, `PlanDni`, `PlanUkryte`): na górze data i duży zegar jak w Przeglądzie, tu z zaplanowanymi godzinami, niżej kategorie w kolejności priorytetów: godziny i stały tydzień. Dotknięcie kategorii otwiera arkusz z ustawieniami. Zasady w części „Plan: lista i ustawianie". Ukryte kategorie są na dole, pod nimi przycisk „Dodaj kategorię".
    **Własne kategorie** (`NowaKategoria`, `UsuwanieKategorii`, `PlanWlasne`, `WlasneKategorie`, `KategoriaWlasna`, `FormularzWlasne`): dodawanie, edycja i usuwanie, szczegóły w Regułach.
@@ -203,7 +204,7 @@ Tylko w pamięci, bez zapisu: wybrany widok w podglądzie kategorii, historia za
   - **Kategoria** (np. Sport) odpowiada na pytanie „na co idzie czas". Ma kolor, ikonę, plan i priorytet. Tworzy się ją w Planie albo przy zmianie kategorii rutyny, a edytuje także z podglądu. Wszędzie ma pełne, kolorowe kółko z ikoną.
   - **Wpis** (np. Bieganie, 45 min) to zapisany czas. Zawsze należy do jednej kategorii. Tworzy się go plusem, a ogląda w Historii. Nie ma własnego koloru.
   - **Rutyna** to szablon wpisu. Mieszka w zakładce Rutyny i też należy do kategorii.
-- **Formularz** ma podpisane pola: „Kategoria", „Nazwa wpisu", czas i dzień. Nazwa może zostać pusta, wtedy wpis nazywa się „Bez nazwy". Nigdy nie wpisuj tam nazwy kategorii.
+- **Formularz** ma podpisane pola w tej kolejności: „Nazwa wpisu" z podpowiedziami, „Kategoria", dzień, czas i „Notatka". Tak samo przy edycji, a w rutynie bez dnia i notatki. Nowy wpis ma na start pierwszą podpowiedź wybranej kategorii. Zmiana kategorii podmienia nazwę tylko wtedy, gdy pole jest puste albo stoi w nim podpowiedź poprzedniej kategorii. Nazwa wpisana ręcznie zostaje. Zostaje też wybrany czas trwania i dzień, a godziny od–do ustawiają się na podpowiedź nowej kategorii. Gdy typ kategorii jest inny, zmienia się pole czasu. Zamiast pola notatki stoi na końcu przycisk „Dodaj notatkę". Dotknięty zmienia się w `PoleNotatki`, 96 px. Gdy wpis ma już notatkę, pole jest od razu otwarte. Gdy brakuje czasu, formularz przewija się do tego pola. Nazwa może zostać pusta, wtedy wpis nazywa się „Bez nazwy". Nigdy nie wpisuj tam nazwy kategorii.
 - **Słowa:** zawsze „kategoria" i „wpis", nigdy „aktywność".
 - **Plan** to szablon tygodnia: godziny i dni osobno dla każdej kategorii. Nie ma planu na konkretną datę, więc edycja zawsze zmienia cały szablon. Nawigacja na górze wybiera dzień, a duży zegar pokazuje, co jest na niego zaplanowane: łuki kategorii, suma i podpis „zaplanowane" (od 24 h „plan na całą dobę" i ciemna tarcza). Liczy się z obecnego szablonu, także dla minionych dat, i zmienia się od razu przy każdej zmianie godzin, dni albo ukryciu kategorii. Ile wpisano, pokazują Przegląd i Historia.
 - **Górna sekcja Planu:** `NawigacjaDaty` i `DuzyZegar`, ułożone jak w Przeglądzie. Zegar pokazuje zaplanowany czas. Dotknięcie daty otwiera `Kalendarz`. W przyszłe dni można wejść tylko w Planie.
@@ -221,14 +222,23 @@ Tylko w pamięci, bez zapisu: wybrany widok w podglądzie kategorii, historia za
 - **Duży zegar** ma własną część „Duży zegar": gesty, ikona, łuki, kropka godziny i pełna doba.
 - **Mały zegar** zapełnia się do 100% i dalej się nie przepełnia.
 - **Bez limitu doby:** kilka rzeczy można robić naraz i każda liczy się w całości, więc dzień i plan mogą mieć ponad 24 h. Żadnych ostrzeżeń ani blokad. Podpis zegara do 24 h to „z 24 h", od 24 h „cała doba". Zegar jest wtedy pełny, a kategorie dzielą go proporcjonalnie (`cap = max(okres, suma)`). Tak samo w tygodniu, miesiącu i roku. Wpisy się nie łączą i nic nie jest odejmowane.
-- **Typ kategorii:** `czas` (sama długość, domyślnie) albo `od-do` (godzina początku i końca, na start tylko Sen). Zmienia się w Planie, w arkuszu kategorii: „Wpisuję: Długość / Od–do" (`PlanTyp`). Formularz pyta tylko o pola swojego typu: długość i dzień albo „Od", „Do" i dzień zakończenia (`WpisOdDo`, `PoleOdDo`). Zmiana typu nie rusza starych wpisów, a edycja otwiera wpis w tym typie, w którym powstał. Godziny podpowiadają się z ostatniego wpisu tej kategorii, dla snu na początek 23:00–7:00.
+- **Typ kategorii:** `czas` (sama długość, domyślnie) albo `od-do` (godzina początku i końca, na start tylko Sen). Zmienia się w Planie, w arkuszu kategorii: „Wpisuję: Długość / Od–do" (`PlanTyp`). Formularz pyta tylko o pola swojego typu: długość i dzień albo godziny w jednym polu i dzień zakończenia (`WpisOdDo`, `PoleOdDo`). Zmiana typu nie rusza starych wpisów, a edycja otwiera wpis w tym typie, w którym powstał. Godziny podpowiadają się z ostatniego wpisu tej kategorii, dla snu na początek 23:00–7:00.
 - **Własne kategorie:** najwyżej 10 razem z ukrytymi (`MAX_CATS`), bo tyle jest kolorów. Ekran `NowaKategoria`: podgląd zegara na żywo, nazwa, kolor (`WyborKoloru`), ikona (`WyborIkony`), sposób wpisywania, plan i dni (`WyborDni`). Wymagana jest tylko nazwa. Reszta ma wartości na start: pierwszy wolny kolor i ikona, długość, 1 h, codziennie. Kolory i ikony zajęte przez inne kategorie są nieaktywne, a czytnik ekranu mówi, przez którą. Błędy: „Wpisz nazwę.", „Masz już kategorię o tej nazwie.". Przy limicie toast „Masz już 10 kategorii. Usuń którąś, żeby dodać nową". Nowa kategoria trafia na koniec kolejności. Kategorie na start edytuje się i usuwa tak samo.
-- **Kolor kategorii w kodzie:** paleta to `--c-*`. Na głównym elemencie aplikacji ustaw dla każdej kategorii `--cat-<id>`, `--ink-<id>`, `--goal-<id>`, `--goal-on-<id>` i `--accent-<id>` (wzór w `look`). Śliwka jest ciemna, więc ma własne wartości z końcówką `-sliwka` i jasną ikonę. Komponenty dostają `cat` (kolor) i osobno `icon`.
+- **Kolor kategorii w kodzie:** paleta to `--c-*`. Na głównym elemencie aplikacji ustaw dla każdej kategorii `--cat-<id>`, `--ink-<id>`, `--goal-<id>`, `--goal-on-<id>` i `--accent-<id>` (wzór w `look`). Śliwka jest ciemna, więc jej `--goal-*` i `--accent-*` mają własne wartości z końcówką `-sliwka`. Komponenty dostają `cat` (kolor) i osobno `icon`.
+- **Tekst na kolorze kategorii** (`--ink-<id>`) zawsze wylicza funkcja `inkOn(tło)`: liczy kontrast WCAG tła z ciemnym `#211E36` i z białym `#FFFFFF` i bierze większy. Nie wpisuj go ręcznie dla żadnego koloru. Licz osobno dla jasnego i ciemnego motywu, bo śliwka ma w nich inny odcień. Dotyczy tekstu, ikon i łuku na wybranym dniu. Dziś biały dostaje tylko śliwka w jasnym motywie, a najniższy kontrast to 4,8 (lawenda). Nowy kolor w palecie musi mieć co najmniej 4,5.
+- **Zaznaczenie w kolorze kategorii:** gdy wybór dotyczy jednej kategorii, zaznaczone elementy mają `--cat-<id>` i `--ink-<id>` zamiast `--sel`:
+  - wybrana kategoria w formularzu (`WyborKategorii`) i w filtrach Historii (`PastylkaFiltra`), każda w swoim kolorze,
+  - dni tygodnia i „Długość / Od–do" w arkuszu planu, w rutynie i przy tworzeniu kategorii, gdzie kolor zmienia się razem z wybranym,
+  - włącznik „Dodawaj automatycznie" i „Dodawaj sen automatycznie", z gałką w kolorze `--card`,
+  - wybrana ikona w edycji kategorii,
+  - wybrany dzień, miesiąc i rok oraz pas tygodnia w kalendarzu, gdy pokazuje jedną kategorię,
+  - plus w dolnym menu, w podglądzie kategorii i w Historii z jedną wybraną, bo dodaje wtedy do niej. Kolor zmienia się w 0,3 s.
+- **Bez koloru kategorii** zostają: główne przyciski „Dodaj", „Zapisz" i „Gotowe" (`--action`), zakładki w dolnym menu, przełącznik „Rutyny / Inny wpis" poza podglądem, pozostałe ustawienia i kalendarz ze wszystkimi kategoriami (`--sel`).
 - **Usuwanie kategorii** (`UsunKategorie`): z ekranu edycji. Gdy ma wpisy, do wyboru jest ukrycie (wyróżnione), przeniesienie wpisów i rutyn do innej kategorii albo usunięcie razem z nimi. Bez wpisów samo potwierdzenie. Wszystko w jednej transakcji. Ostatniej widocznej kategorii nie da się usunąć ani ukryć.
 - **Podpowiedzi nazw:** najwyżej trzy. Najpierw ostatnio użyte nazwy z 30 dni, potem przykładowe z `ideas`. Własna kategoria bez wpisów nie podpowiada nic.
-- **Wpis przez północ** (`OdDoWieczor`, `OdDoRano`): gdy „od" jest późniejsze niż „do", wpis zaczął się dzień wcześniej. Nie pytaj o datę początku. Zapisz go raz, w dniu zakończenia, z `from` i `to` w minutach. Dziel dopiero przy liczeniu i wyświetlaniu: pierwszy dzień dostaje `1440 − from`, drugi `to`. Widać go w obu dniach, z dopiskiem „od 23:00" i „do 7:00". Edycja i usunięcie dowolnej części dotyczą całego wpisu. Równe godziny to błąd. W noc zmiany czasu licz prawdziwą długość. Rutyna może mieć `from` i `to`, wtedy sen dodaje się jednym dotknięciem.
+- **Wpis przez północ** (`OdDoWieczor`, `OdDoRano`): gdy „od" jest późniejsze niż „do" albo równe, wpis zaczął się dzień wcześniej. Nie pytaj o datę początku. Zapisz go raz, w dniu zakończenia, z `from` i `to` w minutach. Dziel dopiero przy liczeniu i wyświetlaniu: pierwszy dzień dostaje `1440 − from`, drugi `to`. Widać go w obu dniach, z dopiskiem „od 23:00" i „do 7:00". Edycja i usunięcie dowolnej części dotyczą całego wpisu. Równe godziny to pełna doba, 24 h, czyli długość `(to − from + 1440) % 1440 || 1440`. W noc zmiany czasu licz prawdziwą długość. Rutyna może mieć `from` i `to`, wtedy sen dodaje się jednym dotknięciem.
 - **Cel osiągnięty** (`CeleOsiagniete`, `CelKategorii`): gdy czas kategorii jest równy planowi albo większy, tarcza jej zegara, małego i dużego w podglądzie, wypełnia się jasnym odcieniem tej kategorii: `color-mix(kolor kategorii --goal, --card)`, dla snu `--goal-sen`. Duży zegar w podglądzie stoi na kolorowym tle, więc ma mocniejsze `--goal-on` i `--goal-on-sen`. Drugi tekst na tarczy ma kolor `--ink`. Po przekroczeniu nic więcej się nie zmienia. Granat `--done` jest zarezerwowany dla pełnej doby.
-- **Czas zero:** błąd „Wpisz, ile to trwało." Godziny do 24, minuty do 59, jeden wpis najwyżej 24 h.
+- **Czas zero:** błąd „Wybierz, ile to trwało." Jeden wpis najwyżej 24 h.
 - **Zapis czasu:** „1 h 10 min", „45 min", „8 h". Nigdy samo „1 h 10".
 - **Strzałki** są tylko przy dacie i zawsze zmieniają czas. Prawa jest wygaszona, gdy dalej jest przyszłość, poza Planem. Przy dużym zegarze strzałek nie ma, zostaje swipe, który wszędzie zmienia to samo co strzałki. Dla klawiatury i czytnika ekranu dodaj w podglądzie dwa przyciski widoczne dopiero po fokusie: „Poprzednia kategoria" i „Następna kategoria".
 - **Płynne wartości** (`glide` w komponentach z liczbami): 500 ms, zwalnia pod koniec. Czas rośnie albo maleje co minutę, jak przy prawdziwym dodawaniu: z 6 h 45 min przez 7 h 00 min do 8 h 10 min. Żeby napis nie skakał, cyfry mają równą szerokość (`font-variant-numeric: tabular-nums`), a w ruchu minuty są zawsze dwucyfrowe. Gdy przybywa albo ubywa znak, godziny i minuty przesuwają się łagodnie (220 ms). Od 100 h pełne godziny liczą się co godzinę. Startuje od tego, co widać, więc kolejny swipe w trakcie nie robi skoku. Działa tylko, gdy ta sama rzecz dostaje nową wartość. Inna kategoria na tym samym miejscu pokazuje się od razu gotowa. Duży zegar innego dnia wjeżdża, licząc od wartości poprzedniego dnia (`lift`), we wszystkich zakładkach. Przy `prefers-reduced-motion` wartości zmieniają się od razu. Nic nie miga.
@@ -275,7 +285,7 @@ Tylko w pamięci, bez zapisu: wybrany widok w podglądzie kategorii, historia za
 - **Motyw:** Systemowy, Jasny, Ciemny albo Dynamiczny. Dynamiczny jest jasny od wschodu do zachodu słońca, a potem ciemny. Godziny liczy `sunTimes`, pora sprawdza się co minutę i po powrocie do aplikacji. Obok nazwy jest ikona z dymkiem (`MotywDynamiczny`): wyjaśnia zmianę i podaje dzisiejsze godziny. Dymek zamyka drugie dotknięcie, dotknięcie obok albo Escape.
 - **Nieudany zapis:** formularz zostaje otwarty z wpisanym tekstem.
 - **Nowa wersja:** włącza się sama przy następnym otwarciu. Informacja jest tylko w Ustawieniach, bez okienek.
-- **Klawiatura:** aktywne pole przewija się nad przyklejony przycisk „Dodaj". Pola czasu mają `inputmode="numeric"`. Uwzględnij `visualViewport`.
+- **Klawiatura:** aktywne pole przewija się nad przyklejony przycisk „Dodaj". Uwzględnij `visualViewport`.
 - **Ikona Sportu** to hantel. Wszystkie ikony bierz z komponentu `Ikona`.
 - **Trwałość danych:** po pierwszym wpisie wywołaj `navigator.storage.persist()`.
 - **Teksty** przepisuj z projektu bez zmian.
@@ -363,6 +373,9 @@ Każde okno z wyborem albo formularzem to arkusz od dołu. Jest jeden komponent:
 | Nowy wpis, lista rutyn | „Nowy wpis" | `head` | `bg` | nie ma |
 | Nowy wpis, edycja, rutyna | „Nowy wpis", „Edycja wpisu", „Rutyna", „Nowa rutyna" | `head` | `bg` | „Dodaj" albo „Zapisz", przy edycji też „Usuń" |
 | Dzień wpisu, w arkuszu formularza | „Wybierz dzień" | `head` | `bg` | `StopkaKalendarza` |
+| Czas wpisu i rutyny, w arkuszu formularza | „Ile czasu?" | `head` | `bg` | „Gotowe", przy zerze nieaktywne |
+| Godziny wpisu i rutyny od–do, w arkuszu formularza | „Wybierz godziny" | `head` | `bg` | „Gotowe" |
+| Godziny snu na ekranie startowym | „Wybierz godziny" | `head` | `bg` | „Gotowe" |
 | Ustawienia planu | nazwa kategorii, podpis „Plan tygodnia" | `head` | `bg` | nie ma |
 | Zmień kategorię | „Zmień kategorię", podpis z nazwą rutyny | `all` | `bg` | „Edytuj" i „Dodaj nową" |
 | Menu wpisu | nazwa wpisu, podpis z kategorią i czasem | `all` | `bg` | nie ma |
@@ -392,7 +405,7 @@ Każde okno z wyborem albo formularzem to arkusz od dołu. Jest jeden komponent:
 - **Uchwyt** (`UchwytArkusza`): 40 × 5 px, `--line` z kryciem 60%, w polu 88 × 28 px. Jest przyciskiem „Zamknij".
 - **Tytuł:** na środku, Outfit 600, 20 px. Podpis 14 px, `--muted`. Bez krzyżyka.
 - **Treść:** margines 20 px po bokach.
-- **Dolna część:** linia 1 px `--track` na całą szerokość, 14 px nad nią, 12 px pod nią, 14 px na dole i `env(safe-area-inset-bottom)`.
+- **Dolna część:** linia 1 px `--track` na całą szerokość, widoczna tylko wtedy, gdy pod przyciskami chowa się przewijana treść. Gdy wszystko się mieści albo lista jest na końcu, linii nie ma, ale odstępy zostają: 14 px nad nią, 12 px pod nią, 14 px na dole i `env(safe-area-inset-bottom)`.
 - Gdy treść się przewija, uchwyt z tytułem jest przyklejony u góry, a dolna część na dole.
 - Górne rogi 32 px. Za arkuszem przyciemnienie `rgba(33,30,54,.5)`. Zakrywa całą aplikację, razem z headerem i dolnym menu.
 
@@ -424,13 +437,13 @@ Każde okno z wyborem albo formularzem to arkusz od dołu. Jest jeden komponent:
 
 - Działa tak samo po ściągnięciu, dotknięciu tła, dotknięciu uchwytu, klawiszu Escape i systemowym „wstecz".
 - Okno może w odpowiedzi cofnąć tylko treść. „Nowa rutyna" otwarta z listy wraca do listy, a arkusz podjeżdża na miejsce i zmienia wysokość.
-- Nie otwieraj arkusza na arkuszu. Dzień wpisu wybiera się w tym samym arkuszu: kalendarz zastępuje formularz, a zamknięcie wraca do formularza. Z menu wpisu do edycji: jeden zjeżdża, drugi w tym czasie wjeżdża.
+- Nie otwieraj arkusza na arkuszu. Dzień i godziny wpisu wybiera się w tym samym arkuszu: kalendarz albo wybór godzin zastępuje formularz, a zamknięcie wraca do formularza. Z menu wpisu do edycji: jeden zjeżdża, drugi w tym czasie wjeżdża.
 
 ### Dostępność arkusza
 
 - `role="dialog"`, `aria-modal="true"`, nazwa taka jak tytuł albo `label`.
 - Fokus po otwarciu trafia na element z `data-focus="1"` (wybrany dzień), a bez niego na sam arkusz. Nigdy na pole tekstowe, żeby nie wyskakiwała klawiatura telefonu.
-- Tab krąży w środku. Escape działa jak dotknięcie tła. Po zamknięciu fokus wraca na element, który otworzył arkusz. Po zmianie treści fokus zostaje w arkuszu, a po powrocie trafia na element z `data-return="1"` (pole „Dzień").
+- Tab krąży w środku. Escape działa jak dotknięcie tła. Po zamknięciu fokus wraca na element, który otworzył arkusz. Po zmianie treści fokus zostaje w arkuszu, a po powrocie trafia na element z `data-return="1"`: pole „Dzień", „Ile czasu?" albo „Godziny", zależnie od tego, które otworzyło.
 - Aplikacja pod spodem jest wtedy `inert`. We wzorze tego nie ma.
 
 ### Wyjątki i na później
@@ -439,8 +452,7 @@ Każde okno z wyborem albo formularzem to arkusz od dołu. Jest jeden komponent:
 - Ustawienia i formularz kategorii to całe ekrany ze strzałką cofania, a nie okna.
 - `MenuKontekstowe` jest tylko na przyszły szeroki ekran. Na telefonie menu wpisu to arkusz.
 - Dymek przy motywie dynamicznym zostaje dymkiem, bo tylko wyjaśnia.
-- Systemowe zostają na razie listy wyboru (`PoleListy`: miasto, pierwszy dzień tygodnia, kategoria przy przenoszeniu) i wybór godziny.
-- **Na później:** własny wybór godziny (timepicker) dla pól „Od" i „Do", w tym samym arkuszu co formularz, tak jak kalendarz. Dostanie własną stronę. Do tego czasu zostaje pole systemowe.
+- Systemowe zostają na razie listy wyboru (`PoleListy`: miasto, pierwszy dzień tygodnia, kategoria przy przenoszeniu). Zastąpią je arkusze dopiero, gdy okaże się to potrzebne.
 
 ### Testy arkusza
 
@@ -511,7 +523,7 @@ Wybór dnia, tygodnia, miesiąca albo roku w arkuszu od dołu. Arkusz, jego ruch
 
 ### Stany
 
-- **Wybrany:** pełne koło `--sel`, tekst `--selink`. Przy podziale na kategorie koło mieści się wewnątrz kolorowego kółka, a pas tygodnia ma kolor `--soft`. To okres oglądany w aplikacji, a przy wyborze pośrednim wybrany miesiąc albo rok. Na niższym widoku nic nie jest wtedy zaznaczone.
+- **Wybrany:** pełne koło `--sel`, tekst `--selink`. Gdy kalendarz pokazuje jedną kategorię, koło i pas tygodnia mają jej kolor, a tekst i łuk `--ink-<id>`. Przy podziale na kategorie koło mieści się wewnątrz kolorowego kółka, a pas tygodnia ma kolor `--soft`. To okres oglądany w aplikacji, a przy wyborze pośrednim wybrany miesiąc albo rok. Na niższym widoku nic nie jest wtedy zaznaczone.
 - **Dzisiaj, ten miesiąc, ten rok:** pogrubione, tło `--soft`, gdy nie są wybrane.
 - **Przyszłość:** nieaktywna, 40% krycia, a strzałka w prawo zatrzymuje się na bieżącym okresie. W Planie przyszłość jest dostępna bez ograniczeń.
 - **Lata:** zawsze 12 na stronie, pierwsza strona kończy się na bieżącym roku (2016–2027). Strzałki i przesunięcie w bok zmieniają stronę o 12 lat. Nazwa u góry to zakres lat i nie jest przyciskiem.
@@ -554,6 +566,110 @@ Wybór dnia, tygodnia, miesiąca albo roku w arkuszu od dołu. Arkusz, jego ruch
 - Wyłączone kolory kategorii: wszystkie kółka mają jeden kolor, a podgląd kategorii dalej jej kolor.
 - Historia, sam miesiąc, zamknięcie: ten sam dzień. Plan: 10 lutego przyszłego roku da się wybrać, w Historii nie.
 
+## Wybór godzin: od–do
+
+Komponent `WyborGodzin` ma dwa warianty. Tarcza i kółka pod nią ustawiają czas co 15 minut. Nie używaj systemowego `<input type="time">` ani pól z cyframi.
+
+| | Jedna wartość | Dwie wartości |
+| --- | --- | --- |
+| Co ustawia | czas trwania, od 0 do 24 h | początek i koniec |
+| Props | `min`, `cat`, `onChange(min)` | `from`, `to`, `dayFrom`, `dayTo`, `cat`, `onChange(from, to)` |
+| Format | minuty, 0–1440 | godziny jako tekst „HH:MM", a w bazie minuty od północy. `dayFrom` i `dayTo` to gotowe nazwy dni albo nic |
+| Tarcza | zero na dole, 3 po lewej, 6 na górze, 9 po prawej | jak zegar analogowy: 12 na górze, 3 po prawej |
+| Pasek | zawsze od zera do uchwytu | od początku do końca |
+| Uchwyty | jeden | dwa |
+| Kółka | jedna para bez podpisów: godziny 0–24 i minuty | dwie pary bez podpisów: po lewej początek, po prawej koniec |
+| Tytuł okna | „Ile czasu?" | „Wybierz godziny" |
+
+### Gdzie jest
+
+| Miejsce | Co robi |
+| --- | --- |
+| Pole „Ile czasu?" (`PoleCzasu`) we wpisie, edycji i rutynie | Jedna wartość, w tym samym arkuszu. Puste pole pokazuje „Wybierz czas" i zaczyna od zera |
+| Formularz wpisu w kategorii od–do | Jedno pole „Godziny" (`PoleOdDo`) otwiera wybór obu godzin w tym samym arkuszu |
+| Edycja wpisu od–do | Tak samo, z godzinami wpisu |
+| Nowa rutyna i edycja rutyny od–do | Tak samo, bez nazw dni tygodnia, bo rutyna nie ma daty |
+| Pierwsze uruchomienie, „O której zwykle śpisz?" | Własny `BottomSheet` nad ekranem |
+
+Pole „Godziny" (`PoleOdDo`) wygląda jak „Ile czasu?": podpis 14 px, pod nim przycisk 50 px z ikoną zegara, zakresem „23:00–7:00", długością „8 h" po prawej w `--muted` i strzałką. Gdy zakres przechodzi przez północ, pod polem jest podział na dni, np. „Środa 1 h, czwartek 7 h". W rutynie i na ekranie startowym nie ma daty, więc nie ma też podziału. Nie dziel tego na dwa pola. `PoleGodziny` z jedną godziną zostaje dla powiadomień w etapie 3.
+
+Gdzie go nie ma:
+
+- **Plan** zostaje z plusem i minusem co 15 minut.
+- **Kalendarz, motyw dynamiczny, rutyny automatyczne** nie pytają o godzinę. Wschód i zachód liczą się same.
+- **Powiadomienia** (etap 3) dostaną porę dnia. Użyj wtedy samych kółek z jednej pary, bez tarczy.
+
+### Budowa od góry
+
+- **Odstęp** pod tytułem: 20 px do tarczy.
+- **Tarcza:** 232 px, 12 godzin na okrążenie, 60 kresek. Kierunek jest zawsze zgodny ze wskazówkami, a miejsce zera zależy od wariantu (tabela wyżej).
+- **Cyfry:** dwanaście, cztery główne (co trzecia) 14 px w `--ink`, a pozostałe 12 px w `--muted`. Przy wyborze krótszym niż 12 godzin są jak na zwykłym zegarze, 1–12.
+- **Miejsce zera** (na dole przy jednej wartości, na górze przy dwóch): 0 stoi tam tylko wtedy, gdy wartość to dokładnie 0. Powyżej 0 jest 12, a powyżej 12 godzin 24. Przy dwóch wartościach zero widać tylko wtedy, gdy trzymasz początek ustawiony na 0:00. Północ w zakresie od 12 godzin to zawsze 24.
+- **Od 12 godzin** wszystkie cyfry, duże i małe, pokazują poprawne wartości:
+  - jedna wartość: 13–23, a na dole 12 przy równych 12 godzinach i 24 powyżej,
+  - dwie wartości: prawdziwa godzina, przez którą zakres przeszedł w tym miejscu ostatnio. 8:00–22:30 daje od góry 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 11. Cyfra 11 zmieni się na 23, gdy koniec ją minie.
+- **Trzymany początek** (dwie wartości): od chwycenia uchwytu początku do puszczenia cyfry pokazują jego połowę doby: 1–11, gdy początek jest przed 12:00, a 13–23, gdy później. Na górze jest 0, 12 albo 24, według miejsca zera. Początek 23:00 stoi wtedy przy cyfrze 23. Gdy w trakcie minie 12:00 albo 0:00, cyfry zmieniają się od razu. Po puszczeniu wracają zwykłe 1–12. Nie dotyczy to zakresu od 12 godzin, bo ten ma już prawdziwe godziny.
+- **Zmiana cyfr** następuje od razu, na razie bez animacji.
+- **Dłużej niż 12 godzin:** całe koło jest w jaśniejszym kolorze kategorii (45% z `--track`), a pełnym kolorem widać tylko to, co ponad 12 godzin.
+- **Odcinek** w kolorze kategorii, linia 30 px, od początku do końca, a na końcach uchwyty 24 px w kolorze `--card`. Przy jednej wartości uchwyt jest tylko na końcu.
+- **Środek:** długość, np. „8 h", i „przez północ", gdy odcinek ją przekracza. Przy 24 h „cała doba".
+- **Kółka:** przy jednej wartości jedna para na środku, 200 px. Przy dwóch dwie pary obok siebie, na całą szerokość: po lewej początek, po prawej koniec. Nad kółkami nie ma podpisów w żadnym wariancie. Każda ma godziny i minuty, trzy wiersze po 44 px, w pętli. Godziny są co jedną, a minuty to tylko 00, 15, 30 i 45. Wybrany wiersz stoi na jasnym polu w kolorze `--card`. Nie ma przełączania, którą godzinę zmieniasz.
+- **Inna minuta:** gdy otwierany wpis ma np. 40 min albo 9:20, ta minuta zostaje na liście między kwadransami i jest wybrana, więc samo otwarcie i „Gotowe" niczego nie zmienia. Po przesunięciu całego zakresu koniec zaokrągla się do kwadransa.
+- **Dni pod kółkami** są tylko wtedy, gdy odcinek kończy się następnego dnia: pod początkiem np. „czwartek", pod końcem „piątek". Liczą się z dnia zakończenia i zmieniają na bieżąco. W rutynie i na ekranie startowym nie ma daty, więc jest tylko „następnego dnia" pod końcem. Wiersz ma zawsze 20 px, żeby okno nie skakało przy przeciąganiu. Dzień pojawia się w 0,25 s i zsuwa o 6 px w dół, a znika tą samą drogą. Przy ograniczonym ruchu bez animacji.
+- **Dolna część:** „Gotowe".
+
+### Gesty
+
+- **Jedna wartość, dotknięcie tarczy:** ustawia czas od zera do tego miejsca, do 15 minut. Gdy tarcza pokazuje 13–24, dotknięcie liczy się z drugiego okrążenia. Bez podnoszenia palca można od razu przeciągać dalej.
+- **Jedna wartość, przeciąganie:** zawsze zmienia koniec paska. Zero stoi w miejscu. Zakres to 0–24 h.
+- **Dwie wartości, dotknięcie tarczy poza uchwytami:** wybiera początek. To pierwsza taka godzina dnia, czyli od 0:00 do 11:45. Długość zostaje, a koniec idzie za początkiem.
+- **Dwie wartości, przeciąganie od tego miejsca:** rysuje nowy zakres. Początek stoi tam, gdzie dotknięto, a koniec idzie za palcem, najmniej 15 minut.
+- **Uchwyt początku** przesuwa cały zakres: długość się nie zmienia, a koniec idzie za nim. Tak samo działają kółka „Początek".
+- **Uchwyt końca** zmienia tylko koniec, więc i długość. Tak samo kółka „Koniec".
+- Uchwyt łapie się z odległości do 35 minut na tarczy, wygrywa bliższy, a gdy leżą na sobie, koniec. Nie skacze pod palec, tylko rusza z miejsca.
+- **Pełne okrążenie:** ruch sumuje się od dotknięcia, więc czas biegnie dalej: z 11:30 na 12:30, a z 23:30 na 0:30. Rano i wieczór rozróżniają kółka, zawsze w 24 godzinach.
+- **Granice dwóch wartości:** uchwyt końca zatrzymuje się 15 minut za początkiem i na pełnej dobie. Nie przeskakuje na drugą stronę.
+- **Pełna doba (24 h):** oba uchwyty leżą na sobie, całe koło ma pełny kolor kategorii, a w środku jest „24 h" i „cała doba". Ruch wstecz skraca zakres od końca.
+- Środek tarczy, z cyframi, nic nie robi.
+- **Kółko** kręci się palcem, z natywnym rozpędem i przyciąganiem (`scroll-snap`), rolką myszy i przeciąganiem myszą. Puszczone w ruchu obraca się dalej, zależnie od prędkości, i staje na pełnym wierszu. Puszczenie po przeciągnięciu nie wybiera liczby pod kursorem. Dotknięcie sąsiedniej liczby ją wybiera. Minuty nie zmieniają godziny po przejściu przez 59.
+- **Obrót kółka:** gdy wartość zmienia tarcza, dotknięcie albo klawisz, kółko obraca się do niej w 0,26 s, krótszą drogą, więc z 23 na 0 o jeden wiersz. Nie przeskakuje od razu. Przy ograniczonym ruchu bez animacji.
+- Tarcza i kółka pokazują zawsze to samo. Ruch jednego przestawia drugie od razu.
+- Na tarczy arkusz się nie ściąga, a strona nie przewija (`touch-action: none`).
+
+### Zapis i zamknięcie
+
+- „Gotowe" wpisuje wartość albo obie godziny do formularza i wraca do niego. Na ekranie startowym zamyka arkusz.
+- Ściągnięcie, tło, uchwyt arkusza, Escape i „wstecz" wracają bez zmian, tak jak w kalendarzu.
+- Dwie takie same godziny, także ustawione na kółkach, to zawsze pełna doba. „Gotowe" jest więc zawsze aktywne. Przy jednej wartości jest nieaktywne tylko przy zerze.
+- Zmiana godzin liczy się jako zmiana niedokończonego wpisu dopiero po „Gotowe".
+- Dzień zakończenia się nie zmienia. Ma własne pole w formularzu.
+
+### Dostępność i mały ekran
+
+- Każda para kółek to `role="group"` z nazwą „Początek" albo „Koniec", słyszalną tylko w czytniku ekranu. Fokus po otwarciu trafia na godziny początku.
+- Każde kółko to `role="spinbutton"` z nazwą, np. „Koniec, godzina". Strzałki zmieniają o 1, Page Up i Page Down o 6 godzin albo 30 minut. Sama tarcza jest ukryta dla czytnika, a długość jest w `aria-live="polite"`.
+- Przy ograniczonym ruchu kółka zatrzymują się bez animacji.
+- Ekran 320 px: układ jest ten sam. Gdy arkusz nie mieści się na wysokość, przewija się za tytuł i dni pod kółkami, a „Gotowe" zostaje na dole.
+- Zegar zawsze 24-godzinny, niezależnie od ustawień telefonu.
+
+### Testy wyboru godzin
+
+- Sen 23:00–7:00, uchwyt „Koniec" na 6:30: długość 7 h 30 min, kółka 06 i 30.
+- Uchwyt „Początek" o godzinę dalej: z 23:00–7:00 robi się 0:00–8:00, dalej 8 h, a dni pod kółkami znikają.
+- Kółko godzin „Początek" z 23 na 22: 22:00–6:00, dalej 8 h.
+- Uchwyt „Początek" z 23:00 przeciągnięty o półtorej godziny za dwunastkę: 0:30, a nie 12:30.
+- Dotknięcie miejsca 9 przy zakresie 8 h: 9:00–17:00. Dotknięcie 9 i przeciągnięcie do 1: 9:00–13:00.
+- 8:00–22:30: jasne całe koło, pełny kolor od 8 do 10:30, w środku 14 h 30 min, na górze 12, po prawej 15, na dole 18, po lewej 21.
+- 23:00–7:00, chwycony początek: cyfry 13–23 i 24 na górze. Przeciągnięty na 0:30: 1–11 i 12 na górze, a na 0:00 na górze 0. Puszczony: 1–12.
+- 23:00–7:00 i 9:20–16:45: zwykłe cyfry 1–12. Od 8:00 do 20:00 i dalej: prawdziwe godziny.
+- Jedna wartość: dotknięcie 3 daje 3 h, przeciągnięcie dalej o całe okrążenie 15 h i cyfry 13–24. Na dole przy 0 stoi 0, przy 15 min 12, przy 12 h 12, przy 12 h 15 min 24. Cofnięcie przed zero zatrzymuje się na 0 i wyłącza „Gotowe". Kółko godzin na 24 ustawia minuty na 00.
+- Kółko minut przy „Koniec" o jeden wiersz dalej: 7:15, a „Początek" bez zmian. Tarcza przestawia uchwyt na 7:15.
+- Wpis 40 min: kółko minut ma 00, 15, 30, 40, 45 i stoi na 40.
+- Ściągnięcie po zmianach: pole ma stare godziny. „Gotowe": nowy zakres i długość w polu, a podział na dni pod nim się przelicza.
+- „Koniec" przeciągnięty do oporu: 24 h, dwie takie same godziny, pod kółkami dwa kolejne dni. Po zapisaniu 8:00–8:00 pierwszy dzień ma 16 h, a drugi 8 h. Z pełnej doby ruch wstecz o 15 minut daje 23 h 45 min.
+- Rutyna 23:00–7:00: tylko „następnego dnia" pod końcem. Wpis 9:20–16:45: pod kółkami nic.
+- Przeciąganie na tarczy nigdy nie ściąga arkusza.
+
 ## Historia
 
 Trzecia zakładka, dawniej Dziennik. Przegląd mówi, ile czasu poszło na co. Historia mówi, co i kiedy. Pokazuje wszystkie wpisy, od najnowszego.
@@ -582,7 +698,7 @@ Trzecia zakładka, dawniej Dziennik. Przegląd mówi, ile czasu poszło na co. H
 ### Szukanie i kategorie
 
 - Szuka w nazwie, notatce i nazwie kategorii, bez różnicy między wielkimi i małymi literami i bez polskich znaków: „spor" znajduje Sport, a „ksiazka" książkę.
-- Można wybrać kilka kategorii. Dotknięta przechodzi na początek rzędu, ciemnieje i dostaje krzyżyk, a rząd wraca do początku. Ponowne dotknięcie usuwa ją z filtra i odkłada na miejsce. Pastylki przesuwają się w 0,3 s.
+- Można wybrać kilka kategorii. Dotknięta przechodzi na początek rzędu, dostaje kolor swojej kategorii i krzyżyk, a rząd wraca do początku. Ponowne dotknięcie usuwa ją z filtra i odkłada na miejsce. Pastylki przesuwają się w 0,3 s.
 - Od trzech wybranych pastylki pokazują samą ikonę i krzyżyk, żeby zmieściły się obok siebie. Nazwa zostaje dla czytnika ekranu.
 - Pierwsza pastylka stoi w miejscu, gdy reszta się przewija. Bez wyboru to włączone „Wszystko", po wyborze jasne „Wyczyść", które usuwa wszystkie kategorie, ale zostawia szukany tekst.
 - Niewybrane stoją w kolejności z Planu, ukryte na końcu.
@@ -729,7 +845,9 @@ Nie rozstrzygaj ich samodzielnie. Gdy któraś blokuje pracę, zapytaj.
 
 - **Miejsce wersji testowej:** adres z HTTPS, potrzebny dopiero w kroku 7.
 - **Dzień nowego wpisu w Historii:** na razie zawsze dzisiaj. Do rozważenia: dzień wybrany w kalendarzu, gdy lista od niego się zaczyna.
-- **Własny wybór godziny:** dopiero gdy pozostałe ustalenia będą jasne. Opis w części „Bottom sheet".
+- **Godziny popołudniowe na tarczy:** dziś dotknięcie tarczy z dwiema godzinami zawsze wybiera godzinę przed południem. Do rozważenia: ta z dwóch godzin, która jest bliżej obecnego początku. Zbuduj to jako osobną funkcję, żeby łatwo ją podmienić.
+- **Koniec w przyszłości:** dziś można zapisać na dzisiaj godziny, które jeszcze nie minęły, bez żadnej informacji. Do rozważenia: spokojny napis pod kółkami, np. „za 1 h 17 min", bez blokady.
+- **Wibracja przy skoku tarczy** co 15 minut: odłożona, nie dodawaj jej.
 
 ## Dostępność
 
@@ -738,9 +856,9 @@ Pole dotyku co najmniej 44 px. Widoczny fokus z klawiatury: reguła `:focus-visi
 ## Kolejność pracy
 
 1. Szkielet projektu, tokeny, fonty.
-2. Czyste funkcje z testami: `fmt`, zakresy dat, plan okresu, podział nocy, łuki, `sunTimes`.
+2. Czyste funkcje z testami: `fmt`, zakresy dat, plan okresu, podział nocy, długość i przesuwanie zakresu godzin, cyfry na tarczy wyboru, `inkOn`, łuki, `sunTimes`.
 3. Baza i ustawienia.
-4. Komponenty: najpierw `BottomSheet`, `DuzyZegar` i `Kalendarz`, bo korzysta z nich reszta.
+4. Komponenty: najpierw `BottomSheet`, `DuzyZegar`, `Kalendarz` i `WyborGodzin`, bo korzysta z nich reszta.
 5. Ekrany: pierwsze uruchomienie, Przegląd, podgląd kategorii z mapą roku, formularz, Historia, Plan, Rutyny, edytor kategorii, ustawienia.
 6. Swipe, zakresy, stany, automatyczne rutyny.
 7. PWA i test na telefonie. Instalacja i praca offline wymagają adresu z HTTPS. Przed tym krokiem zapytaj właściciela, gdzie opublikować wersję testową. Własna domena nie jest potrzebna.
@@ -759,7 +877,9 @@ Po każdym kroku uruchom testy i `npm run build`. Na etapie 1 się zatrzymaj: et
 - Usunięty automatyczny wpis nie wraca po ponownym otwarciu.
 - Zmiana planu nie zmienia zegarów z wczoraj.
 - Każde okno z wyborem albo formularzem używa `BottomSheet` i przechodzi testy z części „Bottom sheet".
-- Kalendarz przechodzi wszystkie testy z części „Kalendarz: wybór daty".
+- Test `inkOn` dla całej palety w obu motywach: kontrast tekstu z tłem co najmniej 4,5.
+- Kalendarz przechodzi wszystkie testy z części „Kalendarz: wybór daty", a wybór godzin testy ze swojej.
+- Formularz wpisu: własna nazwa zostaje po zmianie kategorii, a podpowiedź „Sen nocny" zmienia się na „Skupienie" po wybraniu Pracy.
 - Sobota nie pokazuje karty Pracy, gdy Praca jest zaplanowana pn–pt.
 - Wpis dodany o 23:30 trafia na właściwy dzień.
 - Zmiana czasu w marcu i październiku nie przesuwa dni.

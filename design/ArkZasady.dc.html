@@ -30,7 +30,7 @@ body{margin:0}
 .spec th{font-weight:700}
 </style>
 </helmet>
-<div class="czas-light" style="width: 1226px; min-height: 2530px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<div class="czas-light" style="width: 1226px; min-height: 2660px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
 <header style="margin-bottom: 36px; max-width: 820px">
 <h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Bottom sheet: zasady</h1>
 <p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Ten sam tekst jest w CHRONO.md, w części „Bottom sheet”.</p>
@@ -69,6 +69,27 @@ body{margin:0}
 <td><code>head</code></td>
 <td><code>bg</code></td>
 <td><code>StopkaKalendarza</code></td>
+</tr>
+<tr>
+<td>Czas wpisu i rutyny, w arkuszu formularza</td>
+<td>„Ile czasu?&quot;</td>
+<td><code>head</code></td>
+<td><code>bg</code></td>
+<td>„Gotowe&quot;, przy zerze nieaktywne</td>
+</tr>
+<tr>
+<td>Godziny wpisu i rutyny od–do, w arkuszu formularza</td>
+<td>„Wybierz godziny&quot;</td>
+<td><code>head</code></td>
+<td><code>bg</code></td>
+<td>„Gotowe&quot;</td>
+</tr>
+<tr>
+<td>Godziny snu na ekranie startowym</td>
+<td>„Wybierz godziny&quot;</td>
+<td><code>head</code></td>
+<td><code>bg</code></td>
+<td>„Gotowe&quot;</td>
 </tr>
 <tr>
 <td>Ustawienia planu</td>
@@ -191,7 +212,7 @@ body{margin:0}
 <li><strong>Uchwyt</strong> (<code>UchwytArkusza</code>): 40 × 5 px, <code>--line</code> z kryciem 60%, w polu 88 × 28 px. Jest przyciskiem „Zamknij&quot;.</li>
 <li><strong>Tytuł:</strong> na środku, Outfit 600, 20 px. Podpis 14 px, <code>--muted</code>. Bez krzyżyka.</li>
 <li><strong>Treść:</strong> margines 20 px po bokach.</li>
-<li><strong>Dolna część:</strong> linia 1 px <code>--track</code> na całą szerokość, 14 px nad nią, 12 px pod nią, 14 px na dole i <code>env(safe-area-inset-bottom)</code>.</li>
+<li><strong>Dolna część:</strong> linia 1 px <code>--track</code> na całą szerokość, widoczna tylko wtedy, gdy pod przyciskami chowa się przewijana treść. Gdy wszystko się mieści albo lista jest na końcu, linii nie ma, ale odstępy zostają: 14 px nad nią, 12 px pod nią, 14 px na dole i <code>env(safe-area-inset-bottom)</code>.</li>
 <li>Gdy treść się przewija, uchwyt z tytułem jest przyklejony u góry, a dolna część na dole.</li>
 <li>Górne rogi 32 px. Za arkuszem przyciemnienie <code>rgba(33,30,54,.5)</code>. Zakrywa całą aplikację, razem z headerem i dolnym menu.</li>
 </ul>
@@ -247,13 +268,13 @@ body{margin:0}
 <ul>
 <li>Działa tak samo po ściągnięciu, dotknięciu tła, dotknięciu uchwytu, klawiszu Escape i systemowym „wstecz&quot;.</li>
 <li>Okno może w odpowiedzi cofnąć tylko treść. „Nowa rutyna&quot; otwarta z listy wraca do listy, a arkusz podjeżdża na miejsce i zmienia wysokość.</li>
-<li>Nie otwieraj arkusza na arkuszu. Dzień wpisu wybiera się w tym samym arkuszu: kalendarz zastępuje formularz, a zamknięcie wraca do formularza. Z menu wpisu do edycji: jeden zjeżdża, drugi w tym czasie wjeżdża.</li>
+<li>Nie otwieraj arkusza na arkuszu. Dzień i godziny wpisu wybiera się w tym samym arkuszu: kalendarz albo wybór godzin zastępuje formularz, a zamknięcie wraca do formularza. Z menu wpisu do edycji: jeden zjeżdża, drugi w tym czasie wjeżdża.</li>
 </ul>
 <h3>Dostępność arkusza</h3>
 <ul>
 <li><code>role=&quot;dialog&quot;</code>, <code>aria-modal=&quot;true&quot;</code>, nazwa taka jak tytuł albo <code>label</code>.</li>
 <li>Fokus po otwarciu trafia na element z <code>data-focus=&quot;1&quot;</code> (wybrany dzień), a bez niego na sam arkusz. Nigdy na pole tekstowe, żeby nie wyskakiwała klawiatura telefonu.</li>
-<li>Tab krąży w środku. Escape działa jak dotknięcie tła. Po zamknięciu fokus wraca na element, który otworzył arkusz. Po zmianie treści fokus zostaje w arkuszu, a po powrocie trafia na element z <code>data-return=&quot;1&quot;</code> (pole „Dzień&quot;).</li>
+<li>Tab krąży w środku. Escape działa jak dotknięcie tła. Po zamknięciu fokus wraca na element, który otworzył arkusz. Po zmianie treści fokus zostaje w arkuszu, a po powrocie trafia na element z <code>data-return=&quot;1&quot;</code>: pole „Dzień&quot;, „Ile czasu?&quot; albo „Godziny&quot;, zależnie od tego, które otworzyło.</li>
 <li>Aplikacja pod spodem jest wtedy <code>inert</code>. We wzorze tego nie ma.</li>
 </ul>
 <h3>Wyjątki i na później</h3>
@@ -262,8 +283,7 @@ body{margin:0}
 <li>Ustawienia i formularz kategorii to całe ekrany ze strzałką cofania, a nie okna.</li>
 <li><code>MenuKontekstowe</code> jest tylko na przyszły szeroki ekran. Na telefonie menu wpisu to arkusz.</li>
 <li>Dymek przy motywie dynamicznym zostaje dymkiem, bo tylko wyjaśnia.</li>
-<li>Systemowe zostają na razie listy wyboru (<code>PoleListy</code>: miasto, pierwszy dzień tygodnia, kategoria przy przenoszeniu) i wybór godziny.</li>
-<li><strong>Na później:</strong> własny wybór godziny (timepicker) dla pól „Od&quot; i „Do&quot;, w tym samym arkuszu co formularz, tak jak kalendarz. Dostanie własną stronę. Do tego czasu zostaje pole systemowe.</li>
+<li>Systemowe zostają na razie listy wyboru (<code>PoleListy</code>: miasto, pierwszy dzień tygodnia, kategoria przy przenoszeniu). Zastąpią je arkusze dopiero, gdy okaże się to potrzebne.</li>
 </ul>
 <h3>Testy arkusza</h3>
 <ul>
@@ -278,7 +298,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":2530}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":2660}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }
