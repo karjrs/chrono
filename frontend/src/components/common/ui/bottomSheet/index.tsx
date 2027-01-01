@@ -30,6 +30,7 @@ import {
 import type {
   BottomSheetFooterProps,
   BottomSheetProps,
+  SheetCloseWatcher,
   SheetPull,
 } from "./types";
 
@@ -193,6 +194,31 @@ const BottomSheet = ({
   const ask = () => {
     if (stillOpen.current) onClose();
   };
+  const askNow = useRef(ask);
+  useLayoutEffect(() => {
+    askNow.current = ask;
+  });
+
+  // Android's back gesture asks to close, like Escape. A watcher serves one
+  // request, so a sheet that only stepped its content back gets a new one.
+  useEffect(() => {
+    const Watcher = (window as { CloseWatcher?: new () => SheetCloseWatcher })
+      .CloseWatcher;
+    if (!open || !Watcher) return;
+    let watcher = new Watcher();
+    const arm = () => {
+      watcher.onclose = () => {
+        askNow.current();
+        setTimeout(() => {
+          if (!stillOpen.current) return;
+          watcher = new Watcher();
+          arm();
+        }, 0);
+      };
+    };
+    arm();
+    return () => watcher.destroy();
+  }, [open]);
 
   const down = (e: PointerEvent) => {
     if (!leaving)

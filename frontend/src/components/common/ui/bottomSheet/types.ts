@@ -25,3 +25,9 @@ export type SheetPull = {
   dy: number;
   on: boolean;
 };
+
+// Not in TypeScript's DOM types yet.
+export type SheetCloseWatcher = {
+  onclose: (() => void) | null;
+  destroy: () => void;
+};
