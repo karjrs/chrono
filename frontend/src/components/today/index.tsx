@@ -98,6 +98,9 @@ export const Today = () => {
     night,
     plannedOf,
     goalOf,
+    clockMinutes,
+    sum,
+    cap,
   } = usePeriodTotals({
     scope,
     offset,
@@ -314,6 +317,7 @@ export const Today = () => {
               ? {
                   label: t(`preview.back.${day ? "day" : "other"}`),
                   onClick: () => openCategory(null),
+                  ring: { ids, minutes: clockMinutes, cap: Math.max(cap, sum) },
                 }
               : undefined
           }

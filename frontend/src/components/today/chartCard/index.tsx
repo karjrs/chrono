@@ -1,5 +1,7 @@
 import { CategoryMark } from "@components/category/mark";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { useGlide } from "@hooks/motion/useGlide";
+import { useGrow } from "@hooks/motion/useGrow";
 import { cn } from "@utils/helpers/cn";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import type { TodayChartCardProps } from "./types";
@@ -13,7 +15,13 @@ export const TodayChartCard = ({
 }: TodayChartCardProps) => {
   const name = useCategoryInfo().name(category);
   const most = Math.max(1, ...bars.map((bar) => bar.minutes));
-  const total = bars.reduce((sum, bar) => sum + bar.minutes, 0);
+  const [total, ...heights] = useGlide(
+    [
+      bars.reduce((sum, bar) => sum + bar.minutes, 0),
+      ...bars.map((bar) => bar.minutes / most),
+    ],
+    useGrow(),
+  );
 
   return (
     <button
@@ -27,7 +35,7 @@ export const TodayChartCard = ({
         <span className="flex flex-1 justify-between gap-2">
           <span className="truncate">{name}</span>
           <span className="whitespace-nowrap tabular-nums">
-            {formatMinutes(total)}
+            {formatMinutes(Math.round(total))}
           </span>
         </span>
       </span>
@@ -41,11 +49,11 @@ export const TodayChartCard = ({
             <span className="flex h-16 w-full items-end justify-center">
               <span
                 style={{
-                  height: `max(calc(var(--spacing) * 0.75), ${(bar.minutes / most) * 100}%)`,
+                  height: `max(calc(var(--spacing) * 0.75), ${heights[i] * 100}%)`,
                   backgroundColor: `var(--cat-${category})`,
                 }}
                 className={cn(
-                  "w-full max-w-6 rounded-t-lg rounded-b-sm transition-[height] duration-500 ease-out motion-reduce:transition-none",
+                  "w-full max-w-6 rounded-t-lg rounded-b-sm",
                   i !== selected && "opacity-40",
                 )}
               />

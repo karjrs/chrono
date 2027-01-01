@@ -1,4 +1,5 @@
 import { useGlide } from "@hooks/motion/useGlide";
+import { useGrow } from "@hooks/motion/useGrow";
 import {
   arcHit,
   arcPath,
@@ -22,7 +23,6 @@ import { ClockDuration } from "../duration";
 import { ClockHourDot } from "../hourDot";
 import {
   EASE,
-  GROW_WINDOW,
   HOLD_INSIDE,
   HOLD_MOVE,
   HOLD_REACH,
@@ -30,10 +30,6 @@ import {
   MIDNIGHT,
 } from "./consts";
 import type { ClockBigProps } from "./types";
-
-// Only the clocks shown right after the app opens grow from zero; coming
-// back from a preview or another tab they stand still.
-let bornAt: number | undefined;
 
 const ICON_ON = { opacity: 1, transform: "none" };
 const iconOff = (turn: number) => ({
@@ -59,10 +55,7 @@ export const ClockBig = ({
   iconLabel,
   onPress,
 }: ClockBigProps) => {
-  const [grow] = useState(() => {
-    bornAt ??= Date.now();
-    return Date.now() - bornAt < GROW_WINDOW;
-  });
+  const grow = useGrow();
   const [held, setHeld] = useState<number | null>(null);
   const hold = parts && !tone ? held : null;
   const part = hold === null ? undefined : parts?.[hold];

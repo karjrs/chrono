@@ -22,4 +22,13 @@ export const SMALL: ArcGeometry = {
   sweep: 312,
 };
 
+// The ring the overview clock leaves around the back arrow.
+export const RING: ArcGeometry = {
+  cx: 22,
+  cy: 22,
+  r: 19,
+  start: 108,
+  sweep: 324,
+};
+
 export const NONE = "M-99 -99";

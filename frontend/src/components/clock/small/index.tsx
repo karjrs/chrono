@@ -1,4 +1,6 @@
 import { CategoryMark } from "@components/category/mark";
+import { useGlide } from "@hooks/motion/useGlide";
+import { useGrow } from "@hooks/motion/useGrow";
 import { arcPath } from "@utils/helpers/arc";
 import { NONE, SMALL } from "@utils/helpers/arc/consts";
 import { cn } from "@utils/helpers/cn";
@@ -13,6 +15,8 @@ export const ClockSmall = ({
   sub,
 }: ClockSmallProps) => {
   const reached = goal > 0 && minutes >= goal;
+  const [seen] = useGlide([minutes], useGrow());
+  const shown = Math.round(seen);
 
   return (
     <div aria-hidden className="relative h-27.25 w-26 text-foreground">
@@ -37,12 +41,13 @@ export const ClockSmall = ({
         />
         <path d={arcPath(SMALL, 1)} className="stroke-track" />
         <path
-          d={minutes ? arcPath(SMALL, minutes / goal) : NONE}
+          d={seen ? arcPath(SMALL, seen / goal) : NONE}
           style={{ stroke: `var(--cat-${category})` }}
         />
       </svg>
       <ClockDuration
-        minutes={minutes}
+        minutes={shown}
+        running={shown !== minutes}
         unitClassName="text-2xs"
         className="absolute inset-x-0 top-7.75 gap-0.75 text-base leading-5.5 font-bold"
       />

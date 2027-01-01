@@ -1,5 +1,7 @@
 import { CategoryMark } from "@components/category/mark";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { useGlide } from "@hooks/motion/useGlide";
+import { useGrow } from "@hooks/motion/useGrow";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import type { TodayProgressRowProps } from "./types";
 
@@ -12,7 +14,8 @@ export const TodayProgressRow = ({
   onPress,
 }: TodayProgressRowProps) => {
   const name = useCategoryInfo().name(category);
-  const part = goal > 0 ? Math.min(100, (minutes / goal) * 100) : 0;
+  const [seen] = useGlide([minutes], useGrow());
+  const part = goal > 0 ? Math.min(100, (seen / goal) * 100) : 0;
 
   return (
     <button
@@ -26,7 +29,7 @@ export const TodayProgressRow = ({
         <span className="mb-1.25 flex items-baseline justify-between gap-2 text-body leading-5 font-bold tabular-nums">
           <span className="truncate">{name}</span>
           <span className="whitespace-nowrap">
-            {formatMinutes(minutes)}{" "}
+            {formatMinutes(Math.round(seen))}{" "}
             <span className="text-note font-medium text-muted-foreground">
               {sub}
             </span>
@@ -38,7 +41,7 @@ export const TodayProgressRow = ({
               width: `${part}%`,
               backgroundColor: `var(--cat-${category})`,
             }}
-            className="block h-2 rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none"
+            className="block h-2 rounded-full"
           />
         </span>
       </span>
