@@ -7,7 +7,7 @@ const today = [
 ].join("-");
 
 export const seedEntries = [
-  { date: today, category: "sleep", name: "Sen", minutes: 7 * 60 + 30 },
-  { date: today, category: "sport", name: "Bieganie", minutes: 40 },
-  { date: today, category: "work", name: "Praca", minutes: 2 * 60 + 30 },
+  { date: today, category: "sleep", name: "Night sleep", minutes: 7 * 60 + 30 },
+  { date: today, category: "sport", name: "Running", minutes: 40 },
+  { date: today, category: "work", name: "Focus", minutes: 2 * 60 + 30 },
 ];

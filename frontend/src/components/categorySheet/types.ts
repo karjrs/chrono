@@ -7,6 +7,6 @@ export type CategorySheetState =
 export type CategorySheetProps = {
   state: CategorySheetState;
   onClose: () => void;
-  // After a new one is added (Rutyny gives it to the routine).
+  // After a new one is added (Routines gives it to the routine).
   onAdded?: (category: Category, name: string) => void;
 };
