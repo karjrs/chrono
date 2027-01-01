@@ -7,4 +7,6 @@ export type AccountRowProps = {
   Icon: LucideIcon;
   label: string;
   value?: string;
+  // An action in place, not a way further: no chevron.
+  plain?: boolean;
 };

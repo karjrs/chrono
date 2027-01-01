@@ -1,11 +1,14 @@
 "use client";
 
 import { CategoryPicker } from "@components/category/picker";
+import {
+  BottomSheet,
+  BottomSheetFooter,
+} from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
-import { Sheet, SheetContent, SheetTitle } from "@components/common/ui/sheet";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useSettings } from "@services/settings";
-import { Pencil, Plus, X } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { RoutinesCategoryProps } from "./types";
@@ -29,35 +32,24 @@ export const RoutinesCategory = ({
   };
 
   return (
-    <Sheet open={!!routine} onOpenChange={(open) => !open && close()}>
-      <SheetContent>
-        <div className="flex items-center justify-between">
-          <div>
-            <SheetTitle>{t(editing ? "edit" : "change")}</SheetTitle>
-            <p className="text-sm leading-5 font-medium text-muted-foreground">
-              {editing ? t("pickToEdit") : routine?.name}
-            </p>
-          </div>
-          <Button
-            type="button"
-            variant="soft"
-            size="icon"
-            aria-label={t("close")}
-            onClick={close}
-          >
-            <X aria-hidden />
-          </Button>
-        </div>
-        <CategoryPicker
-          aria-label={t(editing ? "edit" : "change")}
-          categories={categories}
-          value={editing ? "" : current}
-          onValueChange={(category) => {
-            if (!editing) return onPick(category);
-            setEditing(false);
-            onEdit(category);
-          }}
-        />
+    <BottomSheet
+      open={!!routine}
+      onClose={close}
+      heading={t(editing ? "edit" : "change")}
+      sub={editing ? t("pickToEdit") : routine?.name}
+      grab="all"
+    >
+      <CategoryPicker
+        aria-label={t(editing ? "edit" : "change")}
+        categories={categories}
+        value={editing ? "" : current}
+        onValueChange={(category) => {
+          if (!editing) return onPick(category);
+          setEditing(false);
+          onEdit(category);
+        }}
+      />
+      <BottomSheetFooter>
         {editing ? (
           <Button
             type="button"
@@ -82,7 +74,7 @@ export const RoutinesCategory = ({
             </Button>
           </div>
         )}
-      </SheetContent>
-    </Sheet>
+      </BottomSheetFooter>
+    </BottomSheet>
   );
 };

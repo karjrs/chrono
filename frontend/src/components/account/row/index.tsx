@@ -11,6 +11,7 @@ export const AccountRow = ({
   Icon,
   label,
   value,
+  plain,
 }: AccountRowProps) => {
   const content = (
     <>
@@ -21,7 +22,9 @@ export const AccountRow = ({
           {value}
         </span>
       )}
-      <ChevronRight aria-hidden size={18} className="text-muted-foreground" />
+      {!plain && (
+        <ChevronRight aria-hidden size={18} className="text-muted-foreground" />
+      )}
     </>
   );
 

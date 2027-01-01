@@ -1,15 +1,7 @@
 "use client";
 
 import { Alert, AlertAction } from "@components/common/ui/alert";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogTitle,
-} from "@components/common/ui/alertDialog";
+import { BottomSheet } from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useDeleteAllEntries } from "@services/entries/deleteAll";
@@ -194,39 +186,47 @@ export const AccountData = () => {
         />
       </div>
 
-      <AlertDialog open={!!ask} onOpenChange={(open) => !open && setAsk(null)}>
-        <AlertDialogContent>
-          <AlertDialogTitle>
-            {t(
-              ask?.type === "restore" ? "data.restoreTitle" : "data.wipeTitle",
-            )}
-          </AlertDialogTitle>
-          <AlertDialogDescription>
-            {ask?.type === "restore"
-              ? t("data.restoreText", {
-                  date: new Intl.DateTimeFormat(locale, {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  }).format(new Date(ask.backup.createdAt)),
-                  count: ask.backup.entries.length,
-                })
-              : t("data.wipeText")}
-          </AlertDialogDescription>
-          <AlertDialogFooter>
-            <AlertDialogCancel asChild>
-              <Button type="button" variant="secondary">
-                {t("data.cancel")}
-              </Button>
-            </AlertDialogCancel>
-            <AlertDialogAction asChild>
-              <Button type="button" variant="destructive" onClick={confirm}>
-                {t(ask?.type === "restore" ? "data.replace" : "data.delete")}
-              </Button>
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <BottomSheet
+        open={!!ask}
+        onClose={() => setAsk(null)}
+        heading={t(
+          ask?.type === "restore" ? "data.restoreTitle" : "data.wipeTitle",
+        )}
+        alert
+        grab="all"
+      >
+        <p className="mx-auto mb-5 max-w-75 text-center text-body leading-5.75 font-medium text-muted-foreground">
+          {ask?.type === "restore"
+            ? t("data.restoreText", {
+                date: new Intl.DateTimeFormat(locale, {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                }).format(new Date(ask.backup.createdAt)),
+                count: ask.backup.entries.length,
+              })
+            : t("data.wipeText")}
+        </p>
+        <div className="grid auto-cols-fr grid-flow-col gap-2.5">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => setAsk(null)}
+          >
+            {t("data.cancel")}
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={() => {
+              confirm();
+              setAsk(null);
+            }}
+          >
+            {t(ask?.type === "restore" ? "data.replace" : "data.delete")}
+          </Button>
+        </div>
+      </BottomSheet>
     </main>
   );
 };

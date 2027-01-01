@@ -2,12 +2,7 @@
 
 import { FieldLabel } from "@components/common/forms/field";
 import { NativeSelect } from "@components/common/inputs/nativeSelect";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogTitle,
-} from "@components/common/ui/alertDialog";
+import { BottomSheet } from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
@@ -63,12 +58,17 @@ export const CategorySheetDelete = ({
   };
 
   return (
-    <AlertDialog open={!!category} onOpenChange={(open) => !open && onCancel()}>
-      <AlertDialogContent className="flex flex-col gap-3">
-        <AlertDialogTitle>{t("title", { name })}</AlertDialogTitle>
-        <AlertDialogDescription className="mt-0 mb-1.5">
+    <BottomSheet
+      open={!!category}
+      onClose={onCancel}
+      heading={t("title", { name })}
+      alert
+      grab="all"
+    >
+      <div className="flex flex-col gap-3">
+        <p className="mb-1.5 text-center text-body leading-5.75 font-medium text-muted-foreground">
           {count !== undefined && t("text", { count })}
-        </AlertDialogDescription>
+        </p>
         {!!count && (
           <>
             <Button type="button" onClick={hide}>
@@ -108,10 +108,7 @@ export const CategorySheetDelete = ({
         >
           {t(count ? "dropAll" : "drop")}
         </Button>
-        <Button type="button" variant="ghost" onClick={onCancel}>
-          {t("cancel")}
-        </Button>
-      </AlertDialogContent>
-    </AlertDialog>
+      </div>
+    </BottomSheet>
   );
 };
