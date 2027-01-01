@@ -136,4 +136,11 @@ describe("/api/saved/fill", () => {
     expect((await fill("2027-01-02", 400)).body).toEqual({ added: 0 });
     expect((await fill("2027-01-02", 420)).body).toEqual({ added: 1 });
   });
+
+  it("refuses a today the server has not reached", async () => {
+    await request(app)
+      .post("/api/saved/fill")
+      .send({ today: "2099-01-01", minute: 600 })
+      .expect(400);
+  });
 });

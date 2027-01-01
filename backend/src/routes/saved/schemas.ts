@@ -24,8 +24,16 @@ const auto = z
   .nullable();
 
 // The phone's day and minute: a from–to routine is added after its end.
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 export const fillSchema = z.object({
-  today: z.iso.date(AUTO_INVALID),
+  // A phone clock years ahead would fill years of entries; a day covers zones.
+  today: z.iso
+    .date(AUTO_INVALID)
+    .refine(
+      (day) => day <= new Date(Date.now() + DAY_MS).toISOString().slice(0, 10),
+      AUTO_INVALID,
+    ),
   minute: z
     .int(AUTO_INVALID)
     .min(0, AUTO_INVALID)

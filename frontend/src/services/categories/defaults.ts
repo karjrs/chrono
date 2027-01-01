@@ -1,5 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { api } from "@utils/helpers/api";
+import { SETTINGS_KEY } from "../settings/consts";
 import {
   CATEGORIES_KEY,
   CREATE_CATEGORY_KEY,
@@ -15,10 +16,11 @@ import type {
 
 // No optimistic update: the form waits for the answer to show taken names.
 // A category also touches the settings, plans, entries and routines, so
-// everything is refetched.
+// everything is refetched. It shares the settings' queue: the server rewrites
+// the settings row, so a queued settings change must not run alongside.
 export const setCategoryMutationDefaults = (queryClient: QueryClient) => {
   const shared = {
-    scope: { id: CATEGORIES_KEY },
+    scope: { id: SETTINGS_KEY },
     onSettled: () => queryClient.invalidateQueries(),
   };
 

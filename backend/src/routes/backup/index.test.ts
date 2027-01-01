@@ -66,4 +66,30 @@ describe("/api/backup", () => {
       .query({ from: "2026-12-30", to: "2026-12-30" });
     expect(entries.body).toHaveLength(1);
   });
+
+  it("drops the plans of categories an old file without plans replaces", async () => {
+    const backup = (await request(app).get("/api/backup")).body;
+    const guitar = await request(app)
+      .post("/api/categories")
+      .send({
+        name: "Guitar",
+        icon: "music",
+        color: "blue",
+        minutes: 45,
+        days: [1],
+        from: "2027-01-01",
+        entryType: "duration",
+      })
+      .expect(201);
+
+    await request(app)
+      .put("/api/backup")
+      .send({ ...backup, plans: undefined })
+      .expect(200);
+    const plans = (await request(app).get("/api/plans")).body;
+    expect(plans).toHaveLength(6);
+    expect(plans).not.toContainEqual(
+      expect.objectContaining({ category: guitar.body.id }),
+    );
+  });
 });

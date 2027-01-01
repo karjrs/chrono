@@ -48,6 +48,11 @@ describe("custom categories", () => {
     expect(plans).toContainEqual(
       expect.objectContaining({ category: body.id, minutes: 45 }),
     );
+    // A repeat whose answer was lost gets the same category back.
+    const repeat = await add({ ...guitar, id: body.id }).expect(201);
+    expect(repeat.body.id).toBe(body.id);
+    expect((await request(app).get("/api/categories")).body).toHaveLength(7);
+
     // Its id works for entries at once.
     await request(app)
       .post("/api/entries")

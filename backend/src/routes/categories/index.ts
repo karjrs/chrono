@@ -88,7 +88,14 @@ categoriesRouter.get("/:id/count", async (req, res) => {
 categoriesRouter.post("/", async (req, res) => {
   const { minutes, days, from, entryType, ...category } =
     createCategorySchema.parse(req.body);
-  if ((await loadCategories()).length >= MAX_CATEGORIES) {
+  const categories = await loadCategories();
+  // A repeat of a create whose answer was lost.
+  const repeat = categories.find((other) => other.id === category.id);
+  if (repeat) {
+    res.status(201).json(repeat);
+    return;
+  }
+  if (categories.length >= MAX_CATEGORIES) {
     res.status(400).json({ error: CATEGORIES_FULL });
     return;
   }

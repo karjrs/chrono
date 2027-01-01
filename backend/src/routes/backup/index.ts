@@ -9,7 +9,7 @@ import {
 import { loadCategoryIds } from "@routes/categories/index.js";
 import { loadPlans } from "@routes/plans/index.js";
 import { loadSettings } from "@routes/settings/index.js";
-import { asc, isNull } from "drizzle-orm";
+import { asc, isNull, notInArray } from "drizzle-orm";
 import { Router } from "express";
 import { BACKUP_VERSION } from "./consts.js";
 import { backupCategoriesSchema, backupSchema } from "./schemas.js";
@@ -54,6 +54,12 @@ backupRouter.put("/", async (req, res) => {
     if (categories) {
       await tx.delete(categoriesTable);
       await tx.insert(categoriesTable).values(categories);
+      await tx.delete(plansTable).where(
+        notInArray(
+          plansTable.category,
+          categories.map((category) => category.id),
+        ),
+      );
     }
     if (backup.entries.length) {
       await tx.insert(entriesTable).values(backup.entries);
