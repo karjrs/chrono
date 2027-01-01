@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Use at the start of any Chrono work session and whenever the user gives the next step ("co dalej?", "tak rób", "lecimy dalej", "zrób wszystko po kolei", a spec link, "zrób review", "commit i push"). The way work goes in this repo, from a request to a pushed commit, and which skill to use at each step (spec-rollout, quality, shot, ponytail-audit).
+description: Use at the start of any Chrono work session and whenever the user gives the next step ("co dalej?", "tak rób", "lecimy dalej", "zrób wszystko po kolei", a spec link, "zrób review", "commit i push"). The way work goes in this repo, from a request to a pushed commit, and which skill to use at each step (spec-rollout, quality, shot, retro, ponytail-audit).
 ---
 
 # workflow: how work goes in Chrono
@@ -13,6 +13,7 @@ Reply in Polish, in the PANEL.md format (gesture and button chips, a `&nbsp;` li
 | --- | --- |
 | Sends a spec artifact link, "wdróż", "świeże dane", "co brakuje" | `spec-rollout`: diff the spec, gap list with evidence, open decisions as questions |
 | "co dalej?" | Read the memory handoff (`spec-update-todo`), propose the next items, numbered |
+| "retro", "co dopisać do skilli", end of a batch | `retro`: lessons to the right skill, CLAUDE.md or memory |
 | "zrób review", "sprawdź jakość" of a change or area | `quality`: the checklists for the touched area |
 | "code review całego repo", "audyt" | `ponytail-audit`: one report, no code changes |
 | "jak to wygląda", a visual change to check | `shot`: screenshots at 390 / 320 px, dark, 200% |
@@ -38,7 +39,8 @@ An item that turns into a decision: stop it, note why, go on; ask at the end.
 2. Remove temporary files (`frontend/e2e/zz-shot.spec.ts`, scratch scripts).
 3. `quality` on the batch's diff when it touched data writes, the offline queue, time math or validation.
 4. Update the memory handoff (`spec-update-todo`): done (with commit range once pushed), open decisions, new findings.
-5. Report: one line per item with how it was verified; what could not be verified and why (gestures, real phone, boards that do not render); the open decisions; **Opcje**.
+5. `retro`: propose what the batch taught to the right skill, CLAUDE.md or memory; apply only after the user's OK.
+6. Report: one line per item with how it was verified; what could not be verified and why (gestures, real phone, boards that do not render); the open decisions; **Opcje**.
 
 ## 4. Commit and push (only when asked)
 
