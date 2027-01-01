@@ -2,7 +2,7 @@ import { createEntrySchema, withSpan } from "@routes/entries/schemas.js";
 import { setPlanSchema } from "@routes/plans/schemas.js";
 import { createSavedSchema } from "@routes/saved/schemas.js";
 import { settingsSchema } from "@routes/settings/schemas.js";
-import { COLORS, ICONS } from "@utils/consts/categories/index.js";
+import { COLORS, ICONS, KINDS } from "@utils/consts/categories/index.js";
 import { BACKUP_INVALID, INVALID_DATE } from "@utils/consts/errors/index.js";
 import { z } from "zod";
 import { BACKUP_VERSION } from "./consts.js";
@@ -23,6 +23,7 @@ export const backupCategoriesSchema = z.object({
         name: z.string().trim().min(1).max(14).nullable(),
         icon: z.enum(ICONS, BACKUP_INVALID),
         color: z.enum(COLORS, BACKUP_INVALID),
+        kind: z.enum(KINDS, BACKUP_INVALID).default("other"),
         createdAt,
       }),
       BACKUP_INVALID,

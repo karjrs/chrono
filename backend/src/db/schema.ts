@@ -21,6 +21,8 @@ export const categoriesTable = pgTable("categories", {
   name: text("name"),
   icon: text("icon").notNull(),
   color: text("color").notNull(),
+  // What it is, for comparing with friends later; the form never asks.
+  kind: text("kind").notNull().default("other"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),

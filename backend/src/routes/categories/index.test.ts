@@ -18,6 +18,14 @@ describe("/api/categories", () => {
       icon: "moon",
       color: "plum",
     });
+    expect(res.body.map((c: { kind: string }) => c.kind)).toEqual([
+      "sleep",
+      "work",
+      "learning",
+      "movement",
+      "rest",
+      "home",
+    ]);
   });
 });
 
@@ -39,6 +47,7 @@ describe("custom categories", () => {
       name: "Guitar",
       icon: "music",
       color: "blue",
+      kind: "other",
     });
 
     const settings = (await request(app).get("/api/settings")).body;

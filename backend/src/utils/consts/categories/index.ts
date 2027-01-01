@@ -15,6 +15,16 @@ export const COLORS = [
 
 export const MAX_CATEGORIES = COLORS.length;
 
+export const KINDS = [
+  "sleep",
+  "work",
+  "learning",
+  "movement",
+  "rest",
+  "home",
+  "other",
+] as const;
+
 export const ICONS = [
   "moon",
   "briefcase",
