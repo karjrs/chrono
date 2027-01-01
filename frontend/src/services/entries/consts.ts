@@ -1,4 +1,6 @@
 export const ENTRIES_KEY = "entries";
+// Set when the first run ends, cleared by the first entry: the empty day's hint.
+export const FIRST_DAY_KEY = "chrono-first-day";
 
 // Mutation keys: their options live in ./defaults, so a mutation queued
 // offline still runs after the app is reopened.

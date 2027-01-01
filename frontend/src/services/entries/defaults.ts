@@ -6,6 +6,7 @@ import {
   DELETE_ALL_ENTRIES_KEY,
   DELETE_ENTRY_KEY,
   ENTRIES_KEY,
+  FIRST_DAY_KEY,
   UPDATE_ENTRY_KEY,
 } from "./consts";
 import type { Entry, EntryChange, EntryCreate, EntryUpdate } from "./types";
@@ -53,6 +54,7 @@ export const setEntryMutationDefaults = (queryClient: QueryClient) => {
     onMutate: (entry: EntryCreate) => {
       // Asks the browser not to clear the saved data under storage pressure.
       navigator.storage?.persist?.().catch(() => {});
+      localStorage.removeItem(FIRST_DAY_KEY);
       return optimistic({ type: "create", entry });
     },
   });

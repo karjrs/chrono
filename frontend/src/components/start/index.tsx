@@ -4,6 +4,7 @@ import { CATEGORY_COLORS } from "@components/category/consts";
 import { CategorySheet } from "@components/categorySheet";
 import { Button } from "@components/common/ui/button";
 import { PLAN_MAX, PLAN_MIN, PLAN_STEP } from "@components/plan/consts";
+import { FIRST_DAY_KEY } from "@services/entries/consts";
 import { useSetPlan } from "@services/plans/set";
 import { useCreateSaved } from "@services/saved/create";
 import type { SettingsChanges } from "@services/settings/types";
@@ -85,6 +86,7 @@ export const Start = ({ settings, plans, today }: StartProps) => {
         );
       }
     }
+    localStorage.setItem(FIRST_DAY_KEY, "1");
     const changes: SettingsChanges = { startDone: true };
     if (off.join() !== settings.hidden.join()) changes.hidden = off;
     updateSettings.mutate(changes, { onError });
@@ -158,9 +160,10 @@ export const Start = ({ settings, plans, today }: StartProps) => {
               type="button"
               variant="ghost"
               className="min-h-11 w-35"
-              onClick={() =>
-                updateSettings.mutate({ startDone: true }, { onError })
-              }
+              onClick={() => {
+                localStorage.setItem(FIRST_DAY_KEY, "1");
+                updateSettings.mutate({ startDone: true }, { onError });
+              }}
             >
               {t("skip")}
             </Button>

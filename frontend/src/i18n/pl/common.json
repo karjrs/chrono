@@ -19,6 +19,7 @@
   },
   "emptyDay": {
     "text": "Ten dzień jest jeszcze pusty. Dopisz coś, kiedy będziesz mieć chwilę.",
+    "first": "Dotknij plusa i dodaj pierwszy wpis. Zegary zapełnią się same.",
     "add": "Dodaj wpis",
     "fill": "Wstaw rutyny",
     "filled": "Wstawiono rutyny"

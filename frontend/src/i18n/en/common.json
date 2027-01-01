@@ -19,6 +19,7 @@
   },
   "emptyDay": {
     "text": "This day is still empty. Add something when you have a moment.",
+    "first": "Tap the plus and add your first entry. The clocks will fill up by themselves.",
     "add": "Add entry",
     "fill": "Add the routines",
     "filled": "Added the routines"
