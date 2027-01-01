@@ -25,7 +25,7 @@ For every rule or screen the new spec touches (or the whole spec, if asked for a
 - Texts: grep the exact UI phrases from the spec in the translation files. Missing text = missing feature, almost always.
 - Behaviour: grep the code for the API, event, key or component the rule needs (`visibilitychange`, `CloseWatcher`, a setting name, a token), then read the hit to confirm it does what the rule says. A grep hit is not proof.
 - State the gap concretely: what the spec says, what the code does, which files change, rough size.
-- Check what cannot be checked automatically and say so (boards that do not render locally, gestures a test cannot simulate, the look in both themes).
+- Check what cannot be checked automatically and say so (gestures a test cannot simulate, the look in both themes). The export has no `support.js`, so boards do not render locally: compare `shot` screenshots with the artifact the user opens.
 
 Report:
 - A numbered list grouped by screen (so the user can say "zrób 2 i 5"), each with the spec reference and files.

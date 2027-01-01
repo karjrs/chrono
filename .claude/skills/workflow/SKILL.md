@@ -27,7 +27,7 @@ Never decide alone: the spec's open decisions, architecture (server-side search,
 1. Read the code the item touches and its callers; grep for an existing component, hook or helper to reuse.
 2. Smallest complete change; names in English, UI text from the spec word for word with both locales; comments only for the why.
 3. Test: unit for logic, e2e for a flow; update the tests the change breaks (selectors from the `en` catalogs).
-4. Quick gate on the touched files: `npx tsc --noEmit -p .`, `npx biome check --write <paths>`, the related specs (`npx playwright test e2e/<flow>.spec.ts`).
+4. Quick gate on the touched files: `npx tsc --noEmit -p .`, `npx biome check --write <paths>`, the related specs (`npx playwright test e2e/<flow>.spec.ts`). Biome "Found N warning" counts as a failure: `pnpm check` and pre-push pass with warnings.
 5. Visual change: `shot`, read the PNG.
 6. One short line to the user on what is done, then the next item. No commit per item: the user merges at the end.
 
@@ -53,5 +53,5 @@ An item that turns into a decision: stop it, note why, go on; ask at the end.
 ## 5. Tool quirks seen here
 
 - A Bash call may be rewritten by the `rtk` hook; if auto mode asks to resend, send the exact rewritten command once.
-- Biome printing only "Found 1 warning": `rtk bypass npx biome check <path>`.
+- The shell is zsh: quote globs (`--include='*.tsx'`). No `jq` or PIL here: use `python3` with the standard library.
 - E2E traps and migration steps: see CLAUDE.md (Tests, Backend) and `quality`.

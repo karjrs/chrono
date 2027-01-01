@@ -2,7 +2,7 @@
 
 ## Check
 
-- **Schema change = `db/schema.ts` + `pnpm --dir backend db:generate`**; commit the SQL. Rename the generated file to say what it does and fix its `tag` in `drizzle/meta/_journal.json`. Data for existing rows: an `UPDATE` in the same migration. Never edit a migration that already ran anywhere; add a new one.
+- **Schema change**: the steps are in CLAUDE.md (Backend). Never edit a migration that already ran anywhere; add a new one.
 - **New column**: `notNull()` with a `default()` so old rows and old clients keep working; the backup schema gets the same default so older backup files still load; the frontend reads it with a default (see data.md).
 - **Types**: a local day is `date` (sent as `YYYY-MM-DD`), other timestamps `timestamptz` (ISO strings). Minutes are integers.
 - **Transactions**: related writes in one `db.transaction`, every query inside on `tx`. A replace-everything write (backup restore) deletes and inserts in one transaction: all or nothing.

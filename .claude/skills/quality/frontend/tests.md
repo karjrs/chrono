@@ -14,12 +14,11 @@
 - **Each test fails for the bug it guards**: break the code for a moment if unsure.
 - **Wait for state, not time**: `expect(...).toBeVisible()` and URL asserts, no `waitForTimeout` in committed specs (only in the throwaway `zz-shot`).
 - **Flaky = a bug** in the test or the app (see the History scroll-restore fix): find the race, do not add retries.
-- **Narrow screens**: flows that lay out in a row get a 320 px case (`page.setViewportSize`).
+- **Narrow screens**: flows that lay out in a row get a 320 px case (`page.setViewportSize`) that asserts each item's `scrollWidth <= clientWidth`; a screenshot misses a 1 px overflow.
 
 ## Known traps
 
-- "Add entry" is both the empty day's button and the nav plus: `.first()` or scope to `main`.
-- The entry form opens on Sleep (from–to, no minutes field): pick another category before filling minutes.
+- The "Add entry" and Sleep-first traps: see CLAUDE.md (Tests).
 - Three clocks exist at once on Today (the tape): pick the centre one by its accessible name.
 - The backend is mocked by `e2e/mockApi.ts`; a new endpoint needs a route there.
 
