@@ -1,15 +1,15 @@
 ---
-name: chrono-shot
+name: shot
 description: Use in the Chrono repo to see a screen without a phone - after a UI change, to check a layout at 320 px, in the dark theme or at 200% font size, to compare with a design board, or when the user asks "jak to wygląda", "zrób zrzut", "sprawdź wygląd". Screenshots from Playwright with the mocked API, plus a check for cut text.
 ---
 
-# chrono-shot: screenshots of Chrono screens
+# shot: screenshots of Chrono screens
 
 Chrono is a phone PWA; the e2e setup (`frontend/e2e/mockApi.ts`, Pixel 7) already renders every screen with fake data. This skill reuses it for screenshots. Nothing it creates stays in the repo.
 
 ## Steps
 
-1. Copy the template: `cp .claude/skills/chrono-shot/shot.spec.ts frontend/e2e/zz-shot.spec.ts`.
+1. Copy the template: `cp .claude/skills/shot/shot.spec.ts frontend/e2e/zz-shot.spec.ts`.
 2. Edit the copy only if needed:
    - `SCREENS`: name and URL (`/?cat=work` a preview, `/?range=week`, `/plan?cat=sport` a sheet, `/entries?q=run`).
    - Seed entries / routines for the state you want (empty day: no entries).

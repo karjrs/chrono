@@ -1,9 +1,9 @@
-// Template for the chrono-shot skill: copy to frontend/e2e/zz-shot.spec.ts,
+// Template for the shot skill: copy to frontend/e2e/zz-shot.spec.ts,
 // edit SCREENS / seed data, run, read the PNGs, then delete the copy.
 import { test } from "@playwright/test";
 import { localDay, mockApi } from "./mockApi";
 
-const DIR = process.env.SHOT_DIR ?? "/tmp/chrono-shots";
+const DIR = process.env.SHOT_DIR ?? "/tmp/shots";
 // [name, url, optional steps before the shot]
 const SCREENS: [string, string][] = [
   ["today", "/"],

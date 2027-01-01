@@ -111,5 +111,5 @@ Sub-parts of a component are nested folders (`entrySheet/form/`), named `<Parent
 - E2E: Playwright in `frontend/e2e/`, one spec per user flow, on a phone viewport (Pixel 7). The backend is mocked with `page.route` (`e2e/mockApi.ts`, filters entries by day), and selectors read their text from the `en` catalogs.
 - Test non-trivial logic (branches, time math, validation, routes, form error flows). No tests for plain markup.
 - E2E traps: "Add entry" is both the empty day's button and the bottom nav's plus (`.first()` or scope to `main`); the form opens on Sleep, a from–to category without a duration field, so pick another category before filling minutes.
-- To look at a screen (320 px, dark, 200% text), use the `chrono-shot` skill; its temporary `e2e/zz-shot.spec.ts` is never committed.
+- To look at a screen (320 px, dark, 200% text), use the `shot` skill; its temporary `e2e/zz-shot.spec.ts` is never committed.
 - Biome printing only "Found 1 warning": rerun as `rtk bypass npx biome check <path>` to see it.
