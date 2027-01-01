@@ -3,7 +3,7 @@ import common from "../src/i18n/en/common.json";
 import entries from "../src/i18n/en/entries.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import routines from "../src/i18n/en/routines.json";
-import { localDay, mockApi } from "./mockApi";
+import { localDay, mockApi, setLength } from "./mockApi";
 
 const openSheet = (page: import("@playwright/test").Page) =>
   page
@@ -74,7 +74,7 @@ test("keeps what was typed when switching, makes a routine from the list", async
   const routine = page.getByRole("dialog", { name: entrySheet.routineNew });
   await routine.getByRole("radio", { name: common.categories.work }).click();
   await routine.getByLabel(entrySheet.form.nameLabel).fill("Focus");
-  await routine.getByLabel(entrySheet.form.hours, { exact: true }).fill("4");
+  await setLength(page, 4);
   await routine.getByRole("button", { name: entrySheet.form.add }).click();
   await expect(page.getByText("Saved the routine: Focus")).toBeVisible();
   await expect(
@@ -142,7 +142,7 @@ test("makes an automatic routine from tomorrow, marks what it added", async ({
   const sheet = page.getByRole("dialog", { name: entrySheet.routineNew });
   await sheet.getByRole("radio", { name: common.categories.recovery }).click();
   await sheet.getByLabel(entrySheet.form.nameLabel).fill("Walk");
-  await sheet.getByLabel(entrySheet.form.minutes, { exact: true }).fill("30");
+  await setLength(page, 0, 2);
   await sheet.getByRole("switch", { name: entrySheet.form.autoLabel }).click();
   await sheet.getByRole("button", { name: "Sunday" }).click();
   const posted = page.waitForRequest(
@@ -176,7 +176,7 @@ test("asks the third time to keep an entry as a routine, once", async ({
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
   await sheet.getByRole("radio", { name: common.categories.growth }).click();
   await sheet.getByLabel(entrySheet.form.nameLabel).fill("reading");
-  await sheet.getByLabel(entrySheet.form.minutes, { exact: true }).fill("20");
+  await setLength(page, 0, 1);
   await sheet
     .getByRole("button", { name: entrySheet.form.add, exact: true })
     .click();

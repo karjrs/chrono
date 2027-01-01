@@ -15,10 +15,13 @@ export type EntrySheetFormProps = {
   onSaved: (entry: Entry, change: "added" | "saved") => void;
   onDelete: (entry: Entry) => void;
   onRoutine?: (name: string, change: "added" | "saved" | "deleted") => void;
-  // The day is picked in a calendar in place of the form, in the same sheet.
-  picking?: boolean;
-  onPicking?: (on: boolean) => void;
+  // The day, the duration or the hours are picked in place of the form, in
+  // the same sheet.
+  picking?: EntryPick;
+  onPicking?: (pick?: EntryPick) => void;
   // A new entry left unfinished: it fills the form, and every change is kept.
   draft?: EntryDraft;
   onDraft?: (draft: EntryDraft) => void;
 };
+
+export type EntryPick = "day" | "length" | "hours";

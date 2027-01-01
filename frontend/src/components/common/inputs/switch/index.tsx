@@ -13,8 +13,8 @@ const Switch = ({ className, ...props }: SwitchProps) => (
     )}
     {...props}
   >
-    <span className="flex h-8 w-full rounded-full bg-line p-1 group-data-[state=checked]/switch:justify-end group-data-[state=checked]/switch:bg-primary">
-      <SwitchPrimitive.Thumb className="size-6 rounded-full bg-thumb shadow-thumb" />
+    <span className="flex h-8 w-full rounded-full bg-line p-1 transition-colors duration-300 group-data-[state=checked]/switch:justify-end group-data-[state=checked]/switch:bg-pick-on">
+      <SwitchPrimitive.Thumb className="size-6 rounded-full bg-pick-thumb shadow-thumb" />
     </span>
   </SwitchPrimitive.Root>
 );

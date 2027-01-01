@@ -14,9 +14,6 @@
   "sleep": {
     "title": "When do you usually sleep?",
     "sub": "We'll save it as a routine. You can always fix the hours of one night.",
-    "from": "From",
-    "to": "To",
-    "total": "{total} in total",
     "auto": "Add sleep automatically",
     "autoSub": "Every day, from tomorrow.",
     "skip": "Skip this step",

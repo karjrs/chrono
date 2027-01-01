@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import common from "../src/i18n/en/common.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import plan from "../src/i18n/en/plan.json";
-import { mockApi } from "./mockApi";
+import { mockApi, setLength } from "./mockApi";
 
 const form = entrySheet.form;
 
@@ -27,7 +27,7 @@ test("adds an entry offline and sends it when back online", async ({
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
   await sheet.getByRole("radio", { name: common.categories.sport }).click();
   await sheet.getByLabel(form.nameLabel).fill("Run");
-  await sheet.getByLabel(form.minutes, { exact: true }).fill("45");
+  await setLength(page, 0, 3);
   await sheet.getByRole("button", { name: form.add, exact: true }).click();
 
   await expect(sheet).toBeHidden();

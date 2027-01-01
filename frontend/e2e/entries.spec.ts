@@ -3,7 +3,7 @@ import common from "../src/i18n/en/common.json";
 import entries from "../src/i18n/en/entries.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import today from "../src/i18n/en/today.json";
-import { localDay, mockApi } from "./mockApi";
+import { localDay, mockApi, setLength } from "./mockApi";
 
 const entry = (
   days: number,
@@ -39,7 +39,7 @@ test("lists the days newest first, repeats, edits, deletes and restores", async 
     .getByRole("button", { name: "Edit entry: Running, 45 min" })
     .click();
   const sheet = page.getByRole("dialog", { name: entrySheet.editTitle });
-  await sheet.getByLabel(entrySheet.form.minutes, { exact: true }).fill("30");
+  await setLength(page, 0, -1);
   await sheet.getByRole("button", { name: entrySheet.form.save }).click();
   await expect(page.getByText("Saved: Running, 30 min")).toBeVisible();
 
@@ -179,15 +179,17 @@ test("opened from a category preview, the History has it picked", async ({
 }) => {
   await mockApi(page, [entry(0, "sport", "Running", 45)]);
   await page.goto("/?range=day&offset=0&cat=sport");
-  await page
+  const history = page
     .getByRole("navigation")
-    .getByRole("link", { name: common.nav.entries })
-    .click();
+    .getByRole("link", { name: common.nav.entries });
+  await history.click();
   await expect(
     page.getByRole("button", {
       name: `Remove from the filter: ${common.categories.sport}`,
     }),
   ).toBeVisible();
+  // The plus adds to the one picked; the tab on the History clears it.
+  await expect(history).toHaveAttribute("href", "/entries");
 });
 
 test("the arrow back to the History keeps its place down the list", async ({

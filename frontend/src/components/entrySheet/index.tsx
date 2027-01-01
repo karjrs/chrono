@@ -11,6 +11,7 @@ import { useDayLabel } from "@hooks/time/useDayLabel";
 import type { Entry } from "@services/entries/types";
 import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
+import { pickVars } from "@utils/helpers/categoryVars";
 import { clearDraft, readDraft, saveDraft } from "@utils/helpers/draft";
 import type { EntryDraft } from "@utils/helpers/draft/types";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
@@ -20,11 +21,13 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { EntrySheetForm } from "./form";
+import type { EntryPick } from "./form/types";
 import { EntrySheetRoutines } from "./routines";
 import type { EntrySheetProps } from "./types";
 
 export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
   const t = useTranslations("entrySheet");
+  const tTime = useTranslations("common.timePicker");
   const today = toLocalDate();
   const dayLabel = useDayLabel(today);
   const removeEntry = useRemoveEntry();
@@ -38,7 +41,7 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
   const [mode, setMode] = useState<"routines" | "other">("routines");
   // "New routine" from the list: its form, then back to the list.
   const [inner, setInner] = useState<"new">();
-  const [picking, setPicking] = useState(false);
+  const [picking, setPicking] = useState<EntryPick>();
   const { ids } = useCategoryInfo();
   const [draft, setDraft] = useState<EntryDraft>();
   // Bumped by "Clear": a fresh form.
@@ -60,7 +63,7 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
       setDraft(kept);
       setMode(routines.length && !kept ? "routines" : "other");
       setInner(undefined);
-      setPicking(false);
+      setPicking(undefined);
     }
   }
   const routine = state.routine ?? inner;
@@ -88,7 +91,7 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
     else onStateChange({ ...state, open: false });
   };
   const close = () => {
-    if (picking) setPicking(false);
+    if (picking) setPicking(undefined);
     else if (inner) setInner(undefined);
     else onStateChange({ ...state, open: false });
   };
@@ -101,18 +104,24 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
     <BottomSheet
       open={state.open}
       onClose={close}
-      page={picking ? "calendar" : routine ? "routine" : mode}
-      heading={t(
-        picking
-          ? "pickDay"
-          : routine
-            ? routine === "new"
-              ? "routineNew"
-              : "routineTitle"
-            : state.entry
-              ? "editTitle"
-              : "title",
-      )}
+      page={picking ?? (routine ? "routine" : mode)}
+      heading={
+        picking === "length"
+          ? tTime("length")
+          : picking === "hours"
+            ? tTime("hoursTitle")
+            : t(
+                picking
+                  ? "pickDay"
+                  : routine
+                    ? routine === "new"
+                      ? "routineNew"
+                      : "routineTitle"
+                    : state.entry
+                      ? "editTitle"
+                      : "title",
+              )
+      }
     >
       <div className="flex flex-col gap-3.5">
         {switchable && !picking && (
@@ -120,23 +129,12 @@ export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
             aria-label={t("mode.label")}
             value={mode}
             onValueChange={(value) => setMode(value as typeof mode)}
+            // Inside one category the switch wears its colour.
+            style={state.only ? pickVars(state.category) : undefined}
             className="h-12 p-0.5"
           >
             {(["routines", "other"] as const).map((value) => (
-              <SegmentedItem
-                key={value}
-                value={value}
-                // Inside one category the switch wears its colour.
-                style={
-                  state.only && value === mode
-                    ? {
-                        background: `var(--cat-${state.category})`,
-                        color: `var(--ink-${state.category})`,
-                      }
-                    : undefined
-                }
-                className="text-sm"
-              >
+              <SegmentedItem key={value} value={value} className="text-sm">
                 {t(`mode.${value}`)}
               </SegmentedItem>
             ))}

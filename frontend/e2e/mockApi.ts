@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import common from "../src/i18n/en/common.json";
 
 type Entry = {
   id: string;
@@ -254,4 +255,20 @@ export const mockApi = async (
         return route.fulfill({ status: 204 });
     }
   });
+};
+
+// Sets "How long?" on the time picker's wheels, by hours and quarters from
+// where they stand, then "Done".
+export const setLength = async (page: Page, hours: number, quarters = 0) => {
+  const time = common.timePicker;
+  await page.getByRole("button", { name: /^How long:/ }).click();
+  await turn(page, time.hours, hours);
+  await turn(page, time.minutes, quarters);
+  await page.getByRole("button", { name: time.done }).click();
+};
+
+export const turn = async (page: Page, wheel: string, by: number) => {
+  const box = page.getByRole("spinbutton", { name: wheel, exact: true });
+  for (let i = 0; i < Math.abs(by); i++)
+    await box.press(by > 0 ? "ArrowUp" : "ArrowDown");
 };

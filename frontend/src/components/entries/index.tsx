@@ -431,6 +431,7 @@ export const Entries = () => {
 
       {/* A new entry is always for today; one picked category comes with it. */}
       <BottomNav
+        category={chosen.length === 1 ? chosen[0] : undefined}
         onAdd={() =>
           setSheet({
             open: true,

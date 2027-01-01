@@ -585,7 +585,7 @@ export const Today = () => {
         </div>
       </main>
 
-      <BottomNav onAdd={() => openSheet(category)} historyCategory={category} />
+      <BottomNav onAdd={() => openSheet(category)} category={category} />
       <CalendarSheet
         open={calendar}
         onClose={() => setCalendar(false)}

@@ -17,6 +17,8 @@ import { Alert } from "@components/common/ui/alert";
 import { BottomSheetFooter } from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
 import { PlanDays } from "@components/plan/days";
+import { TimePicker } from "@components/timePicker";
+import { TimePickerField } from "@components/timePicker/field";
 import { toMinutes, useEntryForm } from "@forms/entries";
 import type { EntryFormValues } from "@forms/entries/types";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
@@ -31,19 +33,25 @@ import { useDeleteSaved } from "@services/saved/delete";
 import { useUpdateSaved } from "@services/saved/update";
 import { onlineManager } from "@tanstack/react-query";
 import { calm } from "@utils/helpers/calm";
-import { cn } from "@utils/helpers/cn";
+import { pickVars } from "@utils/helpers/categoryVars";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
-import { fromTimeInput, spanMinutes, toTimeInput } from "@utils/helpers/span";
+import {
+  fromTimeInput,
+  spanMinutes,
+  toClock,
+  toTimeInput,
+} from "@utils/helpers/span";
 import { suggestNames } from "@utils/helpers/suggestNames";
+import type { TimeValue } from "@utils/helpers/timeRange/types";
 import { CalendarDays, ChevronRight, SquarePen } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useId, useRef, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { HOURS, HOURS_FALLBACK } from "./consts";
-import type { EntrySheetFormProps } from "./types";
+import type { EntryPick, EntrySheetFormProps } from "./types";
 
 const FIELDS = ["category", "name", "minutes", "date", "to"] as const;
 
@@ -58,7 +66,7 @@ export const EntrySheetForm = ({
   onSaved,
   onDelete,
   onRoutine,
-  picking = false,
+  picking,
   onPicking,
   draft,
   onDraft,
@@ -167,13 +175,39 @@ export const EntrySheetForm = ({
   const noteOpenedByTap = useRef(false);
   const dayLabel = useDayLabel(today);
   const dayText = `${dayLabel(day)}${day.slice(0, 4) === today.slice(0, 4) ? "" : ` ${day.slice(0, 4)}`}`;
-  // Back from the calendar, focus returns to the day.
-  const dayButton = useRef<HTMLButtonElement>(null);
+  // Back from a picker, focus returns to the field that opened it.
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const lengthButton = useRef<HTMLButtonElement>(null);
   const wasPicking = useRef(picking);
   useEffect(() => {
-    if (wasPicking.current && !picking) dayButton.current?.focus();
+    if (wasPicking.current && !picking) opener.current?.focus();
     wasPicking.current = picking;
   }, [picking]);
+  const tTime = useTranslations("common.timePicker");
+  const length = toMinutes(values);
+  const ends = {
+    from: fromTimeInput(from || hoursOf(picked).from),
+    to: fromTimeInput(to || hoursOf(picked).to),
+  };
+  // The time being picked, put in the form only on "Done".
+  const [pending, setPending] = useState<TimeValue>({ from: 0, to: 0 });
+  const open = (pick: EntryPick) => (e: MouseEvent<HTMLButtonElement>) => {
+    opener.current = e.currentTarget;
+    if (pick === "length") setPending({ from: 0, to: length });
+    if (pick === "hours") setPending(ends);
+    onPicking?.(pick);
+  };
+  const keep = () => {
+    const set = { shouldDirty: true, shouldValidate: true };
+    if (picking === "length") {
+      setValue("hours", String(Math.floor(pending.to / 60)), set);
+      setValue("minutes", String(pending.to % 60), set);
+    } else {
+      setValue("from", toTimeInput(pending.from), set);
+      setValue("to", toTimeInput(pending.to), set);
+    }
+    onPicking?.();
+  };
 
   useEffect(() => {
     if (noteOpen && noteOpenedByTap.current) setFocus("note");
@@ -262,14 +296,18 @@ export const EntrySheetForm = ({
         showErrors(error);
       }
     },
+    // A missing time: the form scrolls to its field.
+    (invalid) => {
+      if (invalid.hours || invalid.minutes) lengthButton.current?.focus();
+    },
   );
 
+  const weekday = (of: string) =>
+    new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
+      fromLocalDate(of),
+    );
   // "Środa 1 h, czwartek 7 h": the two days of an entry over midnight.
   const splitText = (date: string, start: number, end: number) => {
-    const weekday = (of: string) =>
-      new Intl.DateTimeFormat(locale, { weekday: "long" }).format(
-        fromLocalDate(of),
-      );
     const first = weekday(shiftDay(date, -1));
     return [
       `${first.charAt(0).toUpperCase()}${first.slice(1)} ${formatMinutes(24 * 60 - start)}`,
@@ -282,7 +320,29 @@ export const EntrySheetForm = ({
 
   return (
     <>
-      {picking && (
+      {(picking === "length" || picking === "hours") && (
+        <>
+          <TimePicker
+            one={picking === "length"}
+            value={pending}
+            category={picked}
+            onChange={setPending}
+            dayFrom={routine ? undefined : weekday(shiftDay(day, -1))}
+            dayTo={routine ? undefined : weekday(day)}
+          />
+          <BottomSheetFooter>
+            <Button
+              type="button"
+              className="w-full"
+              disabled={picking === "length" && pending.to === 0}
+              onClick={keep}
+            >
+              {tTime("done")}
+            </Button>
+          </BottomSheetFooter>
+        </>
+      )}
+      {picking === "day" && (
         <Calendar
           level="day"
           dayOnly
@@ -295,47 +355,17 @@ export const EntrySheetForm = ({
               shouldDirty: true,
               shouldValidate: true,
             });
-            window.setTimeout(() => onPicking?.(false), calm() ? 0 : 200);
+            window.setTimeout(() => onPicking?.(), calm() ? 0 : 200);
           }}
         />
       )}
       <form
         id={formId}
         onSubmit={submit}
-        hidden={picking}
+        hidden={!!picking}
+        style={pickVars(picked)}
         className="flex flex-col gap-3.5"
       >
-        <FieldSet>
-          <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
-          <Controller
-            control={control}
-            name="category"
-            render={({ field }) => (
-              <CategoryPicker
-                aria-labelledby="category-label"
-                categories={shown}
-                value={field.value}
-                onValueChange={(next) => {
-                  field.onChange(next);
-                  // Swap the suggested name, but never one the user typed.
-                  if (!dirtyFields.name) setValue("name", ideas(next)[0] ?? "");
-                  if (!entry) {
-                    const { span, ...hours } = spanFor(next);
-                    setValue("span", span);
-                    if ("from" in hours) {
-                      setValue("from", hours.from);
-                      setValue("to", hours.to);
-                    }
-                  }
-                }}
-              />
-            )}
-          />
-          {errors.category?.message && (
-            <FieldError>{errorMessage(errors.category.message)}</FieldError>
-          )}
-        </FieldSet>
-
         <Field data-invalid={!!errors.name}>
           <FieldLabel htmlFor="name">{t("nameLabel")}</FieldLabel>
           <Input
@@ -353,76 +383,38 @@ export const EntrySheetForm = ({
           />
         </Field>
 
-        {span ? (
-          <FieldSet>
-            <div className="grid grid-cols-2 gap-2.5">
-              {(["from", "to"] as const).map((end) => (
-                <Field key={end} data-invalid={!!errors.to}>
-                  <FieldLabel htmlFor={end}>{t(`${end}Label`)}</FieldLabel>
-                  <Input
-                    id={end}
-                    type="time"
-                    aria-invalid={!!errors.to}
-                    {...register(end)}
-                  />
-                </Field>
-              ))}
-            </div>
-            {errors.to?.message ? (
-              <FieldError>{errorMessage(errors.to.message)}</FieldError>
-            ) : (
-              from &&
-              to &&
-              from !== to && (
-                <div
-                  aria-live="polite"
-                  className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-tile bg-muted px-4 py-2"
-                >
-                  <span className="font-display text-xl leading-6.5 font-semibold">
-                    {formatMinutes(
-                      spanMinutes(day, fromTimeInput(from), fromTimeInput(to)),
-                    )}
-                  </span>
-                  {from > to && !routine && (
-                    <span className="text-sm leading-5 font-semibold text-muted-foreground">
-                      {splitText(day, fromTimeInput(from), fromTimeInput(to))}
-                    </span>
-                  )}
-                </div>
-              )
+        <FieldSet>
+          <FieldLegend id="category-label">{t("categoryLabel")}</FieldLegend>
+          <Controller
+            control={control}
+            name="category"
+            render={({ field }) => (
+              <CategoryPicker
+                aria-labelledby="category-label"
+                categories={shown}
+                value={field.value}
+                onValueChange={(next) => {
+                  // Swap an empty or suggested name, never one the user typed.
+                  const name = values.name.trim();
+                  if (!name || ideas(field.value).includes(name))
+                    setValue("name", ideas(next)[0] ?? "");
+                  field.onChange(next);
+                  if (!entry) {
+                    const { span, ...hours } = spanFor(next);
+                    setValue("span", span);
+                    if ("from" in hours) {
+                      setValue("from", hours.from);
+                      setValue("to", hours.to);
+                    }
+                  }
+                }}
+              />
             )}
-          </FieldSet>
-        ) : (
-          <FieldSet>
-            <FieldLegend>{t("durationLabel")}</FieldLegend>
-            <div className="grid grid-cols-2 gap-2">
-              {(["hours", "minutes"] as const).map((part) => (
-                // The unit sits inside the box, so a bare input in a styled label.
-                <label
-                  key={part}
-                  className={cn(
-                    "flex h-15 items-center gap-2 rounded-field border border-line bg-card px-4 text-body font-semibold text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
-                    durationError && "border-2 border-destructive",
-                  )}
-                >
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    placeholder="0"
-                    aria-invalid={!!durationError}
-                    className="w-full min-w-0 bg-transparent font-display text-title font-semibold text-foreground outline-none placeholder:text-muted-foreground"
-                    {...register(part)}
-                  />
-                  {t(part)}
-                </label>
-              ))}
-            </div>
-            {durationError && (
-              <FieldError>{errorMessage(durationError)}</FieldError>
-            )}
-          </FieldSet>
-        )}
+          />
+          {errors.category?.message && (
+            <FieldError>{errorMessage(errors.category.message)}</FieldError>
+          )}
+        </FieldSet>
 
         {!routine && (
           <Field data-invalid={!!errors.date}>
@@ -430,7 +422,6 @@ export const EntrySheetForm = ({
               {t(span ? "endDateLabel" : "dateLabel")}
             </FieldLabel>
             <button
-              ref={dayButton}
               id="date"
               type="button"
               aria-invalid={!!errors.date}
@@ -438,7 +429,7 @@ export const EntrySheetForm = ({
                 label: t(span ? "endDateLabel" : "dateLabel"),
                 day: dayText,
               })}
-              onClick={() => onPicking?.(true)}
+              onClick={open("day")}
               className="flex h-12.5 w-full items-center gap-3 rounded-field border border-line bg-card px-4 text-left text-base font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive"
             >
               <CalendarDays aria-hidden className="size-5 shrink-0" />
@@ -449,6 +440,38 @@ export const EntrySheetForm = ({
               <FieldError>{errorMessage(errors.date.message)}</FieldError>
             )}
           </Field>
+        )}
+
+        {span ? (
+          <TimePickerField
+            label={tTime("hoursLabel")}
+            text={`${toClock(ends.from)}–${toClock(ends.to)}`}
+            aside={formatMinutes(spanMinutes(day, ends.from, ends.to))}
+            under={
+              ends.from >= ends.to && ends.to > 0 && !routine
+                ? splitText(day, ends.from, ends.to)
+                : undefined
+            }
+            error={errors.to?.message && errorMessage(errors.to.message)}
+            aria-label={tTime("hoursSay", {
+              from: toClock(ends.from),
+              to: toClock(ends.to),
+              total: formatMinutes(spanMinutes(day, ends.from, ends.to)),
+            })}
+            onOpen={open("hours")}
+          />
+        ) : (
+          <TimePickerField
+            ref={lengthButton}
+            label={t("durationLabel")}
+            text={length ? formatMinutes(length) : tTime("pickLength")}
+            empty={!length}
+            error={durationError && errorMessage(durationError)}
+            aria-label={tTime("lengthSay", {
+              text: length ? formatMinutes(length) : tTime("noLength"),
+            })}
+            onOpen={open("length")}
+          />
         )}
 
         {routine && (

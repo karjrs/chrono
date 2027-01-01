@@ -33,10 +33,10 @@ export const CalendarCell = ({
     ? undefined
     : band
       ? split
-        ? "var(--sel)"
+        ? "var(--pick, var(--sel))"
         : undefined
       : on
-        ? "var(--sel)"
+        ? "var(--pick, var(--sel))"
         : today
           ? "var(--muted)"
           : undefined;
@@ -56,7 +56,7 @@ export const CalendarCell = ({
       className={cn(
         "relative rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         big ? "size-18 text-body" : "size-11 text-sm",
-        lit && !blank ? "text-sel-foreground" : "text-foreground",
+        lit && !blank ? "text-pick-foreground" : "text-foreground",
         lit || today ? "font-bold" : "font-medium",
         off
           ? band
@@ -112,7 +112,11 @@ export const CalendarCell = ({
                   d={`M${C} ${C - r}A${r} ${r} 0 ${fill > 0.5 ? 1 : 0} 1 ${(C + r * Math.cos(angle)).toFixed(2)} ${(C + r * Math.sin(angle)).toFixed(2)}`}
                   strokeWidth={stroke}
                   strokeLinecap="round"
-                  style={{ stroke: lit ? "var(--sel-foreground)" : tone }}
+                  style={{
+                    stroke: lit
+                      ? "var(--pick-ink, var(--sel-foreground))"
+                      : tone,
+                  }}
                 />
               </>
             )}

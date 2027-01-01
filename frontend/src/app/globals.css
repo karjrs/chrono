@@ -167,6 +167,11 @@
   --color-line: var(--line);
   --color-sel: var(--sel);
   --color-sel-foreground: var(--sel-foreground);
+  /* A selection inside one category takes its colour (pickVars), else --sel. */
+  --color-pick: var(--pick, var(--sel));
+  --color-pick-foreground: var(--pick-ink, var(--sel-foreground));
+  --color-pick-on: var(--pick, var(--primary));
+  --color-pick-thumb: var(--pick-thumb, var(--thumb));
   --color-toast: var(--toast);
   --color-toast-foreground: var(--toast-foreground);
   --color-toast-ok: var(--toast-ok);
@@ -252,4 +257,23 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/* The time picker's wheels: no scrollbar, rows fading above and below. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility wheel-fade {
+  mask-image: linear-gradient(
+    transparent,
+    rgb(0 0 0 / 0.45) 30%,
+    #000 36%,
+    #000 64%,
+    rgb(0 0 0 / 0.45) 70%,
+    transparent
+  );
 }

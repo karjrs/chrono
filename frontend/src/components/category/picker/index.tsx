@@ -2,6 +2,7 @@
 
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import type { Category } from "@services/entries/types";
+import { pickVars } from "@utils/helpers/categoryVars";
 import { cn } from "@utils/helpers/cn";
 import { RadioGroup } from "radix-ui";
 import type { CSSProperties } from "react";
@@ -29,13 +30,18 @@ export const CategoryPicker = ({
           <RadioGroup.Item
             key={category}
             value={category}
-            style={{ "--tile": `var(--cat-${category})` } as CSSProperties}
-            className="group/tile flex h-18 flex-col items-center justify-center gap-1.25 rounded-tile bg-card text-note leading-4.5 font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=checked]:bg-sel data-[state=checked]:text-sel-foreground"
+            style={
+              {
+                "--tile": `var(--cat-${category})`,
+                ...pickVars(category),
+              } as CSSProperties
+            }
+            className="group/tile flex h-18 flex-col items-center justify-center gap-1.25 rounded-tile bg-card text-note leading-4.5 font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 transition-colors duration-300 data-[state=checked]:bg-pick data-[state=checked]:text-pick-foreground"
           >
             <Icon
               aria-hidden
               size={20}
-              className="text-(--tile) group-data-[state=checked]/tile:text-sel-foreground"
+              className="text-(--tile) group-data-[state=checked]/tile:text-pick-foreground"
             />
             {name(category)}
           </RadioGroup.Item>

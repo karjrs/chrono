@@ -12,6 +12,7 @@ import {
   yearPage,
 } from "@utils/helpers/calendar";
 import { calm } from "@utils/helpers/calm";
+import { pickVars } from "@utils/helpers/categoryVars";
 import { cn } from "@utils/helpers/cn";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
@@ -446,7 +447,10 @@ export const Calendar = ({
     weekStart === 0 ? [weekdays[6], ...weekdays.slice(0, 6)] : weekdays;
 
   return (
-    <div className="text-foreground">
+    <div
+      style={category ? pickVars(category) : undefined}
+      className="text-foreground"
+    >
       <div className="mb-3 grid grid-cols-[--spacing(11)_minmax(0,1fr)_--spacing(11)] items-center">
         <Button
           type="button"
@@ -522,7 +526,9 @@ export const Calendar = ({
                       <span
                         aria-hidden
                         style={{
-                          background: many ? "var(--muted)" : "var(--sel)",
+                          background: many
+                            ? "var(--muted)"
+                            : "var(--pick, var(--sel))",
                         }}
                         className={cn(
                           "absolute inset-y-0.75 right-0 left-0",

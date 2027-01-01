@@ -1,13 +1,17 @@
 "use client";
 
-import { Field, FieldError, FieldLabel } from "@components/common/forms/field";
-import { Input } from "@components/common/inputs/input";
 import { Switch } from "@components/common/inputs/switch";
+import {
+  BottomSheet,
+  BottomSheetFooter,
+} from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
+import { TimePicker } from "@components/timePicker";
+import { TimePickerField } from "@components/timePicker/field";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
-import { useErrorMessage } from "@hooks/errors/useErrorMessage";
+import { pickVars } from "@utils/helpers/categoryVars";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
-import { fromTimeInput, spanMinutes } from "@utils/helpers/span";
+import { spanMinutes, toClock } from "@utils/helpers/span";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { StartSleepProps } from "./types";
@@ -15,21 +19,13 @@ import type { StartSleepProps } from "./types";
 export const StartSleep = ({ today, onDone }: StartSleepProps) => {
   const t = useTranslations("start.sleep");
   const tStart = useTranslations("start");
-  const errorMessage = useErrorMessage();
+  const tTime = useTranslations("common.timePicker");
   const Icon = useCategoryInfo().icon("sleep");
-  const [times, setTimes] = useState({ from: "23:00", to: "07:00" });
+  const [night, setNight] = useState({ from: 23 * 60, to: 7 * 60 });
+  // The hours being picked, kept only on "Done".
+  const [pending, setPending] = useState<typeof night>();
   const [auto, setAuto] = useState(true);
-  const [error, setError] = useState<string>();
-  const valid = /^\d{2}:\d{2}$/;
-  const from = fromTimeInput(times.from);
-  const to = fromTimeInput(times.to);
-  const filled = valid.test(times.from) && valid.test(times.to);
-
-  const done = () => {
-    if (!filled) return setError("spanRequired");
-    if (from === to) return setError("spanInvalid");
-    onDone({ from, to, auto });
-  };
+  const total = formatMinutes(spanMinutes(today, night.from, night.to));
 
   return (
     <>
@@ -41,37 +37,38 @@ export const StartSleep = ({ today, onDone }: StartSleepProps) => {
           <Icon aria-hidden size={40} />
         </span>
       </div>
-      <div className="flex flex-col gap-2">
-        <div className="grid grid-cols-2 gap-2.5">
-          {(["from", "to"] as const).map((end) => (
-            <Field key={end} data-invalid={!!error}>
-              <FieldLabel htmlFor={`sleep-${end}`}>{t(end)}</FieldLabel>
-              <Input
-                id={`sleep-${end}`}
-                type="time"
-                value={times[end]}
-                aria-invalid={!!error}
-                onChange={(event) => {
-                  setError(undefined);
-                  setTimes({ ...times, [end]: event.target.value });
-                }}
-              />
-            </Field>
-          ))}
-        </div>
-        {error ? (
-          <FieldError>{errorMessage(error)}</FieldError>
-        ) : (
-          filled &&
-          from !== to && (
-            <p className="text-center text-sm leading-5 font-semibold text-muted-foreground">
-              {t("total", {
-                total: formatMinutes(spanMinutes(today, from, to)),
-              })}
-            </p>
-          )
+      <TimePickerField
+        label={tTime("hoursLabel")}
+        text={`${toClock(night.from)}–${toClock(night.to)}`}
+        aside={total}
+        aria-label={tTime("hoursSay", {
+          from: toClock(night.from),
+          to: toClock(night.to),
+          total,
+        })}
+        onOpen={() => setPending(night)}
+      />
+      <BottomSheet
+        open={!!pending}
+        onClose={() => setPending(undefined)}
+        heading={tTime("hoursTitle")}
+      >
+        {pending && (
+          <TimePicker value={pending} category="sleep" onChange={setPending} />
         )}
-      </div>
+        <BottomSheetFooter>
+          <Button
+            type="button"
+            className="w-full"
+            onClick={() => {
+              if (pending) setNight(pending);
+              setPending(undefined);
+            }}
+          >
+            {tTime("done")}
+          </Button>
+        </BottomSheetFooter>
+      </BottomSheet>
       <div className="flex min-h-14.5 items-center gap-3.5 rounded-row bg-card px-4 py-1.5 shadow-lift">
         <div className="flex-1">
           <p id="sleep-auto" className="text-body leading-5 font-bold">
@@ -83,12 +80,17 @@ export const StartSleep = ({ today, onDone }: StartSleepProps) => {
         </div>
         <Switch
           aria-labelledby="sleep-auto"
+          style={pickVars("sleep")}
           checked={auto}
           onCheckedChange={setAuto}
         />
       </div>
       <div className="sticky bottom-0 mt-auto flex flex-col items-center gap-1.5 bg-background pt-2">
-        <Button type="button" className="w-full" onClick={done}>
+        <Button
+          type="button"
+          className="w-full"
+          onClick={() => onDone({ ...night, auto })}
+        >
           {tStart("done")}
         </Button>
         <Button

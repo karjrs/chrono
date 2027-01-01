@@ -62,5 +62,24 @@
   },
   "sheet": {
     "close": "Close"
+  },
+  "timePicker": {
+    "length": "How long?",
+    "hoursTitle": "Choose the hours",
+    "hoursLabel": "Hours",
+    "pickLength": "Choose the time",
+    "done": "Done",
+    "start": "Start",
+    "end": "End",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "hourOf": "{end}, hour",
+    "minuteOf": "{end}, minutes",
+    "overMidnight": "over midnight",
+    "wholeDay": "whole day",
+    "nextDay": "next day",
+    "lengthSay": "How long: {text}. Change",
+    "noLength": "not chosen",
+    "hoursSay": "Hours: from {from} to {to}, {total}. Change"
   }
 }

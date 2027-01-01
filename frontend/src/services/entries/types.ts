@@ -7,7 +7,7 @@ export type Entry = {
   category: Category;
   name: string;
   minutes: number;
-  // Only from–to entries: minutes of the day. from > to started the day
+  // Only from–to entries: minutes of the day. from >= to started the day
   // before; the entry is saved once, on its end day.
   from?: number | null;
   to?: number | null;

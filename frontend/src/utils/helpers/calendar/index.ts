@@ -29,7 +29,7 @@ export const dayTotals = (entries: Entry[], whole = false) => {
   };
   for (const entry of entries) {
     const { from, to } = entry;
-    if (!whole && from != null && to != null && from > to) {
+    if (!whole && from != null && to != null && from >= to) {
       add(entry.date, entry.category, to);
       add(shiftDay(entry.date, -1), entry.category, 24 * 60 - from);
     } else add(entry.date, entry.category, entry.minutes);

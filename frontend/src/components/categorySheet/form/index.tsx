@@ -24,7 +24,7 @@ import { useSetPlan } from "@services/plans/set";
 import { useSettings } from "@services/settings";
 import { useUpdateSettings } from "@services/settings/update";
 import { ApiError } from "@utils/helpers/api";
-import { categoryVars } from "@utils/helpers/categoryVars";
+import { categoryVars, pickVars } from "@utils/helpers/categoryVars";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
 import { toLocalDate } from "@utils/helpers/localDate";
@@ -160,10 +160,19 @@ export const CategorySheetForm = ({
   });
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-4.5">
+    <form
+      onSubmit={submit}
+      noValidate
+      style={
+        {
+          ...categoryVars("preview", color),
+          ...pickVars("preview"),
+        } as CSSProperties
+      }
+      className="flex flex-col gap-4.5"
+    >
       <div
         aria-hidden
-        style={categoryVars("preview", color) as CSSProperties}
         className="flex h-37 w-42.5 flex-col items-center justify-center gap-1 self-center rounded-card bg-card shadow-lift"
       >
         <ClockSmall

@@ -13,10 +13,13 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import { NextIntlClientProvider } from "next-intl";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EntrySheetForm } from ".";
+import type { EntryPick, EntrySheetFormProps } from "./types";
 
 const entryForm = entrySheet.form;
+const time = common.timePicker;
 const onSaved = vi.fn();
 const onDelete = vi.fn();
 const onRoutine = vi.fn();
@@ -34,7 +37,7 @@ const renderForm = (
       messages={{ common, errors, entrySheet }}
     >
       <QueryClientProvider client={makeClient()}>
-        <EntrySheetForm
+        <Picking
           date={date}
           category="sleep"
           hidden={hidden}
@@ -48,6 +51,12 @@ const renderForm = (
       </QueryClientProvider>
     </NextIntlClientProvider>,
   );
+
+// The sheet holds what is picked in place of the form.
+const Picking = (props: Omit<EntrySheetFormProps, "picking" | "onPicking">) => {
+  const [picking, setPicking] = useState<EntryPick>();
+  return <EntrySheetForm {...props} picking={picking} onPicking={setPicking} />;
+};
 
 const makeClient = () => {
   // Categories and the recent names stay as set here: fetch is stubbed for
@@ -85,8 +94,18 @@ const sent = (fetchMock: ReturnType<typeof vi.fn>) =>
   JSON.parse(fetchMock.mock.calls[0][1].body);
 
 const name = () => screen.getByLabelText(entryForm.nameLabel);
-const type = (label: string, text: string) =>
-  userEvent.type(screen.getByLabelText(label, { exact: true }), text);
+const lengthField = () => screen.getByRole("button", { name: /^How long:/ });
+const turn = async (wheel: string, by: number) => {
+  screen.getByRole("spinbutton", { name: wheel }).focus();
+  await userEvent.keyboard(by > 0 ? `{ArrowUp>${by}/}` : `{ArrowDown>${-by}/}`);
+};
+// Turns the wheels from where they stand, by hours and quarters, then Done.
+const setLength = async (hours: number, quarters = 0) => {
+  await userEvent.click(lengthField());
+  if (hours) await turn(time.hours, hours);
+  if (quarters) await turn(time.minutes, quarters);
+  await click(time.done);
+};
 const click = (name: string) =>
   userEvent.click(screen.getByRole("button", { name }));
 
@@ -100,32 +119,45 @@ describe("EntrySheetForm", () => {
     const fetchMock = stubFetch();
     renderForm();
 
+    expect(lengthField()).toHaveTextContent(time.pickLength);
     await click(entryForm.add);
     expect(await screen.findByText(errors.durationRequired)).toBeVisible();
+    expect(lengthField()).toHaveFocus();
 
-    await type(entryForm.hours, "24");
-    await type(entryForm.minutes, "1");
-    await click(entryForm.add);
-
-    expect(await screen.findByText(errors.durationTooLong)).toBeVisible();
+    await userEvent.click(lengthField());
+    expect(screen.getByRole("button", { name: time.done })).toBeDisabled();
+    await turn(time.hours, 25);
+    expect(
+      screen.getByRole("spinbutton", { name: time.hours }),
+    ).toHaveAttribute("aria-valuenow", "0");
+    await turn(time.hours, -1);
+    await click(time.done);
+    expect(lengthField()).toHaveTextContent("24 h");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("suggests names and swaps them with the category until one is typed", async () => {
+  it("swaps an empty or suggested name with the category, never a typed one", async () => {
     renderForm();
+    const pick = (category: keyof typeof common.categories) =>
+      userEvent.click(
+        screen.getByRole("radio", { name: common.categories[category] }),
+      );
     expect(name()).toHaveValue("Night sleep");
 
-    await userEvent.click(
-      screen.getByRole("radio", { name: common.categories.sport }),
-    );
+    await pick("work");
+    expect(name()).toHaveValue("Focus");
+    await click("Email");
+    await pick("sport");
     expect(name()).toHaveValue("Running");
-    await click("Gym");
-    expect(name()).toHaveValue("Gym");
 
-    await userEvent.click(
-      screen.getByRole("radio", { name: common.categories.work }),
-    );
-    expect(name()).toHaveValue("Gym");
+    await userEvent.clear(name());
+    await pick("growth");
+    expect(name()).toHaveValue("Course");
+
+    await userEvent.clear(name());
+    await userEvent.type(name(), "Piano");
+    await pick("work");
+    expect(name()).toHaveValue("Piano");
   });
 
   it("adds an entry on another day, untitled when the name is empty", async () => {
@@ -136,8 +168,7 @@ describe("EntrySheetForm", () => {
       screen.getByRole("radio", { name: common.categories.growth }),
     );
     await userEvent.clear(name());
-    await type(entryForm.hours, "1");
-    await type(entryForm.minutes, "10");
+    await setLength(1, 1);
     await click(entryForm.addNote);
     await userEvent.keyboard("Evening");
     await click(entryForm.add);
@@ -148,7 +179,7 @@ describe("EntrySheetForm", () => {
       date: "2025-12-30",
       category: "growth",
       name: entryForm.noName,
-      minutes: 70,
+      minutes: 75,
       note: "Evening",
     });
     expect(onSaved).toHaveBeenCalledWith({ id: "1" }, "added");
@@ -158,21 +189,24 @@ describe("EntrySheetForm", () => {
     const fetchMock = stubFetch({ id: "1" }, 201);
     renderForm(undefined, undefined, undefined, { sleep: "span" });
 
-    expect(screen.getByLabelText(entryForm.fromLabel)).toHaveValue("23:00");
-    expect(screen.getByLabelText(entryForm.toLabel)).toHaveValue("07:00");
-    expect(screen.getByText("8 h")).toBeVisible();
+    const hours = screen.getByRole("button", { name: /^Hours: from 23:00/ });
+    expect(hours).toHaveTextContent("23:00–7:00");
+    expect(hours).toHaveTextContent("8 h");
     expect(screen.getByText("Wednesday 1 h, Thursday 7 h")).toBeVisible();
     expect(screen.getByLabelText(entryForm.endDateLabel)).toBeVisible();
 
-    const to = screen.getByLabelText(entryForm.toLabel);
-    await userEvent.clear(to);
-    await userEvent.type(to, "23:00");
-    await click(entryForm.add);
-    expect(await screen.findByText(errors.spanInvalid)).toBeVisible();
-    expect(fetchMock).not.toHaveBeenCalled();
-
-    await userEvent.clear(to);
-    await userEvent.type(to, "06:30");
+    await userEvent.click(hours);
+    expect(
+      screen.getByRole("spinbutton", { name: "Start, hour" }),
+    ).toHaveFocus();
+    expect(screen.getByText("Wednesday")).toBeVisible();
+    await turn("End, hour", -1);
+    await turn("End, minutes", 2);
+    expect(screen.getByText("7 h 30 min")).toBeVisible();
+    await click(time.done);
+    expect(
+      screen.getByText("Wednesday 1 h, Thursday 6 h 30 min"),
+    ).toBeVisible();
     await click(entryForm.add);
     expect(sent(fetchMock)).toMatchObject({
       date: "2026-01-01",
@@ -186,9 +220,7 @@ describe("EntrySheetForm", () => {
     await userEvent.click(
       screen.getByRole("radio", { name: common.categories.work }),
     );
-    expect(
-      screen.getByLabelText(entryForm.hours, { exact: true }),
-    ).toBeVisible();
+    expect(lengthField()).toBeVisible();
   });
 
   const entry: Entry = {
@@ -208,13 +240,8 @@ describe("EntrySheetForm", () => {
 
     expect(name()).toHaveValue("Meetings");
     expect(screen.getByLabelText(entryForm.noteLabel)).toHaveValue("Weekly");
-    await userEvent.clear(
-      screen.getByLabelText(entryForm.hours, { exact: true }),
-    );
-    await userEvent.clear(
-      screen.getByLabelText(entryForm.minutes, { exact: true }),
-    );
-    await type(entryForm.minutes, "45");
+    expect(lengthField()).toHaveTextContent("1 h 30 min");
+    await setLength(-1, 1);
     await click(entryForm.save);
 
     expect(fetchMock.mock.calls[0][0]).toBe("/api/entries/e1");
@@ -255,7 +282,7 @@ describe("EntrySheetForm", () => {
     stubFetch({ errors: { minutes: ["durationTooLong"] } }, 400);
     renderForm();
 
-    await type(entryForm.minutes, "20");
+    await setLength(0, 1);
     await click(entryForm.add);
 
     expect(await screen.findByText(errors.durationTooLong)).toBeVisible();
@@ -267,7 +294,7 @@ describe("EntrySheetForm", () => {
 
     await userEvent.clear(name());
     await userEvent.type(name(), "Nap");
-    await type(entryForm.minutes, "20");
+    await setLength(0, 1);
     await click(entryForm.add);
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -285,7 +312,7 @@ describe("EntrySheetForm", () => {
       screen.queryByRole("button", { name: entryForm.addNote }),
     ).toBeNull();
 
-    await type(entryForm.hours, "1");
+    await setLength(1);
     await click(entryForm.add);
 
     expect(fetchMock.mock.calls[0][0]).toBe("/api/saved");

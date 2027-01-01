@@ -24,6 +24,10 @@ describe("span", () => {
   it("measures a span, over midnight too", () => {
     expect(spanMinutes("2026-12-30", 540, 600)).toBe(60);
     expect(spanMinutes("2026-12-30", 1380, 420)).toBe(480);
+    expect(spanMinutes("2026-12-30", 480, 480)).toBe(1440);
+    // The night the clocks go back (Warsaw) has 25 hours; an entry stops at 24.
+    expect(spanMinutes("2026-10-25", 120, 120)).toBe(1440);
+    expect(spanMinutes("2026-10-25", 1380, 420)).toBe(540);
   });
 
   it("splits an entry over midnight between its two days", () => {
@@ -38,6 +42,10 @@ describe("span", () => {
     expect(splitDay([], [night, nap, before])).toEqual([
       { ...night, part: "from", minutes: 60 },
     ]);
+    // 8:00–8:00 is a whole day: 16 h the day before, 8 h on its end day.
+    const whole = entry("2026-12-31", 1440, 480, 480);
+    expect(splitDay([whole], []).map((e) => e.minutes)).toEqual([480]);
+    expect(splitDay([], [whole]).map((e) => e.minutes)).toEqual([960]);
     // Ending at midnight leaves nothing on the end day.
     expect(splitDay([entry("2026-12-31", 60, 1380, 0)], [])).toEqual([]);
   });

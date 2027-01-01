@@ -24,7 +24,7 @@ const SegmentedItem = ({
   <RadioGroupPrimitive.Item
     data-slot="segmented-item"
     className={cn(
-      "relative rounded-full text-note font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=checked]:bg-sel data-[state=checked]:text-sel-foreground",
+      "relative rounded-full text-note font-bold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 transition-colors duration-300 data-[state=checked]:bg-pick data-[state=checked]:text-pick-foreground",
       className,
     )}
     {...props}

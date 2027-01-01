@@ -26,7 +26,7 @@ export const CategorySheetFormIcons = ({
             value={icon}
             disabled={!!by}
             aria-label={by ? t("iconTaken", { name, by }) : name}
-            className="flex h-12.5 items-center justify-center rounded-tile bg-card text-foreground shadow-lift outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-28 data-[state=checked]:bg-sel data-[state=checked]:text-sel-foreground"
+            className="flex h-12.5 items-center justify-center rounded-tile bg-card text-foreground shadow-lift outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-28 transition-colors duration-300 data-[state=checked]:bg-pick data-[state=checked]:text-pick-foreground"
           >
             <Icon aria-hidden size={22} />
           </RadioGroup.Item>

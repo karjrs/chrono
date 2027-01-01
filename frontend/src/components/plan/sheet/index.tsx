@@ -6,6 +6,7 @@ import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useDaysText } from "@hooks/time/useDaysText";
 import { useEntries } from "@services/entries";
 import { dayTotals } from "@utils/helpers/calendar";
+import { pickVars } from "@utils/helpers/categoryVars";
 import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, shiftDay } from "@utils/helpers/localDate";
 import { pastDays, weekdayOf } from "@utils/helpers/periodPlan";
@@ -60,7 +61,10 @@ export const PlanSheet = ({
   return (
     <BottomSheet open={open} onClose={onClose} heading={name} sub={t("sub")}>
       {category && plan && (
-        <div className="flex flex-col gap-4 text-foreground">
+        <div
+          style={pickVars(category)}
+          className="flex flex-col gap-4 text-foreground"
+        >
           <div className="mt-2.5 flex items-center justify-between rounded-card bg-card p-2 shadow-lift">
             <Button
               type="button"

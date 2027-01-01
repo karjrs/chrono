@@ -1,6 +1,7 @@
 import { CategoryMark } from "@components/category/mark";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { calm } from "@utils/helpers/calm";
+import { pickVars } from "@utils/helpers/categoryVars";
 import { cn } from "@utils/helpers/cn";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -94,11 +95,12 @@ export const EntriesFilter = ({
                     : [...picked, category],
                 )
               }
+              style={pickVars(category)}
               className={cn(
                 PILL,
-                "pl-2.25",
+                "pl-2.25 transition-colors duration-300",
                 on
-                  ? "bg-sel pr-3 text-sel-foreground"
+                  ? "bg-pick pr-3 text-pick-foreground"
                   : "bg-card pr-4 text-foreground",
               )}
             >

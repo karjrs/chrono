@@ -35,7 +35,6 @@ export const schema = z
     if (values.span) {
       if (!time.test(values.from) || !time.test(values.to))
         fail("to", "spanRequired");
-      else if (values.from === values.to) fail("to", "spanInvalid");
     } else if (hours > 24 || total > 24 * 60)
       fail("minutes", "durationTooLong");
     else if (minutes > 59) fail("minutes", "durationInvalid");

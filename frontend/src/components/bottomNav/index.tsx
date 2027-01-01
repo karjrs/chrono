@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { NAV_ITEMS } from "./consts";
 import type { BottomNavProps } from "./types";
 
-export const BottomNav = ({ onAdd, historyCategory }: BottomNavProps) => {
+export const BottomNav = ({ onAdd, category }: BottomNavProps) => {
   const t = useTranslations("common.nav");
   const pathname = usePathname();
   const tabs = NAV_ITEMS.map(({ href, key, Icon }) => {
@@ -18,8 +18,9 @@ export const BottomNav = ({ onAdd, historyCategory }: BottomNavProps) => {
       <Link
         key={key}
         href={
-          key === "entries" && historyCategory
-            ? { pathname: href, query: { cat: historyCategory } }
+          // On the History itself the tab clears its filter.
+          key === "entries" && category && !active
+            ? { pathname: href, query: { cat: category } }
             : href
         }
         aria-current={active ? "page" : undefined}
@@ -52,7 +53,15 @@ export const BottomNav = ({ onAdd, historyCategory }: BottomNavProps) => {
           size="icon"
           aria-label={t("add")}
           onClick={onAdd}
-          className="-mt-8.5 size-15.5 ring-6 ring-background [&_svg:not([class*='size-'])]:size-6.5"
+          style={
+            category
+              ? {
+                  background: `var(--cat-${category})`,
+                  color: `var(--ink-${category})`,
+                }
+              : undefined
+          }
+          className="-mt-8.5 size-15.5 duration-300 ring-6 ring-background [&_svg:not([class*='size-'])]:size-6.5"
         >
           <Plus aria-hidden strokeWidth={2.4} />
         </Button>

@@ -3,7 +3,7 @@ import common from "../src/i18n/en/common.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import errors from "../src/i18n/en/errors.json";
 import today from "../src/i18n/en/today.json";
-import { localDay, mockApi } from "./mockApi";
+import { localDay, mockApi, setLength } from "./mockApi";
 
 const form = entrySheet.form;
 
@@ -28,14 +28,13 @@ test("adds an entry from the sheet", async ({ page }) => {
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
   await sheet.getByRole("radio", { name: common.categories.growth }).click();
   await sheet.getByLabel(form.nameLabel).fill("Reading");
-  await sheet.getByLabel(form.hours, { exact: true }).fill("1");
-  await sheet.getByLabel(form.minutes, { exact: true }).fill("10");
+  await setLength(page, 1, 1);
   await sheet.getByRole("button", { name: form.add, exact: true }).click();
 
   await expect(sheet).toBeHidden();
-  await expect(page.getByText("Added: Reading, 1 h 10 min")).toBeVisible();
+  await expect(page.getByText("Added: Reading, 1 h 15 min")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: /^Growth, 1 h 10 min of 1 h 30 min/ }),
+    page.getByRole("button", { name: /^Growth, 1 h 15 min of 1 h 30 min/ }),
   ).toBeVisible();
 });
 
@@ -44,7 +43,7 @@ test("a category card opens its preview", async ({ page }) => {
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
   await sheet.getByRole("radio", { name: common.categories.sport }).click();
   await sheet.getByLabel(form.nameLabel).fill("Run");
-  await sheet.getByLabel(form.minutes, { exact: true }).fill("30");
+  await setLength(page, 0, 2);
   await sheet.getByRole("button", { name: form.add, exact: true }).click();
   await expect(sheet).toBeHidden();
 
@@ -124,7 +123,7 @@ test("leaves out the card of a category without a plan that day", async ({
   await openSheet(page);
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
   await sheet.getByRole("radio", { name: common.categories.growth }).click();
-  await sheet.getByLabel(form.minutes, { exact: true }).fill("10");
+  await setLength(page, 0, 1);
   await sheet.getByRole("button", { name: form.add, exact: true }).click();
 
   await expect(
@@ -282,8 +281,8 @@ test("the add sheet in a preview lists only its routines", async ({ page }) => {
     sheet.getByRole("button", { name: /^Add routine: Gym/ }),
   ).toHaveText("Gym1 h");
   await expect(
-    sheet.getByRole("radio", { name: entrySheet.mode.routines }),
-  ).toHaveAttribute("style", /--cat-sport/);
+    sheet.getByRole("radiogroup", { name: entrySheet.mode.label }),
+  ).toHaveAttribute("style", /--pick: var\(--cat-sport\)/);
 });
 
 test("an unfinished entry comes back until it is added or cleared", async ({
@@ -317,7 +316,7 @@ test("an unfinished entry comes back until it is added or cleared", async ({
 
   await sheet.getByRole("radio", { name: common.categories.sport }).click();
   await name.fill("Walk");
-  await sheet.getByLabel(form.minutes, { exact: true }).fill("20");
+  await setLength(page, 0, 1);
   await sheet.getByRole("button", { name: form.add, exact: true }).click();
   await expect(sheet).toBeHidden();
   await add.click();

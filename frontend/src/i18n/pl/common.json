@@ -62,5 +62,24 @@
   },
   "sheet": {
     "close": "Zamknij"
+  },
+  "timePicker": {
+    "length": "Ile czasu?",
+    "hoursTitle": "Wybierz godziny",
+    "hoursLabel": "Godziny",
+    "pickLength": "Wybierz czas",
+    "done": "Gotowe",
+    "start": "Początek",
+    "end": "Koniec",
+    "hours": "Godziny",
+    "minutes": "Minuty",
+    "hourOf": "{end}, godzina",
+    "minuteOf": "{end}, minuty",
+    "overMidnight": "przez północ",
+    "wholeDay": "cała doba",
+    "nextDay": "następnego dnia",
+    "lengthSay": "Ile czasu: {text}. Zmień",
+    "noLength": "nie wybrano",
+    "hoursSay": "Godziny: od {from} do {to}, {total}. Zmień"
   }
 }

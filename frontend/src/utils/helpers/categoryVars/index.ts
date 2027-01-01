@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 // The CSS variables a category's colour is read through: its colour, the ink
 // on it, the goal and wash shades. Plum is dark, so it has its own.
 export const categoryVars = (id: string, color: string) => {
@@ -10,3 +12,12 @@ export const categoryVars = (id: string, color: string) => {
     [`--wash-${id}`]: `var(--wash${plum})`,
   };
 };
+
+// Selections inside `id`'s UI (bg-pick, text-pick-foreground, the switch)
+// take its colour.
+export const pickVars = (id: string) =>
+  ({
+    "--pick": `var(--cat-${id})`,
+    "--pick-ink": `var(--ink-${id})`,
+    "--pick-thumb": "var(--card)",
+  }) as CSSProperties;

@@ -17,15 +17,19 @@ export const fromTimeInput = (value: string) => {
 };
 
 const isNight = (entry: Entry): entry is Entry & { from: number; to: number } =>
-  entry.from != null && entry.to != null && entry.from > entry.to;
+  entry.from != null && entry.to != null && entry.from >= entry.to;
 
 // The real length, so the night the clocks change counts 7 or 9 hours.
+// Equal hours are a whole day; one entry is at most 24 h, even then.
 export const spanMinutes = (date: string, from: number, to: number) => {
-  const start = fromLocalDate(from > to ? shiftDay(date, -1) : date);
+  const start = fromLocalDate(from >= to ? shiftDay(date, -1) : date);
   start.setHours(0, from);
   const end = fromLocalDate(date);
   end.setHours(0, to);
-  return Math.round((end.getTime() - start.getTime()) / 60_000);
+  return Math.min(
+    24 * 60,
+    Math.round((end.getTime() - start.getTime()) / 60_000),
+  );
 };
 
 // A copied entry or routine on `date`: from–to keeps its hours, its length

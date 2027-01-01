@@ -14,9 +14,6 @@
   "sleep": {
     "title": "O której zwykle śpisz?",
     "sub": "Zapiszemy to jako rutynę. Godziny jednej nocy zawsze możesz poprawić.",
-    "from": "Od",
-    "to": "Do",
-    "total": "Razem {total}",
     "auto": "Dodawaj sen automatycznie",
     "autoSub": "Codziennie, od jutra.",
     "skip": "Pomiń ten krok",

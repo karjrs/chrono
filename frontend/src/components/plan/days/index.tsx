@@ -25,8 +25,8 @@ export const PlanDays = ({ value, weekStart, onChange }: PlanDaysProps) => {
               )
             }
             className={cn(
-              "size-11 max-w-full rounded-full text-sm font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-              on ? "bg-sel text-sel-foreground" : "bg-muted text-foreground",
+              "size-11 max-w-full rounded-full text-sm font-bold transition-colors duration-300 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              on ? "bg-pick text-pick-foreground" : "bg-muted text-foreground",
             )}
           >
             {t(`pick.${day}`)}

@@ -79,6 +79,14 @@ const BottomSheet = ({
     stillOpen.current = open;
   }, [open]);
 
+  // The footer's line shows only while content is hidden under it.
+  const [covered, setCovered] = useState(false);
+  const measure = useCallback(() => {
+    const box = sheet.current;
+    if (box)
+      setCovered(box.scrollHeight - box.clientHeight - box.scrollTop > 1);
+  }, []);
+
   const scrolls = useRef(new Map<string | undefined, number>());
   const shownPage = useRef(page);
   useLayoutEffect(() => {
@@ -101,6 +109,7 @@ const BottomSheet = ({
       );
       box.style.bottom = under ? `${under}px` : "";
       box.style.maxHeight = under ? `calc(${screen.height}px - 1.25rem)` : "";
+      measure();
     };
     sitOnKeyboard();
     screen.addEventListener("resize", sitOnKeyboard);
@@ -109,7 +118,7 @@ const BottomSheet = ({
       screen.removeEventListener("resize", sitOnKeyboard);
       screen.removeEventListener("scroll", sitOnKeyboard);
     };
-  }, [open]);
+  }, [open, measure]);
 
   const sheetRef = useCallback((el: HTMLDivElement | null) => {
     sheet.current = el;
@@ -128,33 +137,37 @@ const BottomSheet = ({
   }, []);
 
   // The height follows the content smoothly; the bottom edge stays put.
-  const innerRef = useCallback((el: HTMLDivElement | null) => {
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const eye = new ResizeObserver(() => {
-      const box = sheet.current;
-      if (!box) return;
-      // While the sheet slides in, its content is still settling.
-      if (performance.now() - bornAt.current < SHEET_IN) {
-        tall.current = box.offsetHeight;
-        return;
-      }
-      // A running change starts the next one from where it is now.
-      const from =
-        growing.current?.playState === "running"
-          ? box.offsetHeight
-          : tall.current;
-      growing.current?.cancel();
-      const to = box.offsetHeight;
-      tall.current = to;
-      if (from == null || from === to || calm()) return;
-      growing.current = box.animate?.(
-        [{ height: `${from}px` }, { height: `${to}px` }],
-        { duration: SHEET_SIZE, easing: SHEET_SOFT },
-      );
-    });
-    eye.observe(el);
-    return () => eye.disconnect();
-  }, []);
+  const innerRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!el || typeof ResizeObserver === "undefined") return;
+      const eye = new ResizeObserver(() => {
+        const box = sheet.current;
+        if (!box) return;
+        measure();
+        // While the sheet slides in, its content is still settling.
+        if (performance.now() - bornAt.current < SHEET_IN) {
+          tall.current = box.offsetHeight;
+          return;
+        }
+        // A running change starts the next one from where it is now.
+        const from =
+          growing.current?.playState === "running"
+            ? box.offsetHeight
+            : tall.current;
+        growing.current?.cancel();
+        const to = box.offsetHeight;
+        tall.current = to;
+        if (from == null || from === to || calm()) return;
+        growing.current = box.animate?.(
+          [{ height: `${from}px` }, { height: `${to}px` }],
+          { duration: SHEET_SIZE, easing: SHEET_SOFT },
+        );
+      });
+      eye.observe(el);
+      return () => eye.disconnect();
+    },
+    [measure],
+  );
 
   useEffect(() => {
     if (!leaving) return;
@@ -299,9 +312,10 @@ const BottomSheet = ({
               e.stopPropagation();
             }
           }}
-          onScroll={(e) =>
-            scrolls.current.set(shownPage.current, e.currentTarget.scrollTop)
-          }
+          onScroll={(e) => {
+            scrolls.current.set(shownPage.current, e.currentTarget.scrollTop);
+            measure();
+          }}
           onPointerDown={all ? down : undefined}
           onPointerMove={move}
           onPointerUp={up}
@@ -357,8 +371,9 @@ const BottomSheet = ({
               ref={setFooter}
               data-slot="footer"
               className={cn(
-                "sticky bottom-0 z-2 border-t border-track px-5 pt-3 pb-[calc(--spacing(3.5)+env(safe-area-inset-bottom))] empty:hidden",
+                "sticky bottom-0 z-2 border-t border-transparent px-5 pt-3 pb-[calc(--spacing(3.5)+env(safe-area-inset-bottom))] empty:hidden",
                 fill,
+                covered && "border-track",
               )}
             />
           </div>
