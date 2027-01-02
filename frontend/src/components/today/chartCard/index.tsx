@@ -2,8 +2,8 @@ import { CategoryMark } from "@components/category/mark";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useGlide } from "@hooks/motion/useGlide";
 import { useGrow } from "@hooks/motion/useGrow";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { cn } from "@utils/helpers/cn";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import type { TodayChartCardProps } from "./types";
 
 export const TodayChartCard = ({
@@ -13,6 +13,7 @@ export const TodayChartCard = ({
   label,
   onPress,
 }: TodayChartCardProps) => {
+  const formatMinutes = useTimeText();
   const name = useCategoryInfo().name(category);
   const most = Math.max(1, ...bars.map((bar) => bar.minutes));
   const [total, ...heights] = useGlide(

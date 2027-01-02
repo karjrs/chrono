@@ -1,4 +1,5 @@
 import { Button } from "@components/common/ui/button";
+import { SkyScene } from "@components/sky";
 import { useTabBack } from "@hooks/app/useTabBack";
 import { Link } from "@i18n/navigation";
 import { arcPath, stackArcs } from "@utils/helpers/arc";
@@ -9,7 +10,7 @@ import { ViewTransition } from "react";
 import { HEADER_MASK } from "./consts";
 import type { HeaderProps } from "./types";
 
-export const Header = ({ title, back, tone }: HeaderProps) => {
+export const Header = ({ title, back, sky }: HeaderProps) => {
   const t = useTranslations("common");
   const tHeader = useTranslations("header");
   const tabBack = useTabBack();
@@ -32,17 +33,9 @@ export const Header = ({ title, back, tone }: HeaderProps) => {
       <div
         aria-hidden
         style={{ maskImage: HEADER_MASK }}
-        className="pointer-events-none absolute -inset-x-4 -top-[max(--spacing(2),env(safe-area-inset-top))] -bottom-3 -z-10 bg-background"
+        className="pointer-events-none absolute -inset-x-4 -top-[max(--spacing(2),env(safe-area-inset-top))] -bottom-3 -z-10 overflow-hidden bg-background"
       >
-        {tone && (
-          <div
-            style={{
-              backgroundColor: `var(--cat-${tone})`,
-              opacity: `var(--wash-${tone})`,
-            }}
-            className="absolute inset-0"
-          />
-        )}
+        {sky && <SkyScene part="sky" className="absolute inset-x-0 top-0" />}
       </div>
       {back ? (
         // The overview's big clock flies into this arrow and back (components/today).
@@ -90,16 +83,31 @@ export const Header = ({ title, back, tone }: HeaderProps) => {
             aria-hidden
             width="26"
             height="26"
-            viewBox="0 0 28 28"
+            viewBox="0 0 100 100"
             fill="none"
           >
-            <path
-              d="M9.2 22.3A10 10 0 1 1 18.8 22.3"
-              strokeWidth="4"
-              strokeLinecap="round"
-              className="stroke-foreground"
-            />
-            <circle cx="14" cy="23.6" r="3" className="fill-primary" />
+            <g strokeWidth="12" strokeLinecap="round">
+              <path
+                d="M82.34 32.49A34 34 0 0 1 75.27 65.75"
+                style={{ stroke: "var(--c-sage)" }}
+              />
+              <path
+                d="M50 9A34 34 0 0 1 82.34 32.49"
+                style={{ stroke: "var(--c-coral)" }}
+              />
+              <path
+                d="M19.44 28.1A34 34 0 0 1 50 9"
+                style={{ stroke: "var(--c-amber)" }}
+              />
+              <path
+                d="M24.73 65.75A34 34 0 0 1 19.44 28.1"
+                style={{ stroke: "var(--c-plum)" }}
+              />
+            </g>
+            <g style={{ fill: "var(--logo-sun)" }}>
+              <circle cx="50" cy="79" r="16" opacity="0.3" />
+              <circle cx="50" cy="79" r="10" />
+            </g>
           </svg>
           <span className="font-display text-xl leading-6.5 font-semibold">
             {t("appName")}

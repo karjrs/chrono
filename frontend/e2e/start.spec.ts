@@ -15,12 +15,12 @@ test("sets the plan and the night on the first run, then never again", async ({
   await page.goto("/");
   await expect(page.getByRole("heading", { name: start.title })).toBeVisible();
   await expect(page.getByText("Step 1 of 2")).toBeVisible();
-  await expect(page.getByText("21 h 30 min in total")).toBeVisible();
+  await expect(page.getByText("21h 30m in total")).toBeVisible();
 
   await page
     .getByRole("button", { name: plan.sheet.more.replace("{name}", sport) })
     .click();
-  await expect(page.getByText("2 h 15 min left")).toBeVisible();
+  await expect(page.getByText("2h 15m left")).toBeVisible();
   await page.getByRole("button", { name: chores, exact: true }).click();
   await expect(page.getByText(start.off)).toBeVisible();
   await page.getByRole("button", { name: start.next, exact: true }).click();
@@ -49,10 +49,10 @@ test("sets the plan and the night on the first run, then never again", async ({
   const list = page.getByRole("main").getByRole("list").first();
   await expect(
     list.getByRole("listitem").filter({ hasText: sport }),
-  ).toContainText("1 h 15 min");
+  ).toContainText("1h 15m");
   await expect(
     list.getByRole("listitem").filter({ hasText: sleep }),
-  ).toContainText("7 h 30 min");
+  ).toContainText("7h 30m");
   await expect(list).not.toContainText(chores);
 
   await page.goto("/routines");

@@ -53,7 +53,6 @@ export const ClockBig = ({
   onPick,
   onIcon,
   iconLabel,
-  onPress,
 }: ClockBigProps) => {
   const grow = useGrow();
   const [held, setHeld] = useState<number | null>(null);
@@ -234,8 +233,10 @@ export const ClockBig = ({
       onPointerDown={onPointerDown}
       // A held arc keeps the day from being swiped away.
       data-held={held === null ? undefined : ""}
+      // Never scaled, so the landscape's valley stays round it; on a 320
+      // screen its empty corners reach past the margins.
       className={cn(
-        "relative mx-auto aspect-[350/246] w-full max-w-87.5 text-foreground",
+        "relative left-1/2 h-61.5 w-87.5 -translate-x-1/2 text-foreground",
         parts && "select-none",
       )}
     >
@@ -359,15 +360,6 @@ export const ClockBig = ({
         </button>
       ) : (
         <span className={iconPlace}>{badgeNode}</span>
-      )}
-      {onPress && (
-        <button
-          type="button"
-          aria-hidden
-          tabIndex={-1}
-          onClick={onPress}
-          className="absolute top-[14.6%] left-[26%] h-[68.3%] w-[48%] rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        />
       )}
     </div>
   );

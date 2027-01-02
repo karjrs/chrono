@@ -7,5 +7,6 @@ export type HeaderProps = {
     onClick: () => void;
     ring?: { ids: Category[]; minutes: number[]; cap: number };
   };
-  tone?: Category;
+  // A screen with the landscape: the header holds a copy of its sky.
+  sky?: boolean;
 };

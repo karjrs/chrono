@@ -15,6 +15,7 @@ import { useAddSaved } from "@hooks/entries/useAddSaved";
 import { useEntryActions } from "@hooks/entries/useEntryActions";
 import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
 import { useNow } from "@hooks/time/useNow";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { useRouter } from "@i18n/navigation";
 import { useCategories } from "@services/categories";
 import { useEntries } from "@services/entries";
@@ -23,7 +24,6 @@ import { usePlans } from "@services/plans";
 import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
 import { useUpdateSettings } from "@services/settings/update";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { HISTORY_DAYS, historyBase, historyOf } from "@utils/helpers/history";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import { periodOffset } from "@utils/helpers/period";
@@ -46,6 +46,7 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 // Every entry, newest first. The filter lives in the URL, so the header's
 // back arrow from the Overview returns to it.
 export const Entries = () => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("entries");
   const tCommon = useTranslations("common");
   const tErrors = useTranslations("errors");
@@ -267,7 +268,7 @@ export const Entries = () => {
     const total = history.total;
     const big = (minutes: number) =>
       minutes >= 6000
-        ? `${Math.round(minutes / 60)} h`
+        ? formatMinutes(Math.round(minutes / 60) * 60)
         : formatMinutes(minutes);
     const last = days[0]?.date ?? today;
     const when =

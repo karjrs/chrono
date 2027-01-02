@@ -117,5 +117,31 @@
     "next": "Zmień widok, teraz {heading}",
     "rowLabel": "{name}, {minutes} {sub}. Pokaż szczegóły",
     "chartLabel": "{name}, {title}: razem {minutes}. Pokaż szczegóły"
+  },
+  "numbers": {
+    "left": "do planu",
+    "ready": {
+      "value": "Plan",
+      "label": "gotowy"
+    },
+    "percent": "planu",
+    "goals": {
+      "value": "{done} z {of}",
+      "label": "{of, plural, one {celu} other {celów}}"
+    },
+    "bedtime": {
+      "value": "Pora",
+      "label": "snu"
+    },
+    "toBed": "do snu",
+    "toMidnight": "do północy",
+    "toEnd": "do końca",
+    "daysLeft": "{days, plural, one {# dzień} other {# dni}}",
+    "spare": "zapasu",
+    "near": "{time} do celu",
+    "extra": "ekstra",
+    "usual": "zwykle",
+    "perDay": "średnio na dzień",
+    "label": "Liczby dnia"
   }
 }

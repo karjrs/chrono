@@ -28,6 +28,9 @@ describe("useSettings", () => {
         savedAsked: [],
         calendarRings: "categories",
         historyPercent: false,
+        timeFormat: "short",
+        background: { hills: true, clouds: true, stars: true, glow: true },
+        numbers: { show: true, slots: ["plan", "goals", "end"] },
       }),
     );
     vi.unstubAllGlobals();

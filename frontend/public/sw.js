@@ -1,4 +1,4 @@
-// Chrono service worker: lets the installed app open and work without a network.
+// Aurela service worker: lets the installed app open and work without a network.
 // Data offline is TanStack Query's job (saved in localStorage); /api is never cached here.
 // shortcut: one cache that only grows with each deploy's hashed files; prune old ones when it matters.
 const CACHE = "chrono-v1";

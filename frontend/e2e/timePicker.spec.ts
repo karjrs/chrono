@@ -28,7 +28,7 @@ const dialPoint = async (page: Page, minute: number, ring = 106 / 124) => {
 
 test("picks sleep hours on the dial and the wheels", async ({ page }) => {
   const field = page.getByRole("button", { name: /^Hours: from/ });
-  await expect(field).toHaveAccessibleName(/from 23:00 to 7:00, 8 h/);
+  await expect(field).toHaveAccessibleName(/from 23:00 to 7:00, 8\sh/);
 
   // Back without "Done" keeps the old hours.
   await field.click();
@@ -58,7 +58,7 @@ test("picks sleep hours on the dial and the wheels", async ({ page }) => {
   }
   await page.mouse.up();
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByText("7 h 30 min")).toBeVisible();
+  await expect(sheet.getByText("7h 30m")).toBeVisible();
   await expect(
     sheet.getByRole("spinbutton", { name: "End, minutes" }),
   ).toHaveAttribute("aria-valuenow", "30");
@@ -88,5 +88,5 @@ test("picks a duration, with Done off at zero", async ({ page }) => {
   await turn(page, time.minutes, 1);
   await expect(done).toBeEnabled();
   await done.click();
-  await expect(field).toContainText("2 h 15 min");
+  await expect(field).toContainText("2h 15m");
 });

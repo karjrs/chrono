@@ -3,16 +3,17 @@
 import { CalendarSheet } from "@components/calendar/sheet";
 import { ClockTape } from "@components/clock/tape";
 import { Button } from "@components/common/ui/button";
+import { SkyScene } from "@components/sky";
 import { SWIPE_MIN } from "@components/today/consts";
 import { useSettings } from "@services/settings";
 import { shiftDay } from "@utils/helpers/localDate";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 import type { DayTopProps } from "./types";
 
-// The same top in the Log and the Plan: the date with its arrows stays put,
-// a swipe on the clock changes the day.
+// The Plan's top: the date with its arrows stays put, a swipe on the clock
+// changes the day; the landscape lies behind the clock.
 export const DayTop = ({
   heading,
   sub,
@@ -86,12 +87,25 @@ export const DayTop = ({
             <ChevronRight aria-hidden size={18} strokeWidth={2.4} />
           </Button>
         </div>
-        <ClockTape
-          keyOf={(step) => shiftDay(calendar.date, step)}
-          render={(step) => clock(shiftDay(calendar.date, step))}
-          onStep={onStep}
-          atEnd={atEnd}
-        />
+        <div
+          style={
+            {
+              "--track": "var(--sky-track)",
+              "--day": "var(--day-sky)",
+              "--night": "var(--night-sky)",
+            } as CSSProperties
+          }
+          className="relative"
+        >
+          <SkyScene part="sky" bar className="fixed inset-x-0 top-0 -z-20" />
+          <SkyScene part="land" className="absolute inset-x-0 top-0 -z-10" />
+          <ClockTape
+            keyOf={(step) => shiftDay(calendar.date, step)}
+            render={(step) => clock(shiftDay(calendar.date, step))}
+            onStep={onStep}
+            atEnd={atEnd}
+          />
+        </div>
       </div>
       <CalendarSheet
         open={open}

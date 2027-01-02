@@ -9,14 +9,16 @@ import { Button } from "@components/common/ui/button";
 import { TimePicker } from "@components/timePicker";
 import { TimePickerField } from "@components/timePicker/field";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { pickVars } from "@utils/helpers/categoryVars";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { spanMinutes, toClock } from "@utils/helpers/span";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { StartSleepProps } from "./types";
 
 export const StartSleep = ({ today, onDone }: StartSleepProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("start.sleep");
   const tStart = useTranslations("start");
   const tTime = useTranslations("common.timePicker");
@@ -41,11 +43,13 @@ export const StartSleep = ({ today, onDone }: StartSleepProps) => {
         label={tTime("hoursLabel")}
         text={`${toClock(night.from)}–${toClock(night.to)}`}
         aside={total}
-        aria-label={tTime("hoursSay", {
-          from: toClock(night.from),
-          to: toClock(night.to),
-          total,
-        })}
+        aria-label={aloud(
+          tTime("hoursSay", {
+            from: toClock(night.from),
+            to: toClock(night.to),
+            total,
+          }),
+        )}
         onOpen={() => setPending(night)}
       />
       <BottomSheet

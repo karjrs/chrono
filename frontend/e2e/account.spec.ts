@@ -107,3 +107,76 @@ test("the dynamic theme is dark after sunset, light at noon", async ({
   await expect(page.locator("html")).toHaveClass(/dynamic/);
   await expect(page.locator("html")).not.toHaveClass(/dark/);
 });
+
+test("the time format changes every duration at once", async ({ page }) => {
+  await mockApi(page, [
+    { date: localDay(), category: "sport", name: "Run", minutes: 90, note: "" },
+  ]);
+  await page.goto("/entries");
+  const today = page.getByRole("region", { name: /^Today/ });
+  await expect(today).toContainText("1h 30m");
+
+  await page.goto("/account/look");
+  await page.getByRole("radio", { name: account.timeFormat.decimal }).click();
+  await page.goto("/entries");
+  await expect(today).toContainText("1.5\u00a0h");
+  // A screen reader still hears the full units.
+  await expect(
+    today.getByRole("button", { name: /^Edit entry: Run, 1.5 h/ }),
+  ).toBeVisible();
+});
+
+test("each background part turns off on its own, on every landscape", async ({
+  page,
+}) => {
+  await mockApi(page);
+  await page.goto("/account/look");
+  await page
+    .getByRole("switch", { name: account.background.hills.label })
+    .click();
+  const sky = (name: string) =>
+    page
+      .locator("main")
+      .evaluate((main, part) => main.style.getPropertyValue(part), name);
+
+  for (const url of ["/", "/?cat=work", "/plan"]) {
+    await page.goto(url);
+    await expect.poll(() => sky("--sky-hill-front")).toBe("transparent");
+    await expect.poll(() => sky("--sky-ridge-far")).toBe("transparent");
+    expect(await sky("--sky-cloud")).not.toBe("transparent");
+  }
+});
+
+test("a number picked for a place swaps with the one already there", async ({
+  page,
+}) => {
+  // The numbers stand under the clock of a day with entries only.
+  await mockApi(page, [
+    { date: localDay(), category: "sport", name: "Run", minutes: 30, note: "" },
+  ]);
+  await page.goto("/account/look");
+  const names = account.numbers.names;
+  await page.getByRole("button", { name: /^Number on the left/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("radio", { name: new RegExp(`^${names.end.name}`) })
+    .click();
+  await expect(
+    page.getByRole("button", {
+      name: `${account.numbers.places.left}: ${names.end.name}. Change`,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: `${account.numbers.places.right}: ${names.plan.name}. Change`,
+    }),
+  ).toBeVisible();
+
+  await page.goto("/");
+  await expect(page.getByRole("definition").first()).toBeVisible();
+  await page.goto("/account/look");
+  await page.getByRole("switch", { name: account.numbers.show }).click();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Today" })).toBeVisible();
+  await expect(page.getByRole("definition")).toHaveCount(0);
+});

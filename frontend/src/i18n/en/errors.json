@@ -16,7 +16,7 @@
   "unexpected": "Something went wrong. Try again.",
   "hiddenInvalid": "At least one category has to stay visible.",
   "startDoneInvalid": "Invalid value.",
-  "backupInvalid": "This is not a Chrono backup or the file is damaged.",
+  "backupInvalid": "This is not a Aurela backup or the file is damaged.",
   "queuedFailed": "A change made offline could not be saved. Check your entries.",
   "planDaysInvalid": "Pick at least one day.",
   "spanInvalid": "Choose the start and end time.",
@@ -35,5 +35,8 @@
   "savedAskedInvalid": "Invalid value.",
   "savedNotFound": "This routine no longer exists.",
   "calendarRingsInvalid": "Invalid value.",
-  "historyPercentInvalid": "Invalid value."
+  "historyPercentInvalid": "Invalid value.",
+  "timeFormatInvalid": "Invalid value.",
+  "backgroundInvalid": "Invalid value.",
+  "numbersInvalid": "Invalid value."
 }

@@ -10,7 +10,7 @@ const backup = {
 };
 
 describe("readBackup", () => {
-  it("reads a Chrono backup", () => {
+  it("reads an Aurela backup", () => {
     expect(readBackup(JSON.stringify(backup))).toEqual(backup);
   });
 

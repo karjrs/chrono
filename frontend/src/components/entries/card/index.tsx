@@ -1,7 +1,8 @@
 import { CategoryMark } from "@components/category/mark";
 import { useGlide } from "@hooks/motion/useGlide";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { cn } from "@utils/helpers/cn";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { useTranslations } from "next-intl";
 import { type PointerEvent, useRef, useState } from "react";
 import { ARC, R, ROUND, TURN_MIN } from "./consts";
@@ -20,11 +21,12 @@ export const EntriesCard = ({
   onPercent,
   onPage,
 }: EntriesCardProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("entries.card");
   const [shown, shownPercent, grow] = useGlide([minutes, percent, 1], true);
   const running = Math.round(shown) !== minutes;
   const value = running
-    ? `${Math.floor(Math.round(shown) / 60)} h ${String(Math.round(shown) % 60).padStart(2, "0")} min`
+    ? formatMinutes(Math.round(shown), true)
     : formatMinutes(minutes);
   const percentValue = `${Math.round(running ? shownPercent : percent) || "<1"}%`;
   const page = onPercent ? 1 : 0;
@@ -76,7 +78,7 @@ export const EntriesCard = ({
   return (
     <button
       type="button"
-      aria-label={`${names}: ${formatMinutes(minutes)} ${valueText}, ${percentValue} ${percentText}. ${note}. ${t(page ? "show.value" : "show.percent")}`}
+      aria-label={`${names}: ${aloud(formatMinutes(minutes))} ${valueText}, ${percentValue} ${percentText}. ${note}. ${t(page ? "show.value" : "show.percent")}`}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}

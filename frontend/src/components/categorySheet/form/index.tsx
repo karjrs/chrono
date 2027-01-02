@@ -16,6 +16,7 @@ import { useCategoryForm } from "@forms/category";
 import type { CategoryFormValues } from "@forms/category/types";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { useCategories } from "@services/categories";
 import { useCreateCategory } from "@services/categories/create";
 import { useUpdateCategory } from "@services/categories/update";
@@ -25,10 +26,10 @@ import { useSettings } from "@services/settings";
 import { useUpdateSettings } from "@services/settings/update";
 import { ApiError } from "@utils/helpers/api";
 import { categoryVars, pickVars } from "@utils/helpers/categoryVars";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { planOn } from "@utils/helpers/periodPlan";
+import { round15 } from "@utils/helpers/round15";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
@@ -44,6 +45,7 @@ export const CategorySheetForm = ({
   onDone,
   onDelete,
 }: CategorySheetFormProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("category");
   const errorMessage = useErrorMessage();
   const info = useCategoryInfo();
@@ -178,7 +180,7 @@ export const CategorySheetForm = ({
         <ClockSmall
           category="preview"
           icon={icon}
-          minutes={Math.round((minutes * 0.7) / 5) * 5}
+          minutes={round15(minutes * 0.7)}
           goal={minutes}
           sub={t("previewSub", { plan: formatMinutes(minutes) })}
         />

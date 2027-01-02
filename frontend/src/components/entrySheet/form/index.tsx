@@ -24,6 +24,7 @@ import type { EntryFormValues } from "@forms/entries/types";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useErrorMessage } from "@hooks/errors/useErrorMessage";
 import { useDayLabel } from "@hooks/time/useDayLabel";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { useEntries } from "@services/entries";
 import { useCreateEntry } from "@services/entries/create";
 import type { Category } from "@services/entries/types";
@@ -34,7 +35,7 @@ import { useUpdateSaved } from "@services/saved/update";
 import { onlineManager } from "@tanstack/react-query";
 import { calm } from "@utils/helpers/calm";
 import { pickVars } from "@utils/helpers/categoryVars";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { getFieldErrors } from "@utils/helpers/getFieldErrors";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import {
@@ -71,6 +72,7 @@ export const EntrySheetForm = ({
   draft,
   onDraft,
 }: EntrySheetFormProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("entrySheet.form");
   const formId = useId();
   const { ids } = useCategoryInfo();
@@ -456,7 +458,7 @@ export const EntrySheetForm = ({
             aria-label={tTime("hoursSay", {
               from: toClock(ends.from),
               to: toClock(ends.to),
-              total: formatMinutes(spanMinutes(day, ends.from, ends.to)),
+              total: aloud(formatMinutes(spanMinutes(day, ends.from, ends.to))),
             })}
             onOpen={open("hours")}
           />
@@ -468,7 +470,7 @@ export const EntrySheetForm = ({
             empty={!length}
             error={durationError && errorMessage(durationError)}
             aria-label={tTime("lengthSay", {
-              text: length ? formatMinutes(length) : tTime("noLength"),
+              text: length ? aloud(formatMinutes(length)) : tTime("noLength"),
             })}
             onOpen={open("length")}
           />

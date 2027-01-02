@@ -1,5 +1,6 @@
 import { usePlace } from "@hooks/place/usePlace";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { useTimeText } from "@hooks/time/useTimeText";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, toLocalDate } from "@utils/helpers/localDate";
 import { getSunTimes } from "@utils/helpers/sunTimes";
 import { Moon, Sun } from "lucide-react";
@@ -16,6 +17,7 @@ export const ClockDay = ({
   label,
   ...touch
 }: ClockDayProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("today.clock");
   const { coords } = usePlace();
   const sun = getSunTimes(fromLocalDate(date), coords);
@@ -39,8 +41,8 @@ export const ClockDay = ({
       label={
         label ??
         t(live ? (night ? "labelNight" : "labelDay") : "label", {
-          total: formatMinutes(total),
-          cap: formatMinutes(cap),
+          total: aloud(formatMinutes(total)),
+          cap: aloud(formatMinutes(cap)),
         })
       }
       icon={live && night ? Moon : Sun}

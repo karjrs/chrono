@@ -1,6 +1,13 @@
 import { calm } from "@utils/helpers/calm";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import {
+  RANGE_BACK,
+  RANGE_FLICK,
+  RANGE_FLICK_MS,
+  RANGE_GIVE,
+  RANGE_GIVE_END,
+  RANGE_PULL,
+  RANGE_RADIUS,
   TAPE_EASE,
   TAPE_SHARE,
   TAPE_SLIDE,
@@ -13,7 +20,14 @@ const STEPS: TapeStep[] = [-1, 0, 1];
 
 // The clock on a strip with the days beside it: it follows the finger, and
 // the next day's clock slides in already counted.
-export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
+export const ClockTape = ({
+  keyOf,
+  render,
+  onStep,
+  atEnd,
+  range,
+}: ClockTapeProps) => {
+  const tape = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const drag = useRef<{
     x: number;
@@ -22,6 +36,10 @@ export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
     dx: number;
     on: boolean;
     id: number;
+    // Started on the clock face at the top of the page: up and down change
+    // the range, so the page must not scroll.
+    ranged: boolean;
+    vertical?: boolean;
   }>(undefined);
   const draggedAt = useRef(0);
   const centre = keyOf(0);
@@ -31,6 +49,39 @@ export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
   useLayoutEffect(() => {
     if (strip.current) strip.current.style.transform = "";
   }, [centre]);
+
+  // Only for a gesture that can change the range: anything else scrolls.
+  useEffect(() => {
+    const el = tape.current;
+    if (!el) return;
+    const hold = (event: TouchEvent) => {
+      if (drag.current?.ranged && event.cancelable) event.preventDefault();
+    };
+    el.addEventListener("touchmove", hold, { passive: false });
+    return () => el.removeEventListener("touchmove", hold);
+  }, []);
+
+  // The clock is 350 wide, centred, its centre 120 from its top.
+  const onFace = (x: number, y: number) => {
+    const box = tape.current?.getBoundingClientRect();
+    return (
+      !!box &&
+      Math.hypot(x - (box.left + box.width / 2), y - (box.top + 120)) <
+        RANGE_RADIUS
+    );
+  };
+
+  const settle = () => {
+    const el = strip.current;
+    if (!el) return;
+    const from = el.style.transform;
+    el.style.transform = "";
+    if (!from || calm() || !el.animate) return;
+    el.animate([{ transform: from }, { transform: "none" }], {
+      duration: RANGE_BACK,
+      easing: TAPE_EASE,
+    });
+  };
 
   const slide = (to: number, then?: () => void) => {
     const el = strip.current;
@@ -56,6 +107,7 @@ export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
     <div
       // Its own swipe: the screen around it leaves this zone alone.
       data-zone="tape"
+      ref={tape}
       className="touch-pan-y overflow-hidden"
       onPointerDown={(event) => {
         if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -66,6 +118,10 @@ export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
           dx: 0,
           on: false,
           id: event.pointerId,
+          ranged:
+            !!range &&
+            window.scrollY === 0 &&
+            onFace(event.clientX, event.clientY),
         };
       }}
       onPointerMove={(event) => {
@@ -78,9 +134,23 @@ export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
         }
         const dx = event.clientX - d.x;
         const dy = event.clientY - d.y;
+        if (d.vertical) {
+          const give = (dy < 0 ? range?.longer : range?.shorter)
+            ? RANGE_GIVE
+            : RANGE_GIVE_END;
+          el.style.transform = `translateY(${Math.max(-give, Math.min(give, dy / 3))}px)`;
+          return;
+        }
         if (!d.on) {
           if (Math.abs(dy) > TAPE_START && Math.abs(dy) > Math.abs(dx)) {
-            drag.current = undefined;
+            if (!d.ranged) {
+              drag.current = undefined;
+              return;
+            }
+            d.vertical = true;
+            try {
+              event.currentTarget.setPointerCapture(event.pointerId);
+            } catch {}
             return;
           }
           if (Math.abs(dx) < TAPE_START) return;
@@ -97,6 +167,21 @@ export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
         const d = drag.current;
         drag.current = undefined;
         const el = strip.current;
+        if (d?.vertical) {
+          draggedAt.current = Date.now();
+          settle();
+          const dy = event.clientY - d.y;
+          const quick =
+            Math.abs(dy) >= RANGE_FLICK &&
+            performance.now() - d.t < RANGE_FLICK_MS;
+          const step: 1 | -1 = dy < 0 ? 1 : -1;
+          if (
+            (Math.abs(dy) >= RANGE_PULL || quick) &&
+            (step === 1 ? range?.longer : range?.shorter)
+          )
+            range?.onStep(step);
+          return;
+        }
         if (!d?.on || !el) return;
         draggedAt.current = Date.now();
         const width = el.parentElement?.offsetWidth ?? 1;
@@ -109,7 +194,8 @@ export const ClockTape = ({ keyOf, render, onStep, atEnd }: ClockTapeProps) => {
         else slide(0);
       }}
       onPointerCancel={() => {
-        if (drag.current?.on) slide(0);
+        if (drag.current?.vertical) settle();
+        else if (drag.current?.on) slide(0);
         drag.current = undefined;
       }}
       // The tap that ends a swipe must not open anything.

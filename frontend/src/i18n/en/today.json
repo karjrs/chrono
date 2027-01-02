@@ -117,5 +117,31 @@
     "next": "Change view, now {heading}",
     "rowLabel": "{name}, {minutes} {sub}. Show details",
     "chartLabel": "{name}, {title}: {minutes} in total. Show details"
+  },
+  "numbers": {
+    "left": "to the plan",
+    "ready": {
+      "value": "Plan",
+      "label": "done"
+    },
+    "percent": "of the plan",
+    "goals": {
+      "value": "{done} of {of}",
+      "label": "{of, plural, one {goal} other {goals}}"
+    },
+    "bedtime": {
+      "value": "Time",
+      "label": "for bed"
+    },
+    "toBed": "to bedtime",
+    "toMidnight": "to midnight",
+    "toEnd": "to the end",
+    "daysLeft": "{days, plural, one {# day} other {# days}}",
+    "spare": "to spare",
+    "near": "{time} to the goal",
+    "extra": "extra",
+    "usual": "usually",
+    "perDay": "a day on average",
+    "label": "The day in numbers"
   }
 }

@@ -1,6 +1,7 @@
 import { ClockSmall } from "@components/clock/small";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { useTimeText } from "@hooks/time/useTimeText";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { planNote } from "@utils/helpers/planNote";
 import { useTranslations } from "next-intl";
 import { ViewTransition } from "react";
@@ -14,6 +15,7 @@ export const TodayCategoryCard = ({
   rank,
   onPress,
 }: TodayCategoryCardProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("today");
   const { name: categoryName } = useCategoryInfo();
   const name = categoryName(category);
@@ -26,12 +28,14 @@ export const TodayCategoryCard = ({
   return (
     <button
       type="button"
-      aria-label={t("card.label", {
-        name,
-        minutes: formatMinutes(minutes),
-        sub,
-        rank,
-      })}
+      aria-label={aloud(
+        t("card.label", {
+          name,
+          minutes: formatMinutes(minutes),
+          sub,
+          rank,
+        }),
+      )}
       onClick={onPress}
       className="flex h-37 w-full flex-col items-center justify-center gap-1 rounded-card bg-card text-foreground shadow-lift outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >

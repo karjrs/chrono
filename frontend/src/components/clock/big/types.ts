@@ -26,6 +26,4 @@ export type ClockBigProps = {
   onPick?: (category: Category) => void;
   onIcon?: () => void;
   iconLabel?: string;
-  // A touch shortcut with no name: the same action has its own button.
-  onPress?: () => void;
 };

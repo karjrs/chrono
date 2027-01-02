@@ -2,8 +2,8 @@
 
 import { BottomSheet } from "@components/common/ui/bottomSheet";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { cn } from "@utils/helpers/cn";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { Copy, SquarePen, Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { EntriesMenuProps } from "./types";
@@ -16,6 +16,7 @@ export const EntriesMenu = ({
   onKeep,
   onRemove,
 }: EntriesMenuProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("entries.menu");
   const { name: categoryName } = useCategoryInfo();
   const actions = [

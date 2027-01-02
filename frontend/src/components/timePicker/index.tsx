@@ -1,7 +1,7 @@
 "use client";
 
+import { useTimeText } from "@hooks/time/useTimeText";
 import { cn } from "@utils/helpers/cn";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { clampLength, lengthOf, moveStart } from "@utils/helpers/timeRange";
 import { DAY } from "@utils/helpers/timeRange/consts";
 import { useTranslations } from "next-intl";
@@ -21,6 +21,7 @@ export const TimePicker = ({
   dayFrom,
   dayTo,
 }: TimePickerProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("common.timePicker");
   const [held, setHeld] = useState(false);
   const hours = useState(() =>

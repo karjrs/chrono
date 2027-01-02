@@ -4,12 +4,12 @@ import { CATEGORY_COLORS } from "@components/category/consts";
 import { CategorySheet } from "@components/categorySheet";
 import { Button } from "@components/common/ui/button";
 import { PLAN_MAX, PLAN_MIN, PLAN_STEP } from "@components/plan/consts";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { FIRST_DAY_KEY } from "@services/entries/consts";
 import { useSetPlan } from "@services/plans/set";
 import { useCreateSaved } from "@services/saved/create";
 import type { SettingsChanges } from "@services/settings/types";
 import { useUpdateSettings } from "@services/settings/update";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { shiftDay } from "@utils/helpers/localDate";
 import { planOn } from "@utils/helpers/periodPlan";
 import { spanMinutes } from "@utils/helpers/span";
@@ -25,6 +25,7 @@ import type { StartProps } from "./types";
 const EVERY_DAY = [1, 2, 3, 4, 5, 6, 7];
 
 export const Start = ({ settings, plans, today }: StartProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("start");
   const tErrors = useTranslations("errors");
   const tPlan = useTranslations("plan");

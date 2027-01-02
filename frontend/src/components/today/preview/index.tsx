@@ -5,9 +5,9 @@ import { EntriesRow } from "@components/entries/row";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useBarLabel } from "@hooks/time/useBarLabel";
 import { useDaysText } from "@hooks/time/useDaysText";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { dayTotals, yearLevels } from "@utils/helpers/calendar";
 import { categoryStats } from "@utils/helpers/categoryStats";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { fromLocalDate } from "@utils/helpers/localDate";
 import { planOn } from "@utils/helpers/periodPlan";
 import { Pencil, SlidersHorizontal } from "lucide-react";
@@ -39,6 +39,7 @@ export const TodayPreview = ({
   dots,
   onEditCategory,
 }: TodayPreviewProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("today.preview");
   const tCategory = useTranslations("category");
   const tToday = useTranslations("today");
@@ -107,16 +108,7 @@ export const TodayPreview = ({
           }}
           className="font-display text-4xl leading-11 font-semibold"
         >
-          <button
-            type="button"
-            aria-label={tCategory("editName", {
-              name: categoryName(category),
-            })}
-            onClick={onEditCategory}
-            className="rounded-field outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            {categoryName(category)}
-          </button>
+          {categoryName(category)}
         </h2>
         <div
           aria-hidden

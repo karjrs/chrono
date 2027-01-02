@@ -16,7 +16,7 @@
   "unexpected": "Coś poszło nie tak. Spróbuj ponownie.",
   "hiddenInvalid": "Co najmniej jedna kategoria musi zostać widoczna.",
   "startDoneInvalid": "Nieprawidłowa wartość.",
-  "backupInvalid": "To nie jest kopia Chrono albo plik jest uszkodzony.",
+  "backupInvalid": "To nie jest kopia z Aureli albo plik jest uszkodzony.",
   "queuedFailed": "Nie udało się zapisać zmiany zrobionej bez internetu. Sprawdź wpisy.",
   "planDaysInvalid": "Wybierz co najmniej jeden dzień.",
   "spanInvalid": "Wybierz godzinę początku i końca.",
@@ -35,5 +35,8 @@
   "savedAskedInvalid": "Nieprawidłowa wartość.",
   "savedNotFound": "Tej rutyny już nie ma.",
   "calendarRingsInvalid": "Nieprawidłowa wartość.",
-  "historyPercentInvalid": "Nieprawidłowa wartość."
+  "historyPercentInvalid": "Nieprawidłowa wartość.",
+  "timeFormatInvalid": "Nieprawidłowa wartość.",
+  "backgroundInvalid": "Nieprawidłowa wartość.",
+  "numbersInvalid": "Nieprawidłowa wartość."
 }

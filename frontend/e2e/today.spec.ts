@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import category from "../src/i18n/en/category.json";
 import common from "../src/i18n/en/common.json";
 import entrySheet from "../src/i18n/en/entrySheet.json";
 import errors from "../src/i18n/en/errors.json";
@@ -26,15 +27,16 @@ test("adds an entry from the sheet", async ({ page }) => {
 
   await openSheet(page);
   const sheet = page.getByRole("dialog", { name: entrySheet.title });
-  await sheet.getByRole("radio", { name: common.categories.growth }).click();
+  // Recovery is planned every day, so this holds on a weekend too.
+  await sheet.getByRole("radio", { name: common.categories.recovery }).click();
   await sheet.getByLabel(form.nameLabel).fill("Reading");
   await setLength(page, 1, 1);
   await sheet.getByRole("button", { name: form.add, exact: true }).click();
 
   await expect(sheet).toBeHidden();
-  await expect(page.getByText("Added: Reading, 1 h 15 min")).toBeVisible();
+  await expect(page.getByText("Added: Reading, 1h 15m")).toBeVisible();
   await expect(
-    page.getByRole("button", { name: /^Growth, 1 h 15 min of 1 h 30 min/ }),
+    page.getByRole("button", { name: /^Recovery, 1 h 15 min of 1 h 30 min/ }),
   ).toBeVisible();
 });
 
@@ -51,7 +53,7 @@ test("a category card opens its preview", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: common.categories.sport }),
   ).toBeVisible();
-  await expect(page.getByText("30 min more to the plan")).toBeVisible();
+  await expect(page.getByText("30m more to the plan")).toBeVisible();
   await expect(page.getByRole("button", { name: /^Edit: Run/ })).toBeVisible();
   await page.getByRole("button", { name: "Options: Run" }).click();
   await expect(page.getByRole("dialog", { name: "Run" })).toBeVisible();
@@ -77,7 +79,7 @@ test("a category card opens its preview", async ({ page }) => {
   await expect(page.getByText(today.preview.none)).toBeVisible();
 
   await page.getByRole("button", { name: today.preview.back.day }).click();
-  await expect(page.getByRole("button", { name: /^Work, / })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Sleep, / })).toBeVisible();
 });
 
 test("shows validation errors without calling the API", async ({ page }) => {
@@ -215,14 +217,11 @@ test("the preview's views, zones and edit", async ({ page }) => {
   await swipe(heading(common.categories.sport));
   await expect(heading(common.categories.recovery)).toBeVisible();
 
-  await page
-    .getByRole("button", {
-      name: `Edit the category ${common.categories.recovery}`,
-    })
-    .click();
-  await expect(
-    page.getByRole("dialog", { name: "Edit category" }),
-  ).toBeVisible();
+  // Only the row at the bottom edits the category; its name is plain text.
+  await heading(common.categories.recovery).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: category.edit }).click();
+  await expect(page.getByRole("dialog", { name: category.edit })).toBeVisible();
 });
 
 test("a year preview maps its days, and leaves the maps for the chart", async ({
@@ -279,7 +278,7 @@ test("the add sheet in a preview lists only its routines", async ({ page }) => {
   ).toHaveCount(0);
   await expect(
     sheet.getByRole("button", { name: /^Add routine: Gym/ }),
-  ).toHaveText("Gym1 h");
+  ).toHaveText("Gym1h");
   await expect(
     sheet.getByRole("radiogroup", { name: entrySheet.mode.label }),
   ).toHaveAttribute("style", /--pick: var\(--cat-sport\)/);

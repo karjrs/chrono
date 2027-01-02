@@ -23,7 +23,7 @@ test("steps back a day with the arrow and a swipe", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: range.prev.day }),
   ).toBeVisible();
-  await expect(page.getByText("2 h", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("2h", { exact: true }).first()).toBeVisible();
 
   // Swipe left over the clock: back to today.
   const clock = page.getByRole("img").first();
@@ -76,4 +76,39 @@ test("fills the clock past 24 h without a warning", async ({ page }) => {
   await page.goto("/?range=day&offset=-2");
   await expect(page.getByText(today.clock.whole.day)).toBeVisible();
   await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+});
+
+test("up and down on the clock face change the range, with no loop", async ({
+  page,
+}) => {
+  await mockApi(page);
+  await page.goto("/");
+  const clock = page.getByRole("img", { name: /^Tracked/ });
+  await expect(clock).toBeVisible();
+  const pull = async (dy: number) => {
+    const box = await clock.boundingBox();
+    if (!box) throw new Error("no clock");
+    const x = box.x + box.width / 2;
+    const y = box.y + (box.height * 120) / 246;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + dy, { steps: 6 });
+    await page.mouse.up();
+  };
+  const heading = (name: string) => page.getByRole("heading", { name });
+
+  await pull(-60);
+  await expect(heading(range.now.week)).toBeVisible();
+  await pull(-60);
+  await expect(heading(range.now.month)).toBeVisible();
+  await pull(-60);
+  await expect(heading(range.now.year)).toBeVisible();
+  // A fourth pull up stays on the year.
+  await pull(-60);
+  await expect(heading(range.now.year)).toBeVisible();
+  await pull(60);
+  await expect(heading(range.now.month)).toBeVisible();
+  // A short pull springs back.
+  await pull(-20);
+  await expect(heading(range.now.month)).toBeVisible();
 });

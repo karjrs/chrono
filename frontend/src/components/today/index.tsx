@@ -4,6 +4,7 @@ import { BottomNav } from "@components/bottomNav";
 import { CalendarSheet } from "@components/calendar/sheet";
 import type { CalendarPick } from "@components/calendar/types";
 import { CategorySheet } from "@components/categorySheet";
+import { RangeDots } from "@components/clock/rangeDots";
 import { ClockTape } from "@components/clock/tape";
 import { Button } from "@components/common/ui/button";
 import { EmptyDay } from "@components/emptyDay";
@@ -11,6 +12,7 @@ import { EntriesMenu } from "@components/entries/menu";
 import { EntrySheet } from "@components/entrySheet";
 import { CLOSED_SHEET } from "@components/entrySheet/consts";
 import { Header } from "@components/header";
+import { SkyScene } from "@components/sky";
 import { Start } from "@components/start";
 import { useStoredView } from "@hooks/app/useStoredView";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
@@ -21,6 +23,7 @@ import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
 import { useBarLabel } from "@hooks/time/useBarLabel";
 import { useNow } from "@hooks/time/useNow";
 import { useRangeLabel } from "@hooks/time/useRangeLabel";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { useRouter } from "@i18n/navigation";
 import { useEntries } from "@services/entries";
 import type { Category, Entry } from "@services/entries/types";
@@ -28,11 +31,13 @@ import { usePlans } from "@services/plans";
 import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
 import { categoryStats, statsRange } from "@utils/helpers/categoryStats";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, toLocalDate } from "@utils/helpers/localDate";
 import { periodOffset } from "@utils/helpers/period";
 import type { Scope } from "@utils/helpers/period/types";
 import { planNote } from "@utils/helpers/planNote";
+import { skyAt, skyVars } from "@utils/helpers/sky";
+import { ALL_SHOWN } from "@utils/helpers/sky/consts";
 import {
   CalendarDays,
   CalendarMinus2,
@@ -49,7 +54,7 @@ import { toast } from "sonner";
 import { TodayCategoryCard } from "./categoryCard";
 import { TodayChartCard } from "./chartCard";
 import { TodayClock } from "./clock";
-import { SWIPE_MIN, WASH_MASK } from "./consts";
+import { SWIPE_MIN } from "./consts";
 import { TodayHeading } from "./heading";
 import { SCOPES } from "./heading/consts";
 import { TodayPreview } from "./preview";
@@ -57,9 +62,11 @@ import { PREVIEW_VIEWS, YEAR_VIEWS } from "./preview/consts";
 import type { PreviewView } from "./preview/types";
 import { TodayProgressRow } from "./progressRow";
 import { TodaySkeleton } from "./skeleton";
+import { TodayStats } from "./stats";
 import { TodayViewHeading } from "./viewHeading";
 
 export const Today = () => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("today");
   const tCommon = useTranslations("common");
   const rangeLabel = useRangeLabel();
@@ -101,6 +108,8 @@ export const Today = () => {
     clockMinutes,
     sum,
     cap,
+    sun,
+    minuteOfDay,
   } = usePeriodTotals({
     scope,
     offset,
@@ -216,9 +225,6 @@ export const Today = () => {
     const at = shown.indexOf(category ?? shown[0]);
     return shown[(at + step + shown.length) % shown.length];
   };
-  // The wash keeps its last colour while it fades out on the way back.
-  const tone = useRef<Category>(undefined);
-  if (category) tone.current = category;
   const scrolled = useRef<number>(undefined);
   const openCategory = (value: Category | null) => {
     if (value && !category) scrolled.current = window.scrollY;
@@ -293,25 +299,19 @@ export const Today = () => {
     <>
       <main
         style={
-          category
-            ? ({ "--muted-foreground": "var(--muted-on)" } as CSSProperties)
-            : undefined
+          {
+            ...skyVars(
+              live ? skyAt(minuteOfDay, sun[0], sun[1]) : null,
+              settings.data?.background ?? ALL_SHOWN,
+              category,
+            ),
+            "--muted-foreground": "var(--muted-sky)",
+          } as CSSProperties
         }
-        className="relative isolate mx-auto flex w-full max-w-120 flex-1 flex-col gap-3 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(--spacing(27)+env(safe-area-inset-bottom))]"
+        className="sky-fade relative isolate mx-auto flex w-full max-w-120 flex-1 flex-col gap-3 overflow-x-clip px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(--spacing(27)+env(safe-area-inset-bottom))]"
       >
-        <div
-          aria-hidden
-          style={{
-            backgroundColor: tone.current
-              ? `var(--cat-${tone.current})`
-              : "transparent",
-            opacity: category ? `var(--wash-${category})` : 0,
-            maskImage: WASH_MASK,
-          }}
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-117.5 transition-[opacity,background-color] duration-420 motion-reduce:transition-none"
-        />
         <Header
-          tone={category}
+          sky
           back={
             category
               ? {
@@ -375,7 +375,25 @@ export const Today = () => {
           categories.isPending ? (
             <TodaySkeleton />
           ) : (
-            <div className="relative">
+            <div
+              style={
+                {
+                  "--track": "var(--sky-track)",
+                  "--day": "var(--day-sky)",
+                  "--night": "var(--night-sky)",
+                } as CSSProperties
+              }
+              className="relative"
+            >
+              <SkyScene
+                part="sky"
+                bar
+                className="fixed inset-x-0 top-0 -z-20"
+              />
+              <SkyScene
+                part="land"
+                className="absolute inset-x-0 top-0 -z-10"
+              />
               {/* Same names as the small clock on its card and the back arrow:
                   opening a category morphs one into the other. */}
               <ClockTape
@@ -392,13 +410,19 @@ export const Today = () => {
                     category={category}
                     iconTap={iconTap}
                     openCategory={openCategory}
-                    setEditing={setEditing}
                     centre={step === 0}
                   />
                 )}
                 onStep={(step) => go({ offset: offset + step })}
                 atEnd={offset >= 0}
+                range={{
+                  onStep: (step) =>
+                    pickScope(SCOPES[SCOPES.indexOf(scope) + step]),
+                  longer: scope !== "year",
+                  shorter: scope !== "day",
+                }}
               />
+              <RangeDots active={SCOPES.indexOf(scope)} category={category} />
               {/* Swipe changes the category; these are for the keyboard and
                   screen readers only. */}
               {category && (
@@ -488,6 +512,12 @@ export const Today = () => {
               />
             ) : (
               <>
+                <TodayStats
+                  scope={scope}
+                  offset={offset}
+                  first={first}
+                  numbers={settings.data.numbers}
+                />
                 <div data-zone="view" className="flex flex-col gap-3">
                   <TodayViewHeading
                     heading={viewTitle}
@@ -519,11 +549,13 @@ export const Today = () => {
                           minutes={spentOf(value)}
                           goal={goalOf(value)}
                           sub={subOf(value)}
-                          label={t("views.rowLabel", {
-                            name: categories.name(value),
-                            minutes: formatMinutes(spentOf(value)),
-                            sub: subOf(value),
-                          })}
+                          label={aloud(
+                            t("views.rowLabel", {
+                              name: categories.name(value),
+                              minutes: formatMinutes(spentOf(value)),
+                              sub: subOf(value),
+                            }),
+                          )}
                           onPress={() => openCategory(value)}
                         />
                       ))}
@@ -555,10 +587,12 @@ export const Today = () => {
                               label={t("views.chartLabel", {
                                 name: categories.name(value),
                                 title: viewTitle,
-                                minutes: formatMinutes(
-                                  bars.reduce(
-                                    (all, bar) => all + bar.minutes,
-                                    0,
+                                minutes: aloud(
+                                  formatMinutes(
+                                    bars.reduce(
+                                      (all, bar) => all + bar.minutes,
+                                      0,
+                                    ),
                                   ),
                                 ),
                               })}

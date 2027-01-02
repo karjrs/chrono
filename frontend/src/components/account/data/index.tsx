@@ -74,7 +74,7 @@ export const AccountData = () => {
       ]);
       download(
         new Blob([csv], { type: "text/csv;charset=utf-8" }),
-        `chrono-${today}.csv`,
+        `aurela-${today}.csv`,
       );
     } catch {
       failed();
@@ -86,7 +86,7 @@ export const AccountData = () => {
       const backup = await api<Backup>("/backup");
       download(
         new Blob([JSON.stringify(backup)], { type: "application/json" }),
-        `chrono-${toLocalDate(new Date())}.json`,
+        `aurela-kopia-${toLocalDate(new Date())}.json`,
       );
     } catch {
       failed();

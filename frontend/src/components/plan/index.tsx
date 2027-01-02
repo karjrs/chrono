@@ -12,9 +12,11 @@ import { EntrySheet } from "@components/entrySheet";
 import { CLOSED_SHEET } from "@components/entrySheet/consts";
 import { Header } from "@components/header";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { usePlace } from "@hooks/place/usePlace";
 import { useNow } from "@hooks/time/useNow";
 import { useRangeLabel } from "@hooks/time/useRangeLabel";
 import { useSharedDay } from "@hooks/time/useSharedDay";
+import { useTimeText } from "@hooks/time/useTimeText";
 import type { Category } from "@services/entries/types";
 import { usePlans } from "@services/plans";
 import { useSetPlan } from "@services/plans/set";
@@ -22,25 +24,31 @@ import type { Plan as PlanTemplate } from "@services/plans/types";
 import { useSettings } from "@services/settings";
 import type { SettingsChanges } from "@services/settings/types";
 import { useUpdateSettings } from "@services/settings/update";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import { getPeriod, periodOffset } from "@utils/helpers/period";
 import { planOn, weekdayOf } from "@utils/helpers/periodPlan";
+import { skyAt, skyVars } from "@utils/helpers/sky";
+import { ALL_SHOWN } from "@utils/helpers/sky/consts";
+import { getSunTimes } from "@utils/helpers/sunTimes";
 import { Eye, Plus } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { toast } from "sonner";
 import { PlanRow } from "./row";
 import { PlanSheet } from "./sheet";
 
 export const Plan = () => {
+  const formatMinutes = useTimeText();
+  const { coords } = usePlace();
   const t = useTranslations("plan");
   const tErrors = useTranslations("errors");
   const tCommon = useTranslations("common");
   const tCategory = useTranslations("category");
   const now = useNow();
   const today = toLocalDate(now);
+  const sun = getSunTimes(now, coords);
   const [date, setDate] = useSharedDay(today, true);
   const offset = periodOffset("day", now, fromLocalDate(date));
   const { heading, sub } = useRangeLabel()(
@@ -120,8 +128,21 @@ export const Plan = () => {
 
   return (
     <>
-      <main className="mx-auto flex w-full max-w-120 flex-1 flex-col gap-2.5 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(--spacing(27)+env(safe-area-inset-bottom))]">
-        <Header title={tCommon("nav.plan")} />
+      <main
+        style={
+          {
+            ...skyVars(
+              date === today
+                ? skyAt(now.getHours() * 60 + now.getMinutes(), ...sun)
+                : null,
+              settings.data?.background ?? ALL_SHOWN,
+            ),
+            "--muted-foreground": "var(--muted-sky)",
+          } as CSSProperties
+        }
+        className="sky-fade relative isolate mx-auto flex w-full max-w-120 flex-1 flex-col gap-2.5 overflow-x-clip px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-[calc(--spacing(27)+env(safe-area-inset-bottom))]"
+      >
+        <Header title={tCommon("nav.plan")} sky />
 
         <DayTop
           heading={heading}
@@ -139,7 +160,9 @@ export const Plan = () => {
                 categories={categories.ids}
                 minutes={planned}
                 sub={total >= 24 * 60 ? t("clock.whole") : t("clock.planned")}
-                label={t("clock.label", { total: formatMinutes(total) })}
+                label={t("clock.label", {
+                  total: aloud(formatMinutes(total)),
+                })}
                 parts={categories.ids.map((category, i) => ({
                   name: categories.name(category),
                   icon: categories.icon(category),

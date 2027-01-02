@@ -74,6 +74,5 @@
     "drop": "Delete category",
     "hidden": "Hidden: {name}",
     "deleted": "Category deleted: {name}"
-  },
-  "editName": "Edit the category {name}"
+  }
 }

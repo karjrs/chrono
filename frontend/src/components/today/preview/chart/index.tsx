@@ -1,5 +1,6 @@
+import { useTimeText } from "@hooks/time/useTimeText";
 import { cn } from "@utils/helpers/cn";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CHART_FULL, CHART_HEADROOM, CHART_LABEL } from "./consts";
@@ -12,6 +13,7 @@ export const TodayPreviewChart = ({
   plan,
   selected,
 }: TodayPreviewChartProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("today.preview");
   const [picked, setPicked] = useState(selected);
   const on = Math.min(picked, bars.length - 1);
@@ -52,7 +54,7 @@ export const TodayPreviewChart = ({
               // biome-ignore lint/suspicious/noArrayIndexKey: the bars of one chart never change order
               key={i}
               type="button"
-              aria-label={`${bar.label}, ${formatMinutes(bar.minutes)}`}
+              aria-label={`${bar.label}, ${aloud(formatMinutes(bar.minutes))}`}
               aria-pressed={i === on}
               onClick={() => setPicked(i)}
               className={cn(

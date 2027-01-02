@@ -2,6 +2,7 @@
 
 import { Button } from "@components/common/ui/button";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { useEntries } from "@services/entries";
 import { usePlans } from "@services/plans";
 import { useSettings } from "@services/settings";
@@ -14,7 +15,7 @@ import {
 import { calm } from "@utils/helpers/calm";
 import { pickVars } from "@utils/helpers/categoryVars";
 import { cn } from "@utils/helpers/cn";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, shiftDay, toLocalDate } from "@utils/helpers/localDate";
 import { getPeriod } from "@utils/helpers/period";
 import { periodPlan, planOn } from "@utils/helpers/periodPlan";
@@ -57,6 +58,7 @@ export const Calendar = ({
   future,
   category,
 }: CalendarProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("calendar");
   const locale = useLocale();
   const categories = useCategoryInfo();
@@ -147,7 +149,7 @@ export const Calendar = ({
       ? ""
       : `, ${category ? `${categories.name(category)} ` : ""}${
           minutes
-            ? formatMinutes(whole ? wholeHours(minutes) : minutes)
+            ? aloud(formatMinutes(whole ? wholeHours(minutes) : minutes))
             : t("empty")
         }`;
   const monthName = (date: Date) =>

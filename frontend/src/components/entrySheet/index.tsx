@@ -8,13 +8,13 @@ import { useAddSaved } from "@hooks/entries/useAddSaved";
 import { useAskRoutine } from "@hooks/entries/useAskRoutine";
 import { useRemoveEntry } from "@hooks/entries/useRemoveEntry";
 import { useDayLabel } from "@hooks/time/useDayLabel";
+import { useTimeText } from "@hooks/time/useTimeText";
 import type { Entry } from "@services/entries/types";
 import { useSaved } from "@services/saved";
 import { useSettings } from "@services/settings";
 import { pickVars } from "@utils/helpers/categoryVars";
 import { clearDraft, readDraft, saveDraft } from "@utils/helpers/draft";
 import type { EntryDraft } from "@utils/helpers/draft/types";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { toLocalDate } from "@utils/helpers/localDate";
 import { timeOn } from "@utils/helpers/span";
 import { useTranslations } from "next-intl";
@@ -26,6 +26,7 @@ import { EntrySheetRoutines } from "./routines";
 import type { EntrySheetProps } from "./types";
 
 export const EntrySheet = ({ state, onStateChange, date }: EntrySheetProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("entrySheet");
   const tTime = useTranslations("common.timePicker");
   const today = toLocalDate();

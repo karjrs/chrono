@@ -29,7 +29,7 @@ export const TodayHeading = ({
             className="absolute top-1 left-full ml-1.5 text-muted-foreground"
           />
         </span>
-        <span className="block text-sm leading-5 font-semibold text-muted-foreground">
+        <span className="block text-sm leading-5 font-semibold whitespace-nowrap text-muted-foreground">
           {sub}
         </span>
       </button>

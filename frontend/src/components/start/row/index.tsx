@@ -2,8 +2,8 @@ import { CategoryMark } from "@components/category/mark";
 import { Stepper } from "@components/common/inputs/stepper";
 import { PLAN_MAX, PLAN_MIN, PLAN_STEP } from "@components/plan/consts";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { cn } from "@utils/helpers/cn";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { StartRowProps } from "./types";
@@ -15,6 +15,7 @@ export const StartRow = ({
   onFlip,
   onPlan,
 }: StartRowProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("plan.sheet");
   const tStart = useTranslations("start");
   const name = useCategoryInfo().name(category);

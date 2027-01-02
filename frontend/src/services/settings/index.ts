@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@utils/helpers/api";
+import { ALL_SHOWN } from "@utils/helpers/sky/consts";
 import { SETTINGS_KEY } from "./consts";
 import type { Settings } from "./types";
 
@@ -13,6 +14,9 @@ const withNewFields = (settings: Settings): Settings => ({
   savedAsked: settings.savedAsked ?? [],
   calendarRings: settings.calendarRings ?? "categories",
   historyPercent: settings.historyPercent ?? false,
+  timeFormat: settings.timeFormat ?? "short",
+  background: settings.background ?? ALL_SHOWN,
+  numbers: settings.numbers ?? { show: true, slots: ["plan", "goals", "end"] },
 });
 
 export const useSettings = () =>

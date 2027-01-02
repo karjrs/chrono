@@ -37,7 +37,7 @@
     "export": "Export to CSV",
     "backup": "Save a backup",
     "restore": "Load a backup",
-    "bad": "This is not a Chrono backup or the file is damaged. Your data is unchanged.",
+    "bad": "This is not a Aurela backup or the file is damaged. Your data is unchanged.",
     "pickOther": "Choose another file",
     "note": "Open the CSV in Excel or Sheets. A backup brings back everything: entries, plan and settings.",
     "wipe": "Delete all entries",
@@ -84,30 +84,101 @@
         "answer": "Yes. Entries are saved when the connection is back."
       }
     ],
-    "version": "Chrono {version}"
+    "version": "Aurela {version}"
   },
   "install": {
-    "sub": "Chrono then opens like a regular app, full screen.",
+    "sub": "Aurela then opens like a regular app, full screen.",
     "iphone": "iPhone",
     "android": "Android",
     "iphoneSteps": [
-      "Open Chrono in Safari.",
+      "Open Aurela in Safari.",
       "Tap the Share button.",
       "Choose Add to Home Screen.",
       "Tap Add."
     ],
     "androidSteps": [
-      "Open Chrono in Chrome.",
+      "Open Aurela in Chrome.",
       "Open the three-dot menu.",
       "Choose Install app or Add to Home screen."
     ]
   },
   "update": {
-    "text": "A new version of Chrono is ready. It turns on by itself the next time you open the app.",
+    "text": "A new version of Aurela is ready. It turns on by itself the next time you open the app.",
     "refresh": "Refresh now"
   },
   "calendarRings": {
     "label": "Category colours in the calendar",
     "sub": "Rings show how the day splits."
+  },
+  "timeFormat": {
+    "title": "Time format",
+    "short": "1h 30m",
+    "full": "1 h 30 min",
+    "decimal": "1.5 h"
+  },
+  "background": {
+    "title": "Background",
+    "hills": {
+      "label": "Hills",
+      "sub": "The landscape behind the big clock."
+    },
+    "clouds": {
+      "label": "Clouds",
+      "sub": "On both sides of the big clock."
+    },
+    "stars": {
+      "label": "Stars",
+      "sub": "From dusk to dawn."
+    },
+    "glow": {
+      "label": "Glow",
+      "sub": "The light around the big clock."
+    }
+  },
+  "numbers": {
+    "title": "Numbers under the clock",
+    "show": "Show the numbers",
+    "showSub": "Tap a place to change it.",
+    "places": {
+      "left": "Number on the left",
+      "middle": "Number in the middle",
+      "right": "Number on the right"
+    },
+    "slotSay": "{place}: {name}. Change",
+    "readyValue": "Plan",
+    "names": {
+      "plan": {
+        "name": "To the plan",
+        "sub": "What the goals still need, without Sleep"
+      },
+      "goals": {
+        "name": "Goals",
+        "sub": "How many categories have their plan done"
+      },
+      "end": {
+        "name": "To bedtime or the period's end",
+        "sub": "In a day to bedtime, longer to the end"
+      },
+      "spare": {
+        "name": "To spare",
+        "sub": "Time to bedtime minus the rest of the plan"
+      },
+      "near": {
+        "name": "Closest to a goal",
+        "sub": "The category that needs the least"
+      },
+      "extra": {
+        "name": "Extra",
+        "sub": "Time over the plan"
+      },
+      "usual": {
+        "name": "Usual day",
+        "sub": "The mean of 30 days"
+      },
+      "none": {
+        "name": "Nothing",
+        "sub": "The other numbers spread out"
+      }
+    }
   }
 }

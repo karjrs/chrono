@@ -4,10 +4,11 @@ import { BottomSheet } from "@components/common/ui/bottomSheet";
 import { Button } from "@components/common/ui/button";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useDaysText } from "@hooks/time/useDaysText";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { useEntries } from "@services/entries";
 import { dayTotals } from "@utils/helpers/calendar";
 import { pickVars } from "@utils/helpers/categoryVars";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { fromLocalDate, shiftDay } from "@utils/helpers/localDate";
 import { pastDays, weekdayOf } from "@utils/helpers/periodPlan";
 import {
@@ -44,6 +45,7 @@ export const PlanSheet = ({
   onEdit,
   onHide,
 }: PlanSheetProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("plan.sheet");
   const tDays = useTranslations("common.weekdays");
   const daysText = useDaysText();
@@ -178,7 +180,7 @@ export const PlanSheet = ({
               <h3 className="text-muted-foreground">{t("past")}</h3>
               <span>{sum}</span>
             </div>
-            <div role="img" aria-label={t("pastLabel", { sum })}>
+            <div role="img" aria-label={aloud(t("pastLabel", { sum }))}>
               <PlanWeek
                 category={category}
                 days={past.map((day, i) => ({

@@ -35,7 +35,7 @@ test("saves an entry as a routine and adds it from the sheet", async ({
   await sheet
     .getByRole("button", { name: "Add routine: Running, 45 min" })
     .click();
-  await expect(page.getByText(/^Added: Running, 45 min/)).toBeVisible();
+  await expect(page.getByText(/^Added: Running, 45m/)).toBeVisible();
   await page.goto("/entries");
   const yesterday = page.getByRole("region", { name: /^Yesterday/ });
   await expect(

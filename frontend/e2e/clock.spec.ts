@@ -74,10 +74,10 @@ test("a held arc shows its category until the finger lifts", async ({
   await page.mouse.move(at.x, at.y);
   await page.mouse.down();
   await expect(centre.getByText(common.categories.work)).toBeVisible();
-  await expect(centre).toContainText("5 h40 min");
+  await expect(centre).toContainText("5h40m");
   await page.mouse.move(at.x - 100, at.y, { steps: 5 });
   await page.mouse.up();
-  await expect(centre).toContainText("13 h40 min");
+  await expect(centre).toContainText("13h40m");
   await expect(heading(page, today.range.now.day)).toBeVisible();
   await expect(
     page.getByRole("heading", { name: common.categories.work }),

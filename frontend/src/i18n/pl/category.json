@@ -74,6 +74,5 @@
     "drop": "Usuń kategorię",
     "hidden": "Ukryto: {name}",
     "deleted": "Usunięto kategorię: {name}"
-  },
-  "editName": "Edytuj kategorię {name}"
+  }
 }

@@ -45,15 +45,15 @@ test("moves a category up and changes its plan in the sheet", async ({
   });
   await more.click();
   await more.click();
-  await expect(dialog).toContainText("8 h 30 min");
+  await expect(dialog).toContainText("8h 30m");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(items.first()).toContainText(work);
-  await expect(items.first()).toContainText("8 h 30 min");
+  await expect(items.first()).toContainText("8h 30m");
 
   await page.reload();
   await expect(items.first()).toContainText(work);
-  await expect(items.first()).toContainText("8 h 30 min");
+  await expect(items.first()).toContainText("8h 30m");
 });
 
 test("picks the days of a plan, never none", async ({ page }) => {
@@ -158,7 +158,7 @@ test("an arc of the clock opens its sheet", async ({ page }) => {
 
 test("the Plan row of a category preview opens its sheet", async ({ page }) => {
   await page.goto("/?cat=sport");
-  await page.getByRole("link", { name: /^Plan\s*1 h/ }).click();
+  await page.getByRole("link", { name: /^Plan\s*1h/ }).click();
   await expect(page).toHaveURL(/\/plan\?cat=sport$/);
   await expect(page.getByRole("dialog", { name: sport })).toBeVisible();
   await page.keyboard.press("Escape");

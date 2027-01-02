@@ -57,12 +57,13 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
 };
 
 // One colour per category, so there are at most as many categories.
+// The first four are the logo's arcs, in its order: change them together.
 export const CATEGORY_COLORS = [
   "plum",
   "amber",
-  "lavender",
   "coral",
   "sage",
+  "lavender",
   "sand",
   "rose",
   "blue",

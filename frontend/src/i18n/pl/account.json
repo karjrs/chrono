@@ -37,7 +37,7 @@
     "export": "Eksport do CSV",
     "backup": "Zapisz kopię zapasową",
     "restore": "Wczytaj kopię",
-    "bad": "To nie jest kopia Chrono albo plik jest uszkodzony. Twoje dane są bez zmian.",
+    "bad": "To nie jest kopia z Aureli albo plik jest uszkodzony. Twoje dane są bez zmian.",
     "pickOther": "Wybierz inny plik",
     "note": "CSV otworzysz w Excelu lub Arkuszach. Kopia zapasowa przywraca wszystko: wpisy, plan i ustawienia.",
     "wipe": "Usuń wszystkie wpisy",
@@ -84,30 +84,101 @@
         "answer": "Tak. Wpisy zapiszą się, gdy wróci połączenie."
       }
     ],
-    "version": "Chrono {version}"
+    "version": "Aurela {version}"
   },
   "install": {
-    "sub": "Chrono otworzy się wtedy jak zwykła aplikacja, na całym ekranie.",
+    "sub": "Aurela otworzy się wtedy jak zwykła aplikacja, na całym ekranie.",
     "iphone": "iPhone",
     "android": "Android",
     "iphoneSteps": [
-      "Otwórz Chrono w Safari.",
+      "Otwórz Aurelę w Safari.",
       "Dotknij przycisku Udostępnij.",
       "Wybierz Do ekranu początkowego.",
       "Dotknij Dodaj."
     ],
     "androidSteps": [
-      "Otwórz Chrono w Chrome.",
+      "Otwórz Aurelę w Chrome.",
       "Otwórz menu pod trzema kropkami.",
       "Wybierz Zainstaluj aplikację lub Dodaj do ekranu głównego."
     ]
   },
   "update": {
-    "text": "Nowa wersja Chrono jest gotowa. Włączy się sama przy następnym otwarciu.",
+    "text": "Nowa wersja Aureli jest gotowa. Włączy się sama przy następnym otwarciu.",
     "refresh": "Odśwież teraz"
   },
   "calendarRings": {
     "label": "Kolory kategorii w kalendarzu",
     "sub": "Kółka pokazują podział dnia."
+  },
+  "timeFormat": {
+    "title": "Zapis czasu",
+    "short": "1h 30m",
+    "full": "1 h 30 min",
+    "decimal": "1,5 h"
+  },
+  "background": {
+    "title": "Tło",
+    "hills": {
+      "label": "Wzgórza",
+      "sub": "Krajobraz za dużym zegarem."
+    },
+    "clouds": {
+      "label": "Chmury",
+      "sub": "Po bokach dużego zegara."
+    },
+    "stars": {
+      "label": "Gwiazdy",
+      "sub": "Od zmierzchu do świtu."
+    },
+    "glow": {
+      "label": "Poświata",
+      "sub": "Blask wokół dużego zegara."
+    }
+  },
+  "numbers": {
+    "title": "Liczby pod zegarem",
+    "show": "Pokazuj liczby",
+    "showSub": "Dotknij miejsca, żeby zmienić.",
+    "places": {
+      "left": "Liczba po lewej",
+      "middle": "Liczba na środku",
+      "right": "Liczba po prawej"
+    },
+    "slotSay": "{place}: {name}. Zmień",
+    "readyValue": "Plan",
+    "names": {
+      "plan": {
+        "name": "Do planu",
+        "sub": "Ile brakuje do celów, bez Snu"
+      },
+      "goals": {
+        "name": "Cele",
+        "sub": "Ile kategorii ma gotowy plan"
+      },
+      "end": {
+        "name": "Do snu albo końca okresu",
+        "sub": "W dniu do snu, dalej do końca"
+      },
+      "spare": {
+        "name": "Zapas",
+        "sub": "Czas do snu minus reszta planu"
+      },
+      "near": {
+        "name": "Najbliżej celu",
+        "sub": "Kategoria, której brakuje najmniej"
+      },
+      "extra": {
+        "name": "Ekstra",
+        "sub": "Czas ponad plan"
+      },
+      "usual": {
+        "name": "Zwykły dzień",
+        "sub": "Średnia z 30 dni"
+      },
+      "none": {
+        "name": "Nic",
+        "sub": "Pozostałe liczby się rozsuną"
+      }
+    }
   }
 }

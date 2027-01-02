@@ -1,7 +1,8 @@
 import { CategoryMark } from "@components/category/mark";
 import { Button } from "@components/common/ui/button";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { useTimeText } from "@hooks/time/useTimeText";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { timeOn } from "@utils/helpers/span";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -15,6 +16,7 @@ export const EntrySheetRoutines = ({
   onPick,
   onNew,
 }: EntrySheetRoutinesProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("entrySheet.routines");
   const { name: categoryName } = useCategoryInfo();
 
@@ -33,7 +35,7 @@ export const EntrySheetRoutines = ({
               <li key={routine.id}>
                 <button
                   type="button"
-                  aria-label={t("add", { name: routine.name, time })}
+                  aria-label={aloud(t("add", { name: routine.name, time }))}
                   onClick={() => onPick(routine)}
                   className="flex min-h-15 w-full items-center gap-3 rounded-row bg-card py-2 pr-4 pl-2 text-left shadow-lift outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                 >

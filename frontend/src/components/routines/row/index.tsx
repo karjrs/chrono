@@ -3,7 +3,7 @@ import { Button } from "@components/common/ui/button";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useSpanText } from "@hooks/entries/useSpanText";
 import { useDaysText } from "@hooks/time/useDaysText";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { useTimeText } from "@hooks/time/useTimeText";
 import { ChevronDown, ChevronUp, Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RoutinesRowProps } from "./types";
@@ -18,6 +18,7 @@ export const RoutinesRow = ({
   onAdd,
   onCategory,
 }: RoutinesRowProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("routines.row");
   const tCategory = useTranslations("routines.category");
   const { name: categoryName } = useCategoryInfo();

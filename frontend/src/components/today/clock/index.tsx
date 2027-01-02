@@ -1,7 +1,8 @@
 import { ClockBig } from "@components/clock/big";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { usePeriodTotals } from "@hooks/entries/usePeriodTotals";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { useTimeText } from "@hooks/time/useTimeText";
+import { aloud } from "@utils/helpers/formatMinutes";
 import type { Scope } from "@utils/helpers/period/types";
 import { planNote } from "@utils/helpers/planNote";
 import { wholeHours } from "@utils/helpers/wholeHours";
@@ -21,10 +22,10 @@ export const TodayClock = ({
   category,
   iconTap,
   openCategory,
-  setEditing,
   centre,
   ...input
 }: TodayClockProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("today");
   const categories = useCategoryInfo();
   const { ids, scope } = input;
@@ -74,12 +75,11 @@ export const TodayClock = ({
         }
         label={t("preview.clock", {
           name: categories.name(category),
-          total: formatMinutes(spentOf(category)),
-          cap: formatMinutes(goalOf(category)),
+          total: aloud(formatMinutes(spentOf(category))),
+          cap: aloud(formatMinutes(goalOf(category))),
         })}
         icon={scopeIcon}
         {...iconTap}
-        onPress={() => setEditing(category)}
         full={goalOf(category) > 0 && spentOf(category) >= goalOf(category)}
         tone={category}
       />
@@ -107,7 +107,10 @@ export const TodayClock = ({
               ? "clock.labelNight"
               : "clock.labelDay"
             : "clock.label",
-          { total: formatMinutes(total), cap: formatMinutes(cap) },
+          {
+            total: aloud(formatMinutes(total)),
+            cap: aloud(formatMinutes(cap)),
+          },
         )}
         icon={scopeIcon}
         {...iconTap}

@@ -84,7 +84,9 @@ describe("Calendar", () => {
   it("names each day with its time and blocks the future", () => {
     renderCalendar();
     expect(
-      screen.getByRole("button", { name: "Tuesday, March 10, 2 h 45 min" }),
+      screen.getByRole("button", {
+        name: "Tuesday, March 10, 2 h 45 min",
+      }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(
       screen.getByRole("button", { name: "Thursday, March 12, no entries" }),

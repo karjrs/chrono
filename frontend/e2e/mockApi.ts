@@ -20,6 +20,9 @@ const settings = {
   savedAsked: [] as string[],
   calendarRings: "categories",
   historyPercent: false,
+  timeFormat: "short",
+  background: { hills: true, clouds: true, stars: true, glow: true },
+  numbers: { show: true, slots: ["plan", "goals", "end"] },
 };
 
 type Plan = { category: string; from: string; minutes: number; days: number[] };

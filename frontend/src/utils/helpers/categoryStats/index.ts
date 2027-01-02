@@ -2,6 +2,7 @@ import { fromLocalDate, shiftDay } from "../localDate";
 import { getPeriod } from "../period";
 import type { Period, Scope } from "../period/types";
 import { periodPlan, planOn } from "../periodPlan";
+import { round15 } from "../round15";
 import { wholeHours } from "../wholeHours";
 import { MEAN_DAYS, TOP_NAMES } from "./consts";
 import type { CategoryBar, CategoryStatsInput } from "./types";
@@ -86,7 +87,7 @@ export const categoryStats = ({
   );
   const meanDays = Math.min(MEAN_DAYS, age + 1);
   const mean = (to: string, days: number) =>
-    Math.round(sum(shiftDay(to, 1 - days), to) / days / 5) * 5;
+    round15(sum(shiftDay(to, 1 - days), to) / days);
   const week = getPeriod("week", fromLocalDate(end), weekStart);
 
   const names = new Map<string, number>();

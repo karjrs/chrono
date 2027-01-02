@@ -2,7 +2,7 @@ import { CategoryMark } from "@components/category/mark";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useGlide } from "@hooks/motion/useGlide";
 import { useGrow } from "@hooks/motion/useGrow";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { useTimeText } from "@hooks/time/useTimeText";
 import type { TodayProgressRowProps } from "./types";
 
 export const TodayProgressRow = ({
@@ -13,6 +13,7 @@ export const TodayProgressRow = ({
   label,
   onPress,
 }: TodayProgressRowProps) => {
+  const formatMinutes = useTimeText();
   const name = useCategoryInfo().name(category);
   const [seen] = useGlide([minutes], useGrow());
   const part = goal > 0 ? Math.min(100, (seen / goal) * 100) : 0;

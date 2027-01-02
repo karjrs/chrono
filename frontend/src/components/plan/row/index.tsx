@@ -1,7 +1,8 @@
 import { CategoryMark } from "@components/category/mark";
 import { useCategoryInfo } from "@hooks/categories/useCategoryInfo";
 import { useDaysText } from "@hooks/time/useDaysText";
-import { formatMinutes } from "@utils/helpers/formatMinutes";
+import { useTimeText } from "@hooks/time/useTimeText";
+import { aloud } from "@utils/helpers/formatMinutes";
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { WEEK } from "../consts";
@@ -15,6 +16,7 @@ export const PlanRow = ({
   weekStart,
   onOpen,
 }: PlanRowProps) => {
+  const formatMinutes = useTimeText();
   const t = useTranslations("plan.row");
   const tDays = useTranslations("common.weekdays");
   const name = useCategoryInfo().name(category);
@@ -26,7 +28,7 @@ export const PlanRow = ({
       <button
         type="button"
         aria-haspopup="dialog"
-        aria-label={t("label", { name, hours, days, rank })}
+        aria-label={aloud(t("label", { name, hours, days, rank }))}
         onClick={onOpen}
         className="flex w-full flex-col gap-2 rounded-row bg-card px-2.5 pt-2.5 pb-3 text-left text-foreground shadow-lift outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >

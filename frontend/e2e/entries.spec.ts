@@ -41,7 +41,7 @@ test("lists the days newest first, repeats, edits, deletes and restores", async 
   const sheet = page.getByRole("dialog", { name: entrySheet.editTitle });
   await setLength(page, 0, -1);
   await sheet.getByRole("button", { name: entrySheet.form.save }).click();
-  await expect(page.getByText("Saved: Running, 30 min")).toBeVisible();
+  await expect(page.getByText("Saved: Running, 30m")).toBeVisible();
 
   await todays.getByRole("button", { name: "Options: Running" }).click();
   await page.getByRole("button", { name: entries.menu.delete }).click();
@@ -99,7 +99,7 @@ test("shows a night over midnight on both days and edits it whole", async ({
   await expect(sheet).toBeHidden();
 
   await expect(day(page, /^Today/)).toContainText("until 7:00");
-  await expect(day(page, /^Today/)).toContainText("7 h");
+  await expect(day(page, /^Today/)).toContainText("7h");
   const yesterday = day(page, /^Yesterday/);
   await expect(yesterday).toContainText("from 23:00");
   await yesterday

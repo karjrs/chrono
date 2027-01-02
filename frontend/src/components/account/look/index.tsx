@@ -6,6 +6,7 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from "@components/common/inputs/radioGroup";
+import { Segmented, SegmentedItem } from "@components/common/inputs/segmented";
 import { Switch } from "@components/common/inputs/switch";
 import { Alert } from "@components/common/ui/alert";
 import { usePlace } from "@hooks/place/usePlace";
@@ -20,8 +21,15 @@ import { useTheme } from "next-themes";
 import { useState } from "react";
 import { toast } from "sonner";
 import { AccountBack } from "../back";
-import { LANGUAGES, THEMES, WEEK_STARTS } from "../consts";
+import {
+  BACKGROUND_PARTS,
+  LANGUAGES,
+  THEMES,
+  TIME_FORMATS,
+  WEEK_STARTS,
+} from "../consts";
 import { AccountSection } from "../section";
+import { AccountLookNumbers } from "./numbers";
 
 export const AccountLook = () => {
   const t = useTranslations("account");
@@ -101,6 +109,67 @@ export const AccountLook = () => {
           )}
         </RadioGroup>
       </AccountSection>
+
+      {settings.isSuccess && (
+        <section>
+          <h2
+            id="time-format"
+            className="mb-2 text-sm leading-5 font-semibold text-muted-foreground"
+          >
+            {t("timeFormat.title")}
+          </h2>
+          <Segmented
+            aria-labelledby="time-format"
+            value={settings.data.timeFormat}
+            onValueChange={(value) =>
+              updateSettings.mutate(
+                { timeFormat: value as (typeof TIME_FORMATS)[number] },
+                { onError: () => toast.error(tErrors("unexpected")) },
+              )
+            }
+          >
+            {TIME_FORMATS.map((value) => (
+              <SegmentedItem key={value} value={value}>
+                {t(`timeFormat.${value}`)}
+              </SegmentedItem>
+            ))}
+          </Segmented>
+        </section>
+      )}
+
+      <AccountLookNumbers />
+
+      {settings.isSuccess && (
+        <AccountSection title={t("background.title")}>
+          {BACKGROUND_PARTS.map((part) => (
+            <div key={part} className="flex min-h-14.5 items-center gap-3.5">
+              <div className="flex-1">
+                <p
+                  id={`background-${part}`}
+                  className="text-body leading-5 font-bold"
+                >
+                  {t(`background.${part}.label`)}
+                </p>
+                <p className="text-note leading-4.5 font-medium text-muted-foreground">
+                  {t(`background.${part}.sub`)}
+                </p>
+              </div>
+              <Switch
+                aria-labelledby={`background-${part}`}
+                checked={settings.data.background[part]}
+                onCheckedChange={(on) =>
+                  updateSettings.mutate(
+                    {
+                      background: { ...settings.data.background, [part]: on },
+                    },
+                    { onError: () => toast.error(tErrors("unexpected")) },
+                  )
+                }
+              />
+            </div>
+          ))}
+        </AccountSection>
+      )}
 
       <AccountSection title={t("language")}>
         <RadioGroup

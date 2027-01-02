@@ -87,7 +87,8 @@ describe("categoryStats", () => {
         entry("2026-11-20", 300),
       ],
     });
-    expect(stats.mean).toBe(20);
+    // 630 min over 30 days is 21, to the quarter hour 15.
+    expect(stats.mean).toBe(15);
     expect(stats.meanDays).toBe(30);
     expect(stats.meanBefore).toBeUndefined();
     expect(stats.week).toBe(630);
@@ -110,7 +111,7 @@ describe("categoryStats", () => {
       ],
     });
     expect(stats.meanDays).toBe(3);
-    expect(stats.mean).toBe(100);
+    expect(stats.mean).toBe(105);
   });
 
   it("compares with the 30 days before only after 60 days", () => {
@@ -120,7 +121,7 @@ describe("categoryStats", () => {
       period: getPeriod("day", new Date(2026, 11, 31)),
       entries: [entry("2026-12-31", 300), entry("2026-11-02", 600)],
     });
-    expect(stats.meanBefore).toBe(20);
+    expect(stats.meanBefore).toBe(15);
   });
 
   it("shows the week of the viewed day, not this week", () => {

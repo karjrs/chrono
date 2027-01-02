@@ -7,6 +7,7 @@ import { setEntryMutationDefaults } from "@services/entries/defaults";
 import type { Entry } from "@services/entries/types";
 import { setSavedMutationDefaults } from "@services/saved/defaults";
 import type { Saved } from "@services/saved/types";
+import { SETTINGS_KEY } from "@services/settings/consts";
 import type { Settings } from "@services/settings/types";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
@@ -73,6 +74,7 @@ const makeClient = () => {
       name: null,
     })),
   );
+  client.setQueryData([SETTINGS_KEY], { timeFormat: "short" });
   const today = toLocalDate();
   client.setQueryData([ENTRIES_KEY, shiftDay(today, -29), today], []);
   return client;
@@ -132,7 +134,7 @@ describe("EntrySheetForm", () => {
     ).toHaveAttribute("aria-valuenow", "0");
     await turn(time.hours, -1);
     await click(time.done);
-    expect(lengthField()).toHaveTextContent("24 h");
+    expect(lengthField()).toHaveTextContent("24h");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -191,8 +193,8 @@ describe("EntrySheetForm", () => {
 
     const hours = screen.getByRole("button", { name: /^Hours: from 23:00/ });
     expect(hours).toHaveTextContent("23:00–7:00");
-    expect(hours).toHaveTextContent("8 h");
-    expect(screen.getByText("Wednesday 1 h, Thursday 7 h")).toBeVisible();
+    expect(hours).toHaveTextContent("8h");
+    expect(screen.getByText("Wednesday 1h, Thursday 7h")).toBeVisible();
     expect(screen.getByLabelText(entryForm.endDateLabel)).toBeVisible();
 
     await userEvent.click(hours);
@@ -202,11 +204,9 @@ describe("EntrySheetForm", () => {
     expect(screen.getByText("Wednesday")).toBeVisible();
     await turn("End, hour", -1);
     await turn("End, minutes", 2);
-    expect(screen.getByText("7 h 30 min")).toBeVisible();
+    expect(screen.getByText("7h 30m")).toBeVisible();
     await click(time.done);
-    expect(
-      screen.getByText("Wednesday 1 h, Thursday 6 h 30 min"),
-    ).toBeVisible();
+    expect(screen.getByText("Wednesday 1h, Thursday 6h 30m")).toBeVisible();
     await click(entryForm.add);
     expect(sent(fetchMock)).toMatchObject({
       date: "2026-01-01",
@@ -240,7 +240,7 @@ describe("EntrySheetForm", () => {
 
     expect(name()).toHaveValue("Meetings");
     expect(screen.getByLabelText(entryForm.noteLabel)).toHaveValue("Weekly");
-    expect(lengthField()).toHaveTextContent("1 h 30 min");
+    expect(lengthField()).toHaveTextContent("1h 30m");
     await setLength(-1, 1);
     await click(entryForm.save);
 
