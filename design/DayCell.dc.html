@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Day cell</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<button type="button" tabindex="{{tab}}" data-at="{{at}}" data-focus="{{focus}}" aria-label="{{label}}" aria-pressed="{{on}}" disabled="{{off}}" onClick="{{press}}" style="position: relative; width: {{size}}; height: {{size}}; padding: 0; border: 0; border-radius: 50%; background: transparent; color: {{ink}}; opacity: {{op}}; font: {{weight}} {{fs}} Manrope, sans-serif; cursor: pointer"><span aria-hidden="true" style="position: absolute; inset: {{gap}}; border-radius: 50%; background: {{bg}}"></span><sc-if value="{{split}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: {{ringGap}}; border-radius: 50%; background: {{split}}; -webkit-mask: {{hole}}; mask: {{hole}}"></span></sc-if><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 44 44" fill="none" style="position: absolute; inset: 0"><circle cx="22" cy="22" r="{{r}}" style="stroke: {{track}}" stroke-width="{{sw}}"></circle><path d="{{arc}}" style="stroke: {{fill}}" stroke-width="{{sw}}" stroke-linecap="round"></path></svg><span style="position: relative">{{day}}</span></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":44,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const d = p.data ?? { day: 24, part: 0.8 }, f = Math.min(0.9999, d.part ?? 0), a = 2 * Math.PI * f - Math.PI / 2;
+    // Dzień: pole 44 px, koło 38 px, łuk o promieniu 14,5, więc między wierszami i w pasie tygodnia zostaje powietrze.
+    const r = (d.size ?? 44) > 44 ? 19 : 14.5, arc = f > 0 ? 'M22 ' + (22 - r) + 'A' + r + ' ' + r + ' 0 ' + (f > 0.5 ? 1 : 0) + ' 1 ' + (22 + r * Math.cos(a)).toFixed(2) + ' ' + (22 + r * Math.sin(a)).toFixed(2) : 'M-9 -9';
+    // Bez wpisów nie ma kółka, nawet pustego.
+    // out: dzień z sąsiedniego miesiąca, przygaszony, ale do wybrania.
+    // band: dzień w zaznaczonym tygodniu, tło daje pas pod spodem. size: większe kółko miesiąca albo roku.
+    const size = d.size ?? 44, lit = d.on || d.band, own = (d.tone ?? '').startsWith('cat-') ? d.tone.slice(4) : '', sel = own ? 'var(--cat-' + own + ')' : 'var(--sel)', selInk = own ? 'var(--ink-' + own + ', var(--action-ink))' : 'var(--selink)';
+    // parts: podział na kategorie [kolor, część]. Kółko zostaje wtedy kolorowe także na wybranym dniu, a zaznaczenie mieści się w środku.
+    const big = size > 44, parts = (d.parts ?? []).filter((x) => x[1] > 0); let at = 0;
+    const split = parts.length ? 'conic-gradient(' + parts.map(([c, v]) => { const from = at; at = Math.min(1, at + v); return 'var(--' + c + ') ' + (from * 360).toFixed(1) + 'deg ' + (at * 360).toFixed(1) + 'deg'; }).join(', ') + ', var(--track) 0)' : '', thick = big ? 4.3 : 3, hole = 'radial-gradient(farthest-side, transparent calc(100% - ' + (thick + 0.5) + 'px), #000 calc(100% - ' + thick + 'px))', inside = d.split && lit, blank = inside && d.off;
+    return { tab: d.tab ?? 0, at: d.at ?? '', focus: d.tab === 0 ? '1' : '', r, split, hole, ringGap: big ? '2.8px' : '6px', gap: inside ? big ? '10px' : '10.5px' : big ? '0' : '3px', size: size + 'px', fs: size > 44 ? '15px' : '14px', sw: size > 44 ? 2.6 : 3, day: d.day, arc: split ? 'M-9 -9' : arc, on: !!d.on, off: !!d.off, op: d.off ? d.band ? '0.6' : '0.4' : d.out && !lit ? '0.5' : '1', bg: blank ? 'transparent' : d.band ? d.split ? sel : 'transparent' : d.on ? sel : d.today ? 'var(--soft)' : 'transparent', ink: lit && !blank ? selInk : 'var(--ink)', track: split || d.off || lit || d.bare || !(f > 0) ? 'transparent' : 'var(--track)', fill: lit ? selInk : d.tone ? 'var(--' + d.tone + ')' : 'var(--cat-recovery)', weight: lit || d.today ? '700' : '500', label: d.label ?? d.day + ', wpisane ' + Math.round(f * 24) + ' z 24 h', press: d.pick ?? none };
+  }
+}
+</script>
+</body>
+</html>

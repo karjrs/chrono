@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Friend invite</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 14px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif"><div style="margin-bottom: 12px; display: flex; align-items: center; gap: 12px"><dc-import name="Avatar" letter="{{letter}}" size="{{ 44 }}" hint-size="44px,44px"></dc-import><div style="font-size: 15px; font-weight: 600; line-height: 21px"><b>{{title}}</b> chce dodać Cię do znajomych</div></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="Button" kind="secondary" label="Odrzuć" on-press="{{no}}" hint-size="100%,56px"></dc-import><dc-import name="Button" label="Przyjmij" on-press="{{yes}}" hint-size="100%,56px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":132}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const name = p.who ?? 'Marta';
+    return { letter: name[0], title: name, yes: p.onYes ?? none, no: p.onNo ?? none };
+  }
+}
+</script>
+</body>
+</html>

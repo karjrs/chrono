@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Time picker</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.aurela-wheel{scrollbar-width:none}
+.aurela-wheel::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="padding-top: 14px; color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 14px">
+<div ref="{{dialRef}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position: relative; align-self: center; width: min(100%, {{size}}); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab"><svg aria-hidden="true" viewBox="0 0 248 248" fill="none" style="display: block; width: 100%; height: 100%"><circle cx="124" cy="124" r="106" stroke="{{lap}}" stroke-width="30"></circle><path d="{{arc}}" stroke="{{color}}" stroke-width="30" stroke-linecap="round"></path><path d="{{ticks}}" stroke="var(--tick)" stroke-width="1.5" stroke-linecap="round"></path><sc-for list="{{marks}}" as="k" hint-placeholder-count="4"><text data-digit="1" x="{{k.x}}" y="{{k.y}}" text-anchor="middle" dominant-baseline="central" style="font: 600 {{k.size}} Manrope, sans-serif; fill: {{k.ink}}">{{k.t}}</text></sc-for><sc-for list="{{grips}}" as="g" hint-placeholder-count="2"><circle cx="{{g.x}}" cy="{{g.y}}" r="12" fill="var(--card)"></circle></sc-for></svg><div aria-live="polite" style="position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center"><span style="font: 600 {{big}}/30px Outfit, sans-serif; font-variant-numeric: tabular-nums">{{total}}</span><span style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">{{note}}</span></div></div>
+<div style="display: grid; grid-template-columns: {{cols}}; justify-content: center; gap: 16px"><sc-for list="{{pairs}}" as="w" hint-placeholder-count="2"><div role="group" aria-label="{{w.label}}"><div style="position: relative; height: 132px; overflow: hidden; font: 600 24px/44px Outfit, sans-serif; font-variant-numeric: tabular-nums"><span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 44px; height: 44px; border-radius: 16px; background: var(--card); box-shadow: var(--lift)"></span><div style="position: relative; display: flex; -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.45) 30%, #000 36%, #000 64%, rgba(0,0,0,.45) 70%, transparent); mask-image: linear-gradient(transparent, rgba(0,0,0,.45) 30%, #000 36%, #000 64%, rgba(0,0,0,.45) 70%, transparent)"><div ref="{{w.hRef}}" class="aurela-wheel" role="spinbutton" tabIndex="0" data-focus="{{w.hFocus}}" aria-label="{{w.hSay}}" aria-valuemin="0" aria-valuemax="{{w.hMax}}" aria-valuenow="{{w.h}}" onKeyDown="{{w.hKey}}" style="flex: 1; min-width: 0; height: 132px; box-sizing: border-box; padding: 44px 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; text-align: center; border-radius: 16px"><sc-for list="{{w.hRows}}" as="n" hint-placeholder-count="3"><div onClick="{{n.go}}" style="height: 44px; scroll-snap-align: center; cursor: pointer">{{n.t}}</div></sc-for></div><span aria-hidden="true" style="flex: none; width: 8px; padding-top: 42px; text-align: center">:</span><div ref="{{w.mRef}}" class="aurela-wheel" role="spinbutton" tabIndex="0" data-focus="{{w.mFocus}}" aria-label="{{w.mSay}}" aria-valuemin="0" aria-valuemax="59" aria-valuenow="{{w.m}}" onKeyDown="{{w.mKey}}" style="flex: 1; min-width: 0; height: 132px; box-sizing: border-box; padding: 44px 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; text-align: center; border-radius: 16px"><sc-for list="{{w.mRows}}" as="n" hint-placeholder-count="3"><div onClick="{{n.go}}" style="height: 44px; scroll-snap-align: center; cursor: pointer">{{n.t}}</div></sc-for></div></div></div><div data-fade="{{w.dayOn}}" data-slide="1" aria-hidden="{{w.noDay}}" style="min-height: {{dayRow}}; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted); text-align: center; opacity: {{w.dayOn}}; transform: {{w.dayAt}}">{{w.day}}</div></div></sc-for></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":480}}'>
+const quarter = (v) => Math.round(v / 15) * 15, ROW = 44, DAY = 1440, LAP = 720, STEP = 15, two = (n) => String(n).padStart(2, '0');
+const read = (t) => { const [h, m] = (t || '0:0').split(':').map(Number); return h * 60 + m; }, write = (n) => two(Math.floor(n / 60)) + ':' + two(n % 60);
+// Tarcza ma 12 godzin na okrążenie. zero: kąt początku, 90 to dół (jedna wartość), -90 to góra (dwie godziny, jak zegar analogowy).
+const at = (min, r, zero) => { const a = (min / LAP * 360 + zero) * Math.PI / 180; return [124 + r * Math.cos(a), 124 + r * Math.sin(a)]; }, xy = (min, r, zero) => at(min, r, zero).map((v) => v.toFixed(2)).join(' ');
+const ring = (from, len, zero) => 'M' + xy(from, 106, zero) + ' A106 106 0 ' + (len > LAP / 2 ? 1 : 0) + ' 1 ' + xy(from + len, 106, zero);
+// Dwie takie same godziny to pełna doba.
+const lenOf = (n) => (n.to - n.from + DAY) % DAY || DAY;
+// Zapis czasu z ustawień: short 1h 30m, full 1 h 30 min, decimal 1,5 h. W ruchu (run) minuty są dwucyfrowe, a zapis dziesiętny ma dwa miejsca.
+const UNITS = { short: ['h', 'm'], full: ['\u00a0h', '\u00a0min'], decimal: ['\u00a0h', ''] };
+const timeText = (min, f = 'short', run = false) => {
+  const [uh, um] = UNITS[f], n = Math.round(min), h = Math.floor(n / 60), m = n % 60;
+  if (f === 'decimal') return (run ? (min / 60).toFixed(2) : String(Math.round(min / 60 * 100) / 100)).replace('.', ',') + uh;
+  return [h ? h + uh : '', m || !h ? (run && h ? String(m).padStart(2, '0') : m) + um : ''].filter(Boolean).join(' ');
+};
+class Component extends DCLogic {
+  // Dwa warianty. Z min: jedna wartość, czas liczony od zera. Z from i to: dwie godziny.
+  // Tarcza służy do szybkiego wyboru, co 15 minut, a kółka pod nią do dokładnego. Oba co 15 minut.
+  state = { from: null, to: null, min: null, hold: false };
+  one() { return this.props.min != null || !!this.props.single; }
+  now() {
+    const p = this.props, s = this.state ?? {}, own = !p.onChange; if (this.one()) { const to = (own ? s.min : null) ?? p.min ?? 45; return { from: 0, to, len: to }; }
+    const from = read((own ? s.from : null) ?? p.from ?? '23:00'), to = read((own ? s.to : null) ?? p.to ?? '07:00'); return { from, to, len: lenOf({ from, to }) };
+  }
+  put(next) {
+    const n = { ...this.now(), ...next }; if (this.one()) { const min = Math.max(0, Math.min(DAY, n.to)); if (this.props.onChange) this.props.onChange(min); else this.setState({ min }); return; }
+    const from = write(n.from), to = write(n.to); if (this.props.onChange) this.props.onChange(from, to); else this.setState({ from, to });
+  }
+  val(end) { const n = this.now(); return end === 'od' ? n.from : n.to; }
+  // Zmiana początku przesuwa cały zakres: długość zostaje, a koniec idzie za nim.
+  set(end, v) { this.put(end === 'od' ? { from: v, to: quarter(v + this.now().len) % DAY } : { to: v }); }
+  dialRef = (el) => { this.dial = el; };
+  // Minuta pod palcem i odległość od środka w jednostkach rysunku.
+  spot(e) { const b = this.dial.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 248 - 124, y = (e.clientY - b.top) / b.height * 248 - 124; return { min: ((Math.atan2(y, x) * 180 / Math.PI - (this.one() ? 90 : -90) + 720) % 360) / 360 * LAP, r: Math.hypot(x, y) }; }
+  down = (e) => {
+    const { min, r } = this.spot(e), n = this.now(), one = this.one(); if (r < 82) return;
+    const gap = (a) => { const d = Math.abs(min - a % LAP); return Math.min(d, LAP - d); }, snap = (v) => Math.round(v / STEP) * STEP, df = one ? LAP : gap(n.from), dt = gap(n.to), g = { last: min, sum: 0 };
+    if (Math.min(df, dt) < 35) g.what = df < dt ? 'od' : 'do';
+    // Jedna wartość: dotknięcie ustawia czas od zera do tego miejsca, na okrążeniu, które pokazują cyfry.
+    else if (one) { g.what = 'do'; this.put({ to: snap(min) + (n.len >= LAP ? LAP : 0) }); }
+    // Dwie godziny: dotknięcie wybiera początek, pierwszą taką godzinę dnia, a przeciąganie rysuje od niej nowy zakres.
+    else { g.what = 'nowy'; const from = snap(min) % LAP; this.put({ from, to: quarter(from + n.len) % DAY }); }
+    if (g.what === 'od') this.setState({ hold: true });
+    this.grab = { ...g, ...this.now(), ...(g.what === 'do' && one && Math.min(df, dt) >= 35 ? { to: snap(min) + (n.len >= LAP ? LAP : 0) } : {}), ...(g.what === 'nowy' ? { from: snap(min) % LAP } : {}) };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+  };
+  // Ruch sumuje się od dotknięcia, więc po pełnym okrążeniu czas biegnie dalej: z 11:30 na 12:30, a z 23:30 na 0:30.
+  move = (e) => {
+    const g = this.grab; if (!g) return; const { min } = this.spot(e); g.sum += (min - g.last + LAP * 1.5) % LAP - LAP / 2; g.last = min;
+    const n = this.now(), snap = (v) => Math.round(v / STEP) * STEP, wrap = (v) => (v % DAY + DAY) % DAY, fit = (len) => Math.max(STEP, Math.min(DAY, len)); let next;
+    if (this.one()) next = { from: 0, to: Math.max(0, Math.min(DAY, snap(g.to + g.sum))) };
+    else if (g.what === 'od') { const from = snap(g.from + g.sum); next = { from: wrap(from), to: wrap(quarter(from + g.len)) }; }
+    else if (g.what === 'do') next = { from: g.from, to: wrap(g.from + fit(snap(g.to + g.sum) - g.to + g.len)) };
+    else { if (!g.drawn && Math.abs(g.sum) < STEP / 2) return; g.drawn = true; next = { from: g.from, to: wrap(g.from + fit(snap(g.sum))) }; }
+    if (next.from !== n.from || next.to !== n.to) this.put(next);
+  };
+  up = () => { this.grab = null; if (this.state.hold) this.setState({ hold: false }); };
+  // Kółka: lista powtórzona trzy razy, po zatrzymaniu wraca do środkowej, więc kręci się w pętli.
+  // Palec i rolka przewijają je natywnie, mysz przeciąga z rozpędem, a zmiana z zewnątrz (tarcza, dotknięcie liczby, klawisz) obraca je płynnie.
+  wheel(end, key) {
+    const list = this.list(end, key), count = list.length, reps = key === 'h' ? 3 : 15, mid = count * Math.floor(reps / 2), part = () => Math.max(0, list.indexOf(this.part(end, key))), id = end + key;
+    return (el) => {
+      const w = (this.wheels ??= {}); if (!el) { const k = w[id]; if (k) { clearTimeout(k.timer); cancelAnimationFrame(k.raf); } delete w[id]; return; } if (w[id]?.el === el) return;
+      const k = w[id] = { el, count, mid, rows: count * reps, part, tell: () => { const v = ((Math.round(el.scrollTop / ROW) % count) + count) % count; if (v !== part()) this.turn(end, key, list[v]); } };
+      this.place(k, mid + part());
+      el.addEventListener('scroll', () => {
+        if (k.raf || k.drag || Math.abs(el.scrollTop - (k.set ?? -9)) < 1.5) return;
+        k.set = null; k.busy = true; k.tell(); clearTimeout(k.timer); k.timer = setTimeout(() => this.rest(k), 140);
+      }, { passive: true });
+      el.addEventListener('pointerdown', (e) => {
+        if (k.raf) { cancelAnimationFrame(k.raf); k.raf = null; k.goal = null; el.style.scrollSnapType = ''; }
+        if (e.pointerType === 'mouse' && e.button === 0) k.drag = { y: e.clientY, top: el.scrollTop, z: el.getBoundingClientRect().height / el.offsetHeight || 1, past: [], on: false };
+      });
+      el.addEventListener('pointermove', (e) => {
+        const d = k.drag; if (!d) return; const dy = (e.clientY - d.y) / d.z; if (!d.on) { if (Math.abs(dy) < 4) return; d.on = true; k.busy = true; clearTimeout(k.timer); el.style.scrollSnapType = 'none'; try { el.setPointerCapture(e.pointerId); } catch {} }
+        let top = d.top - dy; const half = mid * ROW, edge = count * ROW / 2; if (top < edge) { d.top += half; top += half; } else if (top > k.rows * ROW - edge) { d.top -= half; top -= half; }
+        el.scrollTop = top; d.past = [...d.past.slice(-4), [e.timeStamp, dy]]; k.tell();
+      });
+      const drop = (e) => {
+        const d = k.drag; k.drag = null; if (!d?.on) return; k.dropped = Date.now();
+        const [t0, y0] = d.past[0] ?? [0, 0], [t1, y1] = d.past.at(-1) ?? [0, 0], speed = e.timeStamp - t1 > 80 || t1 === t0 ? 0 : (y1 - y0) / (t1 - t0);
+        this.roll(k, Math.max(1, Math.min(k.rows - 2, Math.round((el.scrollTop - speed * 220) / ROW))), true);
+      };
+      el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+      // Puszczenie po przeciągnięciu nie wybiera liczby pod kursorem.
+      el.addEventListener('click', (e) => { if (Date.now() - (k.dropped ?? 0) < 200) { e.stopPropagation(); e.preventDefault(); } }, true);
+    };
+  }
+  place(k, i) { k.el.scrollTop = i * ROW; k.set = k.el.scrollTop; }
+  rest(k) { k.busy = false; k.goal = null; k.el.style.scrollSnapType = ''; this.place(k, k.mid + k.part()); }
+  // Obrót do wiersza i. tell: po rzucie myszą wartość zmienia się w trakcie, bo to ruch użytkownika.
+  roll(k, i, tell) {
+    if (k.raf && k.goal === i) return; cancelAnimationFrame(k.raf); k.goal = i;
+    const el = k.el, from = el.scrollTop, to = i * ROW, t0 = performance.now(), time = this.calm() ? 0 : tell ? 240 + Math.min(500, Math.abs(to - from)) : 260; el.style.scrollSnapType = 'none';
+    const step = () => { const t = time ? Math.min(1, (performance.now() - t0) / time) : 1; el.scrollTop = from + (to - from) * (1 - (1 - t) ** 3); if (tell) k.tell(); if (t < 1) k.raf = requestAnimationFrame(step); else { k.raf = null; this.rest(k); } };
+    k.raf = requestAnimationFrame(step);
+  }
+  calm() { return typeof window === 'undefined' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
+  turn(end, key, v) { const cur = this.val(end); this.set(end, key === 'h' ? v * 60 + cur % 60 : Math.floor(cur / 60) * 60 + v); }
+  // Najbliższy wiersz z tą wartością, więc z 23 na 0 kółko obraca się o jeden.
+  align(k) { const v = k.part(), at = k.el.scrollTop / ROW, i = v + k.count * Math.round((at - v) / k.count); if (Math.abs(at - i) > 0.05 || k.raf) this.roll(k, Math.max(0, Math.min(k.rows - 1, i))); }
+  // Wiersze kółka. Minuty co 15. Inna minuta ze starszego wpisu zostaje na liście, żeby otwarcie okna jej nie zmieniło.
+  list(end, key) {
+    return (this.lists ??= {})[end + key] ??= key === 'h' ? Array.from({ length: this.one() ? 25 : 24 }, (_, i) => i) : [...new Set([0, 15, 30, 45, this.part(end, 'm')])].sort((a, b) => a - b);
+  }
+  part(end, key) { const v = this.val(end); return key === 'h' ? Math.floor(v / 60) : v % 60; }
+  componentDidMount() { const now = () => Object.values(this.wheels ?? {}).forEach((k) => this.rest(k)); now(); this.fade(); requestAnimationFrame(now); }
+  componentDidUpdate() { this.sync(); this.fade(); }
+  // Dni pod kółkami wsuwają się i znikają z animacją.
+  fade() {
+    const root = this.dial?.parentElement, was = (this.seen ??= new Map()); if (!root) return;
+    const go = (el, from, to, duration, delay) => { el.getAnimations().forEach((a) => a.id === 'fade' && a.cancel()); el.animate([from, to], { duration, delay, easing: 'ease', fill: 'backwards' }).id = 'fade'; }, still = this.calm() || !root.animate;
+    for (const el of root.querySelectorAll('[data-slide]')) {
+      const now = el.dataset.fade, old = was.get(el); was.set(el, now); if (old === undefined || old === now || still) continue;
+      const on = now === '1', hid = { opacity: 0, transform: 'translateY(-6px)' }, full = { opacity: 1, transform: 'none' }; go(el, on ? hid : full, on ? full : hid, on ? 250 : 200, 0);
+    }
+  }
+  // Cyfra na miejscu i. Do 12 godzin jak na zwykłym zegarze. Od 12 godzin prawdziwa godzina:
+  // przy jednej wartości drugie okrążenie, przy dwóch ta, przez którą zakres przeszedł ostatnio.
+  digit(i, n) {
+    // Miejsce zera: 0 tylko przy samym zerze, potem 12, a powyżej 12 godzin 24.
+    const top = (v) => v === 0 ? 0 : v <= LAP ? 12 : 24;
+    if (this.one()) return i === 0 ? top(n.len) : n.len < LAP ? i : i + 12;
+    // Trzymany początek: cyfry z jego połowy doby, 1–11 albo 13–23.
+    if (n.len < LAP) return this.state?.hold || this.props.hold ? i === 0 ? top(n.from) : i + (n.from < LAP ? 0 : 12) : i || 12; const way = (h) => (h * 60 - n.from + DAY) % DAY, a = way(i), b = way(i + 12);
+    return (a <= n.len ? a : -1) > (b <= n.len ? b : -1) ? i || 24 : i + 12;
+  }
+  sync() { for (const k of Object.values(this.wheels ?? {})) if (!k.busy) this.align(k); }
+  componentWillUnmount() { for (const k of Object.values(this.wheels ?? {})) { clearTimeout(k.timer); cancelAnimationFrame(k.raf); } }
+  key(end, key) { return (e) => { const d = { ArrowUp: 1, ArrowDown: -1, PageUp: key === 'h' ? 6 : 2, PageDown: key === 'h' ? -6 : -2 }[e.key], list = this.list(end, key), n = list.length; if (!d) return; e.preventDefault(); this.turn(end, key, list[(list.indexOf(this.part(end, key)) + d + n) % n]); }; }
+  rows(end, key) { const list = this.list(end, key), n = list.length; return Array.from({ length: n * (key === 'h' ? 3 : 15) }, (_, i) => ({ t: two(list[i % n]), go: () => this.turn(end, key, list[i % n]) })); }
+  // Stałe części kółek jednej godziny, tworzone raz.
+  pair(end) { return (this.pairs ??= {})[end] ??= { hRef: this.wheel(end, 'h'), mRef: this.wheel(end, 'm'), hKey: this.key(end, 'h'), mKey: this.key(end, 'm'), hRows: this.rows(end, 'h'), mRows: this.rows(end, 'm') }; }
+  // Dzień wsuwa się spod kółek i znika tą samą drogą. Przy znikaniu tekst zostaje do końca ruchu.
+  dayOf(end, day) { const last = (this.days ??= {}); if (day) last[end] = day; return { day: last[end] ?? '', noDay: day ? 'false' : 'true', dayOn: day ? 1 : 0, dayAt: day ? 'none' : 'translateY(-6px)' }; }
+  renderVals() {
+    const p = this.props, n = this.now(), one = this.one(), zero = one ? 90 : -90, len = n.len, cat = p.cat ?? 'sleep', over = !one && n.from >= n.to;
+    // Dni tylko wtedy, gdy zakres kończy się następnego dnia. Wiersz ma stałą wysokość, więc okno nie skacze.
+    const pair = (end, word, day) => ({ ...this.pair(end), label: word, hMax: one ? 24 : 23, ...this.dayOf(end, over && day), h: this.part(end, 'h'), m: this.part(end, 'm'), hFocus: one || end === 'od' ? '1' : '', mFocus: '', hSay: one ? 'Godziny' : word + ', godzina', mSay: one ? 'Minuty' : word + ', minuty' });
+    const grip = (min) => { const [x, y] = at(min, 106, zero); return { x: x.toFixed(2), y: y.toFixed(2) }; };
+    return { cols: one ? 'minmax(0, 200px)' : 'repeat(2, minmax(0, 1fr))', dayRow: one ? '0' : '20px', pairs: one ? [pair('do', 'Ile czasu', '')] : [pair('od', 'Początek', p.dayFrom ?? ''), pair('do', 'Koniec', p.dayTo || 'następnego dnia')], size: (p.size ?? 232) + 'px', dialRef: this.dialRef, down: this.down, move: this.move, up: this.up, color: 'var(--cat-' + cat + ')',
+      // Powyżej 12 godzin całe koło jest jaśniejsze, a pełnym kolorem widać to, co ponad 12.
+      lap: len === DAY ? 'var(--cat-' + cat + ')' : len >= LAP ? 'color-mix(in srgb, var(--cat-' + cat + ') 45%, var(--track))' : 'var(--track)', arc: len % LAP ? ring(n.from, len % LAP, zero) : 'M-99 -99', ticks: Array.from({ length: 60 }, (_, i) => 'M' + xy(i * 12, 87, zero) + ' L' + xy(i * 12, i % 5 ? 84 : 81, zero)).join(''),
+      marks: Array.from({ length: 12 }, (_, i) => { const [x, y] = at(i * 60, 70, zero); return { t: String(this.digit(i, n)), x: x.toFixed(1), y: y.toFixed(1), size: i % 3 ? '12px' : '14px', ink: i % 3 ? 'var(--muted)' : 'var(--ink)' }; }), grips: one ? [grip(n.to)] : [grip(n.from), grip(n.to)],
+      big: len > 600 && len % 60 ? '17px' : len % 60 ? '18px' : '25px', total: timeText(len, this.props.time), note: len === DAY ? 'cała doba' : !one && n.from > n.to && n.to > 0 ? 'przez północ' : '' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Context menu</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 220px; box-sizing: border-box; padding: 6px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow)"><dc-import name="EntryActions" on-edit="{{edit}}" on-repeat="{{repeat}}" on-keep="{{keep}}" on-remove="{{remove}}" hint-size="100%,192px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":220,"height":204}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    return { edit: p.onEdit ?? none, repeat: p.onRepeat ?? none, keep: p.onKeep ?? none, remove: p.onRemove ?? none };
+  }
+}
+</script>
+</body>
+</html>

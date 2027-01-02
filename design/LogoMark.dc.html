@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Logo mark</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<svg aria-hidden="true" width="{{s}}" height="{{s}}" viewBox="0 0 100 100" fill="none" style="display: block"><path d="M82.34 32.49A34 34 0 0 1 75.27 65.75" style="stroke: var(--c-sage)" stroke-width="12" stroke-linecap="round"></path><path d="M50.00 9.00A34 34 0 0 1 82.34 32.49" style="stroke: var(--c-coral)" stroke-width="12" stroke-linecap="round"></path><path d="M19.44 28.10A34 34 0 0 1 50.00 9.00" style="stroke: var(--c-amber)" stroke-width="12" stroke-linecap="round"></path><path d="M24.73 65.75A34 34 0 0 1 19.44 28.10" style="stroke: var(--c-plum)" stroke-width="12" stroke-linecap="round"></path><circle cx="50" cy="79" r="16" opacity=".3" style="fill: var(--logo-sun)"></circle><circle cx="50" cy="79" r="10" style="fill: var(--logo-sun)"></circle></svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":48,"height":48}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Cztery łuki w kolorach palety i słońce z poświatą w przerwie. Ten sam kształt co icon.svg.
+    const p = this.props;
+    return { s: p.size ?? 48 };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Range dots</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div aria-hidden="true" style="position: relative; width: 26px; height: 64px"><sc-for list="{{dots}}" as="o" hint-placeholder-count="4"><span style="position: absolute; left: {{o.x}}; top: {{o.y}}; width: 6px; height: 6px; border-radius: 3px; background: {{o.color}}; transition: background-color .42s ease"></span></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":26,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Cztery zakresy dużego zegara: dzień, tydzień, miesiąc, rok. Leżą na łuku 130 px od jego środka, po prawej stronie. cat: kolor oglądanej kategorii dla aktywnej kropki. Nieaktywne mają --tick, na krajobrazie ustawia go rodzic.
+    const p = this.props, n = p.count ?? 4, at = p.active ?? 0, cat = p.cat;
+    const mix = (on) => !on ? 'var(--tick)' : cat ? 'color-mix(in srgb, var(--cat-' + cat + ') 55%, var(--ink))' : 'var(--ink)';
+    return { dots: Array.from({ length: n }, (_, k) => { const a = (k - (n - 1) / 2) * 6.6 * Math.PI / 180; return { x: (130 * Math.cos(a) - 121).toFixed(2) + 'px', y: (29 + 130 * Math.sin(a)).toFixed(2) + 'px', color: mix(k === at) }; }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Bottom sheet</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="./chrono-tokens.css">
+<link rel="stylesheet" href="./aurela-tokens.css">
 </head>
 <body>
 <x-dc>
@@ -16,9 +16,9 @@ body{margin:0}
 </helmet>
 <sc-if value="{{show}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; z-index: 7; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; color: var(--ink); font-family: Manrope, sans-serif">
 <button ref="{{veilRef}}" type="button" aria-label="{{closeLabel}}" tabindex="-1" onClick="{{close}}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(33, 30, 54, 0.5); cursor: default"></button>
-<div ref="{{sheetRef}}" class="czas-scroll" tabindex="-1" role="{{role}}" aria-modal="true" aria-label="{{label}}" onPointerDown="{{allDown}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position: relative; flex: none; max-height: {{max}}; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; border-radius: 32px 32px 0 0; outline: none; background: {{tone}}; touch-action: {{touch}}; user-select: {{select}}">
+<div ref="{{sheetRef}}" class="aurela-scroll" tabindex="-1" role="{{role}}" aria-modal="true" aria-label="{{label}}" onPointerDown="{{allDown}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position: relative; flex: none; max-height: {{max}}; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; border-radius: 32px 32px 0 0; outline: none; background: {{tone}}; touch-action: {{touch}}; user-select: {{select}}">
 <div ref="{{innerRef}}">
-<div onPointerDown="{{headDown}}" style="position: sticky; top: 0; z-index: 2; padding: 0 20px {{gap}}; background: {{tone}}; touch-action: none; user-select: none"><dc-import name="UchwytArkusza" heading="{{title}}" sub="{{sub}}" label="{{closeLabel}}" on-close="{{close}}" hint-size="100%,68px"></dc-import></div>
+<div onPointerDown="{{headDown}}" style="position: sticky; top: 0; z-index: 2; padding: 0 20px {{gap}}; background: {{tone}}; touch-action: none; user-select: none"><dc-import name="SheetHandle" heading="{{title}}" sub="{{sub}}" label="{{closeLabel}}" on-close="{{close}}" hint-size="100%,68px"></dc-import></div>
 <div style="padding: 0 20px {{under}}">{{content}}</div>
 <sc-if value="{{foot}}" hint-placeholder-val="{{ false }}"><div ref="{{footRef}}" style="position: sticky; bottom: 0; z-index: 2; padding: 12px 20px 14px; border-top: 1px solid transparent; transition: border-color .2s ease; background: {{tone}}">{{foot}}</div></sc-if>
 </div>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Routine list</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="color: var(--ink); font-family: Manrope, sans-serif"><sc-if value="{{day}}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 10px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted); text-align: center">Dodajesz do dnia: {{day}}</div></sc-if><sc-if value="{{some}}" hint-placeholder-val="{{ true }}"><div style="padding: 6px 0; border-radius: 22px; background: var(--card); box-shadow: var(--lift)"><sc-for list="{{items}}" as="i" hint-placeholder-count="3"><button type="button" aria-label="{{i.say}}" onClick="{{i.pick}}" style="width: 100%; min-height: 60px; padding: 6px 16px 6px 12px; border: 0; background: transparent; color: inherit; text-align: left; font-family: Manrope, sans-serif; display: flex; align-items: center; gap: 12px; cursor: pointer"><dc-import name="CategoryBadge" cat="{{i.cat}}" icon="{{i.icon}}" size="{{ 44 }}" hint-size="44px,44px"></dc-import><span style="flex: 1; min-width: 0"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 700; line-height: 20px">{{i.text}}</span><span style="display: block; font-size: 13px; font-weight: 500; line-height: 18px; color: var(--muted)">{{i.cn}}</span></span><span style="flex: none; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">{{i.time}}</span><dc-import name="Icon" icon="plus" size="{{ 20 }}" hint-size="20px,20px"></dc-import></button></sc-for></div></sc-if><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding: 20px 12px 8px; text-align: center"><div style="margin-bottom: 6px; font: 600 18px/24px Outfit, sans-serif">Nie masz jeszcze rutyn</div><div style="font-size: 14px; font-weight: 500; line-height: 21px; color: var(--muted); text-wrap: pretty">Zapisz to, co się powtarza, np. sen albo dojazd. Potem dodasz to jednym dotknięciem albo automatycznie.</div></div></sc-if><div style="margin-top: 8px; display: flex; justify-content: center"><button type="button" onClick="{{fresh}}" style="min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--ink); font: 700 14px/20px Manrope, sans-serif; display: flex; align-items: center; gap: 8px; cursor: pointer"><dc-import name="Icon" icon="plus" size="{{ 18 }}" hint-size="18px,18px"></dc-import>Nowa rutyna</button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":248}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const items = (p.items ?? [{ cat: 'sleep', name: 'Sen nocny', catName: 'Sen', time: '8h' }, { cat: 'work', name: 'Skupienie', catName: 'Praca', time: '4h' }, { cat: 'recovery', name: 'Spacer', catName: 'Regeneracja', time: '45m' }]).map((i) => ({ cat: i.cat, icon: i.icon ?? i.cat, text: i.name, cn: i.catName ?? '', time: i.time, say: 'Dodaj rutynę: ' + i.name + ', ' + i.time, pick: i.add ?? none }));
+    return { items, day: p.day ?? '', some: items.length > 0, none: !items.length, fresh: p.onNew ?? none };
+  }
+}
+</script>
+</body>
+</html>

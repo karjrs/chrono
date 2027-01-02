@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Number slots</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="display: flex; gap: 8px; color: var(--ink)"><sc-for list="{{items}}" as="x" hint-placeholder-count="3"><button type="button" aria-label="{{x.say}}" onClick="{{x.open}}" style="flex: 1 1 0; min-width: 0; min-height: 62px; padding: 9px 2px; border: 0; border-radius: 18px; background: var(--soft); color: inherit; cursor: pointer"><span style="display: block; font: 600 16px/24px Outfit, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.value}}</span><span style="display: flex; align-items: center; justify-content: center; gap: 2px; font: 500 13px/18px Manrope, sans-serif; color: var(--muted)"><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.label}}</span><span style="flex: none"><dc-import name="Icon" icon="down" size="{{ 14 }}" hint-size="14px,14px"></dc-import></span></span></button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":326,"height":62}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Trzy miejsca na liczby w ustawieniach. Wyglądają jak rząd pod zegarem i pokazują dzisiejsze wartości.
+    const none = () => {};
+    return { items: this.props.items ?? [['1h 30m', 'do planu'], ['0 z 4', 'celów'], ['7h 15m', 'do snu']].map(([value, label]) => ({ value, label, say: label, open: none })) };
+  }
+}
+</script>
+</body>
+</html>

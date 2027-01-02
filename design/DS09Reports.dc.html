@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>09 Reports</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{theme}}" style="width: 1226px; min-height: 931px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Raporty i kalendarz</h1>
+<button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
+</header>
+<div style="display: grid; grid-template-columns: repeat(3, 350px); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Wykres słupkowy</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Jedna kategoria naraz. Dotknięcie słupka pokazuje wartość, linia to plan.</div>
+</div>
+<dc-import name="BarChart" hint-size="100%,262px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Kafelek z liczbą</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Porównanie opisuje zmianę i jej nie ocenia. Bez zieleni i czerwieni.</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><dc-import name="StatTile" hint-size="100%,118px"></dc-import><dc-import name="StatTile" data="{{v58}}" hint-size="100%,118px"></dc-import></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Siatka miesiąca</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Obwódka pokazuje, ile doby jest wpisane. Dotknięcie otwiera dzień.</div>
+</div>
+<dc-import name="MonthGrid" hint-size="100%,352px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Komórka dnia</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Starszy, jeden kolor. Podział na kategorie i wszystkie stany są na stronie „Calendar”.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px"><dc-import name="DayCell" data="{{v59}}" hint-size="44px,44px"></dc-import><dc-import name="DayCell" data="{{v60}}" hint-size="44px,44px"></dc-import><dc-import name="DayCell" data="{{v61}}" hint-size="44px,44px"></dc-import><dc-import name="DayCell" data="{{v62}}" hint-size="44px,44px"></dc-import><dc-import name="DayCell" data="{{v63}}" hint-size="44px,44px"></dc-import></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Mapa roku</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Starszy wzór. W aplikacji są mapa miesięcy i tarcza, na stronie „Year map”.</div>
+</div>
+<dc-import name="YearHeatmap" hint-size="100%,316px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Legenda z udziałem</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pod dużym zegarem tygodnia, miesiąca i roku.</div>
+</div>
+<dc-import name="CategoryLegend" hint-size="100%,262px"></dc-import>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":931}}'>
+class Component extends DCLogic {
+  state = {  };
+  renderVals() {
+    const s = this.state, dark = s.dark ?? this.props.dark ?? false;
+    const vals = { theme: dark ? 'aurela-dark' : 'aurela-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
+    Object.assign(vals, {"v58": {"label": "Razem", "value": "36h 15m", "delta": "3h więcej niż tydzień temu"}, "v59": {"day": 14, "part": 0}, "v60": {"day": 20, "part": 0.6}, "v61": {"day": 28, "part": 0.7, "today": true}, "v62": {"day": 24, "part": 0.95, "on": true}, "v63": {"day": 30, "off": true}});
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

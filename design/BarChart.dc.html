@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Bar chart</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="group" aria-label="{{title}}" style="box-sizing: border-box; padding: 18px 16px 14px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif">
+<div style="margin-bottom: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span style="font-size: 15px; font-weight: 700; line-height: 20px">{{title}}</span><span aria-live="polite" style="font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">{{now}}</span></div>
+<div style="position: relative; height: 190px"><div style="position: absolute; left: 0; right: 0; bottom: {{lineAt}}; border-top: 2px dashed var(--line)"></div><div style="position: absolute; right: 0; bottom: {{lineAt}}; padding: 0 0 3px 6px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">{{planText}}</div>
+<div style="position: relative; height: 190px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><button type="button" aria-label="{{b.label}}" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="height: 190px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: {{b.font}} 13px/20px Manrope, sans-serif; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; cursor: pointer"><span style="width: 100%; max-width: 24px; height: {{b.h}}; border-radius: 8px 8px 3px 3px; background: {{color}}; opacity: {{b.op}}; transition: background-color .42s ease"></span>{{b.day}}</button></sc-for></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":262}}'>
+// Rok liczy w dniach od pełnej doby w górę: do 10 dni z jednym miejscem po przecinku, potem całe. end to wartość końcowa, według niej wybierany jest zapis w ruchu.
+const inDays = (min, end = min) => { const s = end >= 14400 ? String(Math.round(min / 1440)) : (min / 1440).toFixed(1).replace('.', ','), v = min === end ? s.replace(',0', '') : s; return [v, v === '1' ? 'dzień' : v.includes(',') ? 'dnia' : 'dni']; };
+// Zapis czasu z ustawień: short 1h 30m, full 1 h 30 min, decimal 1,5 h. W ruchu (run) minuty są dwucyfrowe, a zapis dziesiętny ma dwa miejsca.
+const UNITS = { short: ['h', 'm'], full: ['\u00a0h', '\u00a0min'], decimal: ['\u00a0h', ''] };
+const timeText = (min, f = 'short', run = false) => {
+  const [uh, um] = UNITS[f], n = Math.round(min), h = Math.floor(n / 60), m = n % 60;
+  if (f === 'decimal') return (run ? (min / 60).toFixed(2) : String(Math.round(min / 60 * 100) / 100)).replace('.', ',') + uh;
+  return [h ? h + uh : '', m || !h ? (run && h ? String(m).padStart(2, '0') : m) + um : ''].filter(Boolean).join(' ');
+};
+class Component extends DCLogic {
+  // Liczby i wypełnienie płynnie przechodzą do nowej wartości (500 ms, zwalnia pod koniec), bez migania. Gdy zmienia się to, co pokazujemy (id), wartość jest od razu nowa.
+  glide(id, to) {
+    const g = this.g, still = typeof requestAnimationFrame === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!g || still || g.id !== id || g.to.length !== to.length) { this.g = { id, to, now: to, moved: false }; return to; }
+    if (to.some((v, k) => v !== g.to[k])) { const from = g.now; Object.assign(g, { from, to, moved: true, t0: performance.now() }); if (!this.raf) this.raf = requestAnimationFrame(this.step); }
+    return g.now;
+  }
+  step = () => {
+    const g = this.g, t = Math.min(1, (performance.now() - g.t0) / 500), e = 1 - (1 - t) ** 2.5; this.raf = null;
+    if (!g.moved) return;
+    g.now = t < 1 ? g.to.map((v, k) => g.from[k] + (v - g.from[k]) * e) : g.to;
+    if (t < 1) this.raf = requestAnimationFrame(this.step);
+    this.forceUpdate();
+  };
+  componentWillUnmount() { if (this.raf) cancelAnimationFrame(this.raf); }
+  renderVals() {
+    const p = this.props, none = () => {};
+    const d = p.data ?? { title: 'Praca', cat: 'work', plan: 480, bars: [['Pn', 465], ['Wt', 500], ['Śr', 420], ['Cz', 340], ['Pt', 390], ['So', 0], ['Nd', 60]] };
+    const top = Math.max(d.plan, ...d.bars.map((b) => b[1])) * 1.12, live = this.glide(d.id ?? d.cat, [d.plan / top, ...d.bars.map((b) => b[1] / top)]), on = Math.min(d.bars.length - 1, this.state?.on ?? d.on ?? 3), full = 160;
+    const fmt = (m) => d.unit === 'days' && m >= 1440 ? inDays(m).join(' ') : timeText(m, this.props.time);
+    return { title: d.title, color: 'var(--cat-' + d.cat + ')', now: d.bars[on][0] + ', ' + fmt(d.bars[on][1]), planText: (d.planWord ?? 'plan') + ' ' + fmt(d.plan), lineAt: 26 + full * live[0] + 'px',
+      bars: d.bars.map(([day, m], i) => ({ day, h: Math.max(3, full * live[i + 1]) + 'px', on: i === on, op: i === on ? '1' : '0.5', font: i === on ? '700' : '500', label: day + ', ' + fmt(m), pick: () => this.setState({ on: i }) })) };
+  }
+}
+</script>
+</body>
+</html>

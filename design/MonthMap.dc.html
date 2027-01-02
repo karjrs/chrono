@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Month map</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="padding: 16px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 12px"><svg role="img" aria-label="{{said}}" width="100%" viewBox="0 0 318 204" style="display: block"><path d="{{d0}}" style="fill: {{c0}}; opacity: {{o0}}"></path><path d="{{d1}}" style="fill: {{c1}}; opacity: {{o1}}"></path><path d="{{d2}}" style="fill: {{c2}}; opacity: {{o2}}"></path><path d="{{d3}}" style="fill: {{c3}}; opacity: {{o3}}"></path><path d="{{d4}}" style="fill: {{c4}}; opacity: {{o4}}"></path><sc-for list="{{names}}" as="m" hint-placeholder-count="12"><text x="0" y="{{m.y}}" style="font: 600 12px Manrope, sans-serif; fill: var(--muted)">{{m.text}}</text></sc-for></svg><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)"><span>{{n}} {{word}}</span><span aria-hidden="true" style="display: flex; align-items: center; gap: 5px">mniej<sc-for list="{{legend}}" as="l" hint-placeholder-count="4"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{l}}"></span></sc-for>więcej</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":264}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // levels: po jednej liczbie na dzień roku. 0 brak wpisu, 1 do połowy planu, 2 do planu, 3 plan albo więcej, -1 przyszłość.
+    const p = this.props, M = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+    const c = p.data ?? { cat: 'sport', year: 2026, name: 'Sport', levels: Array.from({ length: 365 }, (_, i) => ((i * 7919) % 97) % 5 > 2 || (i > 215 && i < 240) ? 0 : 1 + ((i * 31) % 3)) };
+    const fill = (n) => n > 0 ? 'color-mix(in srgb, var(--cat-' + c.cat + ') ' + [0, 38, 64, 100][n] + '%, var(--card))' : 'var(--soft)', n = c.levels.filter((x) => x > 0).length, one = n === 1, d = ['', '', '', '', ''];
+    const common = { legend: [0, 1, 2, 3].map(fill), ...Object.fromEntries([0, 1, 2, 3, 4].flatMap((k) => [['c' + k, k === 4 ? fill(0) : fill(k)], ['o' + k, k === 4 ? '.45' : '1']])), n, word: one ? 'dzień z wpisem' : 'dni z wpisem', said: c.name + ', ' + c.year + ': ' + n + (one ? ' dzień z wpisem' : ' dni z wpisem') };
+    // Wiersz to miesiąc, kolumna to dzień miesiąca.
+    let i = 0; for (let m = 0; m < 12; m++) for (let day = 1; day <= new Date(c.year, m + 1, 0).getDate(); day++) { const x = 30 + (day - 1) * 9.32, y = m * 17.1, v = c.levels[i++] ?? -1; d[v < 0 ? 4 : v] += 'M' + (x + 2.4).toFixed(1) + ' ' + y.toFixed(1) + 'h2.8a2.4 2.4 0 0 1 2.4 2.4v9.2a2.4 2.4 0 0 1-2.4 2.4h-2.8a2.4 2.4 0 0 1-2.4-2.4v-9.2a2.4 2.4 0 0 1 2.4-2.4z'; }
+    return { ...common, ...Object.fromEntries(d.map((t, k) => ['d' + k, t || 'M-9 -9'])), names: M.map((text, m) => ({ text, y: (m * 17.1 + 11.2).toFixed(1) })) };
+  }
+}
+</script>
+</body>
+</html>

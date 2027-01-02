@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Gauge stats</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<dl style="margin: 0; display: flex; color: var(--ink)"><sc-for list="{{items}}" as="x" hint-placeholder-count="3"><div style="flex: 1 1 0; min-width: 0; padding: 0 6px; box-sizing: border-box; border-left: {{x.line}}; display: flex; flex-direction: column-reverse; text-align: center"><dt style="font: 500 13px/18px Manrope, sans-serif; color: var(--muted)">{{x.label}}</dt><dd style="margin: 0 -5px; font: 600 17px/24px Outfit, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.value}}</dd></div></sc-for></dl>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":42}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Od jednej do trzech liczb pod dużym zegarem. items: [wartość, podpis].
+    const list = this.props.items ?? [['1h 30m', 'do planu'], ['0 z 4', 'celów'], ['7h 15m', 'do snu']];
+    return { items: list.map(([value, label], n) => ({ value, label, line: n ? '1px solid color-mix(in srgb, var(--ink) 16%, transparent)' : '0' })) };
+  }
+}
+</script>
+</body>
+</html>

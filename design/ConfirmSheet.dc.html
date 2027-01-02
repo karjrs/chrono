@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Confirm sheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="color: var(--ink); text-align: center; font-family: Manrope, sans-serif">
+<p style="margin: 0 auto 20px; max-width: 300px; font-size: 15px; font-weight: 500; line-height: 23px; color: var(--muted); text-wrap: pretty">{{text}}</p>
+<div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px"><sc-if value="{{no}}" hint-placeholder-val="{{ true }}"><dc-import name="Button" kind="secondary" label="{{no}}" on-press="{{cancel}}" hint-size="100%,56px"></dc-import></sc-if><dc-import name="Button" kind="{{kind}}" label="{{yes}}" on-press="{{confirm}}" hint-size="100%,56px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":122}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Treść arkusza z pytaniem. Tytuł daje BottomSheet.
+    const p = this.props, none = () => {};
+    return { text: p.text ?? 'Tej zmiany nie da się cofnąć.', no: p.no ?? 'Anuluj', yes: p.yes ?? 'Usuń', kind: p.kind ?? 'danger', cancel: p.onCancel ?? none, confirm: p.onConfirm ?? none };
+  }
+}
+</script>
+</body>
+</html>

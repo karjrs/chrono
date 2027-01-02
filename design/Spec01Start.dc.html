@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Aurela spec, 01 Start here</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="aurela-light" style="width: 1226px; min-height: 4610px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Start here</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Ta strona pokazuje treść pliku AURELA.md. Agent powinien czytać sam plik, a tablice traktować jako wzór wyglądu.</p>
+</header>
+<div class="spec">
+<h2>Polecenie na start</h2>
+<pre><code>Projekt: https://claude.ai/artifact/Dpxsh7GMCFTQcYw6PEcCQb
+Przeczytaj project/AURELA.md, zaczynając od „How to start”, i zbuduj tylko etap 1, krok po kroku według „Work order”.
+Wygląd bierz z Main.dc.html, komponentów i aurela-tokens.css. Pliki .dc.html to wzór, nie kod do importu.
+Najpierw pokaż mi plan i pytania, i poczekaj na zgodę. Potem rób jeden krok naraz: testy, build, commit i krótkie podsumowanie.
+</code></pre>
+<h2>O projekcie</h2>
+<p>Aplikacja do ręcznego wpisywania, na co poszedł czas w ciągu dnia. Działa jak licznik kalorii, tylko dla godzin. To narzędzie, a nie strażnik: bez stopera, bez punktów, bez poganiania.</p>
+<h2>How to start</h2>
+<p>Budujesz etap 1: aplikację na telefon, lokalnie, bez serwera i bez konta. Ten plik mówi, jak ma działać, a tablice i komponenty pokazują, jak ma wyglądać.</p>
+<h3>Zanim napiszesz kod</h3>
+<ol>
+<li>Przeczytaj „Where to look&quot;, „Technology&quot;, „Stage 1&quot;, „Data&quot;, „Data flow&quot;, „Rules&quot; i „Work order&quot;. Części o pojedynczych komponentach czytaj dopiero przy kroku, który je buduje. „Work order&quot; mówi, które.</li>
+<li>Sprawdź, czy repozytorium ma już kod. Gdy używa starych nazw, zacznij od <code>RENAMED.md</code>. Gdy jest puste, pomiń <code>RENAMED.md</code>.</li>
+<li>Pokaż właścicielowi krótki plan: kroki, struktura folderów, biblioteki i pytania. Poczekaj na zgodę.</li>
+</ol>
+<h3>Repozytorium</h3>
+<ul>
+<li>Skopiuj pliki projektu do <code>design/</code> i ich nie zmieniaj. Aplikacja niczego stamtąd nie importuje. Pliki <code>.dc.html</code> nie otworzą się same w przeglądarce, bo działają tylko w projekcie. Czytaj je jako tekst, a wygląd oglądaj w projekcie.</li>
+<li>Po zmianie projektu podmień cały <code>design/</code> jednym osobnym commitem. Różnica pokaże, co się zmieniło.</li>
+<li>Foldery:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Co w nim jest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/logic</code></td>
+<td>czyste funkcje liczące, bez Reacta i bez bazy, obok nich testy</td>
+</tr>
+<tr>
+<td><code>src/db</code></td>
+<td>baza, typy, wartości domyślne i jedyne funkcje, które do niej piszą</td>
+</tr>
+<tr>
+<td><code>src/components</code></td>
+<td>komponenty o nazwach z projektu, każdy ze swoim plikiem CSS Modules</td>
+</tr>
+<tr>
+<td><code>src/screens</code></td>
+<td>ekrany, które łączą dane z komponentami</td>
+</tr>
+<tr>
+<td><code>src/styles</code></td>
+<td><code>aurela-tokens.css</code> bez zmian i style globalne</td>
+</tr>
+<tr>
+<td><code>src/dev</code></td>
+<td>przykładowe dane do porównań z tablicami, poza wersją produkcyjną</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Skrypty: <code>npm run dev</code>, <code>npm test</code>, <code>npm run build</code>, <code>npm run typecheck</code>, <code>npm run lint</code>. TypeScript w trybie <code>strict</code>.</li>
+<li>W katalogu głównym zrób <code>CLAUDE.md</code> z tą treścią:</li>
+</ul>
+<pre><code>Aurela: aplikacja PWA do wpisywania, na co poszedł czas. Specyfikacja: design/AURELA.md. Folderu design/ nie zmieniaj.
+- Zanim zmienisz ekran albo komponent, przeczytaj jego część w design/AURELA.md.
+- Nazwy w kodzie po angielsku, teksty w aplikacji po polsku, przepisane z projektu.
+- Do bazy piszą tylko funkcje z src/db. Ekran niczego sam nie sumuje.
+- Czas trwania zawsze przez timeText, zaokrąglenia zawsze do 15 minut przez round15 albo down15.
+- Dzień to lokalny tekst RRRR-MM-DD, nigdy toISOString().
+- Kolory i odstępy tylko ze zmiennych z aurela-tokens.css. Tekst na kolorze kategorii wylicza inkOn.
+- Każde okno z wyborem albo formularzem to BottomSheet.
+- Przed commitem: npm run typecheck, npm test, npm run build.
+- Buduj tylko etap 1. Nie dodawaj niczego z „Open decisions&quot;, etapu 2 i 3.
+</code></pre>
+<h3>Jak pracować</h3>
+<ul>
+<li>Jeden krok z „Work order&quot; naraz. Każdy kończy się działającą aplikacją, testami i commitem. Nie zaczynaj następnego, gdy poprzedni nie przechodzi.</li>
+<li>Zasady z tego pliku zamieniaj na testy. Listy „Testy…&quot; i „Definition of done&quot; są do tego gotowe. Czego nie da się sprawdzić w Vitest, sprawdź ręcznie i napisz, co sprawdzono.</li>
+<li>Funkcje, które zależą od godziny, dostają <code>now</code> jako argument. Aplikacja ma jedno źródło bieżącej godziny, odświeżane co minutę i po powrocie z tła. Testy dat uruchamiaj w strefie <code>Europe/Warsaw</code>.</li>
+<li>Wygląd porównuj z tablicą przy 390 px, w jasnym i ciemnym motywie, a na końcu przy 320 px. Dane przykładowe z <code>TODAY</code> możesz przepisać do <code>src/dev</code>, żeby liczby zgadzały się z tablicami.</li>
+<li>Gesty i animacje powstały we wzorze i nie były sprawdzone na prawdziwym telefonie. Traktuj podane czasy i progi jako punkt startu. Gdy coś działa źle, powiedz o tym, zamiast po cichu zmieniać zasadę.</li>
+<li>Po każdym kroku napisz krótko: co działa, co sprawdzono, co różni się od projektu i dlaczego.</li>
+</ul>
+<h3>Kiedy zapytać</h3>
+<ul>
+<li>Gdy ten plik i wzór mówią co innego w ważnej sprawie. W drobnej zrób tak, jak mówi plik, i wspomnij o tym.</li>
+<li>Gdy brakuje zasady, a od wyboru zależy, co użytkownik zobaczy albo co trafi do bazy.</li>
+<li>Gdy potrzebna jest biblioteka spoza „Technology&quot;, konto, klucz, domena albo miejsce publikacji.</li>
+<li>Gdy blokuje cię coś z „Open decisions&quot;. Resztę szczegółów technicznych wybierz samodzielnie.</li>
+</ul>
+<h2>Where to look</h2>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Do czego</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Main.dc.html</code></td>
+<td>Cała aplikacja: układ ekranów i logika (przesuwanie dni, zakresy, wschód i zachód, walidacja)</td>
+</tr>
+<tr>
+<td><code>aurela-tokens.css</code></td>
+<td>Kolory, fonty, zaokrąglenia, jasny i ciemny motyw. Skopiuj bez zmian</td>
+</tr>
+<tr>
+<td><code>BottomSheet</code>, <code>SheetHandle</code> (strona „Bottom sheet&quot;)</td>
+<td>Jedyny arkusz od dołu: ruch, gesty, wysokość, zamykanie. Zasady w części „Bottom sheet&quot;</td>
+</tr>
+<tr>
+<td><code>SkyDot</code></td>
+<td>Kropka godziny na łuku doby; animacje <code>aurela-glow</code>, <code>aurela-shine</code> i kolory w <code>aurela-tokens.css</code></td>
+</tr>
+<tr>
+<td>Strona „Main gauge&quot; (pliki <code>Gauge…</code>), komponent <code>MainGauge</code></td>
+<td>Geometria łuków (<code>pt</code>, <code>arc</code>, <code>BIG</code>, <code>SKY</code>), gesty i stany. Zasady w części „Main gauge&quot;</td>
+</tr>
+<tr>
+<td>Strona „Overview background&quot; (pliki <code>Sky…</code>), komponenty <code>SkyScene</code>, <code>GaugeStats</code>, <code>NumberSlots</code>, <code>NumberPicker</code></td>
+<td>Krajobraz za dużym zegarem: pory dnia, spokojne tło, kolory kategorii i liczby pod zegarem. Zasady w części „Overview background&quot;</td>
+</tr>
+<tr>
+<td><code>SmallGauge</code></td>
+<td>Mały zegar kategorii, stała <code>SMALL</code></td>
+</tr>
+<tr>
+<td>Strona „Calendar&quot; (pliki <code>Cal…</code>), komponenty <code>Calendar</code>, <code>CalendarFooter</code>, <code>DayCell</code></td>
+<td>Wzór wyboru daty: poziomy, stany, przepływ. Zasady w części „Calendar&quot;</td>
+</tr>
+<tr>
+<td>Strona „Time picker&quot; (pliki <code>Time…</code>), komponent <code>TimePicker</code></td>
+<td>Czas trwania albo godziny początku i końca, na tarczy zegara i na kółkach. Zasady w części „Time picker&quot;</td>
+</tr>
+<tr>
+<td>Strona „History&quot; (pliki <code>Hist…</code>), komponenty <code>HistoryDay</code>, <code>HistoryCard</code></td>
+<td>Lista wszystkich wpisów, szukanie, wybór kategorii i karta z sumą. Zasady w części „History&quot;</td>
+</tr>
+<tr>
+<td>Strona „Plan&quot; (pliki <code>Plan…</code>), komponenty <code>PlanRow</code>, <code>PlanSettings</code>, <code>WeekStrip</code></td>
+<td>Lista kategorii z tygodniem i arkusz ustawiania. Zasady w części „Plan&quot;</td>
+</tr>
+<tr>
+<td>Strona „Year map&quot; (pliki <code>YearMap…</code>), komponenty <code>MonthMap</code>, <code>YearDial</code></td>
+<td>Dni całego roku w podglądzie kategorii. Zasady w części „Year map&quot;. Starszy <code>YearHeatmap</code> z <code>DS10</code> to inny, niewdrażany wzór</td>
+</tr>
+<tr>
+<td>Pozostałe komponenty (strona „Components&quot;)</td>
+<td>Jeden plik <code>.dc.html</code> to jeden komponent Reacta o tej samej nazwie i podobnych propsach</td>
+</tr>
+<tr>
+<td><code>DS01</code>–<code>DS08</code>, <code>DS12</code>, <code>DS13</code></td>
+<td>Design system pierwszej wersji: opisy, stany, ikony, podgląd kategorii i ruch</td>
+</tr>
+<tr>
+<td><code>DS09</code>–<code>DS11</code></td>
+<td>Komponenty przyszłych ekranów: raporty, siatka miesiąca, zaznaczanie kilku wpisów, cele, plan płatny, znajomi. Nie buduj ich w etapie 1, oprócz <code>SearchField</code>, <code>FilterPill</code> i <code>NoResults</code> z <code>DS10</code>, <code>DayCell</code> i <code>BarChart</code> z <code>DS09</code>, <code>WeekdayPicker</code>, <code>SegmentedControl</code> i <code>ProgressBar</code> z <code>DS11</code> oraz <code>IconPicker</code> i <code>ColorPicker</code> z <code>DS10</code></td>
+</tr>
+<tr>
+<td>Własna strona komponentu („Main gauge&quot;, „Overview background&quot;, „Calendar&quot;, „Time picker&quot;, „Bottom sheet&quot;, „History&quot;, „Plan&quot;, „Year map&quot;)</td>
+<td>Ma ją każdy komponent, który wymaga większej uwagi: ekrany, budowa, stany i zasady w jednym miejscu. Najpierw przeczytaj ją, potem buduj. Nowy złożony komponent też dostaje własną stronę i własną część w tym pliku</td>
+</tr>
+<tr>
+<td>Strona „Demo&quot; (<code>SkyDotDemo</code>)</td>
+<td>Ruchome pokazy do oglądania. Nie są częścią aplikacji</td>
+</tr>
+<tr>
+<td>Strona „Documentation&quot; (pliki <code>Doc…</code>)</td>
+<td>Założenia, zasady i decyzje opisane dla ludzi. Nie jest częścią aplikacji. Przy różnicy obowiązuje ten plik</td>
+</tr>
+<tr>
+<td>Strona „Agent specification&quot; (pliki <code>Spec…</code>)</td>
+<td>Ten plik w wersji do czytania na ekranie. Czytaj plik, nie tablice</td>
+</tr>
+<tr>
+<td>Pozostałe tablice</td>
+<td>Ten sam <code>Main</code> w konkretnym stanie, do porównania wyglądu. Które do czego, mówi „Work order&quot;</td>
+</tr>
+<tr>
+<td><code>RENAMED.md</code></td>
+<td>Stare i nowe nazwy. Tylko dla kodu sprzed 2 stycznia 2027</td>
+</tr>
+<tr>
+<td><code>icon.svg</code></td>
+<td>Ikona aplikacji</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Komponenty spoza etapu 1.</strong> Są na stronie „Components&quot;, ale na razie ich nie buduj: <code>AccountCard</code>, <code>Avatar</code>, <code>ProviderButtons</code> (konta), <code>FriendInvite</code>, <code>FriendRow</code> (znajomi), <code>TimeField</code> (powiadomienia), <code>GoalCard</code>, <code>MonthGrid</code>, <code>SelectionBar</code>, <code>PricingCard</code>, <code>ProBadge</code>, <code>YearHeatmap</code>, <code>ContextMenu</code>, <code>CategoryLegend</code>, <code>CategoryPill</code>, <code>Checkbox</code>, <code>DateHeading</code>, <code>DragRow</code>, <code>OfflineBar</code>, <code>SwipeRow</code> (żaden ekran etapu 1 ich nie używa). <code>SkyDotDemo</code> to tylko pokaz.</p>
+<p>Ten projekt jest tylko do czytania. Kod aplikacji powstaje w osobnym repozytorium, a plików projektu nie zmieniaj. Gdy wzór i ten plik się różnią, obowiązuje ten plik, a o różnicy powiedz właścicielowi.</p>
+<p>Pliki <code>.dc.html</code> to wzór, a nie kod do importu. <code>{&#8288;{nazwa}&#8288;}</code> pochodzi z <code>renderVals()</code>, <code>&lt;sc-if&gt;</code> to warunek, <code>&lt;sc-for&gt;</code> to pętla, <code>&lt;dc-import name=&quot;X&quot;&gt;</code> to komponent X, <code>on-press</code> to prop <code>onPress</code>. Nie przenoś <code>support.js</code>, danych przykładowych (<code>TODAY</code>, <code>sample</code>), stanów pokazowych (<code>SHOWN</code>, <code>preset</code>) ani propsów, które tylko ustawiają tablicę: <code>clock</code>, <code>drag</code>, <code>scrollTo</code>, <code>screenWidth</code>, <code>view</code>, <code>grid</code>, a w <code>TimePicker</code> <code>hold</code>.</p>
+<h2>Brand</h2>
+<p>Nazwa: Aurela, wcześniej roboczo Chrono. Znak (<code>LogoMark</code>): okrąg zegara z czterech łuków w kolorach <code>--c-plum</code>, <code>--c-amber</code>, <code>--c-coral</code> i <code>--c-sage</code>, a w przerwie na dole słońce <code>--logo-sun</code> z poświatą 30%. Wszędzie jest ten sam, także w headerze (26 px). W ciemnym motywie zmienia się tylko śliwkowy łuk, razem z paletą. Kolory znaku są stałe i nie zależą od kategorii użytkownika. Wersja jednokolorowa ma łuki i słońce w jednym kolorze, a poświatę w 30%. Ikona aplikacji: <code>icon.svg</code>. PNG 192, 512, maskable i 180 px wygeneruj z <code>icon.svg</code>. Nagłówki, liczby i nazwa: Outfit, reszta: Manrope.</p>
+<h2>Naming</h2>
+<p>Pliki, komponenty, typy, pola, identyfikatory i klasy CSS mają nazwy angielskie. Tak samo nazywaj je w kodzie. Teksty w aplikacji są po polsku i przepisujesz je bez zmian. Gdy kod powstał przed tą zmianą, stare i nowe nazwy są w pliku <code>RENAMED.md</code>.</p>
+<h2>Technology</h2>
+<p>Ustalona: Vite, React, TypeScript, PWA (<code>vite-plugin-pwa</code>), Dexie (IndexedDB), <code>lucide-react</code> tam, gdzie ikona wygląda tak samo, Vitest. Fonty Outfit i Manrope z paczek <code>@fontsource</code>, żeby działały bez internetu. Style: CSS Modules i zmienne z <code>aurela-tokens.css</code>.</p>
+<ul>
+<li><strong>Motyw:</strong> klasa <code>aurela-light</code> albo <code>aurela-dark</code> na głównym elemencie. Ustaw ją przed pierwszym rysowaniem, żeby ekran nie mignął złym motywem.</li>
+<li><strong>Biblioteki gestów, animacji i kalendarza nie są potrzebne.</strong> Ruch jest opisany w częściach komponentów: Pointer Events, <code>transform</code>, <code>opacity</code> i Web Animations.</li>
+<li><strong>Nawigacja:</strong> stan aplikacji i <code>history.pushState</code>, żeby systemowe „wstecz&quot; działało jak strzałka w headerze i zamykało arkusz. Adres strony się nie zmienia.</li>
+<li><strong>Przeglądarki:</strong> aktualny Chrome na Androidzie i Safari od iOS 16.4. <code>color-mix</code> i <code>@property</code> z tokenów działają w Safari dopiero od 16.2 i 16.4.</li>
+</ul>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":4610}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Overview background: rules</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec h3{margin:28px 0 10px;font:600 19px/26px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="aurela-light" style="width: 1226px; min-height: 3490px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Tło dużego zegara: zasady</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Ten sam tekst jest w AURELA.md, w części „Overview background”.</p>
+</header>
+<div class="spec dwie">
+<p>Komponenty <code>SkyScene</code> (krajobraz) i <code>GaugeStats</code> (liczby pod zegarem). Krajobraz jest wszędzie tam, gdzie u góry stoi duży zegar: w Przeglądzie, podglądzie kategorii i Planie. W Historii, Rutynach, ustawieniach i przy ładowaniu go nie ma. Liczby są tylko w Przeglądzie.</p>
+<h3>Kiedy jaki wygląd</h3>
+<table>
+<thead>
+<tr>
+<th>Co jest otwarte</th>
+<th>Kolory</th>
+<th>Poświata, chmury i gwiazdy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Przegląd i Plan, dziś</td>
+<td>pora dnia: świt, dzień, zmierzch, noc</td>
+<td>poświata i chmury zawsze, gwiazdy według pory</td>
+</tr>
+<tr>
+<td>Przegląd i Plan, inny dzień, w Przeglądzie też tydzień, miesiąc, rok</td>
+<td>spokojne, <code>--sky-calm-*</code></td>
+<td>brak</td>
+</tr>
+<tr>
+<td>Podgląd kategorii, dziś</td>
+<td>całe tło w kolorze kategorii</td>
+<td>poświata i chmury zawsze, gwiazdy według pory</td>
+</tr>
+<tr>
+<td>Podgląd kategorii, inny okres</td>
+<td>całe tło w kolorze kategorii</td>
+<td>brak</td>
+</tr>
+</tbody>
+</table>
+<p>Kształt krajobrazu jest wszędzie ten sam. Zmieniają się tylko kolory. Jasny i ciemny motyw mają osobne zestawy, więc w ciemnym motywie jest też ciemny dzień.</p>
+<h3>Pory dnia</h3>
+<ul>
+<li>Liczy je czysta funkcja <code>skyAt(now, rise, set)</code>. Zwraca dwie pory i udział drugiej w procentach. Wschód i zachód daje <code>sunTimes</code>, czyli to samo miejsce co dla łuku doby.</li>
+<li><strong>Świt</strong> trwa od 45 minut przed wschodem do 45 minut po nim, <strong>zmierzch</strong> tak samo wokół zachodu. Środkowe 30 minut ma pełny kolor, a po 30 minut z każdej strony to płynne przejście. Reszta to dzień albo noc.</li>
+<li>Kolory miesza <code>color-mix</code>. Przeliczaj je raz na minutę, razem z kropką godziny.</li>
+<li>Gdy słońce nie wschodzi, przez całą dobę jest noc, a gdy nie zachodzi, dzień. <code>sunTimes</code> zwraca wtedy początek równy końcowi albo 0 i 1440.</li>
+</ul>
+<h3>Warstwy, od tyłu</h3>
+<ol>
+<li><strong>Niebo:</strong> gradient <code>--sky-top</code> na górze ekranu, <code>--sky-mid</code> na 190 px, <code>--sky-low</code> od 335 do 400 px, <code>--bg</code> na 470 px.</li>
+<li><strong>Gwiazdy:</strong> 38 stałych punktów w trzech grupach, a ich liczba zależy od pory. W dzień nie ma żadnej. O świcie widać 5 najjaśniejszych (<code>--sky-star</code>), o zmierzchu 11 (dochodzi <code>--sky-star-2</code>), a w nocy wszystkie (<code>--sky-star-3</code>). Każda grupa pojawia się i gaśnie razem z płynnym przejściem pory, więc wieczorem gwiazd przybywa, a rano ubywa. Oba motywy pokazują te same gwiazdy o tej samej porze. W jasnym są w pełni białe, bo niebo jest jaśniejsze. Nie migoczą. Nie leżą pod datą, logo, przyciskami ani w środku zegara.</li>
+<li><strong>Poświata:</strong> miękki blask wokół zegara, <code>--sky-glow</code>. Zaczyna się na brzegu zegara (114 px od środka), na 145 px ma 40% siły, a na 188 px znika. Środek zegara zostaje czysty, żeby nie psuć kontrastu liczb. Blask wychodzi zza gór, bo pasma go przykrywają. Nie pulsuje.</li>
+<li><strong>Chmury:</strong> cztery przy krawędziach, <code>--sky-cloud</code>. Nie zachodzą na zegar, strzałki przy dacie ani kropki zakresu. To osobna warstwa.</li>
+<li><strong>Dwa dalekie pasma:</strong> <code>--sky-ridge-far</code> i <code>--sky-ridge-near</code>. Przechodzą za zegarem. Wypełnione jednym kolorem, bez zanikania, bo jasna poświata przy ikonie psuła kontrast.</li>
+<li><strong>Tylne zbocza</strong> <code>--sky-hill-back</code> i <strong>przednie</strong> <code>--sky-hill-front</code>. Lewe jest wyższe, prawe niższe, oba wychodzą poza ekran. Przednie obejmują też liczby, a od 322 do 470 px pod górą zegara łagodnie znikają w tle.</li>
+</ol>
+<ul>
+<li><strong>Dolina</strong> to łuk o promieniu 133 px i tym samym środku co zegar, więc odstęp od zegara (114 px) jest wszędzie taki sam. Nie zmieniaj jednego bez drugiego. Gotowe ścieżki są w <code>SkyScene</code>.</li>
+<li><strong>Pozycja:</strong> góra części <code>land</code> to góra zegara, czyli 136 px pod górą ekranu. Niebo zaczyna się na samej górze. Na telefonie z wcięciem licz te piksele od dołu paska stanu, a nad nim daj kolor <code>--sky-top</code>.</li>
+<li><strong>Kolor paska przeglądarki</strong> (<code>theme-color</code>): na ekranach z krajobrazem bieżący <code>--sky-top</code>, na pozostałych <code>--bg</code>.</li>
+<li><strong>Ułożenie:</strong> krajobraz jest wyśrodkowany i ma 500 px szerokości, więc starcza na ekrany od 320 do 480 px. Nie skaluj go.</li>
+</ul>
+<h3>Co można wyłączyć</h3>
+<p>W ustawieniach, „Wygląd i kalendarz&quot;, w grupie „Tło&quot; są cztery przełączniki. Na start wszystkie są włączone. Działają osobno i na każdym ekranie z krajobrazem.</p>
+<table>
+<thead>
+<tr>
+<th>Przełącznik</th>
+<th>Pole w <code>settings.background</code></th>
+<th>Co znika</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wzgórza</td>
+<td><code>hills</code></td>
+<td>oba pasma i zbocza, zostaje samo niebo</td>
+</tr>
+<tr>
+<td>Chmury</td>
+<td><code>clouds</code></td>
+<td>chmury</td>
+</tr>
+<tr>
+<td>Gwiazdy</td>
+<td><code>stars</code></td>
+<td>wszystkie trzy grupy gwiazd</td>
+</tr>
+<tr>
+<td>Poświata</td>
+<td><code>glow</code></td>
+<td>blask wokół zegara</td>
+</tr>
+</tbody>
+</table>
+<p>Wyłączony element dostaje przezroczysty kolor (wzór w <code>skyOff</code>). Kolory pory dnia zostają zawsze.</p>
+<h3>Ruch</h3>
+<ul>
+<li><strong>Przewijanie:</strong> niebo i gwiazdy stoją, a poświata, chmury, pasma i wzgórza przewijają się razem z zegarem. Header ma własną kopię nieba, ułożoną w tym samym miejscu, więc treść chowa się pod nim bez widocznej krawędzi.</li>
+<li><strong>Zmiana dnia w bok:</strong> przesuwa się zegar i liczby, krajobraz stoi. Gdy zmienia się też jego wygląd, np. z dziś na wczoraj, kolory przechodzą po zakończeniu ruchu.</li>
+<li><strong>Inny dzień, zakres albo kategoria, wejście do podglądu i powrót:</strong> kolory przenikają się w 420 ms. Zmienne <code>--sky-*</code> są zapisane przez <code>@property</code> jako kolory, więc wystarczy animować je na głównym elemencie (wzór w <code>moveSky</code>). Przeglądarka bez <code>@property</code> zmienia kolory od razu.</li>
+<li>Zwykły upływ minut niczego nie animuje. Przy ograniczonym ruchu kolory zmieniają się od razu.</li>
+</ul>
+<h3>Kolory</h3>
+<ul>
+<li>Pory i spokojne tło: <code>--sky-dawn-*</code>, <code>--sky-day-*</code>, <code>--sky-dusk-*</code>, <code>--sky-night-*</code>, <code>--sky-calm-*</code>. Na głównym elemencie ustaw z nich bieżące <code>--sky-*</code> (wzór w <code>skyMix</code>).</li>
+<li><strong>Kategoria</strong> (wzór w <code>skyTint</code>): w każdym okresie niebo i góry to kolor kategorii zmieszany z <code>--bg</code> w proporcji <code>--sky-tint-*</code>. Chmury i poświata to kolor kategorii zmieszany z bielą (<code>--sky-tint-cloud</code>, <code>--sky-tint-glow</code>), z przezroczystością <code>--sky-alpha-*</code>. Układ, kształty i gwiazdy są takie same jak w Przeglądzie: dziś liczba gwiazd zależy od pory dnia, w innym okresie ich nie ma. Pora dnia nie zmienia tu koloru nieba, bo fioletowe niebo nad kolorowymi górami wyglądało jak dwa różne tła. Nowy kolor w palecie nie wymaga niczego więcej. Śliwka ma własny odcień <code>--sky-plum</code>, bo zwykła wychodziła szaro.</li>
+<li><strong>Zegar na krajobrazie:</strong> pusta część ma <code>--sky-track</code>, łuk doby <code>--day-sky</code> i <code>--night-sky</code>, drugi tekst <code>--muted-sky</code>, także w podglądzie.</li>
+<li>Kontrast tekstu z każdą warstwą, na której leży, ma wynosić co najmniej 4,5. Sprawdź wszystkie pory w obu motywach.</li>
+<li>Krajobraz jest ozdobą: <code>aria-hidden</code> i <code>pointer-events: none</code>.</li>
+</ul>
+<h3>Liczby pod zegarem</h3>
+<p><code>GaugeStats</code> pokazuje od jednej do trzech liczb w jednym rzędzie, bez kafelków, z cienką kreską między nimi. To <code>dl</code>, a dotknięcie nic nie robi. Liczba: Outfit 600, 17/24. Podpis: Manrope 500, 13/18, <code>--muted-sky</code>. Kreska: 16% <code>--ink</code>. Liczby są tylko w Przeglądzie, także w tygodniu, miesiącu i roku. W pustym dniu, w podglądzie kategorii i w Planie ich nie ma.</p>
+<p>Użytkownik sam wybiera, co stoi w którym miejscu. Na start: po lewej „do planu&quot;, na środku cele, po prawej czas do snu albo do końca okresu.</p>
+<table>
+<thead>
+<tr>
+<th><code>NumberId</code></th>
+<th>Nazwa na liście</th>
+<th>Dziś</th>
+<th>Bieżący tydzień, miesiąc, rok</th>
+<th>Miniony dzień i okres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan</code></td>
+<td>Do planu</td>
+<td>„1h 30m do planu&quot;</td>
+<td>„9h 30m do planu&quot;</td>
+<td>„76% planu&quot;</td>
+</tr>
+<tr>
+<td><code>goals</code></td>
+<td>Cele</td>
+<td>„0 z 4 celów&quot;</td>
+<td>„2 z 6 celów&quot;</td>
+<td>tak samo</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>Do snu albo końca okresu</td>
+<td>„7h 15m do snu&quot;</td>
+<td>„1 dzień do końca&quot;</td>
+<td>„1h ekstra&quot;</td>
+</tr>
+<tr>
+<td><code>spare</code></td>
+<td>Zapas</td>
+<td>„5h 45m zapasu&quot;</td>
+<td>„13h 45m zapasu&quot;</td>
+<td>nic</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td>Najbliżej celu</td>
+<td>„Sport, 15m do celu&quot;</td>
+<td>tak samo</td>
+<td>nic</td>
+</tr>
+<tr>
+<td><code>extra</code></td>
+<td>Ekstra</td>
+<td>„6h 45m ekstra&quot;</td>
+<td>tak samo</td>
+<td>tak samo</td>
+</tr>
+<tr>
+<td><code>usual</code></td>
+<td>Zwykły dzień</td>
+<td>„16h 45m zwykle&quot;</td>
+<td>„średnio na dzień&quot;</td>
+<td>tak samo</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>Nic</td>
+<td>nic</td>
+<td>nic</td>
+<td>nic</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Do planu:</strong> suma braków z kategorii zaplanowanych w okresie, bez Snu, bo nie da się go już dziś nadrobić. Nadwyżka jednej kategorii nie zmniejsza braku innej. Gdy nic nie brakuje: „Plan gotowy&quot;. Procent liczy się tak samo: wykonany plan bez nadwyżek.</li>
+<li><strong>Cele:</strong> ile zaplanowanych kategorii ma gotowy plan, razem ze Snem. Przy jednej kategorii podpis to „celu&quot;.</li>
+<li><strong>Do snu:</strong> początek z pierwszej rutyny Snu z godzinami. Początek przed 12:00 należy do tego samego wieczoru. Bez takiej rutyny „do północy&quot;. Na mniej niż 15 minut przed snem i w porze snu „Pora snu&quot;. W dłuższym okresie liczba pełnych dni po dzisiejszym, a w ostatnim dniu godziny do północy.</li>
+<li><strong>Zapas:</strong> czas do snu dziś i w kolejne dni okresu minus to, co zostało do planu. Gdy nic nie zostaje, liczba znika. Bez ostrzeżeń i czerwieni.</li>
+<li><strong>Najbliżej celu:</strong> kategoria, której brakuje najmniej, bez Snu.</li>
+<li><strong>Ekstra:</strong> suma czasu ponad plan, razem z kategoriami bez planu.</li>
+<li><strong>Zwykły dzień:</strong> średnia z 30 wcześniejszych dni, a w dłuższym okresie suma przez liczbę jego dni do dzisiaj. Obie liczą się od pierwszego wpisu w aplikacji.</li>
+<li>Średnie i czas do snu zaokrąglaj do 15 minut, patrz „Zaokrąglanie czasu&quot; w „Rules&quot;. Miesiąc i rok pokazują pełne godziny i dni, tak jak zegar.</li>
+<li>Gdy liczby nie da się policzyć, miejsce znika, a pozostałe się rozsuwają. Dwie takie same pokazują się raz. Gdy nie zostaje żadna, rzędu nie ma i kategorie podjeżdżają wyżej.</li>
+</ul>
+<h4>Ustawianie</h4>
+<p>W „Wygląd i kalendarz&quot;, w grupie „Liczby pod zegarem&quot;:</p>
+<ul>
+<li><strong>Przełącznik „Pokazuj liczby&quot;</strong> wyłącza cały rząd. Wybór zostaje zapamiętany.</li>
+<li><strong>Trzy miejsca</strong> (<code>NumberSlots</code>) pokazują dzisiejsze wartości, tak jak w Przeglądzie. Puste miejsce ma „–&quot;. Widać je tylko przy włączonym przełączniku.</li>
+<li>Dotknięte miejsce otwiera <code>BottomSheet</code> „Liczba po lewej&quot;, „Liczba na środku&quot; albo „Liczba po prawej&quot; z listą (<code>NumberPicker</code>). Przy każdej pozycji stoi jej dzisiejsza wartość. Wybór od razu działa i zamyka arkusz.</li>
+<li>Liczba, która stoi już w innym miejscu, zamienia się miejscami. „Nic&quot; może stać w kilku.</li>
+</ul>
+<h3>Testy tła</h3>
+<ul>
+<li><code>skyAt</code> przy wschodzie 7:45 i zachodzie 15:30: 6:59 noc, 7:15 pół na pół noc i świt, 7:45 świt, 8:15 pół na pół świt i dzień, 12:00 dzień, 15:30 zmierzch, 16:15 noc.</li>
+<li><code>skyAt</code>, gdy słońce nie wschodzi: noc przez całą dobę. Gdy nie zachodzi: dzień.</li>
+<li>Gwiazdy: 12:00 brak, 7:45 pięć, 15:30 jedenaście, 22:00 wszystkie, w obu motywach.</li>
+<li>Dziś, strzałka na wczoraj: kolory przechodzą w spokojne, góry się nie ruszają.</li>
+<li>Przewinięcie strony: góry chowają się pod headerem, a niebo w headerze i pod nim nie ma widocznej krawędzi.</li>
+<li>Dotknięcie karty Pracy: całe tło przechodzi w bursztyn, a chmury, poświata i gwiazdy zostają na miejscu. Powrót przywraca kolory pory dnia.</li>
+<li>Swipe na nazwie kategorii: całe tło przechodzi w kolor następnej.</li>
+<li>Ekrany 320 i 480 px: dolina jest równo wokół zegara, a góry sięgają do krawędzi.</li>
+<li>Liczby, sobota 15:35, rutyna snu o 23:00: „1h 30m do planu&quot;, „0 z 4 celów&quot;, „7h 15m do snu&quot;. O 22:50 i 23:10 „Pora snu&quot;. O 15:50 „7h do snu&quot;. Bez rutyny snu „8h 15m do północy&quot;.</li>
+<li>Liczby, wszystkie plany poza Snem gotowe: „Plan gotowy&quot;.</li>
+<li>Liczby, wczoraj: procent planu, cele i czas ekstra.</li>
+<li>Lewe miejsce zmienione na „Do snu&quot;: dawne lewe trafia na prawo. Trzy razy „Nic&quot; albo wyłączony przełącznik: rzędu nie ma.</li>
+<li>Każdy z czterech przełączników tła działa osobno: element znika w Przeglądzie, podglądzie kategorii i Planie, także po ponownym otwarciu aplikacji. Wszystkie wyłączone: samo niebo, tekst nadal czytelny.</li>
+<li>Plan, strzałka na jutro: kolory przechodzą w spokojne. Historia i Rutyny: zwykłe tło.</li>
+</ul>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":3490}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

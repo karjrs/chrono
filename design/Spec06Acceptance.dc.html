@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Aurela spec, 06 Accessibility, order and acceptance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="aurela-light" style="width: 1226px; min-height: 3140px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Accessibility, order and acceptance</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Jak pracować i kiedy etap 1 jest skończony.</p>
+</header>
+<div class="spec dwie">
+<h2>Accessibility</h2>
+<p>Pole dotyku co najmniej 44 px. Widoczny fokus z klawiatury: reguła <code>:focus-visible</code> w <code>aurela-tokens.css</code>. Odstępy bierz ze zmiennych <code>--space-*</code>. Arkusze i dialogi: fokus do środka, Escape zamyka, fokus wraca. Toast jako <code>role=&quot;status&quot;</code>. Kategoria zawsze z ikoną, nie samym kolorem. <code>prefers-reduced-motion</code> wyłącza przesuwanie. Uwzględnij <code>env(safe-area-inset-*)</code>. Rozmiary tekstu zapisz w <code>rem</code>, żeby działało powiększanie czcionki. Przy 200% nic nie może się ucinać. Wzór ma 390 px szerokości, układ ma działać od 320 px (<code>SmallScreen</code>), a na szerokim ekranie stać wyśrodkowany w kolumnie do 480 px.</p>
+<h2>Work order</h2>
+<p>Siedem kroków. Przy każdym: co zbudować, co przeczytać, z czym porównać i kiedy jest gotowe.</p>
+<h3>Krok 1. Szkielet</h3>
+<ul>
+<li><strong>Zbuduj:</strong> projekt z „Technology&quot;, foldery i <code>CLAUDE.md</code> z „How to start&quot;, tokeny, fonty, <code>Icon</code>, <code>LogoMark</code>, pustą stronę z headerem i dolnym menu.</li>
+<li><strong>Przeczytaj:</strong> „Brand&quot;, „Technology&quot;.</li>
+<li><strong>Porównaj z:</strong> <code>DS01</code>, <code>DS02</code>, <code>AppHeader</code>, <code>BottomNav</code>.</li>
+<li><strong>Gotowe, gdy:</strong> build i testy przechodzą, a strona działa w obu motywach.</li>
+</ul>
+<h3>Krok 2. Funkcje liczące</h3>
+<ul>
+<li><strong>Zbuduj:</strong> czyste funkcje z testami: <code>timeText</code>, zakresy dat, <code>round15</code>, <code>down15</code>, plan dnia i okresu, podział nocy, średnie, długość i przesuwanie zakresu godzin, cyfry na tarczy wyboru, <code>inkOn</code>, łuki, <code>sunTimes</code>, <code>skyAt</code>, liczby pod zegarem, kolejność podpisów („gotowe&quot;, „ekstra&quot;).</li>
+<li><strong>Przeczytaj:</strong> „Data flow&quot;, „Rules&quot;, tabele i testy w „Main gauge&quot;, „Overview background&quot; i „Time picker&quot;.</li>
+<li><strong>Gotowe, gdy:</strong> testy obejmują noc przez północ, zmianę czasu w marcu i październiku, dzień bez planu, dzień ponad 24 h, rok przestępny i zmianę planu w środku tygodnia.</li>
+</ul>
+<h3>Krok 3. Baza i zapisy</h3>
+<ul>
+<li><strong>Zbuduj:</strong> tabele, wartości domyślne, funkcje zapisu z tabeli „Zapisy&quot;, automat rutyn, kopię zapasową i CSV.</li>
+<li><strong>Przeczytaj:</strong> „Data&quot;, „Data flow&quot;.</li>
+<li><strong>Gotowe, gdy:</strong> każda czynność z tabeli ma test, łącznie z nieudaną transakcją, po której nic się nie zmienia.</li>
+</ul>
+<h3>Krok 4. Główne komponenty</h3>
+<ul>
+<li><strong>Zbuduj:</strong> <code>BottomSheet</code>, <code>MainGauge</code> ze <code>SkyDot</code> i <code>RangeDots</code>, <code>SmallGauge</code>, <code>SkyScene</code>, <code>GaugeStats</code>, <code>Calendar</code>, <code>TimePicker</code>, razem z gestami wewnątrz nich. Korzysta z nich reszta.</li>
+<li><strong>Przeczytaj:</strong> „Bottom sheet&quot;, „Main gauge&quot;, „Overview background&quot;, „Calendar&quot;, „Time picker&quot;, „Accessibility&quot;.</li>
+<li><strong>Porównaj z:</strong> stronami projektu o tych samych nazwach. Zapis czasu: <code>GaugeFormatFull</code> i <code>GaugeFormatDecimal</code>.</li>
+<li><strong>Gotowe, gdy:</strong> przechodzą testy z tych części. Pokaż właścicielowi na telefonie, zanim pójdziesz dalej.</li>
+</ul>
+<h3>Krok 5. Ekrany</h3>
+<p>Od razu z prawdziwymi danymi z bazy, w tej kolejności:</p>
+<table>
+<thead>
+<tr>
+<th>Ekran</th>
+<th>Porównaj z</th>
+<th>Przeczytaj</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pierwsze uruchomienie</td>
+<td><code>Onboarding</code>, <code>OnboardingCategories</code>, <code>OnboardingSleep</code>, <code>FirstDay</code></td>
+<td>„Stage 1&quot;, punkt 0</td>
+</tr>
+<tr>
+<td>Formularz wpisu</td>
+<td><code>AddEntry</code>, <code>AddEntryRange</code>, <code>AddNote</code>, <code>MissingTime</code>, <code>KeyboardOpen</code>, <code>SaveFailed</code>, <code>ToastScreen</code>, <code>UnfinishedEntry</code></td>
+<td>„Rules&quot;</td>
+</tr>
+<tr>
+<td>Przegląd</td>
+<td><code>Main</code>, <code>OverviewProgress</code>, <code>OverviewCharts</code>, <code>Week</code>, <code>Month</code>, <code>Year</code>, <code>OverviewCalendar</code>, <code>ArcHeld</code>, <code>TodayDark</code>, <code>EmptyDayScreen</code>, <code>Loading</code>, <code>HeaderScrolled</code>, <code>GoalsReached</code>, <code>GoalsReachedDark</code>, <code>FullDay</code>, <code>FullDayDark</code>, <code>Over24</code>, <code>CustomCategories</code></td>
+<td>„Main gauge&quot;, „Overview background&quot;</td>
+</tr>
+<tr>
+<td>Podgląd kategorii</td>
+<td><code>CategoryDay</code>, <code>CategoryChart</code>, <code>CategorySummary</code>, <code>CategoryWeek</code>, <code>CategoryYear</code>, <code>CategoryDark</code>, <code>CategoryCustom</code>, <code>CategoryGoalReached</code></td>
+<td>„Year map&quot;, <code>DS13</code></td>
+</tr>
+<tr>
+<td>Historia</td>
+<td><code>HistoryScreen</code>, <code>HistoryEmptyDay</code>, <code>HistoryCalendar</code>, <code>EntryMenuScreen</code>, <code>EntryDeleted</code>, <code>SleepEvening</code>, <code>SleepMorning</code> i strona „History&quot;</td>
+<td>„History&quot;</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><code>PlanScreen</code>, <code>PlanSettingsScreen</code>, <code>PlanEntryType</code>, <code>PlanHidden</code>, <code>PlanCustomCategories</code></td>
+<td>„Plan&quot;</td>
+</tr>
+<tr>
+<td>Edytor kategorii</td>
+<td><code>NewCategory</code>, <code>NewCategoryDark</code>, <code>DeleteCategoryScreen</code></td>
+<td>„Rules&quot;</td>
+</tr>
+<tr>
+<td>Rutyny</td>
+<td><code>RoutinesScreen</code>, <code>RoutinesEmpty</code>, <code>NewRoutine</code>, <code>EditRoutine</code>, <code>ChangeCategory</code>, <code>EditCategoryFromRoutines</code>, <code>AddRoutines</code>, <code>AddRoutinesDark</code>, <code>AddNoRoutines</code>, <code>AddCustomCategories</code>, <code>CategoryRoutines</code>, <code>RoutineSuggestion</code></td>
+<td>„Rules&quot;</td>
+</tr>
+<tr>
+<td>Ustawienia</td>
+<td><code>Settings</code>, <code>SettingsDark</code>, <code>Appearance</code>, <code>DynamicTheme</code>, <code>Location</code>, <code>LocationDenied</code>, <code>YourData</code>, <code>RestoreBackup</code>, <code>BadBackup</code>, <code>Help</code>, <code>Install</code>, <code>UpdateReady</code>, <code>SkyNumbers</code>, <code>SkyNumberPicker</code>, <code>SkyOff</code></td>
+<td>„Stage 1&quot;, punkt 8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gotowe, gdy:</strong> każdą daną z tabeli „Co i gdzie można zmienić&quot; da się zmienić i widać ją po ponownym otwarciu aplikacji.</p>
+<h3>Krok 6. Ruch i przejścia</h3>
+<ul>
+<li><strong>Zbuduj:</strong> swipe dni, kategorii i widoków, zamianę małego zegara z dużym, płynne wartości, historię zakładek i systemowe „wstecz&quot;.</li>
+<li><strong>Przeczytaj:</strong> „Płynne wartości&quot;, „Zamiana zegarów&quot;, „Strefy swipe&quot; i „Header&quot; w „Rules&quot;, „Ruch&quot; w częściach komponentów.</li>
+<li><strong>Porównaj z:</strong> <code>DaySwipe</code>, <code>DS13</code>.</li>
+<li><strong>Gotowe, gdy:</strong> nic nie miga i nie skacze, przewijanie strony działa normalnie, a przy ograniczonym ruchu wszystko działa bez animacji.</li>
+</ul>
+<h3>Krok 7. Instalacja i telefon</h3>
+<ul>
+<li><strong>Zbuduj:</strong> manifest, ikony, działanie offline, aktualizacje (<code>UpdateReady</code>), ekran <code>Install</code>.</li>
+<li><strong>Zapytaj przed startem:</strong> gdzie opublikować wersję testową. Potrzebny jest adres z HTTPS, własna domena nie.</li>
+<li><strong>Gotowe, gdy:</strong> cała lista „Definition of done&quot; przechodzi na prawdziwym telefonie, także w trybie samolotowym i przy 320 px.</li>
+</ul>
+<p>Po etapie 1 się zatrzymaj. Etap 2 wymaga kont i decyzji właściciela.</p>
+<h2>Definition of done</h2>
+<ul>
+<li>Nowy użytkownik przechodzi pierwsze uruchomienie, także przez „Pomiń&quot;, i trafia na pusty dzień. Kroki nie pokazują się drugi raz.</li>
+<li>Wpis dodany, zamknięta i ponownie otwarta aplikacja: wpis jest na miejscu.</li>
+<li>Działa w trybie samolotowym po pierwszym otwarciu.</li>
+<li>Zmiana nazwy i koloru kategorii widoczna jest od razu w Przeglądzie, Historii, Planie i Rutynach, także przy starych wpisach.</li>
+<li>Każda dana z tabeli „Co i gdzie można zmienić&quot; daje się zmienić w każdym podanym miejscu i nigdzie indziej.</li>
+<li>Suma dużego zegara dnia równa się sumie tego dnia w Historii.</li>
+<li>Krajobraz przechodzi testy z części „Overview background&quot;, w obu motywach.</li>
+<li>Historia przechodzi testy ze swojej części.</li>
+<li>Po nocy 23:00–7:00 mały zegar Snu pokazuje 8 h, a duży liczy dziś 7 h.</li>
+<li>Aplikacja nieotwierana trzy dni uzupełnia automatyczne wpisy z tych dni, każdy raz.</li>
+<li>Usunięty automatyczny wpis nie wraca po ponownym otwarciu.</li>
+<li>Zmiana planu nie zmienia zegarów z wczoraj.</li>
+<li>Każde okno z wyborem albo formularzem używa <code>BottomSheet</code> i przechodzi testy z części „Bottom sheet&quot;.</li>
+<li>Test <code>inkOn</code> dla całej palety w obu motywach: kontrast tekstu z tłem co najmniej 4,5.</li>
+<li>Kalendarz przechodzi wszystkie testy z części „Calendar&quot;, a wybór godzin testy ze swojej.</li>
+<li>Formularz wpisu: własna nazwa zostaje po zmianie kategorii, a podpowiedź „Sen nocny&quot; zmienia się na „Skupienie&quot; po wybraniu Pracy.</li>
+<li>Sobota nie pokazuje karty Pracy, gdy Praca jest zaplanowana pn–pt.</li>
+<li>Wpis dodany o 23:30 trafia na właściwy dzień.</li>
+<li>Zmiana czasu w marcu i październiku nie przesuwa dni.</li>
+<li>Odmowa zgody na lokalizację niczego nie psuje.</li>
+<li>Oba motywy zgadzają się z tablicami w projekcie.</li>
+<li>Zmiana zapisu czasu zmienia od razu wszystkie czasy trwania: zegary, karty, Historię, Plan, Rutyny, formularz, wykresy i toasty. 1h 30m, 1 h 30 min i 1,5 h. Godziny wpisów od–do zostają takie same.</li>
+<li>Eksport CSV otwiera się poprawnie z polskimi znakami (UTF-8 z BOM).</li>
+<li>Kopia zapasowa wczytana na czystej przeglądarce odtwarza kategorie, wpisy, plan, rutyny i ustawienia.</li>
+<li>Własna kategoria dodana, zmieniona i usunięta z przeniesieniem wpisów: suma dnia się nie zmienia.</li>
+<li>Sen 23:00–7:00 widać w obu dniach, a zmiana jednej części zmienia cały wpis.</li>
+<li>Zmiana kategorii rutyny nie zmienia już dodanych wpisów.</li>
+<li>Kategoria dodana z Rutyn jest od razu przypisana rutynie i widoczna w Planie.</li>
+<li>Cofnięcie z formularza kategorii otwartego w Rutynach wraca do okna „Zmień kategorię&quot;.</li>
+<li>Liczba kropek w podglądzie równa się liczbie widocznych kategorii, a ikona stoi na miejscu oglądanej i zmienia się po swipe.</li>
+<li>Zegar w Planie zmienia się od razu po plusie, minusie i zmianie dni.</li>
+<li>Przy swipe data i strzałki nie ruszają się z miejsca, w żadnej zakładce.</li>
+<li>Duży zegar, Plan i mapa roku przechodzą testy ze swoich części.</li>
+<li>Wpisana nazwa i czas, zamknięcie, plus: wszystko wraca. Plus w podglądzie innej kategorii: czysty formularz.</li>
+<li>Podgląd kategorii z rutyną, plus: tylko jej rutyny. Bez rutyny: formularz z tą kategorią.</li>
+<li>Swipe na zegarze w podglądzie zmienia dzień, a nazwa i opis nie ruszają się z miejsca. Swipe na nazwie zmienia kategorię i zostawia dzień. Swipe na danych zmienia tylko ich widok.</li>
+<li>Header zostaje na górze po przewinięciu każdego ekranu.</li>
+<li>Swipe na kategoriach w Przeglądzie zmienia tylko ich widok i nie otwiera podglądu.</li>
+<li>Plan 8 h: 7 h 45 min daje „z 8h&quot;, 8 h „gotowe&quot;, a 8 h 15 min „ekstra&quot;.</li>
+<li>Przy zmianie kategorii w podglądzie duży zegar i sekcja z danymi nie ruszają się z miejsca.</li>
+<li>Przy zmianie dnia w Przeglądzie i podglądzie karty nie ruszają się z miejsca, a ich liczby zmieniają się razem z datą. Nic przy tym nie miga.</li>
+</ul>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":3140}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

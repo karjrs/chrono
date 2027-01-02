@@ -1,0 +1,366 @@
+/* Tokeny Aureli: jedno źródło dla aplikacji i design systemu. */
+:root, .aurela-light {
+  --action: #EF7F63;
+  --c-plum: #5B5487;
+  --c-amber: #E8A24C;
+  --c-lavender: #9086AE;
+  --c-coral: #EF7F63;
+  --c-sage: #5BA39B;
+  --c-sand: #C9B48C;
+  --c-rose: #C9798F;
+  --c-sky: #6A9CC4;
+  --c-olive: #95A35E;
+  --c-graphite: #8A8F9C;
+  --action-ink: #211E36;
+  --logo-sun: #F2A93B;
+  --cat-work: #E8A24C;
+  --cat-growth: #9086AE;
+  --cat-sport: #EF7F63;
+  --cat-recovery: #5BA39B;
+  --cat-chores: #C9B48C;
+  --font-display: "Outfit", sans-serif;
+  --font-ui: "Manrope", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-field: 18px;
+  --radius-row: 22px;
+  --radius-card: 28px;
+  --radius-bar: 16px;
+  --radius-tab: 10px;
+  --radius-full: 999px;
+  --move: 420ms;
+  --ease: cubic-bezier(.22,.8,.3,1);
+  --done: #2E2A4A;
+  --done-ink: #FBF7F2;
+  --goal: 34%;
+  --goal-sleep: 44%;
+  --goal-on: 62%;
+  --goal-on-sleep: 56%;
+  --goal-plum: 44%;
+  --goal-on-plum: 56%;
+  --ink-sleep: var(--sleepink);
+  --cat-sleep: #5B5487;
+  --bg: #FBF7F2;
+  --card: #FFFFFF;
+  --ink: #211E36;
+  --muted: #6B6580;
+  --track: #E6DDD1;
+  --tick: #CFC5B8;
+  --soft: #F3EDE5;
+  --line: #8F889F;
+  --sleepink: #FFFFFF;
+  --sel: #2E2A4A;
+  --selink: #FBF7F2;
+  --toast: #2E2A4A;
+  --bar: #2E2A4A;
+  --bar-ink: #CFC8E0;
+  --tab: #FBF7F2;
+  --tab-ink: #211E36;
+  --fade: rgba(251,247,242,0);
+  --night: #B4ADD0;
+  --day: #F0DFC4;
+  --moon: #A9A8BC;
+  --moon-lit: #F6F5FA;
+  --moon-glow: rgba(140,140,162,.65);
+  --sun-glow: rgba(246,166,52,.7);
+  --shadow: 0 10px 30px rgba(46,42,74,.16);
+  --lift: 0 2px 10px rgba(46,42,74,.05);
+  --danger: #A8482F;
+  /* Niebo nad doliną: pory dnia i spokojne tło innych dni. */
+  --sky-dawn-top: #AFC6E3;
+  --sky-dawn-mid: #F7D5C3;
+  --sky-dawn-low: #FAE0CF;
+  --sky-dawn-ridge-far: #F6D2BF;
+  --sky-dawn-ridge-near: #EFBBA6;
+  --sky-dawn-hill-back: #E3A190;
+  --sky-dawn-hill-front: #F7DCCB;
+  --sky-dawn-cloud: rgba(255,255,255,.80);
+  --sky-dawn-star: #FFFFFF;
+  --sky-dawn-star-2: rgba(255,253,248,0);
+  --sky-dawn-star-3: rgba(255,253,248,0);
+  --sky-dawn-track: #FFF6EE;
+  --sky-dawn-glow: rgba(255,233,190,.55);
+  --sky-day-top: #F5D9A8;
+  --sky-day-mid: #FAE6C6;
+  --sky-day-low: #FCEDD5;
+  --sky-day-ridge-far: #F4DFBA;
+  --sky-day-ridge-near: #EBCC99;
+  --sky-day-hill-back: #DFB678;
+  --sky-day-hill-front: #F6E3C3;
+  --sky-day-cloud: rgba(255,255,255,.85);
+  --sky-day-star: rgba(255,253,248,0);
+  --sky-day-star-2: rgba(255,253,248,0);
+  --sky-day-star-3: rgba(255,253,248,0);
+  --sky-day-track: #FFFBF3;
+  --sky-day-glow: rgba(255,253,242,.55);
+  --sky-dusk-top: #B3A5D8;
+  --sky-dusk-mid: #E5BCCB;
+  --sky-dusk-low: #EFCACA;
+  --sky-dusk-ridge-far: #E9BDC2;
+  --sky-dusk-ridge-near: #D3A0B7;
+  --sky-dusk-hill-back: #B586AD;
+  --sky-dusk-hill-front: #E8CBD2;
+  --sky-dusk-cloud: rgba(255,241,234,.72);
+  --sky-dusk-star: #FFFFFF;
+  --sky-dusk-star-2: rgba(255,255,255,.85);
+  --sky-dusk-star-3: rgba(255,253,248,0);
+  --sky-dusk-track: #FFF3EC;
+  --sky-dusk-glow: rgba(255,217,176,.55);
+  --sky-night-top: #A9A5D2;
+  --sky-night-mid: #C9C4E3;
+  --sky-night-low: #D7D3EA;
+  --sky-night-ridge-far: #CBC5E2;
+  --sky-night-ridge-near: #B2AAD3;
+  --sky-night-hill-back: #978DC2;
+  --sky-night-hill-front: #D2CDE6;
+  --sky-night-cloud: rgba(247,244,252,.70);
+  --sky-night-star: #FFFFFF;
+  --sky-night-star-2: #FFFFFF;
+  --sky-night-star-3: rgba(255,255,255,.95);
+  --sky-night-track: #F8F5FB;
+  --sky-night-glow: rgba(233,230,250,.55);
+  --sky-calm-top: #FBF7F2;
+  --sky-calm-mid: #F9F3EB;
+  --sky-calm-low: #F7EFE5;
+  --sky-calm-ridge-far: #F2E8DB;
+  --sky-calm-ridge-near: #EADDCC;
+  --sky-calm-hill-back: #DFCFBB;
+  --sky-calm-hill-front: #F4EBE0;
+  --sky-calm-cloud: rgba(255,255,255,0);
+  --sky-calm-star: rgba(255,253,248,0);
+  --sky-calm-star-2: rgba(255,253,248,0);
+  --sky-calm-star-3: rgba(255,253,248,0);
+  --sky-calm-track: #FFFFFF;
+  --sky-calm-glow: rgba(255,255,255,0);
+  /* Ten sam krajobraz w podglądzie kategorii: ile koloru kategorii ma każda warstwa. */
+  --sky-tint-top: 42%;
+  --sky-tint-mid: 30%;
+  --sky-tint-low: 20%;
+  --sky-tint-ridge-far: 28%;
+  --sky-tint-ridge-near: 42%;
+  --sky-tint-hill-back: 62%;
+  --sky-tint-hill-front: 20%;
+  --sky-tint-track: 6%;
+  --sky-tint-cloud: 8%;
+  --sky-tint-glow: 10%;
+  --sky-alpha-cloud: 75%;
+  --sky-alpha-glow: 55%;
+  --sky-plum: #8379C0;
+  --muted-sky: #433D5C;
+  --day-sky: #EDBE73;
+  --night-sky: #9F95C6;
+}
+
+.aurela-dark {
+  --c-plum: #E6DFF2;
+  --done: #E6DFF2;
+  --done-ink: #211E36;
+  --goal: 42%;
+  --goal-sleep: 36%;
+  --goal-on: 50%;
+  --goal-on-sleep: 38%;
+  --goal-plum: 36%;
+  --goal-on-plum: 38%;
+  --ink-sleep: var(--sleepink);
+  --cat-sleep: #E6DFF2;
+  --bg: #1B182D;
+  --card: #28243F;
+  --ink: #FBF7F2;
+  --muted: #BDB6D2;
+  --track: #3D3858;
+  --tick: #5A547A;
+  --soft: #38334F;
+  --line: #8F889F;
+  --sleepink: #211E36;
+  --sel: #E6DFF2;
+  --selink: #211E36;
+  --toast: #423C63;
+  --bar: #4A446E;
+  --bar-ink: #E6DFF2;
+  --tab: #E6DFF2;
+  --tab-ink: #211E36;
+  --fade: rgba(27,24,45,0);
+  --night: #5F578A;
+  --day: #D9BE92;
+  --moon: #B9AEE0;
+  --moon-lit: #DCD5F2;
+  --moon-glow: rgba(214,204,246,.6);
+  --sun-glow: rgba(255,190,84,.75);
+  --shadow: 0 10px 30px rgba(0,0,0,.4);
+  --lift: none;
+  --danger: #F5A08A;
+  /* Niebo nad doliną: pory dnia i spokojne tło innych dni. */
+  --sky-dawn-top: #263056;
+  --sky-dawn-mid: #4B3A62;
+  --sky-dawn-low: #6D4D6D;
+  --sky-dawn-ridge-far: #7D5272;
+  --sky-dawn-ridge-near: #62436A;
+  --sky-dawn-hill-back: #48345C;
+  --sky-dawn-hill-front: #2A2342;
+  --sky-dawn-cloud: rgba(168,152,194,.50);
+  --sky-dawn-star: rgba(255,253,248,0.6);
+  --sky-dawn-star-2: rgba(255,253,248,0);
+  --sky-dawn-star-3: rgba(255,253,248,0);
+  --sky-dawn-track: #352E55;
+  --sky-dawn-glow: rgba(242,165,111,.28);
+  --sky-day-top: #332F5E;
+  --sky-day-mid: #4A4379;
+  --sky-day-low: #695F99;
+  --sky-day-ridge-far: #7468A8;
+  --sky-day-ridge-near: #5B518E;
+  --sky-day-hill-back: #443C72;
+  --sky-day-hill-front: #2A264A;
+  --sky-day-cloud: rgba(179,170,223,.50);
+  --sky-day-star: rgba(255,253,248,0);
+  --sky-day-star-2: rgba(255,253,248,0);
+  --sky-day-star-3: rgba(255,253,248,0);
+  --sky-day-track: #352F61;
+  --sky-day-glow: rgba(185,166,240,.28);
+  --sky-dusk-top: #272252;
+  --sky-dusk-mid: #553966;
+  --sky-dusk-low: #7E4F6B;
+  --sky-dusk-ridge-far: #8F5270;
+  --sky-dusk-ridge-near: #6C416C;
+  --sky-dusk-hill-back: #4D325F;
+  --sky-dusk-hill-front: #282141;
+  --sky-dusk-cloud: rgba(196,149,180,.50);
+  --sky-dusk-star: rgba(255,253,248,0.75);
+  --sky-dusk-star-2: rgba(255,253,248,0.6);
+  --sky-dusk-star-3: rgba(255,253,248,0);
+  --sky-dusk-track: #35294F;
+  --sky-dusk-glow: rgba(240,138,94,.28);
+  --sky-night-top: #0E0E26;
+  --sky-night-mid: #1A1838;
+  --sky-night-low: #221F46;
+  --sky-night-ridge-far: #35316A;
+  --sky-night-ridge-near: #423D7E;
+  --sky-night-hill-back: #514A93;
+  --sky-night-hill-front: #232041;
+  --sky-night-cloud: rgba(91,85,150,.60);
+  --sky-night-star: rgba(255,253,248,0.95);
+  --sky-night-star-2: rgba(255,253,248,0.85);
+  --sky-night-star-3: rgba(255,253,248,0.7);
+  --sky-night-track: #635DA8;
+  --sky-night-glow: rgba(106,98,184,.28);
+  --sky-calm-top: #1B182D;
+  --sky-calm-mid: #201C35;
+  --sky-calm-low: #25203C;
+  --sky-calm-ridge-far: #2C2747;
+  --sky-calm-ridge-near: #353054;
+  --sky-calm-hill-back: #403A64;
+  --sky-calm-hill-front: #242039;
+  --sky-calm-cloud: rgba(179,170,223,0);
+  --sky-calm-star: rgba(255,253,248,0);
+  --sky-calm-star-2: rgba(255,253,248,0);
+  --sky-calm-star-3: rgba(255,253,248,0);
+  --sky-calm-track: #544D7A;
+  --sky-calm-glow: rgba(185,166,240,0);
+  /* Ten sam krajobraz w podglądzie kategorii: ile koloru kategorii ma każda warstwa. */
+  --sky-tint-top: 22%;
+  --sky-tint-mid: 32%;
+  --sky-tint-low: 42%;
+  --sky-tint-ridge-far: 52%;
+  --sky-tint-ridge-near: 38%;
+  --sky-tint-hill-back: 27%;
+  --sky-tint-hill-front: 9%;
+  --sky-tint-track: 13%;
+  --sky-tint-cloud: 55%;
+  --sky-tint-glow: 80%;
+  --sky-alpha-cloud: 34%;
+  --sky-alpha-glow: 26%;
+  --sky-plum: #837AC2;
+  --muted-sky: #EAE4F4;
+  --day-sky: #D9BE92;
+  --night-sky: #9188C4;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.aurela-date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.aurela-pulse {
+  animation: aurela-pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes aurela-pulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurela-pulse { animation: none; }
+}
+
+/* Widoczny fokus z klawiatury, wspólny dla wszystkich komponentów. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.aurela-spin {
+  animation: aurela-spin 1s linear infinite;
+}
+
+@keyframes aurela-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurela-spin { animation-duration: 4s; }
+}
+
+.aurela-row { scrollbar-width: none; }
+.aurela-row::-webkit-scrollbar { display: none; }
+
+/* Kropka pory dnia: poświata oddycha, a połysk co kilka sekund mocniej błyska. */
+.aurela-glow { opacity: .65; animation: aurela-glow 3.6s ease-in-out infinite; }
+.aurela-shine { opacity: .65; animation: aurela-shine 3.6s ease-in-out infinite; }
+
+@keyframes aurela-glow {
+  0%, 100% { opacity: .5; transform: scale(.95); }
+  50% { opacity: .75; transform: scale(1); }
+}
+
+@keyframes aurela-shine {
+  0%, 60%, 100% { opacity: .5; }
+  78% { opacity: .75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurela-glow, .aurela-shine { animation: none; }
+}
+
+/* Bieżące kolory nieba. Zapisane jako kolory, więc przeglądarka umie je płynnie przenikać. */
+@property --sky-top { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-mid { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-low { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-ridge-far { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-ridge-near { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-hill-back { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-hill-front { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-cloud { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-star-2 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-star-3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-star { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-glow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-track { syntax: "<color>"; inherits: true; initial-value: transparent; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Calendar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; color: var(--ink); font-family: Manrope, sans-serif">
+<div style="margin-bottom: 12px; display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center"><span><sc-if value="{{arrows}}" hint-placeholder-val="{{ true }}"><dc-import name="RoundButton" kind="clear" icon="left" glyph="{{ 18 }}" label="{{backLabel}}" on-press="{{back}}" hint-size="44px,44px"></dc-import></sc-if></span><div aria-live="polite" style="text-align: center; font: 600 20px/24px Outfit, sans-serif"><sc-if value="{{up}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{upLabel}}" onClick="{{up}}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: transparent; color: inherit; font: inherit; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">{{title}}<dc-import name="Icon" icon="down" size="{{ 16 }}" weight="{{ 3 }}" hint-size="16px,16px"></dc-import></button></sc-if><sc-if value="{{flat}}" hint-placeholder-val="{{ false }}"><span style="line-height: 44px">{{title}}</span></sc-if></div><span><sc-if value="{{arrows}}" hint-placeholder-val="{{ true }}"><dc-import name="RoundButton" kind="clear" icon="right" glyph="{{ 18 }}" label="{{nextLabel}}" disabled="{{end}}" on-press="{{next}}" hint-size="44px,44px"></dc-import></sc-if></span></div>
+<div onKeyDown="{{keys}}" onPointerDown="{{sideDown}}" onPointerMove="{{sideMove}}" onPointerUp="{{sideUp}}" onPointerCancel="{{sideUp}}" style="touch-action: none; user-select: none"><div ref="{{bodyRef}}">
+<sc-if value="{{grid}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 0; align-content: start; justify-items: center"><sc-for list="{{names}}" as="n" hint-placeholder-count="7"><span aria-hidden="true" style="margin-bottom: 8px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">{{n}}</span></sc-for><sc-for list="{{blanks}}" as="b" hint-placeholder-count="1"><span></span></sc-for><sc-for list="{{days}}" as="d" hint-placeholder-count="31"><span style="position: relative; width: calc(100% + 1px); height: 44px; display: flex; justify-content: center"><span aria-hidden="true" style="position: absolute; left: {{d.l}}; right: {{d.r}}; top: 3px; height: 38px; background: {{d.under}}; border-radius: {{d.edge}}"></span><dc-import name="DayCell" data="{{d}}" hint-size="44px,44px"></dc-import></span></sc-for></div></sc-if>
+<sc-if value="{{flatGrid}}" hint-placeholder-val="{{ false }}"><div style="padding: 2px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 0; justify-items: center"><sc-for list="{{tiles}}" as="m" hint-placeholder-count="12"><dc-import name="DayCell" data="{{m}}" hint-size="72px,72px"></dc-import></sc-for></div></sc-if>
+</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":344}}'>
+class Component extends DCLogic {
+  // Trzy poziomy: dni, miesiące, lata. Wyżej: widok się oddala. Niżej: przybliża. Strzałki: lekko przesuwa.
+  bodyRef = (el) => { this.body = el; };
+  componentDidMount() { this.was = this.props.data; }
+  componentDidUpdate() {
+    const a = this.was, b = this.props.data; this.was = b; if (this.want != null && a?.key !== b?.key) { const w = this.want; this.want = null; this.spot(w); } if (!a || !b || a.key === b.key || !this.body?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const from = a.level !== b.level ? 'scale(' + (b.level > a.level ? 1.08 : 0.9) + ')' : 'translateX(' + (b.at > a.at ? 28 : -28) + 'px)';
+    this.body.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.22,.8,.3,1)' });
+  }
+  // Klawiatura: strzałki chodzą po siatce, a na jej brzegu zmieniają miesiąc, rok albo 12 lat. Page Up i Page Down zmieniają okres od razu.
+  keys = (e) => {
+    const c = this.props.data ?? {}, cell = e.target.closest?.('[data-at]'), row = c.tiles ? 4 : 7, step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -row, ArrowDown: row }[e.key], page = { PageUp: -1, PageDown: 1 }[e.key];
+    if (!cell || !(step || page)) return; e.preventDefault();
+    const list = c.tiles ?? c.days ?? [], to = Number(cell.dataset.at) + (step ?? 0), hit = step && list.find((d) => d.at === to && !d.out);
+    if (hit) { if (!hit.off) this.spot(to); return; }
+    const on = (step ?? page) > 0; if (on && c.end) return; this.want = step ? to : 'first'; (on ? c.next : c.back)?.();
+  };
+  spot(at) { const el = this.body?.querySelector(at === 'first' ? '[data-focus="1"]' : '[data-at="' + at + '"]:not(:disabled)') ?? this.body?.querySelector('[data-focus="1"]'); el?.focus({ preventScroll: true }); }
+  // Przesunięcie w bok działa jak strzałki: od 50 px zmienia miesiąc, rok albo 12 lat, krótsze wraca. Ruch w dół należy do arkusza.
+  sideDown = (e) => { this.drag = { x: e.clientX, y: e.clientY, on: false, dx: 0 }; };
+  sideMove = (e) => {
+    const d = this.drag, b = this.body; if (!d || !b) return; const z = b.getBoundingClientRect().width / b.offsetWidth || 1, dx = (e.clientX - d.x) / z, dy = Math.abs(e.clientY - d.y) / z;
+    if (!d.on) { if (Math.max(Math.abs(dx), dy) < 8) return; if (Math.abs(dx) <= dy) { this.drag = null; return; } d.on = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch {} }
+    d.dx = dx; b.style.transform = 'translateX(' + dx * 0.6 + 'px)'; b.style.opacity = String(Math.max(0.3, 1 - Math.abs(dx) / 260));
+  };
+  sideUp = () => {
+    const d = this.drag, b = this.body, c = this.props.data ?? {}; this.drag = null; if (!d?.on) return; const from = b.style.transform; b.style.transform = b.style.opacity = '';
+    // Kliknięcie po przeciągnięciu nie wybiera dnia.
+    const stop = (e) => { e.stopPropagation(); e.preventDefault(); }; window.addEventListener('click', stop, true); setTimeout(() => window.removeEventListener('click', stop, true), 50);
+    if (Math.abs(d.dx) > 50 && !(d.dx < 0 && c.end)) (d.dx < 0 ? c.next : c.back)?.(); else if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) b.animate?.([{ transform: from }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
+  };
+  renderVals() {
+    const p = this.props, none = () => {};
+    const c = p.data ?? { title: 'Grudzień 2026', shift: 1, end: true, up: none, days: Array.from({ length: 31 }, (_, i) => ({ day: i + 1, part: [.9, .8, 1, .7, .75, .4, .5][i % 7], tone: 'done', on: i === 30, today: i === 30 })) };
+    const tabs = (l) => { const ok = (d) => !d.off && !d.out, at = [l.findIndex((d) => d.on), l.findIndex((d) => d.band && !d.off), l.findIndex((d) => d.today && ok(d)), l.findIndex(ok)].find((i) => i >= 0) ?? -1; return l.map((d, i) => ({ ...d, tab: i === at ? 0 : -1 })); }, names = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], grid = !c.tiles, shift = c.shift ?? 0, all = tabs(c.days ?? []);
+    // Pas tygodnia: ciągły w wierszu, zaokrąglony na początku, na końcu i na brzegach wierszy.
+    const days = all.map((d, i) => { const col = (i + shift) % 7, l = d.band && (!all[i - 1]?.band || !col) ? '19px' : '0', r = d.band && (!all[i + 1]?.band || col === 6) ? '19px' : '0'; return { ...d, l: l === '0' ? '0' : 'calc(50% - 22px)', r: r === '0' ? '0' : 'calc(50% - 22px)', under: d.band ? d.split ? 'var(--soft)' : (d.tone ?? '').startsWith('cat-') ? 'var(--' + d.tone + ')' : 'var(--sel)' : 'transparent', edge: l + ' ' + r + ' ' + r + ' ' + l }; });
+    return { title: c.title, grid, flatGrid: !grid, tiles: tabs(c.tiles ?? []).map((m) => ({ ...m, size: 72 })), names: c.first === 0 ? [names[6], ...names.slice(0, 6)] : names, blanks: Array.from({ length: shift }, (_, i) => i), days, bodyRef: this.bodyRef, keys: this.keys, sideDown: this.sideDown, sideMove: this.sideMove, sideUp: this.sideUp,
+      up: c.up ?? null, flat: !c.up, upLabel: c.title + '. ' + (c.upText ?? 'Wybierz miesiąc'), arrows: c.arrows ?? true, backLabel: c.backLabel ?? 'Poprzedni miesiąc', nextLabel: c.nextLabel ?? 'Następny miesiąc', end: !!c.end, back: c.back ?? none, next: c.next ?? none };
+  }
+}
+</script>
+</body>
+</html>

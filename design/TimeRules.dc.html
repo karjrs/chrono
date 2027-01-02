@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Time picker: rules</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec h3{margin:28px 0 10px;font:600 19px/26px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="aurela-light" style="width: 1226px; min-height: 3245px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Wybór godzin: zasady</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Ten sam tekst jest w AURELA.md, w części „Time picker”.</p>
+</header>
+<div class="spec dwie">
+<p>Komponent <code>TimePicker</code> ma dwa warianty. Tarcza i kółka pod nią ustawiają czas co 15 minut. Nie używaj systemowego <code>&lt;input type=&quot;time&quot;&gt;</code> ani pól z cyframi.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Jedna wartość</th>
+<th>Dwie wartości</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Co ustawia</td>
+<td>czas trwania, od 0 do 24 h</td>
+<td>początek i koniec</td>
+</tr>
+<tr>
+<td>Props</td>
+<td><code>min</code>, <code>cat</code>, <code>onChange(min)</code></td>
+<td><code>from</code>, <code>to</code>, <code>dayFrom</code>, <code>dayTo</code>, <code>cat</code>, <code>onChange(from, to)</code></td>
+</tr>
+<tr>
+<td>Format</td>
+<td>minuty, 0–1440</td>
+<td>godziny jako tekst „HH:MM&quot;, a w bazie minuty od północy. <code>dayFrom</code> i <code>dayTo</code> to gotowe nazwy dni albo nic</td>
+</tr>
+<tr>
+<td>Tarcza</td>
+<td>zero na dole, 3 po lewej, 6 na górze, 9 po prawej</td>
+<td>jak zegar analogowy: 12 na górze, 3 po prawej</td>
+</tr>
+<tr>
+<td>Pasek</td>
+<td>zawsze od zera do uchwytu</td>
+<td>od początku do końca</td>
+</tr>
+<tr>
+<td>Uchwyty</td>
+<td>jeden</td>
+<td>dwa</td>
+</tr>
+<tr>
+<td>Kółka</td>
+<td>jedna para bez podpisów: godziny 0–24 i minuty</td>
+<td>dwie pary bez podpisów: po lewej początek, po prawej koniec</td>
+</tr>
+<tr>
+<td>Tytuł okna</td>
+<td>„Ile czasu?&quot;</td>
+<td>„Wybierz godziny&quot;</td>
+</tr>
+</tbody>
+</table>
+<h3>Gdzie jest</h3>
+<table>
+<thead>
+<tr>
+<th>Miejsce</th>
+<th>Co robi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pole „Ile czasu?&quot; (<code>DurationField</code>) we wpisie, edycji i rutynie</td>
+<td>Jedna wartość, w tym samym arkuszu. Puste pole pokazuje „Wybierz czas&quot; i zaczyna od zera</td>
+</tr>
+<tr>
+<td>Formularz wpisu w kategorii od–do</td>
+<td>Jedno pole „Godziny&quot; (<code>TimeRangeField</code>) otwiera wybór obu godzin w tym samym arkuszu</td>
+</tr>
+<tr>
+<td>Edycja wpisu od–do</td>
+<td>Tak samo, z godzinami wpisu</td>
+</tr>
+<tr>
+<td>Nowa rutyna i edycja rutyny od–do</td>
+<td>Tak samo, bez nazw dni tygodnia, bo rutyna nie ma daty</td>
+</tr>
+<tr>
+<td>Pierwsze uruchomienie, „O której zwykle śpisz?&quot;</td>
+<td>Własny <code>BottomSheet</code> nad ekranem</td>
+</tr>
+</tbody>
+</table>
+<p>Pole „Godziny&quot; (<code>TimeRangeField</code>) wygląda jak „Ile czasu?&quot;: podpis 14 px, pod nim przycisk 50 px z ikoną zegara, zakresem „23:00–7:00&quot;, długością „8h&quot; po prawej w <code>--muted</code> i strzałką. Gdy zakres przechodzi przez północ, pod polem jest podział na dni, np. „Środa 1h, czwartek 7h&quot;. W rutynie i na ekranie startowym nie ma daty, więc nie ma też podziału. Nie dziel tego na dwa pola. <code>TimeField</code> z jedną godziną zostaje dla powiadomień w etapie 3.</p>
+<p>Gdzie go nie ma:</p>
+<ul>
+<li><strong>Plan</strong> zostaje z plusem i minusem co 15 minut.</li>
+<li><strong>Kalendarz, motyw dynamiczny, rutyny automatyczne</strong> nie pytają o godzinę. Wschód i zachód liczą się same.</li>
+<li><strong>Powiadomienia</strong> (etap 3) dostaną porę dnia. Użyj wtedy samych kółek z jednej pary, bez tarczy.</li>
+</ul>
+<h3>Budowa od góry</h3>
+<ul>
+<li><strong>Odstęp</strong> pod tytułem: 20 px do tarczy.</li>
+<li><strong>Tarcza:</strong> 232 px, 12 godzin na okrążenie, 60 kresek. Kierunek jest zawsze zgodny ze wskazówkami, a miejsce zera zależy od wariantu (tabela wyżej).</li>
+<li><strong>Cyfry:</strong> dwanaście, cztery główne (co trzecia) 14 px w <code>--ink</code>, a pozostałe 12 px w <code>--muted</code>. Przy wyborze krótszym niż 12 godzin są jak na zwykłym zegarze, 1–12.</li>
+<li><strong>Miejsce zera</strong> (na dole przy jednej wartości, na górze przy dwóch): 0 stoi tam tylko wtedy, gdy wartość to dokładnie 0. Powyżej 0 jest 12, a powyżej 12 godzin 24. Przy dwóch wartościach zero widać tylko wtedy, gdy trzymasz początek ustawiony na 0:00. Północ w zakresie od 12 godzin to zawsze 24.</li>
+<li><strong>Od 12 godzin</strong> wszystkie cyfry, duże i małe, pokazują poprawne wartości:
+<ul>
+<li>jedna wartość: 13–23, a na dole 12 przy równych 12 godzinach i 24 powyżej,</li>
+<li>dwie wartości: prawdziwa godzina, przez którą zakres przeszedł w tym miejscu ostatnio. 8:00–22:30 daje od góry 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 11. Cyfra 11 zmieni się na 23, gdy koniec ją minie.</li>
+</ul>
+</li>
+<li><strong>Trzymany początek</strong> (dwie wartości): od chwycenia uchwytu początku do puszczenia cyfry pokazują jego połowę doby: 1–11, gdy początek jest przed 12:00, a 13–23, gdy później. Na górze jest 0, 12 albo 24, według miejsca zera. Początek 23:00 stoi wtedy przy cyfrze 23. Gdy w trakcie minie 12:00 albo 0:00, cyfry zmieniają się od razu. Po puszczeniu wracają zwykłe 1–12. Nie dotyczy to zakresu od 12 godzin, bo ten ma już prawdziwe godziny.</li>
+<li><strong>Zmiana cyfr</strong> następuje od razu, na razie bez animacji.</li>
+<li><strong>Dłużej niż 12 godzin:</strong> całe koło jest w jaśniejszym kolorze kategorii (45% z <code>--track</code>), a pełnym kolorem widać tylko to, co ponad 12 godzin.</li>
+<li><strong>Odcinek</strong> w kolorze kategorii, linia 30 px, od początku do końca, a na końcach uchwyty 24 px w kolorze <code>--card</code>. Przy jednej wartości uchwyt jest tylko na końcu.</li>
+<li><strong>Środek:</strong> długość, np. „8h&quot;, i „przez północ&quot;, gdy odcinek ją przekracza. Przy 24 h „cała doba&quot;.</li>
+<li><strong>Kółka:</strong> przy jednej wartości jedna para na środku, 200 px. Przy dwóch dwie pary obok siebie, na całą szerokość: po lewej początek, po prawej koniec. Nad kółkami nie ma podpisów w żadnym wariancie. Każda ma godziny i minuty, trzy wiersze po 44 px, w pętli. Godziny są co jedną, a minuty to tylko 00, 15, 30 i 45. Wybrany wiersz stoi na jasnym polu w kolorze <code>--card</code>. Nie ma przełączania, którą godzinę zmieniasz.</li>
+<li><strong>Inna minuta:</strong> gdy otwierany wpis ma np. 40 min albo 9:20, ta minuta zostaje na liście między kwadransami i jest wybrana, więc samo otwarcie i „Gotowe&quot; niczego nie zmienia. Po przesunięciu całego zakresu koniec zaokrągla się do kwadransa.</li>
+<li><strong>Dni pod kółkami</strong> są tylko wtedy, gdy odcinek kończy się następnego dnia: pod początkiem np. „czwartek&quot;, pod końcem „piątek&quot;. Liczą się z dnia zakończenia i zmieniają na bieżąco. W rutynie i na ekranie startowym nie ma daty, więc jest tylko „następnego dnia&quot; pod końcem. Wiersz ma zawsze 20 px, żeby okno nie skakało przy przeciąganiu. Dzień pojawia się w 0,25 s i zsuwa o 6 px w dół, a znika tą samą drogą. Przy ograniczonym ruchu bez animacji.</li>
+<li><strong>Dolna część:</strong> „Gotowe&quot;.</li>
+</ul>
+<h3>Gesty</h3>
+<ul>
+<li><strong>Jedna wartość, dotknięcie tarczy:</strong> ustawia czas od zera do tego miejsca, do 15 minut. Gdy tarcza pokazuje 13–24, dotknięcie liczy się z drugiego okrążenia. Bez podnoszenia palca można od razu przeciągać dalej.</li>
+<li><strong>Jedna wartość, przeciąganie:</strong> zawsze zmienia koniec paska. Zero stoi w miejscu. Zakres to 0–24 h.</li>
+<li><strong>Dwie wartości, dotknięcie tarczy poza uchwytami:</strong> wybiera początek. To pierwsza taka godzina dnia, czyli od 0:00 do 11:45. Długość zostaje, a koniec idzie za początkiem.</li>
+<li><strong>Dwie wartości, przeciąganie od tego miejsca:</strong> rysuje nowy zakres. Początek stoi tam, gdzie dotknięto, a koniec idzie za palcem, najmniej 15 minut.</li>
+<li><strong>Uchwyt początku</strong> przesuwa cały zakres: długość się nie zmienia, a koniec idzie za nim. Tak samo działają kółka „Początek&quot;.</li>
+<li><strong>Uchwyt końca</strong> zmienia tylko koniec, więc i długość. Tak samo kółka „Koniec&quot;.</li>
+<li>Uchwyt łapie się z odległości do 35 minut na tarczy, wygrywa bliższy, a gdy leżą na sobie, koniec. Nie skacze pod palec, tylko rusza z miejsca.</li>
+<li><strong>Pełne okrążenie:</strong> ruch sumuje się od dotknięcia, więc czas biegnie dalej: z 11:30 na 12:30, a z 23:30 na 0:30. Rano i wieczór rozróżniają kółka, zawsze w 24 godzinach.</li>
+<li><strong>Granice dwóch wartości:</strong> uchwyt końca zatrzymuje się 15 minut za początkiem i na pełnej dobie. Nie przeskakuje na drugą stronę.</li>
+<li><strong>Pełna doba (24 h):</strong> oba uchwyty leżą na sobie, całe koło ma pełny kolor kategorii, a w środku jest „24h&quot; i „cała doba&quot;. Ruch wstecz skraca zakres od końca.</li>
+<li>Środek tarczy, z cyframi, nic nie robi.</li>
+<li><strong>Kółko</strong> kręci się palcem, z natywnym rozpędem i przyciąganiem (<code>scroll-snap</code>), rolką myszy i przeciąganiem myszą. Puszczone w ruchu obraca się dalej, zależnie od prędkości, i staje na pełnym wierszu. Puszczenie po przeciągnięciu nie wybiera liczby pod kursorem. Dotknięcie sąsiedniej liczby ją wybiera. Minuty nie zmieniają godziny po przejściu przez 59.</li>
+<li><strong>Obrót kółka:</strong> gdy wartość zmienia tarcza, dotknięcie albo klawisz, kółko obraca się do niej w 0,26 s, krótszą drogą, więc z 23 na 0 o jeden wiersz. Nie przeskakuje od razu. Przy ograniczonym ruchu bez animacji.</li>
+<li>Tarcza i kółka pokazują zawsze to samo. Ruch jednego przestawia drugie od razu.</li>
+<li>Na tarczy arkusz się nie ściąga, a strona nie przewija (<code>touch-action: none</code>).</li>
+</ul>
+<h3>Zapis i zamknięcie</h3>
+<ul>
+<li>„Gotowe&quot; wpisuje wartość albo obie godziny do formularza i wraca do niego. Na ekranie startowym zamyka arkusz.</li>
+<li>Ściągnięcie, tło, uchwyt arkusza, Escape i „wstecz&quot; wracają bez zmian, tak jak w kalendarzu.</li>
+<li>Dwie takie same godziny, także ustawione na kółkach, to zawsze pełna doba. „Gotowe&quot; jest więc zawsze aktywne. Przy jednej wartości jest nieaktywne tylko przy zerze.</li>
+<li>Zmiana godzin liczy się jako zmiana niedokończonego wpisu dopiero po „Gotowe&quot;.</li>
+<li>Dzień zakończenia się nie zmienia. Ma własne pole w formularzu.</li>
+</ul>
+<h3>Dostępność i mały ekran</h3>
+<ul>
+<li>Każda para kółek to <code>role=&quot;group&quot;</code> z nazwą „Początek&quot; albo „Koniec&quot;, słyszalną tylko w czytniku ekranu. Fokus po otwarciu trafia na godziny początku.</li>
+<li>Każde kółko to <code>role=&quot;spinbutton&quot;</code> z nazwą, np. „Koniec, godzina&quot;. Strzałki zmieniają o 1, Page Up i Page Down o 6 godzin albo 30 minut. Sama tarcza jest ukryta dla czytnika, a długość jest w <code>aria-live=&quot;polite&quot;</code>.</li>
+<li>Przy ograniczonym ruchu kółka zatrzymują się bez animacji.</li>
+<li>Ekran 320 px: układ jest ten sam. Gdy arkusz nie mieści się na wysokość, przewija się za tytuł i dni pod kółkami, a „Gotowe&quot; zostaje na dole.</li>
+<li>Zegar zawsze 24-godzinny, niezależnie od ustawień telefonu.</li>
+</ul>
+<h3>Testy wyboru godzin</h3>
+<ul>
+<li>Sen 23:00–7:00, uchwyt „Koniec&quot; na 6:30: długość 7 h 30 min, kółka 06 i 30.</li>
+<li>Uchwyt „Początek&quot; o godzinę dalej: z 23:00–7:00 robi się 0:00–8:00, dalej 8 h, a dni pod kółkami znikają.</li>
+<li>Kółko godzin „Początek&quot; z 23 na 22: 22:00–6:00, dalej 8 h.</li>
+<li>Uchwyt „Początek&quot; z 23:00 przeciągnięty o półtorej godziny za dwunastkę: 0:30, a nie 12:30.</li>
+<li>Dotknięcie miejsca 9 przy zakresie 8 h: 9:00–17:00. Dotknięcie 9 i przeciągnięcie do 1: 9:00–13:00.</li>
+<li>8:00–22:30: jasne całe koło, pełny kolor od 8 do 10:30, w środku 14 h 30 min, na górze 12, po prawej 15, na dole 18, po lewej 21.</li>
+<li>23:00–7:00, chwycony początek: cyfry 13–23 i 24 na górze. Przeciągnięty na 0:30: 1–11 i 12 na górze, a na 0:00 na górze 0. Puszczony: 1–12.</li>
+<li>23:00–7:00 i 9:20–16:45: zwykłe cyfry 1–12. Od 8:00 do 20:00 i dalej: prawdziwe godziny.</li>
+<li>Jedna wartość: dotknięcie 3 daje 3 h, przeciągnięcie dalej o całe okrążenie 15 h i cyfry 13–24. Na dole przy 0 stoi 0, przy 15 min 12, przy 12 h 12, przy 12 h 15 min 24. Cofnięcie przed zero zatrzymuje się na 0 i wyłącza „Gotowe&quot;. Kółko godzin na 24 ustawia minuty na 00.</li>
+<li>Kółko minut przy „Koniec&quot; o jeden wiersz dalej: 7:15, a „Początek&quot; bez zmian. Tarcza przestawia uchwyt na 7:15.</li>
+<li>Wpis 40 min: kółko minut ma 00, 15, 30, 40, 45 i stoi na 40.</li>
+<li>Ściągnięcie po zmianach: pole ma stare godziny. „Gotowe&quot;: nowy zakres i długość w polu, a podział na dni pod nim się przelicza.</li>
+<li>„Koniec&quot; przeciągnięty do oporu: 24 h, dwie takie same godziny, pod kółkami dwa kolejne dni. Po zapisaniu 8:00–8:00 pierwszy dzień ma 16 h, a drugi 8 h. Z pełnej doby ruch wstecz o 15 minut daje 23 h 45 min.</li>
+<li>Rutyna 23:00–7:00: tylko „następnego dnia&quot; pod końcem. Wpis 9:20–16:45: pod kółkami nic.</li>
+<li>Przeciąganie na tarczy nigdy nie ściąga arkusza.</li>
+</ul>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":3245}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

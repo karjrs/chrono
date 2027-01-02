@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Search field</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<label style="height: 50px; box-sizing: border-box; padding: 0 4px 0 16px; border: 1px solid var(--line); border-radius: 25px; background: var(--card); color: var(--ink); display: flex; align-items: center; gap: 10px"><dc-import name="Icon" icon="search" size="{{ 20 }}" hint-size="20px,20px"></dc-import><input type="search" aria-label="Szukaj" placeholder="Szukaj wpisu" value="{{value}}" onChange="{{change}}" style="flex: 1; min-width: 0; height: 40px; padding: 0; border: 0; appearance: none; background: transparent; color: inherit; font: 600 16px Manrope, sans-serif"><sc-if value="{{value}}" hint-placeholder-val="{{ false }}"><dc-import name="RoundButton" kind="clear" icon="x" label="Wyczyść" on-press="{{clear}}" hint-size="44px,44px"></dc-import></sc-if></label>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":50}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const value = (p.onText ? p.value : this.state?.v ?? p.value) ?? '', set = (v) => { this.setState({ v }); (p.onText ?? none)(v); };
+    return { value, change: (e) => set(e.target.value), clear: () => set('') };
+  }
+}
+</script>
+</body>
+</html>

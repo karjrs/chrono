@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Aurela spec, 03 Data model</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.spec{font:500 15px/25px Manrope,sans-serif}
+.spec.dwie{columns:2;column-gap:48px}
+.spec>:first-child{margin-top:0}
+.spec h2{margin:36px 0 12px;font:600 24px/32px Outfit,sans-serif;break-after:avoid}
+.spec p{margin:0 0 14px;text-wrap:pretty}
+.spec ul,.spec ol{margin:0 0 16px;padding-left:22px}
+.spec li{margin-bottom:10px;break-inside:avoid;text-wrap:pretty}
+.spec li p{margin-bottom:6px}
+.spec strong{font-weight:700}
+.spec code{padding:1px 6px;border-radius:6px;background:var(--soft);font:500 13px/20px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.spec pre{margin:0 0 18px;padding:18px 20px;border-radius:18px;background:var(--sel);color:var(--selink);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+.spec pre code{padding:0;background:transparent;font-size:12.5px;line-height:21px}
+.spec table{width:100%;margin:0 0 18px;border-collapse:collapse;break-inside:avoid}
+.spec th,.spec td{padding:10px 14px 10px 0;border-bottom:1px solid var(--tick);text-align:left;vertical-align:top}
+.spec th{font-weight:700}
+</style>
+</helmet>
+<div class="aurela-light" style="width: 1226px; min-height: 3710px; box-sizing: border-box; padding: 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; max-width: 820px">
+<h1 style="margin: 0 0 10px; font: 600 40px/50px Outfit, sans-serif">Data model</h1>
+<p style="margin: 0; font: 500 18px/28px Manrope, sans-serif; color: var(--muted)">Typy, indeks i wartości domyślne.</p>
+</header>
+<div class="spec">
+<pre><code class="language-ts">type CategoryId = string;   // na start: 'sleep' | 'work' | 'growth' | 'sport' | 'recovery' | 'chores', własne: crypto.randomUUID()
+
+type NumberId = 'plan' | 'goals' | 'end' | 'spare' | 'near' | 'extra' | 'usual' | 'none';
+type ColorId = 'plum' | 'amber' | 'coral' | 'sage' | 'lavender' | 'sand' | 'rose' | 'sky' | 'olive' | 'graphite';
+
+// na start: sleep, work, learning, movement, rest, home. Własna kategoria dostaje 'other'
+type Kind = 'sleep' | 'work' | 'learning' | 'movement' | 'rest' | 'home' | 'other';
+
+type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;   // 1 to poniedziałek
+
+interface Category {
+  id: CategoryId;
+  name: string;               // 1–14 znaków, bez powtórzeń, wielkość liter bez znaczenia
+  icon: string;               // nazwa z komponentu Ikona, każda najwyżej raz
+  color: ColorId;             // każdy najwyżej raz
+  about?: string;             // opis, tylko kategorie na start
+  ideas?: string[];           // podpowiedzi nazw, tylko kategorie na start
+  kind: Kind;                 // rodzaj do porównań ze znajomymi, w etapie 1 bez pola w formularzu
+  createdAt: number;          // kolejność łuków na głównym zegarze
+  updatedAt: number;
+  deletedAt?: number;
+}
+
+interface Entry {
+  id: string;          // crypto.randomUUID()
+  date: string;        // lokalny dzień, 'RRRR-MM-DD'
+  category: CategoryId;
+  name: string;
+  minutes: number;     // 1–1440, w aplikacji co 15, dla od–do cała długość
+  from?: number;       // tylko od–do: minuta początku, przy from &gt; to dnia poprzedniego
+  to?: number;         // tylko od–do: minuta końca w dniu date
+  note: string;
+  savedId?: string;    // rutyna, z której powstał automatycznie
+  createdAt: number;
+  updatedAt: number;
+  deletedAt?: number;  // usunięty: ukryty wszędzie, zostaje w bazie
+}
+
+interface Plan {       // szablon tygodnia, nowy rekord przy zmianie
+  id: string;
+  category: CategoryId;
+  from: string;        // obowiązuje od tego dnia, 'RRRR-MM-DD'
+  minutes: number;     // 15–1440, krok 15
+  days: Weekday[];     // co najmniej jeden dzień
+  updatedAt: number;
+}
+
+interface Settings {
+  order: CategoryId[];                       // priorytety
+  entryType: Record&lt;CategoryId, 'duration' | 'range'&gt;;
+  theme: 'system' | 'light' | 'dark' | 'dynamic';   // dynamic: ciemny od zachodu do wschodu
+  historyPercent: boolean;                   // karta w Historii: wartość albo procent
+  weekStart: 0 | 1;
+  gridView: 0 | 1 | 2;                       // widok kategorii w Przeglądzie: zegary, postęp, wykresy
+  background: { hills: boolean; clouds: boolean; stars: boolean; glow: boolean };   // elementy tła, domyślnie wszystkie true
+  timeFormat: 'short' | 'full' | 'decimal'; // zapis czasu, domyślnie 'short': 1h 30m, 1 h 30 min, 1,5 h
+  numbers: { show: boolean; slots: [NumberId, NumberId, NumberId] };   // liczby pod zegarem, domyślnie true i ['plan', 'goals', 'end']
+  calendarRings: 'categories' | 'single';    // kółka w kalendarzu, domyślnie 'categories'
+  draft?: Partial&lt;Entry&gt; &amp; { noteOpen: boolean };   // niedokończony nowy wpis, najwyżej jeden
+  startDone: boolean;                        // ekran startowy już był
+  savedAsked: string[];                      // o te nazwy już zapytaliśmy: kategoria/nazwa
+  place: { mode: 'city'; city: string }      // domyślnie Warszawa
+       | { mode: 'device'; lat: number; lon: number };
+  hidden: CategoryId[];                      // zawsze zostaje co najmniej jedna widoczna
+}
+
+interface SavedEntry {   // rutyna
+  id: string;
+  order: number;
+  category: CategoryId;
+  name: string;
+  minutes: number;
+  from?: number;
+  to?: number;
+  auto?: { days: Weekday[]; since: string; doneTo: string };   // od kiedy i do którego dnia uzupełnione
+  updatedAt: number;
+  deletedAt?: number;
+}
+</code></pre>
+<h3>Baza</h3>
+<p>Baza nazywa się <code>aurela</code>, wersja schematu 1:</p>
+<table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Klucz i indeksy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>categories</code></td>
+<td><code>id</code></td>
+</tr>
+<tr>
+<td><code>plans</code></td>
+<td><code>id</code>, <code>[category+from]</code></td>
+</tr>
+<tr>
+<td><code>entries</code></td>
+<td><code>id</code>, <code>date</code>, <code>[savedId+date]</code>, <code>category</code></td>
+</tr>
+<tr>
+<td><code>saved</code></td>
+<td><code>id</code>, <code>order</code></td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>jeden rekord pod stałym kluczem <code>app</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Data to zawsze lokalny dzień, nigdy <code>toISOString()</code>, bo wieczorem w Polsce dałoby to zły dzień.</li>
+<li>Każda zmiana schematu to nowa wersja Dexie z przeniesieniem danych. Nigdy nie kasuj bazy, żeby zmienić schemat.</li>
+<li>Ustawienia czytaj zawsze razem z wartościami domyślnymi, bo starszy zapis może nie mieć nowego pola.</li>
+<li>Rekordy z <code>deletedAt</code> odfiltruj w jednym miejscu, w funkcjach czytających. Widzi je tylko automat rutyn, kopia zapasowa i „Cofnij&quot;.</li>
+</ul>
+<h3>Dane na start</h3>
+<p>Wstawia je pierwsze uruchomienie, w tej kolejności. Ta sama kolejność to priorytety.</p>
+<table>
+<thead>
+<tr>
+<th><code>id</code></th>
+<th>Nazwa</th>
+<th>Ikona</th>
+<th>Kolor</th>
+<th><code>kind</code></th>
+<th>Plan</th>
+<th>Dni</th>
+<th>Wpisywanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sleep</code></td>
+<td>Sen</td>
+<td><code>sleep</code></td>
+<td><code>plum</code></td>
+<td><code>sleep</code></td>
+<td>8 h</td>
+<td>codziennie</td>
+<td>od–do</td>
+</tr>
+<tr>
+<td><code>work</code></td>
+<td>Praca</td>
+<td><code>work</code></td>
+<td><code>amber</code></td>
+<td><code>work</code></td>
+<td>8 h</td>
+<td>pn–pt</td>
+<td>długość</td>
+</tr>
+<tr>
+<td><code>growth</code></td>
+<td>Rozwój</td>
+<td><code>growth</code></td>
+<td><code>lavender</code></td>
+<td><code>learning</code></td>
+<td>1 h 30 min</td>
+<td>pn–pt</td>
+<td>długość</td>
+</tr>
+<tr>
+<td><code>sport</code></td>
+<td>Sport</td>
+<td><code>sport</code></td>
+<td><code>coral</code></td>
+<td><code>movement</code></td>
+<td>1 h</td>
+<td>wt, cz, so, nd</td>
+<td>długość</td>
+</tr>
+<tr>
+<td><code>recovery</code></td>
+<td>Regeneracja</td>
+<td><code>recovery</code></td>
+<td><code>sage</code></td>
+<td><code>rest</code></td>
+<td>1 h 30 min</td>
+<td>codziennie</td>
+<td>długość</td>
+</tr>
+<tr>
+<td><code>chores</code></td>
+<td>Obowiązki</td>
+<td><code>chores</code></td>
+<td><code>sand</code></td>
+<td><code>home</code></td>
+<td>1 h 30 min</td>
+<td>codziennie</td>
+<td>długość</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><code>id</code></th>
+<th>Opis (<code>about</code>)</th>
+<th>Podpowiedzi (<code>ideas</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sleep</code></td>
+<td>Noc i drzemki</td>
+<td>Sen nocny, Drzemka</td>
+</tr>
+<tr>
+<td><code>work</code></td>
+<td>Skupienie, spotkania i maile</td>
+<td>Skupienie, Spotkania, Maile</td>
+</tr>
+<tr>
+<td><code>growth</code></td>
+<td>Kursy, książki i języki</td>
+<td>Kurs, Czytanie, Język obcy</td>
+</tr>
+<tr>
+<td><code>sport</code></td>
+<td>Ruch i treningi</td>
+<td>Bieganie, Siłownia, Rower</td>
+</tr>
+<tr>
+<td><code>recovery</code></td>
+<td>Odpoczynek i czas dla siebie</td>
+<td>Spacer, Medytacja, Kąpiel</td>
+</tr>
+<tr>
+<td><code>chores</code></td>
+<td>Dom, zakupy i dojazdy</td>
+<td>Zakupy, Sprzątanie, Dojazd</td>
+</tr>
+</tbody>
+</table>
+<p>Rutyn na start nie ma, oprócz „Sen nocny&quot; z kroku 2, gdy użytkownik go nie pominie. Wpisów nie ma wcale.</p>
+<p>Ustawienia domyślne: motyw systemowy, krótki zapis czasu, liczby pod zegarem włączone („do planu&quot;, cele, czas do snu), tydzień od poniedziałku, wszystkie elementy tła i kolory kategorii w kalendarzu włączone, małe zegary w Przeglądzie, wartość na karcie w Historii.</p>
+<h3>Kopia zapasowa</h3>
+<pre><code class="language-ts">interface Backup {
+  app: 'aurela';
+  version: 1;          // wersja formatu, rośnie razem ze schematem bazy
+  createdAt: number;
+  categories: Category[]; plans: Plan[]; entries: Entry[]; saved: SavedEntry[]; settings: Settings;
+}
+</code></pre>
+<ul>
+<li>Zawiera też rekordy z <code>deletedAt</code>, żeby usunięte automatyczne wpisy nie wróciły. Plik: <code>aurela-kopia-RRRR-MM-DD.json</code>.</li>
+<li>Przed wczytaniem sprawdź: <code>app</code>, <code>version</code> nie nowszą niż znana, typy i zakresy pól oraz to, że każde <code>category</code> istnieje. Coś się nie zgadza: <code>BadBackup</code>, a dane zostają bez zmian. Starszą wersję przenieś tak jak bazę.</li>
+</ul>
+<h3>Poza bazą</h3>
+<p>Tylko w pamięci, bez zapisu: wybrany widok w podglądzie kategorii, historia zakładek razem z filtrem Historii i przełącznik w oknie dodawania.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1226,"height":3710}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

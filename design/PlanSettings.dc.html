@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Plan settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="color: var(--ink); font-family: Manrope, sans-serif; display: flex; flex-direction: column; gap: 16px">
+<div style="margin-top: 10px; padding: 8px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); display: flex; align-items: center; justify-content: space-between"><dc-import name="RoundButton" kind="soft" icon="minus" label="{{lessLabel}}" on-press="{{less}}" hint-size="44px,44px"></dc-import><div aria-live="polite" style="text-align: center"><div style="font: 600 26px/30px Outfit, sans-serif">{{plan}}</div><div style="font-size: 13px; font-weight: 500; line-height: 18px; color: var(--muted)">{{days}}</div></div><dc-import name="RoundButton" kind="soft" icon="plus" label="{{moreLabel}}" on-press="{{more}}" hint-size="44px,44px"></dc-import></div>
+<div><div style="margin-bottom: 8px; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--muted)">W które dni</div><dc-import name="WeekdayPicker" cat="{{cat}}" active="{{planDays}}" first="{{first}}" on-pick="{{pickDays}}" hint-size="100%,44px"></dc-import></div>
+<div style="padding: 6px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift)">
+<div style="min-height: 52px; display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 700; line-height: 20px"><dc-import name="Icon" icon="grip" size="{{ 20 }}" hint-size="20px,20px"></dc-import><span style="flex: 1">Priorytet</span><span aria-live="polite" style="font-size: 14px; font-weight: 600; color: var(--muted)">{{rank}}</span><span style="margin-right: -10px; display: flex"><dc-import name="RoundButton" kind="clear" icon="up" glyph="{{ 18 }}" label="{{upLabel}}" disabled="{{top}}" on-press="{{up}}" hint-size="44px,44px"></dc-import><dc-import name="RoundButton" kind="clear" icon="down" glyph="{{ 18 }}" label="{{downLabel}}" disabled="{{last}}" on-press="{{down}}" hint-size="44px,44px"></dc-import></span></div>
+<div style="min-height: 52px; display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 700; line-height: 20px"><dc-import name="Icon" icon="clock" size="{{ 20 }}" hint-size="20px,20px"></dc-import><span style="flex: 1">Wpisuję</span><div role="radiogroup" aria-label="Sposób wpisywania" style="width: 170px; margin-right: -6px; height: 44px; box-sizing: border-box; padding: 4px; border-radius: 22px; background: var(--soft); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><sc-for list="{{types}}" as="t" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}" style="position: relative; padding: 0; border: 0; border-radius: 18px; background: {{t.bg}}; color: {{t.ink}}; font: 700 13px Manrope, sans-serif; cursor: pointer"><span style="position: absolute; inset: -4px 0"></span>{{t.text}}</button></sc-for></div></div>
+<dc-import name="SettingsRow" icon="edit" label="Edytuj kategorię" on-press="{{edit}}" hint-size="100%,52px"></dc-import><dc-import name="SettingsRow" icon="eyeoff" label="Ukryj kategorię" plain="{{ true }}" on-press="{{hide}}" hint-size="100%,52px"></dc-import></div>
+<section style="margin: 2px -20px 0; padding: 16px 20px 0; border-top: 1px solid var(--track)"><div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 600; line-height: 20px"><h3 style="margin: 0; font: inherit; color: var(--muted)">Jak było, ostatnie 7 dni</h3><span>{{sum}}</span></div><div role="img" aria-label="{{said}}"><dc-import name="WeekStrip" cat="{{cat}}" items="{{past}}" hint-size="100%,56px"></dc-import></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const c = p.data ?? { id: 'sport', name: 'Sport', plan: '1h', days: 'wt, cz, so, nd', planDays: [2, 4, 6, 7], rank: 4, of: 6, sum: '4h 15m', past: [['26', 'sb', 1], ['27', 'nd', 0.9], ['28', 'pn', 0], ['29', 'wt', 0.8], ['30', 'śr', 0], ['31', 'cz', 1], ['1', 'dziś', 0.75]].map(([text, under, part]) => ({ text, under, part })) };
+    const type = c.type ?? 'duration';
+    return { cat: c.id, plan: c.plan, days: c.days, planDays: c.planDays, first: c.first ?? 1, pickDays: c.pickDays ?? none, less: c.less ?? none, more: c.more ?? none, lessLabel: c.name + ': 15 minut mniej', moreLabel: c.name + ': 15 minut więcej', rank: c.rank + ' z ' + c.of, up: c.top ? none : c.up ?? none, down: c.last ? none : c.down ?? none, top: !!c.top, last: !!c.last, upLabel: c.name + ': wyższy priorytet', downLabel: c.name + ': niższy priorytet', edit: c.edit ?? none, hide: c.flip ?? none, past: c.past, sum: c.sum, said: 'Ostatnie 7 dni: ' + c.sum,
+      types: [['duration', 'Długość'], ['range', 'Od–do']].map(([id, text]) => ({ text, on: id === type, bg: id === type ? 'var(--cat-' + c.id + ')' : 'transparent', ink: id === type ? 'var(--ink-' + c.id + ', var(--action-ink))' : 'var(--ink)', pick: () => (c.setType ?? none)(id) })) };
+  }
+}
+</script>
+</body>
+</html>

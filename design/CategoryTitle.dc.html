@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Category title</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="padding: 8px 0 6px; text-align: center; color: var(--ink); font-family: Manrope, sans-serif"><h2 style="margin: 0; font: 600 36px/44px Outfit, sans-serif; color: {{strong}}">{{label}}</h2><div style="margin: 3px 0 2px"><dc-import name="CategoryDots" cat="{{cat}}" icon="{{icon}}" count="{{count}}" active="{{active}}" hint-size="100%,26px"></dc-import></div><sc-if value="{{about}}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; font-weight: 500; line-height: 20px; color: var(--muted)">{{about}}</div></sc-if><div style="font: 700 16px/22px Manrope, sans-serif; margin: 9px 0 8px">{{status}}</div><dc-import name="Pill" text="{{prio}}" hint-size="78px,20px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":170}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return { cat: p.cat ?? 'work', count: p.count ?? 6, active: p.active ?? 1, icon: p.icon ?? p.cat ?? 'work', strong: 'color-mix(in srgb, var(--cat-' + (p.cat ?? 'work') + ') 55%, var(--ink))', label: p.label ?? 'Praca', about: p.about ?? 'Skupienie, spotkania i maile', status: p.status ?? 'Jeszcze 2h 15m do planu', prio: p.prio ?? 'priorytet 2' };
+  }
+}
+</script>
+</body>
+</html>

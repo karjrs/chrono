@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Number picker</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="radiogroup" aria-label="Liczba" style="padding: 4px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); color: var(--ink)"><sc-for list="{{rows}}" as="x" hint-placeholder-count="8"><button type="button" role="radio" aria-checked="{{x.on}}" onClick="{{x.pick}}" style="width: 100%; min-height: 58px; padding: 9px 0; border: 0; border-top: {{x.line}}; background: transparent; color: inherit; text-align: left; display: flex; align-items: center; gap: 12px; cursor: pointer"><span style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: {{x.ring}}; background: var(--card)"></span><span style="flex: 1; min-width: 0"><span style="display: block; font: 700 15px/20px Manrope, sans-serif">{{x.name}}</span><span style="display: block; font: 500 13px/18px Manrope, sans-serif; color: var(--muted)">{{x.sub}}</span></span><span style="flex: none; font: 600 15px/20px Outfit, sans-serif; color: var(--muted); white-space: nowrap">{{x.value}}</span></button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":478}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Lista liczb do wyboru, każda z dzisiejszą wartością. Dotknięcie wybiera i zamyka arkusz.
+    const p = this.props, none = () => {}, active = p.active ?? 'plan';
+    const list = p.items ?? [['plan', 'Do planu', 'Ile brakuje do celów, bez Snu', '1h 30m'], ['goals', 'Cele', 'Ile kategorii ma gotowy plan', '0 z 4'], ['end', 'Do snu albo końca okresu', 'W dniu do snu, dalej do końca', '7h 15m'], ['spare', 'Zapas', 'Czas do snu minus reszta planu', '5h 45m'], ['near', 'Najbliżej celu', 'Kategoria, której brakuje najmniej', 'Sport'], ['extra', 'Ekstra', 'Czas ponad plan', '6h 45m'], ['usual', 'Zwykły dzień', 'Średnia z 30 dni', '16h 45m'], ['none', 'Nic', 'Pozostałe liczby się rozsuną', '']].map(([id, name, sub, value]) => ({ id, name, sub, value }));
+    return { rows: list.map((x, n) => ({ ...x, on: x.id === active, line: n ? '1px solid var(--track)' : '0', ring: x.id === active ? '7px solid var(--ink)' : '2px solid var(--line)', pick: () => (p.onPick ?? none)(x.id) })) };
+  }
+}
+</script>
+</body>
+</html>

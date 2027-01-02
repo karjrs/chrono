@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Segmented control</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="group" aria-label="{{label}}" style="height: 48px; box-sizing: border-box; padding: 2px; border-radius: 24px; background: var(--soft); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr)"><sc-for list="{{items}}" as="z" hint-placeholder-count="2"><button type="button" aria-pressed="{{z.on}}" onClick="{{z.pick}}" style="height: 44px; padding: 0; border: 0; border-radius: 22px; background: {{z.bg}}; color: {{z.ink}}; font: 700 14px Manrope, sans-serif; cursor: pointer">{{z.text}}</button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":48}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const items = p.items ?? ['Co najmniej', 'Najwyżej'], active = this.state?.v ?? p.active ?? items[0];
+    return { label: p.label ?? 'Rodzaj celu', items: items.map((text) => ({ text, on: text === active, bg: text === active ? p.cat ? 'var(--cat-' + p.cat + ')' : 'var(--sel)' : 'transparent', ink: text === active ? p.cat ? 'var(--ink-' + p.cat + ', var(--action-ink))' : 'var(--selink)' : 'var(--ink)', pick: () => { this.setState({ v: text }); (p.onPick ?? none)(text); } })) };
+  }
+}
+</script>
+</body>
+</html>

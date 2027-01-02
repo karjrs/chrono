@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>10 History</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{theme}}" style="width: 1226px; min-height: 1533px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Historia i własne kategorie</h1>
+<button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
+</header>
+<div style="display: grid; grid-template-columns: repeat(3, 350px); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pole szukania</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Szuka w nazwach, notatkach i kategoriach. Używa go Historia.</div>
+</div>
+<dc-import name="SearchField" hint-size="100%,50px"></dc-import>
+<dc-import name="SearchField" value="basen" hint-size="100%,50px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pastylki filtrów</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Można włączyć kilka, a krzyżyk usuwa z wybranych. Rząd przewija się w bok.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><dc-import name="FilterPill" hint-size="100px,44px"></dc-import><dc-import name="FilterPill" cat="sport" text="Sport" hint-size="100px,44px"></dc-import><dc-import name="FilterPill" cat="sleep" text="Sen" on="{{v64}}" hint-size="100px,44px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Brak wyników</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Zawsze z drogą powrotu.</div>
+</div>
+<dc-import name="NoResults" hint-size="100%,160px"></dc-import>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Nagłówek daty</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Oddziela dni na długiej liście.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><dc-import name="DateHeading" hint-size="100%,28px"></dc-import>
+<dc-import name="EntryRow" data="{{v65}}" hint-size="100%,68px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Wiersz przesuwany</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Przesunięcie w lewo odsłania akcje. Te same są w menu pod trzema kropkami.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><dc-import name="SwipeRow" hint-size="100%,68px"></dc-import>
+<dc-import name="SwipeRow" open="{{v66}}" hint-size="100%,68px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Zaznaczanie kilku</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Po przytrzymaniu wpisu. Pasek zastępuje menu na dole.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 4px"><dc-import name="Checkbox" on="{{v67}}" hint-size="44px,44px"></dc-import><div style="flex: 1; min-width: 0"><dc-import name="EntryRow" data="{{v68}}" hint-size="100%,68px"></dc-import></div></div>
+<div style="display: flex; align-items: center; gap: 4px"><dc-import name="Checkbox" on="{{v69}}" hint-size="44px,44px"></dc-import><div style="flex: 1; min-width: 0"><dc-import name="EntryRow" data="{{v70}}" hint-size="100%,68px"></dc-import></div></div>
+<dc-import name="SelectionBar" hint-size="100%,60px"></dc-import></div>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Wybór ikony</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">24 ikony. Zajęte przez inne kategorie są wyblakłe i nieaktywne.</div>
+</div>
+<dc-import name="IconPicker" taken="{{v71}}" hint-size="100%,224px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Usuwanie kategorii</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Ukrycie jest wyróżnione, bo nic wtedy nie ginie.</div>
+</div>
+<dc-import name="DeleteCategory" hint-size="100%,420px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Wybór koloru</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Dziesięć kolorów. Zajęte mają krzyżyk i nie da się ich wybrać, więc każda kategoria wygląda na zegarze inaczej.</div>
+</div>
+<dc-import name="ColorPicker" taken="{{v72}}" hint-size="100%,108px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Wiersz do przeciągania</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Za uchwyt. Z klawiatury strzałkami w górę i w dół.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><dc-import name="DragRow" hint-size="100%,60px"></dc-import>
+<dc-import name="DragRow" lifted="{{v73}}" data="{{v74}}" hint-size="100%,60px"></dc-import></div>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":1533}}'>
+class Component extends DCLogic {
+  state = {  };
+  renderVals() {
+    const s = this.state, dark = s.dark ?? this.props.dark ?? false;
+    const vals = { theme: dark ? 'aurela-dark' : 'aurela-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
+    Object.assign(vals, {"v64": true, "v65": {"cat": "sleep", "name": "Sen nocny", "catName": "Sen", "time": "7h 30m"}, "v66": true, "v67": true, "v68": {"cat": "sport", "name": "Bieganie", "catName": "Sport", "time": "45m"}, "v69": false, "v70": {"cat": "recovery", "name": "Spacer", "catName": "Regeneracja", "time": "50m"}, "v71": {"sleep": "Sen", "work": "Praca", "sport": "Sport"}, "v72": {"plum": "Sen", "amber": "Praca", "coral": "Sport"}, "v73": true, "v74": {"id": "work", "name": "Praca"}});
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

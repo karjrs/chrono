@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Week strip</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; color: var(--ink); font-family: Manrope, sans-serif"><sc-for list="{{items}}" as="d" hint-placeholder-count="7"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: {{d.ink}}; font-size: 13px; font-weight: {{d.weight}}; line-height: 16px"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="position: absolute; inset: 0"><circle cx="18" cy="18" r="16" style="stroke: {{d.track}}" stroke-width="2.8"></circle><path d="{{d.arc}}" style="stroke: {{d.fill}}" stroke-width="2.8" stroke-linecap="round"></path></svg><span style="position: relative">{{d.text}}</span></span><sc-if value="{{d.under}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted)">{{d.under}}</span></sc-if></span></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":36}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Siedem dni z kółkami. part: jaka część kółka jest pełna, 0 to dzień bez kółka.
+    const p = this.props, list = p.items ?? ['pn', 'wt', 'śr', 'cz', 'pt', 'so', 'nd'].map((text, i) => ({ text, part: i < 5 ? 8 / 24 : 0 })), tone = 'var(--cat-' + (p.cat ?? 'work') + ')';
+    const arc = (v) => { if (!(v > 0)) return 'M-9 -9'; const a = 2 * Math.PI * Math.min(0.9999, v) - Math.PI / 2; return 'M18 2A16 16 0 ' + (v > 0.5 ? 1 : 0) + ' 1 ' + (18 + 16 * Math.cos(a)).toFixed(2) + ' ' + (18 + 16 * Math.sin(a)).toFixed(2); };
+    return { items: list.map((d) => ({ text: d.text, under: d.under ?? '', arc: arc(d.part), fill: tone, track: d.part > 0 ? 'var(--track)' : 'transparent', ink: d.part > 0 ? 'var(--ink)' : 'var(--muted)', weight: d.today ? 700 : 600 })) };
+  }
+}
+</script>
+</body>
+</html>

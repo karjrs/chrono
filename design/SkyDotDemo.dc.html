@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Sky dot through the day</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; font-family: Manrope, sans-serif; display: flex; flex-direction: column">
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="2"><div class="{{t.cls}}" style="height: 312px; box-sizing: border-box; padding: 34px 20px 0; position: relative; background: var(--bg); color: var(--ink)"><div style="position: absolute; left: 20px; top: 14px; font: 600 13px/18px Manrope, sans-serif; color: var(--muted)">{{t.name}}</div><dc-import name="MainGauge" data="{{gauge}}" hint-size="350px,246px"></dc-import></div></sc-for>
+<div class="aurela-light" style="flex: 1; box-sizing: border-box; padding: 18px 20px; background: var(--card); color: var(--ink)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div><div style="font: 600 28px/34px Outfit, sans-serif; font-variant-numeric: tabular-nums">{{hour}}</div><div style="font: 600 14px/20px Manrope, sans-serif; color: var(--muted)">{{what}}</div></div><div style="width: 130px"><dc-import name="Button" kind="secondary" label="{{playText}}" on-press="{{play}}" hint-size="130px,56px"></dc-import></div></div>
+<input type="range" min="720" max="2160" value="{{at}}" aria-label="Godzina" onInput="{{slide}}" onChange="{{slide}}" style="width: 100%; height: 44px; margin: 8px 0 6px; accent-color: #2E2A4A">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{times}}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{q.go}}" style="height: 44px; padding: 0; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 13px Manrope, sans-serif; cursor: pointer">{{q.name}}</button></sc-for></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  // Od 12:00 do 12:00 następnego dnia w 20 sekund, startuje samo i się powtarza. at liczy minuty od północy pierwszego dnia.
+  // Suwak i przyciski zatrzymują. „Północ” sama przechodzi z 23:30 do 0:30.
+  state = { at: 720, run: true };
+  componentDidMount() { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ run: false }); else this.run(true); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  run(on, until = null) { cancelAnimationFrame(this.raf); this.last = null; this.until = until; this.setState({ run: on }); if (on) this.raf = requestAnimationFrame(this.step); }
+  step = (t) => { const d = this.last == null ? 0 : Math.min(60, t - this.last); this.last = t; const next = this.state.at + d * 1440 / 20000; if (this.until && next >= this.until) { this.setState({ at: this.until }); this.run(false); return; } this.setState({ at: next >= 2160 ? 720 : next }); this.raf = requestAnimationFrame(this.step); };
+  renderVals() {
+    const at = Math.floor(this.state.at), now = at % 1440, night = now < 465 || now >= 933, two = (n) => String(n).padStart(2, '0');
+    return { at, hour: two(Math.floor(now / 60)) + ':' + two(now % 60), what: (at < 1440 ? 'Pierwszy dzień' : 'Następny dzień') + (night ? ', noc' : ', dzień'), playText: this.state.run ? 'Zatrzymaj' : 'Odtwórz', play: () => this.run(!this.state.run),
+      slide: (e) => { this.run(false); this.setState({ at: Number(e.target.value) }); },
+      times: [['Południe', 720], ['Zachód', 923], ['Północ', 1410], ['Świt', 1895]].map(([name, to]) => ({ name, go: () => { this.run(false); this.setState({ at: to }, () => { if (name === 'Północ') this.run(true, 1470); }); } })),
+      themes: [{ cls: 'aurela-light', name: 'Jasny motyw' }, { cls: 'aurela-dark', name: 'Ciemny motyw' }],
+      gauge: { key: 'podglad', mins: [450, 345, 60, 45, 45, 60], cap: 1440, total: 1005, sub: 'z 24h', icon: night ? 'sleep' : 'sun', sun: [465, 933], now, label: 'Pora dnia ' + Math.floor(now / 60) + ':' + two(now % 60) } };
+  }
+}
+</script>
+</body>
+</html>

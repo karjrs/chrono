@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>04 Feedback</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{theme}}" style="width: 1226px; min-height: 727px; box-sizing: border-box; padding: 44px 48px 56px; background: var(--bg); color: var(--ink); font-family: Manrope, sans-serif">
+<header style="margin-bottom: 36px; display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font: 600 32px/40px Outfit, sans-serif">Sygnalizacja i opinie zwrotne</h1>
+<button type="button" onClick="{{toggleTheme}}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--soft); color: var(--ink); font: 700 14px Manrope, sans-serif; cursor: pointer">{{themeLabel}}</button>
+</header>
+<div style="display: grid; grid-template-columns: repeat(3, 350px); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Dymek</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Mała podpowiedź przy zegarze, np. przy kropce bieżącej godziny.</div>
+</div>
+<dc-import name="Toast" kind="time" text="Teraz 17:46" hint-size="260px,44px"></dc-import>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Toast</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Znika sam. Ten sam kształt, zmienia się ikona.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><dc-import name="Toast" kind="ok" text="Dodano: Bieganie, 45m" hint-size="260px,44px"></dc-import>
+<dc-import name="Toast" kind="info" text="Dodano do dzisiaj: Bieganie" hint-size="260px,44px"></dc-import>
+<dc-import name="Toast" kind="error" text="Nie udało się zapisać wpisu" hint-size="260px,44px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Toast z cofnięciem</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Po usunięciu wpisu, 6 sekund. Zastępuje pytanie „Czy na pewno?”.</div>
+</div>
+<dc-import name="Toast" kind="undo" text="Usunięto: Bieganie" action="Cofnij" hint-size="300px,44px"></dc-import>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pasek komunikatu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Zostaje na ekranie, dopóki sprawa jest aktualna.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><dc-import name="MessageBar" kind="info" text="Wczoraj masz wpisane tylko 14h." action="Uzupełnij wczoraj" hint-size="100%,80px"></dc-import>
+<dc-import name="MessageBar" kind="ok" text="Plan zapisany. Zegary pokazują nowe godziny." hint-size="100%,80px"></dc-import>
+<dc-import name="MessageBar" kind="problem" text="Nie udało się zapisać. Sprawdź wolne miejsce w telefonie." hint-size="100%,80px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Brak internetu</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Pod headerem, dopóki nie wróci sieć. Niczego nie blokuje.</div>
+</div>
+<dc-import name="OfflineBar" hint-size="100%,44px"></dc-import>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pastylki</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">Krótka informacja, której nie da się dotknąć.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><dc-import name="Pill" text="priorytet 1" hint-size="90px,20px"></dc-import><dc-import name="Pill" text="codziennie" hint-size="90px,20px"></dc-import><dc-import name="Pill" text="5 dni w tygodniu" hint-size="90px,20px"></dc-import></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font: 600 19px/26px Outfit, sans-serif">Pastylki kategorii</h2>
+<div style="font-size: 13px; font-weight: 500; line-height: 19px; color: var(--muted)">To samo tło dla wszystkich. Wyróżnia je ikona w kolorze kategorii.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><dc-import name="CategoryPill" cat="sleep" text="Sen" hint-size="120px,34px"></dc-import><dc-import name="CategoryPill" cat="work" text="Praca" hint-size="120px,34px"></dc-import><dc-import name="CategoryPill" cat="growth" text="Rozwój" hint-size="120px,34px"></dc-import><dc-import name="CategoryPill" cat="sport" text="Sport" hint-size="120px,34px"></dc-import><dc-import name="CategoryPill" cat="recovery" text="Regeneracja" hint-size="120px,34px"></dc-import><dc-import name="CategoryPill" cat="chores" text="Obowiązki" hint-size="120px,34px"></dc-import></div>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1226,"height":727}}'>
+class Component extends DCLogic {
+  state = {  };
+  renderVals() {
+    const s = this.state, dark = s.dark ?? this.props.dark ?? false;
+    const vals = { theme: dark ? 'aurela-dark' : 'aurela-light', themeLabel: dark ? 'Pokaż jasny' : 'Pokaż ciemny', toggleTheme: () => this.setState({ dark: !dark }) };
+    Object.assign(vals, {});
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

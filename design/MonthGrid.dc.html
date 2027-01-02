@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Month grid</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./aurela-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 16px 12px; border-radius: 28px; background: var(--card); box-shadow: var(--lift); color: var(--ink); font-family: Manrope, sans-serif"><div style="padding: 0 6px 10px; font: 600 18px/24px Outfit, sans-serif">{{title}}</div><div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px; justify-items: center"><sc-for list="{{names}}" as="n" hint-placeholder-count="7"><span style="font-size: 12px; font-weight: 600; line-height: 20px; color: var(--muted)">{{n}}</span></sc-for><sc-for list="{{blanks}}" as="b" hint-placeholder-count="1"><span></span></sc-for><sc-for list="{{days}}" as="d" hint-placeholder-count="31"><dc-import name="DayCell" data="{{d}}" hint-size="44px,44px"></dc-import></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":350,"height":352}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, none = () => {};
+    const on = this.state?.on ?? p.active ?? 24, today = p.today ?? 28, parts = p.parts ?? [.9, .8, 1, .7, .75, .4, .5, .9, .95, .8, .85, .7, .3, 0, .9, 1, .8, .85, .9, .6, .5, .9, .8, .95, .3, .4, .6, .7];
+    return { title: p.title ?? 'Grudzień 2026', names: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], blanks: Array.from({ length: p.shift ?? 1 }, (_, i) => i),
+      days: Array.from({ length: p.count ?? 31 }, (_, i) => ({ day: i + 1, part: parts[i] ?? 0, on: i + 1 === on, today: i + 1 === today, off: i + 1 > today, pick: () => { this.setState({ on: i + 1 }); (p.onPick ?? none)(i + 1); } })) };
+  }
+}
+</script>
+</body>
+</html>
