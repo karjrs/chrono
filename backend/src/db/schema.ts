@@ -108,6 +108,20 @@ export const settingsTable = pgTable(
       .notNull()
       .default("categories"),
     historyPercent: boolean("history_percent").notNull().default(false),
+    timeFormat: text("time_format")
+      .$type<Settings["timeFormat"]>()
+      .notNull()
+      .default("short"),
+    background: jsonb("background")
+      .$type<Settings["background"]>()
+      .notNull()
+      .default(
+        sql`'{"hills":true,"clouds":true,"stars":true,"glow":true}'::jsonb`,
+      ),
+    numbers: jsonb("numbers")
+      .$type<Settings["numbers"]>()
+      .notNull()
+      .default(sql`'{"show":true,"slots":["plan","goals","end"]}'::jsonb`),
   },
   (table) => [check("settings_single_row", sql`${table.id} = 1`)],
 );

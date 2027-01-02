@@ -50,6 +50,23 @@ describe("/api/settings", () => {
     await patch({ historyPercent: "yes" }).expect(400);
   });
 
+  it("keeps the time format, the landscape parts and the numbers", async () => {
+    const res = await patch({
+      timeFormat: "decimal",
+      background: { hills: false, clouds: true, stars: true, glow: false },
+      numbers: { show: true, slots: ["end", "none", "none"] },
+    }).expect(200);
+    expect(res.body.timeFormat).toBe("decimal");
+    expect(res.body.background.hills).toBe(false);
+    expect(res.body.numbers.slots).toEqual(["end", "none", "none"]);
+    const bad = await patch({ timeFormat: "long" }).expect(400);
+    expect(bad.body.errors.timeFormat).toEqual(["timeFormatInvalid"]);
+    await patch({ background: { hills: true } }).expect(400);
+    await patch({
+      numbers: { show: true, slots: ["plan", "plan", "none"] },
+    }).expect(400);
+  });
+
   it("rejects invalid values with field errors", async () => {
     const res = await patch({
       order: ["sleep", "sleep", "work", "growth", "sport", "recovery"],

@@ -63,6 +63,18 @@ export const backupSchema = (categories: string[]) =>
           settingsSchema(categories).shape.calendarRings.default("categories"),
         historyPercent:
           settingsSchema(categories).shape.historyPercent.default(false),
+        timeFormat:
+          settingsSchema(categories).shape.timeFormat.default("short"),
+        background: settingsSchema(categories).shape.background.default({
+          hills: true,
+          clouds: true,
+          stars: true,
+          glow: true,
+        }),
+        numbers: settingsSchema(categories).shape.numbers.default({
+          show: true,
+          slots: ["plan", "goals", "end"],
+        }),
       }),
       // Older backups have no plans: the current ones stay.
       plans: z

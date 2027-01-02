@@ -1,15 +1,23 @@
 import {
   AT_LEAST_ONE_FIELD_REQUIRED,
+  BACKGROUND_INVALID,
   CALENDAR_RINGS_INVALID,
   ENTRY_TYPE_INVALID,
   HIDDEN_INVALID,
   HISTORY_PERCENT_INVALID,
+  NUMBERS_INVALID,
   ORDER_INVALID,
   SAVED_ASKED_INVALID,
   START_DONE_INVALID,
+  TIME_FORMAT_INVALID,
   WEEK_START_INVALID,
 } from "@utils/consts/errors/index.js";
 import { z } from "zod";
+
+const number = z.enum(
+  ["plan", "goals", "end", "spare", "near", "extra", "usual", "none"],
+  NUMBERS_INVALID,
+);
 
 const fieldsOf = (categories: string[]) => {
   const category = (error: string) => z.enum(categories, error);
@@ -35,6 +43,29 @@ const fieldsOf = (categories: string[]) => {
     ),
     calendarRings: z.enum(["categories", "single"], CALENDAR_RINGS_INVALID),
     historyPercent: z.boolean(HISTORY_PERCENT_INVALID),
+    timeFormat: z.enum(["short", "full", "decimal"], TIME_FORMAT_INVALID),
+    background: z.object(
+      {
+        hills: z.boolean(BACKGROUND_INVALID),
+        clouds: z.boolean(BACKGROUND_INVALID),
+        stars: z.boolean(BACKGROUND_INVALID),
+        glow: z.boolean(BACKGROUND_INVALID),
+      },
+      BACKGROUND_INVALID,
+    ),
+    numbers: z.object(
+      {
+        show: z.boolean(NUMBERS_INVALID),
+        slots: z
+          .tuple([number, number, number], NUMBERS_INVALID)
+          // A number stands in one place at most; "none" may fill several.
+          .refine((slots) => {
+            const shown = slots.filter((id) => id !== "none");
+            return new Set(shown).size === shown.length;
+          }, NUMBERS_INVALID),
+      },
+      NUMBERS_INVALID,
+    ),
     hidden: z
       .array(category(HIDDEN_INVALID), HIDDEN_INVALID)
       .refine(
