@@ -22,6 +22,9 @@
 - The "Add entry" and Sleep-first traps: see CLAUDE.md (Tests).
 - Three clocks exist at once on Today (the tape): pick the centre one by its accessible name.
 - The backend is mocked by `e2e/mockApi.ts`; a new endpoint needs a route there.
+- A click on the bottom nav that times out: the Next dev badge ("N Issues") may cover the Overview link. The issues are console errors (a duplicate `key` from symmetric geometry was one): read them with `page.on("console")` and fix the cause.
+- Tests that read today's overview: Work and Growth have no plan at weekends in `mockApi.ts`; use a category planned every day (Sleep, Recovery, Chores).
+- Screen-reader labels use `aloud` (plain spaces), visible full and decimal times a hard space: a regex on visible text needs `\s`, not a space.
 
 ## Good examples in the repo
 
